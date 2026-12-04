@@ -14,6 +14,7 @@ ENGINES = {
     "idtech": "idtech",
     "battletech-csv": "battletech_csv",
     "liquid": "liquid",
+    "unity-translation-xml": "unity_translation_xml",
 }
 
 
