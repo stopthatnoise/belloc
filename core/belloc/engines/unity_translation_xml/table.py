@@ -3,12 +3,12 @@
 Гульня (TextTranslation.SetLanguage) грузіць `Resources/Translation/<ENG|RUS|TUR…>/Translation`
 і чытае праз XmlDocument тры секцыі:
 
-  <entry><key>…</key><value>…</value></entry>                       — дыялогі, наміі, надпісы
+  <entry><key>…</key><value>…</value></entry>                       — дыялогі, номаі, надпісы
   <table_shipLog><TranslationTableEntry><key>…</key><value>…</value>  — бартавы журнал
   <table_ui><TranslationTableEntryUI><key>лік</key><value>…</value>    — інтэрфейс
 
 Ключ — InnerText элемента `key` (англійскі тэкст, з прабеламі і табамі па краях, як у
-сыходных XML дыялогаў і наміі), значэнне — InnerText `value`; дубль ключа — бярэцца
+сыходных XML дыялогаў і номаі), значэнне — InnerText `value`; дубль ключа — бярэцца
 апошні. Таму табліца правіцца на ўзроўні тэксту: сыры `key` застаецца байт у байт,
 мяняецца толькі змесціва `value`, прабелы па яго краях захоўваюцца.
 

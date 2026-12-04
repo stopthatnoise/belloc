@@ -40,7 +40,7 @@ def extract(loc: Loc, out: str | None = None):
     srcs = sources.scan(data_dir)
     where = sources.classify(keys, srcs)
 
-    # табліцы ў парадку сыходных файлаў: спачатку дыялогі, наміі, журнал, потым астатняе
+    # табліцы ў парадку сыходных файлаў: спачатку дыялогі, номаі, журнал, потым астатняе
     order = {"dialogue": 0, "nomai": 1, "shiplog": 2, "misc": 3, "ui": 4}
     rows = []
     for sec, kv in src.items():
@@ -50,7 +50,7 @@ def extract(loc: Loc, out: str | None = None):
     pos = {}
     for sec, kv in src.items():
         pos.update({(sec, pub): i for i, pub in enumerate(kv)})
-    # унутры табліцы — парадак, у якім радкі ідуць у сыходных XML (размова, сцяна наміі,
+    # унутры табліцы — парадак, у якім радкі ідуць у сыходных XML (размова, сцяна номаі,
     # запіс журнала чытаюцца па парадку); чаго там няма — па парадку табліцы гульні
     first_seen = {}
     for sec, items in sources.origins(srcs).items():

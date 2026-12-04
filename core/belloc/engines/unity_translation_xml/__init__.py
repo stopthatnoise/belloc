@@ -22,7 +22,7 @@ dialogue/<размова>, nomai/<месца>, shiplog/<планета>, misc, u
 
 Вынік extract (local/<гульня>/source/):
   <мова>.json   {табліца: {ключ: тэкст}}
-  context.json  {табліца: {ключ: хто гаворыць, вузел, блок наміі, запіс журнала}}
+  context.json  {табліца: {ключ: хто гаворыць, вузел, блок номаі, запіс журнала}}
   meta.json     версія Unity, buildid Steam, колькасці
 
 apply мяняе resources.assets (табліца слота target) і сцэны fonts.files (PPtr шрыфтоў

@@ -11,6 +11,15 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Achillea millefolium": {
+   "be": "Крываўнік лекавы",
+   "ru": "Тысячелистник обыкновенный",
+   "desc": "Species of plant",
+   "qid": "Q25408",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Adolf Hitler": {
    "be": "Адольф Гітлер",
    "ru": "Гитлер, Адольф",
@@ -39,6 +48,25 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Anglerfish": {
+   "be": null,
+   "ru": "Удильщикообразные",
+   "desc": "Ray-finned fish with a natural luring appendage",
+   "qid": "Q206948",
+   "type": "taxon",
+   "tarask": "Lophiiformes",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Annona": {
+   "be": null,
+   "ru": "Аннона",
+   "desc": "Genus of fruits and plants",
+   "qid": "Q275737",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Antarctica": {
    "be": "Антарктыда",
    "ru": "Антарктида",
@@ -56,6 +84,23 @@
    "type": "official residence, palace, palace of the Popes",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Arctium": {
+   "be": "Лопух",
+   "ru": "Лопух",
+   "desc": "Genus of flowering plants",
+   "qid": "Q27257",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Arkose": {
+   "be": "Аркозы",
+   "ru": "Аркозы",
+   "desc": "Type of sandstone containing at least 25% feldspar",
+   "qid": "Q673812",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Artemis": {
    "be": "Артэміда",
@@ -82,6 +127,15 @@
    "desc": "Traditional English pub game",
    "qid": "Q4821998",
    "type": "game, pub game, sport",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Azadirachta indica": {
+   "be": null,
+   "ru": "Ним (дерево)",
+   "desc": "Species of plant",
+   "qid": "Q170461",
+   "type": "taxon",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -122,6 +176,16 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Black hole": {
+   "be": "Чорная дзіра",
+   "ru": "Чёрная дыра",
+   "desc": "Compact astronomical body",
+   "qid": "Q589",
+   "type": "astronomical object type",
+   "be_label": "чорная дзірка",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Blackshirts": {
    "be": "Чорнакашульнікі",
    "ru": "Чернорубашечники",
@@ -130,6 +194,15 @@
    "type": "militia, paramilitary organization",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Boehmeria nivea": {
+   "be": "Рамі белае",
+   "ru": "Рами белое",
+   "desc": "Species of plant",
+   "qid": "Q750467",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Borgia Apartments": {
    "be": null,
@@ -149,12 +222,30 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Bromus": {
+   "be": "Каласоўнік",
+   "ru": "Костёр (растение)",
+   "desc": "Genus of grasses",
+   "qid": "Q147621",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Cairn": {
    "be": null,
    "ru": "Тур (груда камней)",
    "desc": "Human-made pile of stones or burial monument",
    "qid": "Q7321974",
    "type": "point of orientation",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Canna (plant)": {
+   "be": "Канна",
+   "ru": "Канна (растение)",
+   "desc": "Genus of flowering plants",
+   "qid": "Q161182",
+   "type": "taxon",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -185,6 +276,15 @@
    "type": "building, villa",
    "note": "у Indiana Jones — Казіна Пія IV",
    "checked": "2026-11-11"
+  },
+  "en:Cassava": {
+   "be": "Маніёк",
+   "ru": "Маниок",
+   "desc": "Staple crop",
+   "qid": "Q83124",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Castel Sant'Angelo": {
    "be": "Замак Святога Анёла",
@@ -244,12 +344,29 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Chert": {
+   "be": null,
+   "ru": "Кремнистый сланец",
+   "desc": "Hard, fine-grained sedimentary rock composed of cryptocrystalline silica",
+   "qid": "Q1070438",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Christmas": {
    "be": "Нараджэнне Хрыстова",
    "ru": "Рождество Христово",
    "desc": "Christian holiday usually on December 25",
    "qid": "Q19809",
    "type": "Christian holy day, federal holiday in the United States, public holiday",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Clematis": {
+   "be": "Павойнік",
+   "ru": "Ломонос",
+   "desc": "Genus of plants in the buttercup family",
+   "qid": "Q157634",
+   "type": "taxon",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -261,6 +378,16 @@
    "type": "archaeological site, drain, sewer network",
    "note": "калі ў арыгінале па-лацінску — «Клаака Максіма» (Indiana Jones)",
    "checked": "2026-11-11"
+  },
+  "en:Coleus": {
+   "be": null,
+   "ru": "Колеус",
+   "desc": "Genus of flowering plants",
+   "qid": "Q17114803",
+   "type": "taxon",
+   "be_label": "колеус",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Colosseum": {
    "be": "Калізей",
@@ -279,6 +406,33 @@
    "type": "U.S. state",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Conoclinium": {
+   "be": null,
+   "ru": null,
+   "desc": "Genus of flowering plants",
+   "qid": "Q5162107",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Cornus": {
+   "be": "Кізіл",
+   "ru": "Кизил",
+   "desc": "Genus of flowering plants in the dogwood family",
+   "qid": "Q159545",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Cornus kousa": {
+   "be": null,
+   "ru": "Кизил японский",
+   "desc": "Species of tree commonly known as kousa dogwood",
+   "qid": "Q728441",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Cortile del Belvedere": {
    "be": null,
@@ -324,6 +478,24 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Cycad": {
+   "be": "Сагаўнікавыя",
+   "ru": null,
+   "desc": "Division of naked-seeded dioecious plants",
+   "qid": "Q157114",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Cycas": {
+   "be": null,
+   "ru": "Саговник",
+   "desc": "Genus of plants",
+   "qid": "Q161073",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Dhawan": {
    "be": null,
    "ru": null,
@@ -338,6 +510,16 @@
    "desc": "Automatic mechanical calculator",
    "qid": "Q628007",
    "type": "mechanical calculator",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Dryopteris filix-mas": {
+   "be": "Шчытоўнік мужчынскі",
+   "ru": "Щитовник мужской",
+   "desc": "Species of fern in the wood fern family",
+   "qid": "Q322994",
+   "type": "taxon",
+   "be_label": "Папараць мужчынская",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -368,6 +550,41 @@
    "note": "у Indiana Jones — піястры",
    "checked": "2026-11-11"
   },
+  "en:Escallonia": {
+   "be": null,
+   "ru": "Эскаллония",
+   "desc": "Genus of shrubs",
+   "qid": "Q311780",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Esker": {
+   "be": "Озы",
+   "ru": "Озы",
+   "desc": "Long, winding ridge of stratified sand and gravel associated with former glaciers",
+   "qid": "Q332784",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Eupatorium": {
+   "be": "Рэпік",
+   "ru": "Посконник",
+   "desc": "Genus of plants",
+   "qid": "Q1123970",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Eutrochium": {
+   "be": null,
+   "ru": "Eutrochium",
+   "desc": "Genus of flowering plants",
+   "qid": "Q1943382",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Fallen angel": {
    "be": null,
    "ru": "Падшие ангелы",
@@ -384,6 +601,26 @@
    "desc": "Unit of length",
    "qid": "Q6502423",
    "type": "English unit of measurement, human-based unit of measurement, UCUM derived unit",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Feldspar": {
+   "be": "Палявыя шпаты",
+   "ru": "Полевые шпаты",
+   "desc": "Group of rock-forming minerals",
+   "qid": "Q170258",
+   "type": "mineral group",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Fern": {
+   "be": null,
+   "ru": "Папоротники",
+   "desc": "Class of vascular plants",
+   "qid": "Q80005",
+   "type": "organisms known by a particular common name",
+   "be_label": "папаратнікі",
+   "tarask": "папаратнікі",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -443,6 +680,23 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Gabbro": {
+   "be": "Габра",
+   "ru": "Габбро",
+   "desc": "Coarse-grained mafic intrusive rock",
+   "qid": "Q46947",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Galena": {
+   "be": "Галеніт",
+   "ru": "Галенит",
+   "desc": "Natural mineral form of lead sulfide",
+   "qid": "Q37559",
+   "type": "mineral species",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Gardens of Vatican City": {
    "be": "Ватыканскія сады",
    "ru": "Ватиканские сады",
@@ -462,6 +716,15 @@
    "note": "",
    "checked": "2026-11-22"
   },
+  "en:Geum": {
+   "be": "Панікніца",
+   "ru": "Гравилат",
+   "desc": "Genus of plants",
+   "qid": "Q156771",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Giza": {
    "be": "Гіза",
    "ru": "Эль-Гиза",
@@ -477,6 +740,22 @@
    "desc": "Largest city in Scotland",
    "qid": "Q4093",
    "type": "big city, city, largest city",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Gneiss": {
+   "be": "Гнейс",
+   "ru": "Гнейс",
+   "desc": "Common high-grade metamorphic rock",
+   "qid": "Q166409",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Gossan": {
+   "be": null,
+   "ru": null,
+   "desc": "Intensely oxidized, weathered or decomposed rock",
+   "qid": "Q639293",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -497,6 +776,15 @@
    "type": "archaeological site, sphinx statue",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Halite": {
+   "be": "Галіт",
+   "ru": "Галит",
+   "desc": "Mineral known as rock salt",
+   "qid": "Q5314",
+   "type": "mineral species",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Hel (location)": {
    "be": "Хэльхэйм",
@@ -536,6 +824,16 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Holly": {
+   "be": "Падуб",
+   "ru": "Падуб",
+   "desc": "Genus of flowering plants",
+   "qid": "Q117085",
+   "type": "taxon",
+   "be_label": "Ilex",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Holy See": {
    "be": "Святы Прастол",
    "ru": "Святой Престол",
@@ -544,6 +842,23 @@
    "type": "Apostolic see, polity, subject of international law",
    "note": "у нас — Святы Пасад: так у беларускіх каталікоў (catholicnews.by/svyaty-prastol-tsi-svyaty-pasad)",
    "checked": "2026-11-11"
+  },
+  "en:Hornfels": {
+   "be": null,
+   "ru": "Роговик",
+   "desc": "Group of metamorphic rocks",
+   "qid": "Q847702",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Hyssopus officinalis": {
+   "be": "Ісоп лекавы",
+   "ru": "Иссоп лекарственный",
+   "desc": "Species of plant",
+   "qid": "Q137931",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Igloo": {
    "be": "Іглу",
@@ -608,6 +923,15 @@
    "tarask": "італьянская ліра",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Jellyfish": {
+   "be": "Медузы",
+   "ru": "Медуза",
+   "desc": "Soft-bodied, aquatic invertebrates",
+   "qid": "Q30178",
+   "type": "organisms known by a particular common name",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Journey to the Centre of the Earth": {
    "be": null,
@@ -676,6 +1000,15 @@
    "note": "у Indiana Jones — возера Хамар",
    "checked": "2026-11-11"
   },
+  "en:Lamium": {
+   "be": "Яснотка",
+   "ru": "Яснотка",
+   "desc": "Genus of flowering plants",
+   "qid": "Q146675",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Leeds": {
    "be": "Лідс",
    "ru": "Лидс",
@@ -712,6 +1045,15 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Macleaya": {
+   "be": null,
+   "ru": "Маклея",
+   "desc": "Genus of flowering plants in the poppy family",
+   "qid": "Q2697922",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Major Arcana": {
    "be": "Старэйшыя арканы",
    "ru": null,
@@ -720,6 +1062,31 @@
    "type": "Enumeration of 22",
    "note": "у Indiana Jones — «старэйшы аркан», таро — з малой",
    "checked": "2026-11-11"
+  },
+  "en:Malva": {
+   "be": "Мальва",
+   "ru": "Мальва",
+   "desc": "Genus of flowering plants",
+   "qid": "Q147325",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Marl": {
+   "be": "Мергель",
+   "ru": "Мергель",
+   "desc": "Lime-rich mud or mudstone which contains variable amounts of clays and silt",
+   "qid": "Q184053",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Marshmallow": {
+   "be": null,
+   "ru": "Маршмэллоу",
+   "desc": "Sugar-based confection",
+   "qid": "Q272198",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Master of the Jewel Office": {
    "be": null,
@@ -758,6 +1125,15 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Mica": {
+   "be": "Слюды",
+   "ru": "Слюды",
+   "desc": "Group of phyllosilicate minerals",
+   "qid": "Q114675",
+   "type": "mineral supergroup",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Mithraeum": {
    "be": null,
    "ru": "Митреум",
@@ -765,6 +1141,23 @@
    "qid": "Q1151014",
    "note": "у Indiana Jones — мітрэум",
    "checked": "2026-11-11"
+  },
+  "en:Moluccella laevis": {
+   "be": null,
+   "ru": "Молюцелла гладкая",
+   "desc": "Species of flowering plant",
+   "qid": "Q3545393",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Moraine": {
+   "be": "Марэна",
+   "ru": "Морена",
+   "desc": "Glacially formed accumulation of debris",
+   "qid": "Q2610088",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Mount Tambora": {
    "be": "Тамбора",
@@ -839,6 +1232,15 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Oenothera": {
+   "be": "Асліннік",
+   "ru": "Ослинник",
+   "desc": "Genus of plants",
+   "qid": "Q157658",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Okada": {
    "be": null,
    "ru": null,
@@ -884,6 +1286,24 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Phlox": {
+   "be": "Флёкс",
+   "ru": "Флокс",
+   "desc": "Genus of flowering plants",
+   "qid": "Q652016",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Phytolacca": {
+   "be": "Лаканос",
+   "ru": "Лаконос",
+   "desc": "Genus of plants",
+   "qid": "Q162075",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Plymouth": {
    "be": "Плімут",
    "ru": "Плимут (Англия)",
@@ -912,6 +1332,23 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Porphyry (geology)": {
+   "be": "Парфір",
+   "ru": "Порфир",
+   "desc": "Textural form of igneous rock with large grained crystals in a fine matrix",
+   "qid": "Q337238",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Privet": {
+   "be": "Біручына",
+   "ru": "Бирючина",
+   "desc": "Genus of flowering plants",
+   "qid": "Q753099",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Ragnarök": {
    "be": "Рагнарок",
    "ru": "Рагнарёк",
@@ -929,6 +1366,15 @@
    "type": "film",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Riebeckite": {
+   "be": null,
+   "ru": "Рибекит",
+   "desc": "Sodium-rich member of the amphibole group of silicate minerals",
+   "qid": "Q256865",
+   "type": "mineral species",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Roller shutter": {
    "be": null,
@@ -1005,6 +1451,15 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Rutile": {
+   "be": "Рутыл",
+   "ru": "Рутил",
+   "desc": "Oxide mineral composed of titanium dioxide",
+   "qid": "Q320603",
+   "type": "mineral species",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Saint Peter": {
    "be": "Пётр (апостал)",
    "ru": "Апостол Пётр",
@@ -1022,6 +1477,24 @@
    "desc": "Cathedral city in Wiltshire, England",
    "qid": "Q160642",
    "type": "city, civil parish, civil parish with city status",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Salvia": {
+   "be": "Шалфей",
+   "ru": "Шалфей",
+   "desc": "Largest genus of plants in the mint family",
+   "qid": "Q157151",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Salvia sclarea": {
+   "be": null,
+   "ru": "Шалфей мускатный",
+   "desc": "Plant species in the mint family",
+   "qid": "Q157872",
+   "type": "taxon",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -1073,6 +1546,16 @@
    "note": "",
    "checked": "2026-12-04"
   },
+  "en:Signal": {
+   "be": null,
+   "ru": "Сигнал",
+   "desc": "Varying physical quantity that conveys information",
+   "qid": "Q174984",
+   "type": "concept in physics, technical concept",
+   "tarask": "сыгнал",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Sistine Chapel": {
    "be": "Сіксцінская капэла",
    "ru": "Сикстинская капелла",
@@ -1082,12 +1565,58 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Slate": {
+   "be": null,
+   "ru": "Аспидный сланец",
+   "desc": "Metamorphic rock",
+   "qid": "Q207079",
+   "type": "rock type",
+   "be_label": "аспідны сланец",
+   "tarask": "асьпідны лупняк",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Snowcat": {
    "be": null,
    "ru": "Ратрак",
    "desc": "Enclosed-cab, truck-sized, fully tracked vehicle designed for over-snow travel",
    "qid": "Q17242",
    "type": "vehicle functional class",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Solanum": {
+   "be": "Паслён",
+   "ru": "Паслён",
+   "desc": "Genus of flowering plants",
+   "qid": "Q146555",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Spinel": {
+   "be": "Шпінель",
+   "ru": "Шпинель",
+   "desc": "Mineral or gemstone",
+   "qid": "Q191310",
+   "type": "mineral species",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Spiraea": {
+   "be": "Спірэя",
+   "ru": "Спирея",
+   "desc": "Genus of plants",
+   "qid": "Q148745",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Spoil tip": {
+   "be": "Тэрыкон",
+   "ru": "Террикон",
+   "desc": "Pile built of accumulated spoil",
+   "qid": "Q819511",
    "note": "",
    "checked": "2026-12-04"
   },
@@ -1155,6 +1684,15 @@
    "note": "у Indiana Jones — Сукхатай",
    "checked": "2026-11-11"
   },
+  "en:Sumac": {
+   "be": "Сумах",
+   "ru": "Сумах",
+   "desc": "Related species of plants in the family Anacardiaceae",
+   "qid": "Q157649",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Sumerian language": {
    "be": "Шумерская мова",
    "ru": "Шумерский язык",
@@ -1163,6 +1701,15 @@
    "type": "ancient language, dead language",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Supernova": {
+   "be": "Звышновая зорка",
+   "ru": "Сверхновая звезда",
+   "desc": "Astrophysical phenomenon",
+   "qid": "Q3937",
+   "type": "astronomical object type",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Surrey": {
    "be": "Сурэй",
@@ -1182,6 +1729,15 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:Tagetes": {
+   "be": "Аксаміткі",
+   "ru": "Бархатцы",
+   "desc": "Genus of flowering plant",
+   "qid": "Q147552",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Tausret": {
    "be": null,
    "ru": "Таусерт",
@@ -1192,6 +1748,22 @@
    "note": "у Indiana Jones — Таўсерт",
    "checked": "2026-11-11"
   },
+  "en:Tektite": {
+   "be": null,
+   "ru": "Тектиты",
+   "desc": "Gravel-sized glass beads formed from meteorite impacts",
+   "qid": "Q468438",
+   "note": "",
+   "checked": "2026-12-04"
+  },
+  "en:Tephra": {
+   "be": null,
+   "ru": "Тефра",
+   "desc": "Fragmental material produced by a volcanic eruption",
+   "qid": "Q209245",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Thai baht": {
    "be": null,
    "ru": "Тайский бат",
@@ -1201,6 +1773,15 @@
    "tarask": "Тайскі бат",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Thrinax": {
+   "be": null,
+   "ru": "Тринакс",
+   "desc": "Genus of palms",
+   "qid": "Q142326",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Tiber": {
    "be": "Тыбр",
@@ -1219,6 +1800,17 @@
    "type": "organisms known by a particular common name",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Tuff": {
+   "be": null,
+   "ru": "Вулканический туф",
+   "desc": "Rock consolidated from volcanic ash",
+   "qid": "Q484924",
+   "type": "rock type",
+   "be_label": "вулканічны туф",
+   "tarask": "вульканiчны туф",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Union Jack": {
    "be": "Сцяг Вялікабрытаніі",
@@ -1255,6 +1847,15 @@
    "type": "ancient city, archaeological site",
    "note": "",
    "checked": "2026-11-11"
+  },
+  "en:Vaccinium vitis-idaea": {
+   "be": "Брусніцы",
+   "ru": "Брусника",
+   "desc": "Species of shrub with edible fruit",
+   "qid": "Q93235",
+   "type": "taxon",
+   "note": "",
+   "checked": "2026-12-04"
   },
   "en:Vatican City": {
    "be": "Ватыкан",
@@ -1302,6 +1903,16 @@
    "note": "",
    "checked": "2026-11-11"
   },
+  "en:White hole": {
+   "be": "Белая дзіра",
+   "ru": "Белая дыра",
+   "desc": "Hypothetical object of spacetime",
+   "qid": "Q131468",
+   "type": "astronomical object type, hypothetical astronomical object, scientific hypothesis",
+   "be_label": "белая дзірка",
+   "note": "",
+   "checked": "2026-12-04"
+  },
   "en:Whitechapel": {
    "be": null,
    "ru": "Уайтчепел",
@@ -1346,10 +1957,12 @@
   "en:great pyramid": "en:Great Pyramid of Giza",
   "en:great sphinx": "en:Great Sphinx of Giza",
   "en:hitler": "en:Adolf Hitler",
+  "en:ilex": "en:Holly",
   "en:inca": "en:Inca Empire",
   "en:indiana jones": "en:Indiana Jones (character)",
   "en:journey to the center of the earth": "en:Journey to the Centre of the Earth",
   "en:khentkawes": "en:Khentkaus I",
+  "en:ligustrum": "en:Privet",
   "en:lira": "en:Italian lira",
   "en:lire": "en:Italian lira",
   "en:mussolini": "en:Benito Mussolini",
@@ -1358,6 +1971,7 @@
   "en:piastres": "en:Egyptian pound",
   "en:pius xi": "en:Pope Pius XI",
   "en:pontifical swiss guard": "en:Swiss Guard",
+  "en:rhus": "en:Sumac",
   "en:ss": "en:Schutzstaffel",
   "en:sumerian": "en:Sumerian language",
   "en:the himalayas": "en:Himalayas",
