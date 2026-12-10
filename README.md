@@ -29,7 +29,7 @@
 | Probably Stolen | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9)** — праверка ў гульні працягваецца |
 | BATTLETECH | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/battletech-v0.9)** — пераклаў DeepSeek 4.1 (не топавая мадэль), у гульні правераны выбарачна; лаўнчар з 0.5.1 |
 | Clair Obscur: Expedition 33 | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/expedition-33-v0.9)** — праверка ў гульні працягваецца; лаўнчар з 0.5.1 |
-| Frostpunk | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9)** — праверка ў гульні працягваецца; лаўнчар з 0.5.2 |
+| Frostpunk | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9.1)** — праверка ў гульні працягваецца; лаўнчар з 0.5.2 |
 
 Усе выпускі — у [Releases](https://github.com/stopthatnoise/belloc/releases). Windows можа
 папярэдзіць пра невядомага выдаўца (exe не падпісаны): «Падрабязней» → «Усё роўна

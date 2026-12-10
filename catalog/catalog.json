@@ -21942,20 +21942,20 @@
    },
    "engine": "liquid",
    "payload_schema": 1,
-   "version": "0.9",
-   "date": "2026-12-04",
-   "changes": "Першы выпуск: увесь тэкст гульні і DLC — 22 744 радкі. Беларуская — асобнай мовай у наладах.",
+   "version": "0.9.1",
+   "date": "2026-12-10",
+   "changes": "Праўкі па здымках з гульні: казанне, «дн.», кнопка «Спыніць», карацейшыя назвы тэхналогій, формы дзеясловаў.",
    "contents": "Перакладзены ўвесь тэкст гульні і DLC: сцэнарыі, законы і падзеі, будынкі, рэплікі жыхароў, інтэрфейс, меню, субтытры (усяго радкоў: 22744). Па-англійску застаюцца спіс аўтараў у тытрах і надпісы, намаляваныя на тэкстурах. У гульні пераклад правераны выбарачна — пішыце, калі нешта не так.",
    "steam_buildid": "20303936",
    "exe": "Frostpunk.exe",
    "language_name": "Беларуская",
    "replaces": null,
    "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9.1",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/frostpunk-v0.9/frostpunk-0.9.zip",
-    "sha256": "8b26f5d625e5499d4f5d611db5094676d23ddf2854e69bdd8fa97e2feb937ba1",
-    "size": 752222
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/frostpunk-v0.9.1/frostpunk-0.9.1.zip",
+    "sha256": "d0c2908238a6da0747770c84e907b39596318160d290b5e1907b1764f2dc7b85",
+    "size": 752202
    },
    "probe": {
     "schema": 1,
@@ -21964,7 +21964,7 @@
     "game": "Frostpunk",
     "steam_appid": 323190,
     "steam_buildid": "20303936",
-    "version": "0.9",
+    "version": "0.9.1",
     "liquid": {
      "pack": "localizations",
      "common": "common",
@@ -22251,5 +22251,5 @@
    }
   }
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-10"
 }
