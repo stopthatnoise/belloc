@@ -1,0 +1,66 @@
+{
+  "title": "Маё мястэчка Моталь",
+  "original_title": "עיירתי מוטילי",
+  "english_title": "My Town Motele",
+  "original_language": "he",
+  "author": {
+    "name": "חיים צ׳מרינסקי",
+    "be": "Хаім Чамярынскі",
+    "file_as": "Tshemerinsky, Hayim"
+  },
+  "contributors": [
+    {
+      "name": "Claude Opus 5.5",
+      "role": "translator"
+    }
+  ],
+  "source": {
+    "edition": "Reshumot, т. 2, Тэль-Авіў, 1927, с. 3–124",
+    "url": "https://www.zikaron.tourolib.org/motele"
+  },
+  "original": "motele.pdf",
+  "original_url": "https://www.zikaron.tourolib.org/pdf/270",
+  "original_sha256": "ba094fd9b7614124a53b29fb25802dccc6274c64b0bcfa625342ce5b6c569eaf",
+  "units": [
+    {
+      "id": "ch01",
+      "title": "Прадмова",
+      "start": "p15"
+    },
+    {
+      "id": "ch02",
+      "start": "p25"
+    },
+    {
+      "id": "ch03",
+      "start": "p249"
+    },
+    {
+      "id": "ch04",
+      "start": "p650"
+    }
+  ],
+  "notes": {
+    "kinds": {
+      "ch01/n4-1": "editor"
+    }
+  },
+  "cover": {
+    "status": "final",
+    "preset": "classic",
+    "image": "images/portrait.jpg",
+    "credit": "Хаім Чамярынскі. Партрэт з «Рэшумот», т. 2, 1927",
+    "original": true,
+    "accent": "#2c4a6e"
+  },
+  "fonts": {
+    "title": [
+      "Alegreya",
+      "David Libre"
+    ],
+    "text": "Alegreya",
+    "extra": [
+      "David Libre"
+    ]
+  }
+}

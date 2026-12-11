@@ -19,6 +19,9 @@ unreal = ["pyooz==0.0.8", "pycryptodome", "fonttools"]    # .pak: Oodle, AES; к
                                                           # для exe — сваё кола pyooz (core/belloc/oodle.py)
 telltale = ["numpy==2.5.5", "Pillow", "texture2ddecoder", "etcpak", "opencv-python-headless"]
                                                           # шрыфты і тэкстуры: BC1/BC3, inpaint
+documents = ["pypdf==7.2.0", "pdfminer.six==20260107", "trafilatura==2.4.0", "typst==0.15.2", "Pillow", "fonttools"]
+                                                          # кнігі і дакументы: PDF, старонкі з сеціва; typst — вынік PDF;
+                                                          # Pillow — вокладкі і выявы, fonttools — шрыфты ў EPUB
 release = ["pyinstaller==6.22.3"]
 launcher = ["PySide6-Essentials==6.12.0"]                 # акно лаўнчара (launcher/app.py)                          # belloc package: усталёўшчык .exe
 

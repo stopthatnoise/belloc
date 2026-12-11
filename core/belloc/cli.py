@@ -12,6 +12,7 @@
   lint       pairs + лінтэр з гласарыем, белымі спісамі і слоўнікамі → build/lint_report.md
              (лішнія опцыі ідуць у лінтэр: --checks, --skip, --max-print …)
   glossary   праверыць glossary.json і сабраць build/glossary.md (--check)
+  facts      рэестр фактаў local/<гульня>/facts.json з кантэкстам радкоў (--pending), facts.py
   idioms     выразы «Антыкалькі» ў рускім слупку → build/idioms.md (для вычыткі; --only-idioms)
   fantasy-report  тэрміны «Дапаможніка для перакладчыкаў фэнтэзі» ў гульні → build/fantasy.md
   batch      пачкі для паралельнай працы: batch status|export|lint|apply <гульня> [пачкі…]
@@ -25,14 +26,22 @@
   package    рэліз: усталёўшчык .exe + ЧЫТАЙ.txt → build/release/ (release.py)
   catalog    пакет перакладу для лаўнчара + запіс у catalog/catalog.json і подпіс (catalog.py)
 
+Кнігі (books/<кніга>/book.json; падрабязна — docs/new-book.md):
+  book new|extract|split|check|glossary|lint|facts|build <кніга>  гл. `python -m belloc book -h`, bookcmd.py
+  book batch plan|status|export|lint|apply <кніга> [пачкі…] [--wave N]  пачкі і хвалі, bookbatch.py
+
 Без гульні:
-  list                  спіс гульняў
+  list                  спіс гульняў і кніг
   dicts [--force] [імёны…]  спампаваць слоўнікі ў local/dicts/
   antykalka СЛОВЫ… [--exact|--reverse]  рус.→бел. слоўнік без калек
   fantasy СЛОВЫ… [--exact|--reverse|--all]  англ.→бел. тэрміны фэнтэзі і D&D
   wiki НАЗВЫ|QID… [--from en|--reverse|--refresh|--note|--alias]  рэальныя назвы: артыкул
                         Вікіпедыі → беларускі + Вікіданыя: тып, пол, метка be (dicts/wikipedia.json)
+  pravapis 12.7|НАЗВЫ… [--short|--list]  пункт Правілаў правапісу (не ўвесь дакумент) або
+                        пункты, што датычаць назвы (pravapis.py)
   ttf-glyphs ПАПКА [--apply]  дапісаць І/і ў cmap TTF/OTF (fonts/ttf_glyphs.py)
+  font-coverage ШРЫФТ|ПАПКА … [--text ФАЙЛ] [--script he]  ці хапае знакаў для беларускага
+                        тэксту: літары, двукоссі, працяжнікі, № (fonts/coverage.py)
   catalog-key           новы ключ подпісу каталога (local/keys/, раз)
   catalog-sign [ФАЙЛ]   падпісаць каталог нанова (пасля праўкі рукамі)
   catalog-launcher ZIP [--changes ТЭКСТ]  новы лаўнчар (launcher/build.py) у каталог
@@ -67,12 +76,14 @@ def game_lint_args(args) -> list[str]:
     return out
 
 
-def run_lint(loc, pairs, report, extra, hint=None):
-    """Лінтэр з гласарыем, белымі спісамі і слоўнікамі гэтай гульні."""
+def run_lint(loc, pairs, report, extra, hint=None, mono=None):
+    """Лінтэр з гласарыем, белымі спісамі і слоўнікамі гэтай гульні (або кнігі: mono — тэксты без пары)."""
     from . import lint
     argv = ["belloc.lint", "--pairs", pairs, "--report", report, *dicts.lint_args()]
     if hint and os.path.exists(hint):
         argv += ["--hint", hint]
+    if mono:
+        argv += ["--mono", mono]
     for path in loc.glossaries:
         argv += ["--glossary", path]
     if loc.lint_allow:
@@ -94,7 +105,9 @@ def main(argv=None):
         p.add_argument("loc", help="імя ў games/ або шлях")
         return p
 
-    sub.add_parser("list", help="спіс гульняў")
+    sub.add_parser("list", help="спіс гульняў і кніг")
+    from . import bookcmd
+    bookcmd.add_parser(sub)
     p = sub.add_parser("dicts", help="спампаваць слоўнікі")
     p.add_argument("names", nargs="*", help=f"толькі гэтыя: {', '.join(dicts.NAMES)}")
     p.add_argument("--force", action="store_true")
@@ -123,6 +136,16 @@ def main(argv=None):
     g.add_argument("--offline", action="store_true", help="толькі слоўнік, без сеткі")
     p.add_argument("--note", help="наша заўвага да запісу (рашэнне, калі пішам інакш)")
     p.add_argument("--alias", action="append", default=[], help="іншае напісанне → гэты артыкул (можна некалькі)")
+    p = sub.add_parser("pravapis", help="пункт Правілаў правапісу або пункты для назвы")
+    p.add_argument("words", nargs="*", help="12, 12.7, §12.7 — пункт; іначай — беларуская назва")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--short", action="store_true", help="для назваў — толькі спасылкі, без тэксту")
+    g.add_argument("--list", action="store_true", help="усе шаблоны")
+    p = sub.add_parser("font-coverage", help="ці пакрывае шрыфт беларускі тэкст")
+    p.add_argument("paths", nargs="+", help="файлы TTF/OTF або папкі з імі")
+    p.add_argument("--text", action="append", default=[], metavar="ФАЙЛ",
+                   help="таксама ўсе знакі гэтага тэксту (можна некалькі)")
+    p.add_argument("--script", action="append", default=[], help="таксама пісьменства: he, pl, lacinka…")
     p = sub.add_parser("ttf-glyphs", help="дапісаць І/і ў TTF")
     p.add_argument("dir")
     p.add_argument("--apply", action="store_true")
@@ -141,6 +164,8 @@ def main(argv=None):
     with_loc("lint", "лінтэр")
     p = with_loc("glossary", "гласарый")
     p.add_argument("--check", action="store_true")
+    p = with_loc("facts", "рэестр фактаў: кантэкст і састарэлыя цытаты")
+    p.add_argument("--pending", action="store_true", help="без пацверджаных і свежых запісаў")
     p = with_loc("idioms", "устойлівыя выразы ў RU → даклад")
     p.add_argument("--only-idioms", action="store_true", help="толькі выразы з паметай перан./разм.")
     p.add_argument("--out", help="іншы файл даклада")
@@ -170,14 +195,24 @@ def main(argv=None):
     p.add_argument("--dry-run", action="store_true", help="apply: толькі паказаць")
 
     args, extra = ap.parse_known_args(argv)
-    if extra and args.cmd not in ("lint", "batch"):
+    if extra and args.cmd not in ("lint", "batch", "book"):
         ap.error(f"невядомыя аргументы: {' '.join(extra)}")
 
+    if args.cmd == "book":
+        return bookcmd.run(args, extra)
     if args.cmd == "list":
         for name in config.known_games():
             loc = config.load(name)
             private = "" if loc.dir.startswith(config.GAMES + os.sep) else "  [прыватная]"
             print(f"  {name:20} {loc.name} ({loc.engine}){private}")
+        from . import book as books
+        names = config.BOOK.known()
+        if names:
+            print("кнігі (python -m belloc book …):")
+        for name in names:
+            b = books.load(name)
+            private = "" if b.dir.startswith(config.BOOK.repo + os.sep) else "  [прыватная]"
+            print(f"  {name:20} {b.title}{private}")
         return 0
     if args.cmd == "dicts":
         dicts.fetch(args.force, args.names)
@@ -196,6 +231,14 @@ def main(argv=None):
             ap.error("wiki: дайце назву (або --list, --refresh)")
         return wiki.run(args.words, args.src, args.refresh, args.offline, args.note, args.alias,
                         args.reverse, args.list)
+    if args.cmd == "pravapis":
+        from . import pravapis
+        if not args.words and not args.list:
+            ap.error("pravapis: дайце пункт (12.7) або назву (або --list)")
+        return pravapis.run(args.words, args.short, args.list)
+    if args.cmd == "font-coverage":
+        from .fonts import coverage
+        return coverage.run(args.paths, args.script, args.text)
     if args.cmd == "ttf-glyphs":
         from .fonts import ttf_glyphs
         return ttf_glyphs.run(args.dir, args.apply)
@@ -251,6 +294,9 @@ def main(argv=None):
                 code |= run_lint(loc, batch.pairs(loc, n),
                                  os.path.join(loc.build, f"lint-{n}.md"), extra) or 0
             return code
+    elif args.cmd == "facts":
+        from . import facts
+        return facts.run(loc.local_path("facts.json"), lambda: facts.table_units(loc), args.pending)
     elif args.cmd == "glossary":
         return glossary.run(loc.glossaries, os.path.join(loc.build, "glossary.md"),
                             loc.name, args.check)

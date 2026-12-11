@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Залежнасці
-        run: python -m pip install ".[lint,unity,glacier,unreal,telltale,launcher]"
+        run: python -m pip install ".[lint,unity,glacier,unreal,telltale,launcher,documents]"
       - name: Тэсты і змесціва games/
         env:
           PYTHONPATH: core

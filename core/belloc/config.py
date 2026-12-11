@@ -32,6 +32,9 @@ last_resort — крыніца для радкоў, дзе няма ні ары�
 Гульня, якую яшчэ не выкладваем, жыве ў local/private/games/<гульня>/ (свой прыватны
 git, па-за гэтым рэпазіторыем) — тая ж структура, што ў games/; да рэліза яе папка
 пераносіцца ў games/ звычайным камітам.
+
+Віды праектаў (Kind): гульні (games/, game.json) і кнігі (books/, book.json,
+лакальнае — local/books/<кніга>/). Шлях гульняў не мяняецца.
 """
 from __future__ import annotations
 
@@ -52,14 +55,83 @@ def local_root() -> str:
     return os.environ.get("BELLOC_LOCAL") or os.path.join(ROOT, "local")
 
 
+@dataclass(frozen=True)
+class Kind:
+    """Від праекта: дзе ён ляжыць у рэпазіторыі і як называецца яго канфіг.
+
+    Гульні — games/<id>/game.json, лакальнае — local/<id>/ (як было заўсёды).
+    Кнігі — books/<id>/book.json, лакальнае — local/books/<id>/: асобная папка,
+    каб id кнігі не сутыкаўся з id гульні. Прыватныя праекты (яшчэ не
+    выкладзеныя) — local/private/<від>/<id>/ з той жа структурай.
+    """
+    name: str           # папка ў рэпазіторыі: "games"
+    config: str         # канфіг у папцы праекта: "game.json"
+    noun: str           # для паведамленняў: "гульня"
+    local_sub: str = "" # падпапка ў local/: "" для гульняў
+    usage: str = ""     # як выклікаць каманды гэтага віду, для падказкі
+
+    @property
+    def repo(self) -> str:
+        return os.path.join(ROOT, self.name)
+
+    def roots(self) -> list[str]:
+        """Дзе шукаць праекты па імені: папка рэпазіторыя, потым прыватная local/private/<від>/."""
+        return [self.repo, os.path.join(local_root(), "private", self.name)]
+
+    def local(self, pid: str) -> str:
+        return os.path.join(local_root(), self.local_sub, pid)
+
+    def known(self) -> list[str]:
+        return sorted({n for r in self.roots() if os.path.isdir(r) for n in os.listdir(r)
+                       if os.path.isfile(os.path.join(r, n, self.config))})
+
+    def resolve(self, name_or_path: str) -> str:
+        """Імя праекта → яго папка; папка з канфігам гэтага віду — як ёсць."""
+        found = None
+        if os.path.isfile(os.path.join(name_or_path, self.config)):
+            found = os.path.abspath(name_or_path)
+        else:
+            for root in self.roots():
+                cand = os.path.join(root, name_or_path)
+                if os.path.isfile(os.path.join(cand, self.config)):
+                    found = os.path.abspath(cand)
+                    break
+        if found is None:
+            hint = "".join(f"; «{name_or_path}» — {k.noun}: {k.usage}" for k in KINDS.values()
+                           if k is not self and name_or_path in k.known())
+            raise SystemExit(f"{self.noun} «{name_or_path}» не знойдзена; ёсць: "
+                             f"{', '.join(self.known()) or '—'}{hint}")
+        pid = os.path.basename(found)
+        if not self.local_sub and pid in reserved_local():
+            raise SystemExit(f"{self.noun} «{pid}»: імя занятае папкай local/{pid}/ — "
+                             f"перайменуйце папку праекта")
+        return found
+
+
+GAME = Kind("games", "game.json", "гульня", usage="python -m belloc <каманда> <гульня>")
+BOOK = Kind("books", "book.json", "кніга", local_sub="books", usage="python -m belloc book <дзеянне> <кніга>")
+KINDS = {k.name: k for k in (GAME, BOOK)}
+
+
+def reserved_local() -> set[str]:
+    """Падпапкі local/, што не належаць праектам: праект з такім id у local/<id>/ (гульня)
+    сутыкнуўся б з імі. keys/ — catalog.py, dicts/ — dicts.py."""
+    return {"private", "keys", "dicts"} | {k.local_sub for k in KINDS.values() if k.local_sub}
+
+
+def kind_of(path: str) -> Kind | None:
+    """Від праекта ў папцы — па файле канфігу; None, калі канфігу няма ці іх некалькі."""
+    found = [k for k in KINDS.values() if os.path.isfile(os.path.join(path, k.config))]
+    return found[0] if len(found) == 1 else None
+
+
 def game_roots() -> list[str]:
     """Дзе шукаць гульні па імені: games/ рэпазіторыя, потым прыватныя local/private/games/."""
-    return [GAMES, os.path.join(local_root(), "private", "games")]
+    return GAME.roots()
 
 
 def known_games() -> list[str]:
-    return sorted({n for r in game_roots() if os.path.isdir(r) for n in os.listdir(r)
-                   if os.path.isfile(os.path.join(r, n, "game.json"))})
+    return GAME.known()
 
 
 @dataclass
@@ -148,13 +220,7 @@ class Loc:
 
 def resolve(name_or_path: str) -> str:
     """'silver-pines' → games/silver-pines (або local/private/games/…); папка з game.json — як ёсць."""
-    if os.path.isfile(os.path.join(name_or_path, "game.json")):
-        return os.path.abspath(name_or_path)
-    for root in game_roots():
-        cand = os.path.join(root, name_or_path)
-        if os.path.isfile(os.path.join(cand, "game.json")):
-            return cand
-    raise SystemExit(f"гульня «{name_or_path}» не знойдзена; ёсць: {', '.join(known_games()) or '—'}")
+    return GAME.resolve(name_or_path)
 
 
 def _json(path: str) -> dict:
@@ -167,8 +233,8 @@ def _json(path: str) -> dict:
 def load(name_or_path: str) -> Loc:
     d = resolve(name_or_path)
     gid = os.path.basename(d)
-    raw = _json(os.path.join(d, "game.json"))
-    local = os.path.join(local_root(), gid)
+    raw = _json(os.path.join(d, GAME.config))
+    local = GAME.local(gid)
     return Loc(id=gid, dir=d, local=local, name=raw["name"], engine=raw["engine"],
                source_lang=raw.get("source_lang", "en"),
                fallback_lang=raw.get("fallback_lang") or None,
