@@ -15,6 +15,7 @@
 | `csv-folder` | Esoteric Ebb | гульня сама чытае папку мовы з CSV па ID — пішам сваю папку |
 | `battletech-csv` | BATTLETECH | плоская табліца `strings_<культура>.csv` (2 слупкі, `U+001F`, `\n`): наш тэкст — у калонку рускай мовы; крыніца па радку EN → DE; субтытры — `subtitles.csv` (`file, idx, bel, note`) у рэпазіторыі, `<відэа>-Russian.srt` з `.orig`/`.bel` пры apply; TMP 1.x шрыфты і `RussianFontLocTable` — `battletech_csv/fonts.py` |
 | `liquid` | Frostpunk | архівы `.idx`/`.dat` (11 bit, Liquid Engine): асобная мова на месцы схаванай (табліца ў `localizations`, спіс моў і правілы шрыфтоў у `project.configbin`); новыя сціснутыя файлы дапісваюцца ў канец `.dat` (без `.orig`, restore абразае), у `.idx` мяняюцца іх запісы; шрыфты `.binfont` — на сваім месцы і таго ж памеру (`.dat.parts`); ключ у CSV — хэш (у ключах гульні ёсць тэкст) |
+| `northlight` | Control Resonant | тэкставая табліца RU у COTR v3 / blBR (.rmdtoc/.rmdblob): замены па ключах пры супадзенні хэша EN; арыгіналы .orig/.bel, графіка не ўключаная |
 | `paradox` | (Crusader Kings III — праверана, перакладу няма) | `localization/replace/…` — толькі нашы `.yml` |
 
 Файлы гульні, якія мы перапісваем, захоўваюцца побач як `<файл>.orig`, а `<файл>.bel` —

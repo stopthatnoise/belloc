@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib
 
 ENGINES = {
+    "northlight": "northlight",
     "unity-localization": "unity_localization",
     "glacier": "glacier",
     "unity-textasset-csv": "unity_textasset_csv",
