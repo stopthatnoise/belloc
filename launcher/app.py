@@ -1019,10 +1019,14 @@ def selftest(out: str, catalog_src: str, apps: dict | None = None) -> int:
     import time
     from belloc import engines
     lines = []
+    # пакет рухавіка разам з усім, што ён імпартуе (раскладка файлаў у рухавіках розная:
+    # apply.py, adapter.py…), і функцыі, якія кліча лаўнчар
     for name, mod in engines.ENGINES.items():
         try:
-            importlib.import_module(f"belloc.engines.{mod}.apply")
-            lines.append(f"{name}: ok")
+            pkg = importlib.import_module(f"belloc.engines.{mod}")
+            missing = [f for f in ("payload", "check_path", "apply", "restore", "installed")
+                       if not callable(getattr(pkg, f, None))]
+            lines.append(f"{name}: ПАМЫЛКА няма {', '.join(missing)}" if missing else f"{name}: ok")
         except Exception as e:
             lines.append(f"{name}: ПАМЫЛКА {type(e).__name__}: {e}")
     # бібліятэкі, якія рухавікі грузяць толькі падчас усталёўкі
