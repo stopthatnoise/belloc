@@ -34,6 +34,8 @@ bel, note з `ctx: …` гульні ў пачатку): у ім ёсць тэк
 
     python -m belloc batch status silver-pines          # пакрыццё і прагрэс
     python -m belloc batch export silver-pines dlg1     # work/dlg1.csv (не перазапісвае)
+    python -m belloc batch context silver-pines dlg1    # даведнік агенту → build/context-dlg1.md
+                                                        # (гласарый, рашэнні, ужо перакладзенае; batch_context.py)
     python -m belloc batch lint   silver-pines dlg1     # лінтэр па пачцы → build/lint-dlg1.md
     python -m belloc batch apply  silver-pines dlg1     # bel/note → translation/*.csv
 

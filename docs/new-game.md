@@ -118,11 +118,13 @@ python -X utf8 -m belloc dicts                # слоўнікі лінтэра 
 ```bash
 python -X utf8 -m belloc batch status <гульня>
 python -X utf8 -m belloc batch export <гульня> --wave 1      # → local/<гульня>/work/<пачка>.csv
+python -X utf8 -m belloc batch context <гульня> <пачка>      # даведнік → build/context-<пачка>.md
 #   … агенты перакладаюць (docs/agent-brief.md) …
 python -X utf8 -m belloc batch apply <гульня> --wave 1       # bel/note → translation/*.csv
 ```
 
-Каардынатар (асноўная сесія): `export` перад хваляй, задання агентам па
+Каардынатар (асноўная сесія): `export` перад хваляй, `context` перад запускам агента
+(пасля папярэдніх пачак — каб у даведніку былі іх рашэнні), задання агентам па
 [agent-brief.md](agent-brief.md), `apply` пасля, затым лінтэр, праўкі гласарыя і
 STYLE.md з `work/*.terms.md`, каміт. `apply` пераносіць толькі непустыя `bel` і
 адкідае радкі, чый арыгінал змяніўся.

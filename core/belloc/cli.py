@@ -14,7 +14,8 @@
   glossary   праверыць glossary.json і сабраць build/glossary.md (--check)
   idioms     выразы «Антыкалькі» ў рускім слупку → build/idioms.md (для вычыткі; --only-idioms)
   fantasy-report  тэрміны «Дапаможніка для перакладчыкаў фэнтэзі» ў гульні → build/fantasy.md
-  batch      пачкі для паралельнай працы: batch status|export|lint|apply <гульня> [пачкі…]
+  batch      пачкі для паралельнай працы: batch status|export|context|lint|apply <гульня> [пачкі…]
+             (context — даведнік для пачкі: гласарый, рашэнні, ужо перакладзенае → build/context-<пачка>.md)
 
 Гульня (рухавік — "engine" у game.json, belloc/engines/):
   extract    файлы гульні → local/<гульня>/source/
@@ -162,7 +163,7 @@ def main(argv=None):
     p = with_loc("textures", "прэв'ю надпісаў на тэкстурах")
     p.add_argument("--out", help="іншая папка")
     p = sub.add_parser("batch", help="пачкі для паралельнай працы")
-    p.add_argument("action", choices=["status", "export", "lint", "apply"])
+    p.add_argument("action", choices=["status", "export", "context", "lint", "apply"])
     p.add_argument("loc")
     p.add_argument("names", nargs="*", help="пачкі (або ўсе пачкі хвалі --wave)")
     p.add_argument("--wave", type=int, help="усе пачкі гэтай хвалі")
@@ -245,6 +246,9 @@ def main(argv=None):
             batch.export(loc, names, args.force)
         elif args.action == "apply":
             batch.apply(loc, names, args.dry_run)
+        elif args.action == "context":
+            from . import batch_context
+            batch_context.run(loc, names)
         else:
             code = 0
             for n in names:
