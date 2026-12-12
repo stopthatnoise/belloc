@@ -748,7 +748,16 @@ def check_dupes(segs):
     return findings
 
 
-def load_glossary(path: str) -> tuple[list[tuple[str, str]], list[str]]:
+def _strings(value) -> list[str]:
+    """Спіс непустых радкоў з поля гласарыя; іншае (радок, null) — пусты спіс.
+
+    Радок замест спісу інакш разабраўся б на асобныя літары, і кожная стала б
+    «асновай» (праверка заўсёды праходзіла б) ці «назвай» (спрацоўвала б усюды).
+    """
+    return [v for v in value if isinstance(v, str) and v.strip()] if isinstance(value, list) else []
+
+
+def load_glossary(path: str) -> tuple[list[tuple[str, str, list[str], list[str]]], list[str]]:
     """Вяртае (тэрміны для праверкі glossary, усе беларускія значэнні).
 
     Правяраюцца толькі адназначныя ўласныя назвы, а вось у белы спіс
@@ -768,13 +777,21 @@ def load_glossary(path: str) -> tuple[list[tuple[str, str]], list[str]]:
             all_bel.append(bel)
             # «alt» — іншыя законныя перадачы тэрміна (Coast War →
             # Берагавая вайна): іх асновы таксама лічацца за трапленне
-            alt = info.get("alt", []) if isinstance(info, dict) else []
+            info = info if isinstance(info, dict) else {}
+            # «forms» — склонавыя формы, якіх аснова не ловіць (Пётр → Пятра,
+            # Слуцак → Слуцка): лічацца за трапленне, як і «alt»
+            alt = _strings(info.get("alt")) + _strings(info.get("forms"))
+            # «aliases» — іншыя напісанні назвы ў арыгінале (Motele, Motol):
+            # любое з іх у арыгінале патрабуе тэрміна ў перакладзе. Як і ключ,
+            # з малой літары — агульнае слова (motel), а не назва; пісьменствы
+            # без рэгістру (іўрыт) праходзяць
+            aliases = [a for a in _strings(info.get("aliases")) if not a[:1].islower()]
             all_bel += alt
             # крыжаваныя спасылкі («гл. …»), агульныя словы (з малой літары)
             # і запісы з некалькімі варыянтамі перакладу не правяраюцца
             if not en[:1].isupper() or bel.startswith("гл.") or "1)" in bel:
                 continue
-            terms.append((en, bel, alt))
+            terms.append((en, bel, alt, aliases))
     return terms, all_bel
 
 
@@ -810,8 +827,12 @@ def glossary_stem(word: str) -> str:
 
 def compile_glossary(terms):
     compiled = []
-    for en, bel, alt in terms:
-        en_re = re.compile(r"\b" + re.escape(en) + r"\b")
+    for en, bel, alt, *rest in terms:
+        names = [n for n in (en, *(rest[0] if rest else [])) if n]
+        # тая ж назва КАПСАМ (загалоўкі, крыкі, інтэрфейс): інакш яе нідзе
+        # не правяраюць; пісьменствы без рэгістру не мяняюцца
+        names += [n.upper() for n in names if n.upper() != n]
+        en_re = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
         stems = [glossary_stem(w)
                  for variant in [bel, *alt]
                  for w in CYR_WORD_RE.findall(fold(variant))]
@@ -829,8 +850,8 @@ def check_glossary(seg, compiled):
     dst_low = fold(seg.dst_body).lower()
     dst_text = None
     for en, bel, en_re, stems in compiled:
-        if en_re.search(seg.src_body) and stems and \
-                not any(st in dst_low for st in stems):
+        found = en_re.search(seg.src_body)
+        if found and stems and not any(st in dst_low for st in stems):
             # назва, якую перакладчык свядома пакінуў лацінкай (ESCHATON, Quisach),
             # — гэта рашэнне, а не разыходжанне з гласарыем. Шукаем яе цэлым словам
             # і па-за разметкай: «Ash» у «Flash» ці «player» у {player} — не назва.
@@ -838,7 +859,8 @@ def check_glossary(seg, compiled):
                 dst_text = clean_markup(seg.dst_body)
             if en_re.search(dst_text):
                 continue
-            yield f"«{en}» → чакаецца «{bel}» — {excerpt(seg.dst)}"
+            name = en if found.group() == en else f"{found.group()} ({en})"
+            yield f"«{name}» → чакаецца «{bel}» — {excerpt(seg.dst)}"
 
 
 # ---------------------------------------------------------------- запуск
