@@ -215,6 +215,24 @@ class WikiTest(unittest.TestCase):
         self.assertIn("en:Red Shirts", wiki.load(self.path)["entries"])
         self.assertFalse(os.path.exists(lock))
 
+    def test_replace_retry(self):
+        """Windows: слоўнік, які іншы `wiki` якраз чытае, не замяняецца — save() паўтарае."""
+        real, calls = os.replace, []
+
+        def busy(src, dst):
+            calls.append(dst)
+            if len(calls) < 3:
+                raise PermissionError(13, "файл заняты", dst)
+            real(src, dst)
+
+        wiki.os.replace = busy
+        try:
+            self.run_("Red Shirts")
+        finally:
+            wiki.os.replace = real
+        self.assertEqual(len(calls), 3)
+        self.assertIn("en:Red Shirts", wiki.load(self.path)["entries"])
+
     def test_bad_lang(self):
         with self.assertRaises(SystemExit):
             self.run_("x", src='en"}')

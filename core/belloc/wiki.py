@@ -101,7 +101,24 @@ def save(data: dict, path: str | None = None):
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    os.replace(tmp, path)
+    _replace(tmp, path)
+
+
+REPLACE_WAIT = 2.0             # секунд паўтараць замену слоўніка, адкрытага іншым працэсам
+
+
+def _replace(tmp: str, path: str):
+    """os.replace з паўторам: на Windows файл, які іншы `wiki` якраз чытае (load() — без
+    блакіроўкі), замяніць нельга — PermissionError; чытанне доўжыцца мілісекунды."""
+    end = time.monotonic() + REPLACE_WAIT
+    while True:
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if time.monotonic() > end:
+                raise
+            time.sleep(0.05)
 
 
 LOCK_WAIT = 60.0               # секунд чакаць чужую блакіроўку
