@@ -132,7 +132,7 @@ def terms_hits(loc: Loc, name: str, idx: Index) -> list[tuple]:
 
 
 def known(loc: Loc, name: str) -> dict[str, Counter]:
-    """{арыгінал: Counter(пераклад)} — перакладзенае ў translation/ і ў іншых work/."""
+    """{арыгінал: Counter((табліца, пераклад))} — перакладзенае ў translation/ і ў іншых work/."""
     res: dict[str, Counter] = defaultdict(Counter)
     seen = set()
     if tables.has_source(loc):
@@ -140,7 +140,7 @@ def known(loc: Loc, name: str) -> dict[str, Counter]:
             for r in rows:
                 if r["bel"].strip():
                     src = tables.effective_text(loc, r)
-                    res[src][r["bel"]] += 1
+                    res[src][(table, r["bel"])] += 1
                     seen.add((table, r["key"]))
     for path in glob.glob(os.path.join(loc.work, "*.csv")):
         other = os.path.basename(path)[:-4]
@@ -148,8 +148,19 @@ def known(loc: Loc, name: str) -> dict[str, Counter]:
             continue
         for r in tables.read_csv(path):
             if r.get("bel", "").strip() and (r.get("table"), r["key"]) not in seen:
-                res[tables.effective_text(loc, r)][r["bel"]] += 1
+                res[tables.effective_text(loc, r)][(r.get("table", ""), r["bel"])] += 1
     return res
+
+
+def translations(found: Counter, src: str, tables_ok: set[str]) -> Counter:
+    """Пераклады арыгінала. Адно слова — толькі з тых самых табліц: «Cow» у мянушках і «Cow»
+    у паляванні — розныя рэчы; доўжэйшы арыгінал адназначны і з любой табліцы."""
+    one = len(words(src)) <= 1
+    out: Counter = Counter()
+    for (table, bel), c in found.items():
+        if not one or table in tables_ok:
+            out[bel] += c
+    return out
 
 
 def wiki_hits(loc: Loc, idx: Index) -> list[tuple]:
@@ -188,10 +199,16 @@ def build(loc: Loc, name: str, rows: list[dict]) -> tuple[str, dict]:
     gl = glossary_hits(loc, idx)
     tm = terms_hits(loc, name, idx)
     kn = known(loc, name)
-    exact = [(r, kn[tables.effective_text(loc, r)]) for r in todo if tables.effective_text(loc, r) in kn]
+    exact = []
+    for r in todo:
+        src = tables.effective_text(loc, r)
+        v = translations(kn[src], src, {r.get("table", "")}) if src in kn else None
+        if v:
+            exact.append((r, v))
+    batch_tables = {r.get("table", "") for r in rows}
     gl_terms = {tuple(words(en)) for en, *_ in gl}
     groups: dict[tuple, tuple[Counter, Counter]] = {}
-    for src, variants in kn.items():
+    for src, found in kn.items():
         if "\n" in src or "\\n" in src or re.search(r"[$\[\]#@{}<>]", src) or not _is_term(src):
             continue
         ws = tuple(words(src))
@@ -199,7 +216,7 @@ def build(loc: Loc, name: str, rows: list[dict]) -> tuple[str, dict]:
             continue                     # адно слова з малой — звычайна кавалак сказа (weak → слаб)
         names, bels = groups.setdefault(ws, (Counter(), Counter()))
         names[src.strip(" .:!?,")] += 1
-        for b, c in variants.items():
+        for b, c in translations(found, src, batch_tables).items():
             if b.strip() != src.strip():
                 bels[b.strip()] += c
     short = []

@@ -16,8 +16,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "core"))
 from belloc import batch, batch_context, config, tables, wiki  # noqa: E402
 
 EN = {"ui": {"1": "War declared", "2": "Declare a [holy_war|E]", "3": "Castle",
-             "4": "Open the castle gates", "5": "The Holy Wars of your realm", "6": "Castle"}}
-BATCHES = {"a": {"wave": 1, "rows": [{"table": "ui", "match": "^(1|3)$"}]},
+             "4": "Open the castle gates", "5": "The Holy Wars of your realm", "6": "Castle",
+             "7": "Cow"},
+      "nick": {"n1": "Cow"}}
+BATCHES = {"a": {"wave": 1, "rows": [{"table": "ui", "match": "^(1|3)$"}, {"table": "nick"}]},
            "b": {"wave": 1, "rows": [{"table": "ui"}]}}
 GLOSSARY = {"terms": {"Holy War": {"bel": "святая вайна", "gender": "ж"},
                       "your": {"bel": "ваш"}, "Duchy": {"bel": "герцагства"}}}
@@ -57,7 +59,7 @@ class ContextTest(unittest.TestCase):
             batch.export(self.loc, ["a", "b"])
         a = tables.read_csv(batch.work_path(self.loc, "a"))
         for r in a:
-            r["bel"] = {"1": "Вайна абвешчана", "3": "Замак"}[r["key"]]
+            r["bel"] = {"1": "Вайна абвешчана", "3": "Замак", "n1": "Блыха"}[r["key"]]
         tables.write_csv(batch.work_path(self.loc, "a"), a, batch.fields(self.loc))
         with open(os.path.join(self.loc.work, "a.terms.md"), "w", encoding="utf-8") as f:
             f.write(TERMS_A)
@@ -96,6 +98,13 @@ class ContextTest(unittest.TestCase):
         self.assertIn("ui / `6` → Замак", exact)        # такі самы арыгінал, як у пачцы a
         short = self.section(text, "Кароткія")
         self.assertIn("- Castle → Замак", short)        # «castle gates» — у тэксце
+
+    def test_one_word_only_from_same_table(self):
+        """«Cow» у мянушках (Блыха) — не пераклад «Cow» у інтэрфейсе: адно слова — толькі з той
+        самай табліцы; Castle (той самай табліцы ui) — і далей гатовы пераклад."""
+        text = self.context()
+        self.assertNotIn("Блыха", text)
+        self.assertIn("ui / `6` → Замак", self.section(text, "Ужо перакладзена"))
 
     def test_wiki(self):
         wk = self.section(self.context(), "Вікіпедыя")
