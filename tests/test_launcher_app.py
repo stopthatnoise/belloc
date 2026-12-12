@@ -134,6 +134,41 @@ class AppTest(Fixture):
         self.assertFalse(w2.tiles[0].cover.pixmap().isNull())
         self.assertEqual(asked, [url])
 
+    def test_leave_waits_for_background(self):
+        """Выхад, пакуль у фоне спампоўваецца вокладка: QThread, знішчаны падчас працы, спыняе
+        працэс (так лаўнчар 0.6 не праходзіў самаправерку). leave чакае паток; не дачакаўся —
+        os._exit без знішчэння аб'ектаў Qt."""
+        import threading
+        e = self.entry()
+        e["cover"] = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7/h/header.png"
+        self.write_catalog(e)
+        real, started, release = catalog._get, threading.Event(), threading.Event()
+
+        def get(src, timeout, limit, cover=False):
+            if cover:
+                started.set()
+                release.wait(10)
+                raise OSError("няма сеткі")
+            return real(src, timeout, limit)
+        catalog._get = get
+        self.addCleanup(setattr, catalog, "_get", real)
+        self.addCleanup(release.set)
+        exits = []
+        real_exit = self.app.os._exit
+        self.app.os._exit = exits.append
+        self.addCleanup(setattr, self.app.os, "_exit", real_exit)
+        w = self.window(self.apps)
+        self.addCleanup(w.close)
+        self.assertTrue(started.wait(10))
+        self.assertTrue(w.threads)
+        self.assertEqual(self.app.leave(w, 3, 0.2), 3)       # паток яшчэ працуе — os._exit(3)
+        self.assertEqual(exits, [3])
+        self.assertTrue(w.closing)
+        release.set()
+        self.assertEqual(self.app.leave(w, 0, 10), 0)        # скончыўся — звычайны выхад
+        self.assertEqual(exits, [3])
+        self.assertFalse(w.threads)
+
     def test_panel_fields(self):
         p = self.w.panel
         self.assertEqual(p.name.text(), "Demo")

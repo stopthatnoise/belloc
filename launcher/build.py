@@ -17,7 +17,9 @@ exe праз --icon і побач з лаўнчарам для акна (app.ICO
 
 Праверка зборкі — `app-<версія>/belloc.exe --selftest <шлях> --catalog <файл>` (гл. app.selftest):
 усе рухавікі імпартуюцца, акно будуецца, каталог чытаецца. Тое ж робіць аўтаабнаўленне
-перад тым, як пераключыцца на новую версію.
+перад тым, як пераключыцца на новую версію. Зборка запускае яе сама (check) — з пустым
+LOCALAPPDATA, як у новага гульца: без кэша вокладак і пакетаў (лаўнчар 0.6 з кэшам
+праходзіў праверку, а ў гульцоў — не).
 """
 from __future__ import annotations
 
@@ -26,6 +28,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -115,7 +118,29 @@ def build() -> str:
                 z.write(p, update.TOP + "/" + os.path.relpath(p, folder).replace(os.sep, "/"))
     print(f"папка: {folder} ({size / 1e6:.0f} МБ)")
     print(f"zip: {zpath} ({os.path.getsize(zpath) / 1e6:.0f} МБ)")
+    check(os.path.join(folder, update.app_dir(VERSION)))
     return zpath
+
+
+def check(app: str):
+    """Самаправерка сабранага лаўнчара, як у аўтаабнаўленні (update.selftest), з пустым
+    LOCALAPPDATA і каталогам з сеткі; не прайшла — SystemExit (zip не выкладваць)."""
+    from belloc import catalog
+    print("самаправерка (чысты LOCALAPPDATA)…")
+    old = os.environ.get("LOCALAPPDATA")
+    with tempfile.TemporaryDirectory(prefix="belloc-clean-", ignore_cleanup_errors=True) as tmp:
+        os.environ["LOCALAPPDATA"] = tmp
+        try:
+            ok, report = update.selftest(app, catalog.CATALOG_URL)
+        finally:
+            if old is None:
+                os.environ.pop("LOCALAPPDATA", None)
+            else:
+                os.environ["LOCALAPPDATA"] = old
+    print(report.rstrip())
+    if not ok:
+        raise SystemExit("самаправерка не прайшла — гэты zip не выкладваць")
+    print("самаправерка: ok")
 
 
 if __name__ == "__main__":

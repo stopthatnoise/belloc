@@ -25,6 +25,7 @@ import multiprocessing
 import os
 import queue
 import sys
+import time
 import traceback
 import zlib
 
@@ -442,6 +443,7 @@ class Window(QMainWindow):
         self.root = root                # раскладка з запускальнікам (update.root_of) або None
         self.preparing = False          # спампоўваецца новы лаўнчар
         self.covers_loading = False     # спампоўваюцца вокладкі з каталога
+        self.closing = False            # акно зачыняецца: фонавыя справы не бяруцца за наступнае
         self.launcher_ready: str | None = None
         self.launcher_tried: set[str] = set()   # версіі, якія ўжо спрабавалі спампаваць у гэтым сеансе
         self.setWindowTitle(f"{NAME} {VERSION} — {TITLE}")
@@ -694,6 +696,19 @@ class Window(QMainWindow):
         thread.finished.connect(end.zero)
         thread.start()
 
+    def wait_threads(self, timeout: float) -> bool:
+        """Дачакацца фонавых спраў (start), апрацоўваючы падзеі; True — усе скончыліся."""
+        end = time.monotonic() + timeout
+        while self.threads and time.monotonic() < end:
+            QApplication.processEvents()
+            time.sleep(0.02)
+        QApplication.processEvents()
+        return not self.threads
+
+    def closeEvent(self, event):
+        self.closing = True
+        super().closeEvent(event)
+
     def log(self, text: str):
         self.log_view.appendPlainText(text)
         last = text.strip().splitlines()[-1] if text.strip() else ""
@@ -860,7 +875,13 @@ class Window(QMainWindow):
         self.covers_loading = True
 
         def work(log):
-            return [gid for gid, url in want if catalog.fetch_cover(gid, url)]
+            got = []
+            for gid, url in want:
+                if self.closing:                            # акно зачынілі — выхад не чакае астатніх
+                    break
+                if catalog.fetch_cover(gid, url):
+                    got.append(gid)
+            return got
 
         def done(got):
             self.covers_loading = False
@@ -1012,11 +1033,25 @@ def work_process(what: str, row: dict, q):
         q.put(("error", traceback.format_exc()))
 
 
+def leave(w: Window, code: int, timeout: float) -> int:
+    """Код выхаду пасля таго, як акно адпрацавала. QThread, знішчаны падчас працы, спыняе
+    ўвесь працэс (qFatal, 0xC0000409) — так лаўнчар 0.6 не праходзіў самаправерку, пакуль
+    у фоне спампоўваліся вокладкі. Таму фонавыя справы дачакаць; не скончыліся за timeout
+    (павольная сетка, спампоўка лаўнчара) — выйсці адразу, не знішчаючы аб'ектаў Qt."""
+    w.closing = True
+    if w.wait_threads(timeout):
+        return code
+    for f in (sys.stdout, sys.stderr):
+        if f:
+            f.flush()
+    os._exit(code)
+    return code                             # толькі калі os._exit падменены (тэсты)
+
+
 def selftest(out: str, catalog_src: str, apps: dict | None = None) -> int:
     """Праверка сабранага exe: усе рухавікі імпартуюцца, акно будуецца, каталог чытаецца.
     Вынік — out.txt і здымак акна out.png (exe без кансолі — друкаваць няма куды)."""
     import importlib
-    import time
     from belloc import engines
     lines = []
     # пакет рухавіка разам з усім, што ён імпартуе (раскладка файлаў у рухавіках розная:
@@ -1071,10 +1106,12 @@ def selftest(out: str, catalog_src: str, apps: dict | None = None) -> int:
     app.processEvents()
     lines.append(f"каталог: {len(getattr(w, 'cat', {}).get('games', {}))} гульняў" if hasattr(w, "cat")
                  else "каталог: не загрузіўся")
+    # вокладкі і інш. у фоне: не скончыліся — не памылка (сетка), выхад усё роўна чысты (leave)
+    lines.append("фонавыя справы: " + ("ok" if w.wait_threads(60) else "не скончыліся за 60 с"))
     w.grab().save(out + ".png")
     with open(out + ".txt", "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    return 0 if all("ПАМЫЛКА" not in x for x in lines) and hasattr(w, "cat") else 1
+    return leave(w, 0 if all("ПАМЫЛКА" not in x for x in lines) and hasattr(w, "cat") else 1, 0)
 
 
 def main(argv=None) -> int:
@@ -1092,7 +1129,7 @@ def main(argv=None) -> int:
     w.show()
     w.load()
     QTimer.singleShot(1500, lambda: update.mark_good(root, VERSION))   # акно паднялося — версія жывая
-    return app.exec()
+    return leave(w, app.exec(), 15)
 
 
 if __name__ == "__main__":
