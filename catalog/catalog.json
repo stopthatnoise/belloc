@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.6",
+  "version": "0.6.1",
   "date": "2026-12-12",
-  "changes": "вокладкі ўсіх гульняў каталога, нават тых, якіх няма на камп'ютары; падтрымка Control Resonant (рухавік Northlight)",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.6",
+  "changes": "выпраўлена аўтаабнаўленне: лаўнчар 0.6 не праходзіў самаправерку, пакуль спампоўваліся вокладкі; вокладкі ўсіх гульняў каталога і падтрымка Control Resonant — як у 0.6",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.6.1",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.6/belloc-launcher_0.6.zip",
-   "sha256": "16f9d446fac9677da1d83c704af1dbf214f767d0d8ce4a90b710787a9be20859",
-   "size": 108560642
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.6.1/belloc-launcher_0.6.1.zip",
+   "sha256": "78a2552ccba879e7394314f6f491d54e9936d247dbbd7f873f93f94d74ccfc7d",
+   "size": 108564569
   }
  },
  "games": {
