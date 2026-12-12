@@ -9,6 +9,18 @@ from pathlib import Path
 import struct
 import zlib
 
+
+TOC_DATA_OFFSET = 0x1000
+
+
+class PairMismatch(ValueError):
+    """TOC і blob не складаюць адну пару."""
+
+
+def _toc_offset(raw):
+    return int.from_bytes(raw[0x5b:0x60], "little")
+
+
 def lz4_decompress(src, pos, end, out_size):
     out = bytearray()
     while pos < end:
@@ -74,17 +86,21 @@ def read_toc(path):
     h = list(struct.unpack_from("<30I", raw, 0))
     if h[1] != 3 or h[3] != 0x10 or h[5] != 1 or h[9] != 1:
         raise ValueError(path + ": нечаканая структура TOC (змяніўся фармат?)")
-    e = raw[0x58:0x60]
-    off = int.from_bytes(e[3:8], "little")
+    off = _toc_offset(raw)
     t = lz4_decompress(raw, off, off + h[25], h[24])
     if len(t) != h[24]: raise ValueError(path + ": памылка распакоўкі TOC")
     return raw, h, bytearray(t)
 
-def read_string_table(toc_path, blob_path):
-    raw, h, t = read_toc(toc_path)
+def _read_blob(blob_path, t):
     blob = Path(blob_path).read_bytes()
     if blob[:8] != b"blBR\x02\x00\x00\x00" or blob[8:16] != t[8:16]:
-        raise ValueError("blob не адпавядае TOC: " + blob_path)
+        raise PairMismatch("blob не адпавядае TOC: " + blob_path)
+    return blob
+
+
+def read_string_table(toc_path, blob_path):
+    _, h, t = read_toc(toc_path)
+    blob = _read_blob(blob_path, t)
     fe = h[8]
     c_off, c_len, folder, n_off, n_len, size = struct.unpack_from("<6I", t, fe)
     cto = h[20]
@@ -97,7 +113,7 @@ def read_string_table(toc_path, blob_path):
     data = bytes(data[:size])
     e0 = h[14]
     if t[e0:e0 + 4] == b"DMKP" and struct.unpack_from("<I", t, e0 + 0x2c)[0] != zlib.crc32(data) & 0xffffffff:
-        raise ValueError("CRC не супадае: " + blob_path)
+        raise PairMismatch("CRC не супадае: " + blob_path)
     return data, t[8:16]
 
 def parse_st(b):
@@ -120,7 +136,16 @@ def build_st(entries):
 
 def pack(new_st, toc_path, blob_path, out_toc, out_blob):
     raw, h, t = read_toc(toc_path)
-    oblob = Path(blob_path).read_bytes()
+    if _toc_offset(raw) != TOC_DATA_OFFSET:
+        raise ValueError("Northlight: блок даных TOC павінен пачынацца на 0x1000.")
+    fe = h[8]
+    c_off, c_len = struct.unpack_from("<II", t, fe)
+    if c_off != 0:
+        raise ValueError("Northlight: зрух чанкаў моўнай табліцы павінен быць 0 (c_off).")
+    cto, chunk_size = h[20:22]
+    if c_len != chunk_size or chunk_size % 16 or cto + chunk_size != len(t):
+        raise ValueError("Northlight: нечаканая табліца чанкаў у TOC.")
+    oblob = _read_blob(blob_path, t)
     blob = bytearray(oblob[:16])
     CH = 0x100000
     n = max(1, len(new_st) // CH)            # як у арыгінале: астатак далучаецца да апошняга чанка
@@ -132,11 +157,8 @@ def pack(new_st, toc_path, blob_path, out_toc, out_blob):
         while len(blob) % 16: blob.append(0)
         off = len(blob); blob += c
         tab += bytes([0x10, 0, 0]) + off.to_bytes(5, "little") + struct.pack("<II", len(part), len(c))
-    cto = h[20]; old_n = h[21] // 16
-    if cto + old_n * 16 != len(t): raise RuntimeError("табліца чанкаў не ў канцы TOC")
     t = t[:cto] + tab
     h[21] = len(tab)
-    fe = h[8]
     old_size = struct.unpack_from("<I", t, fe + 20)[0]
     struct.pack_into("<I", t, fe + 4, len(tab)); struct.pack_into("<I", t, fe + 20, len(new_st))
     e0 = h[14]
@@ -147,8 +169,7 @@ def pack(new_st, toc_path, blob_path, out_toc, out_blob):
     struct.pack_into("<Q", t, 0x10, len(blob))                 # памер blob-файла
     comp = lz4_compress(bytes(t))
     h[24] = len(t); h[25] = len(comp)
-    hdr = bytearray(raw[:0x1000]); struct.pack_into("<30I", hdr, 0, *h)
-    if len(comp) + 0x1000 > len(raw) + 0x100000: pass
+    hdr = bytearray(raw[:TOC_DATA_OFFSET]); struct.pack_into("<30I", hdr, 0, *h)
     os.makedirs(os.path.dirname(out_toc), exist_ok=True)
     with open(out_toc, "wb") as f: f.write(bytes(hdr) + comp)
     with open(out_blob, "wb") as f: f.write(bytes(blob))

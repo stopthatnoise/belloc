@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Праверкі на штучных даных, без тэкстаў і файлаў гульні."""
+import json
 import os
 import struct
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from belloc import tables
@@ -50,6 +52,19 @@ class NorthlightTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_extract_writes_lf_and_preserves_subtitle_breaks(self):
+        dest = self.root / "extract"
+        loc = SimpleNamespace(game_dir=str(self.root), source=str(dest),
+                              section=lambda name: self.p[name], steam_buildid=lambda: "42")
+        engine.extract(loc)
+        for name in ("en", "ru", "meta"):
+            with self.subTest(name=name):
+                raw = (dest / f"{name}.json").read_bytes()
+                self.assertIn(b"\n", raw)
+                self.assertNotIn(b"\r", raw)
+        self.assertEqual(json.loads((dest / "ru.json").read_bytes())["strings"]["TEST_A"], self.ru[0][1])
+        self.assertEqual(json.loads((dest / "meta.json").read_bytes())["steam_buildid"], "42")
 
     def test_out_preserves_source(self):
         dest = self.root / "out"
@@ -132,9 +147,15 @@ class NorthlightTests(unittest.TestCase):
         blob = self.pc / "base-ru-000.rmdblob"
         blob.write_bytes(self.initial[blob.name])
         before = {f.name: f.read_bytes() for f in self.pc.iterdir()}
-        with self.assertRaises(SystemExit):
+        dest = self.root / "out"
+        with self.assertRaisesRegex(SystemExit, "праверце цэласнасць гульні ў Steam"):
+            engine.apply(str(self.root), self.p)
+        with self.assertRaisesRegex(SystemExit, "праверце цэласнасць гульні ў Steam"):
+            engine.apply(str(self.root), self.p, str(dest))
+        with self.assertRaisesRegex(SystemExit, "праверце цэласнасць гульні ў Steam"):
             engine.restore(str(self.root), self.p, log=lambda *_: None)
         self.assertEqual({f.name: f.read_bytes() for f in self.pc.iterdir()}, before)
+        self.assertFalse(dest.exists())
 
     def test_write_failure_rolls_back(self):
         original = engine.shutil.copyfile
@@ -157,12 +178,43 @@ class NorthlightTests(unittest.TestCase):
 
     def test_mismatched_blob_rejected_before_writes(self):
         blob = self.pc / "base-ru-000.rmdblob"
-        data = bytearray(blob.read_bytes())
-        data[8] ^= 1
-        blob.write_bytes(data)
-        with self.assertRaises(ValueError):
-            engine.apply(str(self.root), self.p)
-        self.assertFalse(any(self.pc.glob("*.orig")))
+        for index in (8, 16):
+            with self.subTest(index=index):
+                data = bytearray(self.initial[blob.name])
+                data[index] ^= 1
+                blob.write_bytes(data)
+                before = {f.name: f.read_bytes() for f in self.pc.iterdir()}
+                with self.assertRaisesRegex(SystemExit, "праверце цэласнасць гульні ў Steam"):
+                    engine.apply(str(self.root), self.p)
+                self.assertEqual({f.name: f.read_bytes() for f in self.pc.iterdir()}, before)
+
+    def test_pack_rejects_toc_data_at_a_different_offset(self):
+        toc = self.pc / "base-ru.rmdtoc"
+        blob = self.pc / "base-ru-000.rmdblob"
+        raw = bytearray(toc.read_bytes())
+        raw[0x5B:0x60] = (0x1010).to_bytes(5, "little")
+        raw[0x1000:0x1000] = bytes(16)
+        toc.write_bytes(raw)
+        out_toc, out_blob = self.root / "out.rmdtoc", self.root / "out.rmdblob"
+        with self.assertRaisesRegex(ValueError, "0x1000"):
+            rmd.pack(rmd.build_st(self.ru), str(toc), str(blob), str(out_toc), str(out_blob))
+        self.assertFalse(out_toc.exists())
+        self.assertFalse(out_blob.exists())
+
+    def test_pack_rejects_nonzero_chunk_offset(self):
+        toc = self.pc / "base-ru.rmdtoc"
+        blob = self.pc / "base-ru-000.rmdblob"
+        raw, header, table = rmd.read_toc(str(toc))
+        struct.pack_into("<I", table, header[8], 16)
+        compressed = rmd.lz4_compress(bytes(table))
+        raw = bytearray(raw[:0x1000])
+        struct.pack_into("<I", raw, 25 * 4, len(compressed))
+        toc.write_bytes(raw + compressed)
+        out_toc, out_blob = self.root / "out.rmdtoc", self.root / "out.rmdblob"
+        with self.assertRaisesRegex(ValueError, "c_off"):
+            rmd.pack(rmd.build_st(self.ru), str(toc), str(blob), str(out_toc), str(out_blob))
+        self.assertFalse(out_toc.exists())
+        self.assertFalse(out_blob.exists())
 
 
 if __name__ == "__main__":

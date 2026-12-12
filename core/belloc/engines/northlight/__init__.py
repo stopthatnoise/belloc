@@ -20,4 +20,8 @@ Target захоўвае арыгіналы як .orig і хэшы выніку �
 """
 from .adapter import NAME, SECTION, payload, check_path, extract, apply, restore, installed
 
-PYINSTALLER = []
+# Усталёўшчык выкарыстоўвае толькі стандартную бібліятэку.
+PYINSTALLER = [
+    "--exclude-module", "UnityPy", "--exclude-module", "cv2", "--exclude-module", "spylls",
+    "--exclude-module", "fontTools", "--exclude-module", "PIL", "--exclude-module", "numpy",
+]

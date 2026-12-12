@@ -16,6 +16,7 @@ from . import rmd
 
 NAME, SECTION = "northlight", "northlight"
 TABLE = "strings"
+STEAM_CHANGED = "Northlight: файлы змяніліся звонку. Спачатку праверце цэласнасць гульні ў Steam."
 
 
 def _config(p):
@@ -38,7 +39,11 @@ def check_path(p):
 
 def _read(root, p, lang):
     a, b = [Target(f).source() for f in _files(root, p, lang)]
-    entries = rmd.parse_st(rmd.read_string_table(a, b)[0])
+    try:
+        raw, _ = rmd.read_string_table(a, b)
+    except rmd.PairMismatch as exc:
+        raise SystemExit(STEAM_CHANGED) from exc
+    entries = rmd.parse_st(raw)
     seen = {}
     for key, text in entries:
         if key in seen and seen[key] != text:
@@ -59,15 +64,25 @@ def extract(loc, out=None):
     # Мэта перакладу — рускі слот; EN-only не дадаюцца ў яго без праверкі.
     keys = texts["ru"].keys()
     data = {lang: {TABLE: {k: values.get(k, "") for k in keys}} for lang, values in texts.items()}
+    meta = {"steam_buildid": loc.steam_buildid(), "source": "game",
+            "strings": {lang: len(values[TABLE]) for lang, values in data.items()}}
     dest.mkdir(parents=True, exist_ok=True)
-    for lang, values in data.items():
-        (dest / f"{lang}.json").write_text(json.dumps(values, ensure_ascii=False, indent=1), encoding="utf-8")
-    (dest / "meta.json").write_text(json.dumps({"steam_buildid": loc.steam_buildid(),
-        "source": "game", "strings": {k: len(v[TABLE]) for k, v in data.items()}}, indent=1), encoding="utf-8")
+    for name, values in {**data, "meta": meta}.items():
+        with (dest / f"{name}.json").open("w", encoding="utf-8", newline="\n") as f:
+            json.dump(values, f, ensure_ascii=False, indent=1)
 
 
 def installed(game_dir, p):
     return all(Target(f).ours() and Target(f).installed() for f in _files(game_dir, p, "ru"))
+
+
+def _check_pair(targets):
+    if not all(os.path.exists(t.path) for t in targets):
+        raise SystemExit("Northlight: няма поўнай пары файлаў. Праверце цэласнасць гульні ў Steam.")
+    replaced = [t.replaced() for t in targets]
+    if any(replaced) and not all(replaced):
+        raise SystemExit(STEAM_CHANGED)
+    return replaced
 
 
 def apply(game_dir, p, out=None, log=print):
@@ -76,6 +91,7 @@ def apply(game_dir, p, out=None, log=print):
                    for a, b in zip(files, _files(out, p, "ru"))):
         raise SystemExit("Northlight: --out не можа перапісваць зыходныя файлы гульні")
     targets = [Target(f) for f in files]
+    _check_pair(targets)
     en = dict(_read(game_dir, p, "en"))
     ru = _read(game_dir, p, "ru")
     translations = p.get("strings", {}).get(TABLE, {})
@@ -95,7 +111,10 @@ def apply(game_dir, p, out=None, log=print):
     # Спачатку поўная зборка і кантрольнае чытанне, толькі потым запіс у гульню.
     with tempfile.TemporaryDirectory(prefix="belloc-northlight-") as temp:
         staged = [os.path.join(temp, os.path.basename(f)) for f in files]
-        rmd.pack(raw, targets[0].source(), targets[1].source(), *staged)
+        try:
+            rmd.pack(raw, targets[0].source(), targets[1].source(), *staged)
+        except rmd.PairMismatch as exc:
+            raise SystemExit(STEAM_CHANGED) from exc
         if rmd.read_string_table(*staged)[0] != raw:
             raise SystemExit("northlight: кантрольнае чытанне не супала")
         if out:
@@ -116,12 +135,7 @@ def apply(game_dir, p, out=None, log=print):
 
 def restore(game_dir, p, log=print):
     targets = [Target(f) for f in _files(game_dir, p, "ru")]
-    # Змешаная пара TOC/blob патрабуе праверкі Steam, а не частковага адкату.
-    if not all(os.path.exists(t.path) for t in targets):
-        raise SystemExit("Northlight: няма поўнай пары файлаў. Праверце цэласнасць гульні ў Steam.")
-    replaced = [t.replaced() for t in targets]
-    if any(replaced) and not all(replaced):
-        raise SystemExit("Northlight: файлы змяніліся звонку. Спачатку праверце цэласнасць гульні ў Steam.")
+    replaced = _check_pair(targets)
     if not any(os.path.exists(f) for t in targets for f in (t.orig, t.mark)):
         log("Northlight: пераклад ужо выдалены")
         return
