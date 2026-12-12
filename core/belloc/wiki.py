@@ -104,6 +104,55 @@ def save(data: dict, path: str | None = None):
     os.replace(tmp, path)
 
 
+LOCK_WAIT = 60.0               # секунд чакаць чужую блакіроўку
+LOCK_STALE = 120.0             # блакіроўка старэйшая — ад перапыненага працэсу, здымаем
+
+
+class _Lock:
+    """Lock-файл побач са слоўнікам: `wiki` у некалькіх агентаў адначасова не перапісвае чужога."""
+
+    def __init__(self, path: str):
+        self.path = path + ".lock"
+
+    def __enter__(self):
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        end = time.monotonic() + LOCK_WAIT
+        while True:
+            try:
+                os.close(os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - os.path.getmtime(self.path) > LOCK_STALE:
+                        os.remove(self.path)
+                        continue
+                except FileNotFoundError:
+                    continue
+                if time.monotonic() > end:
+                    raise SystemExit(f"слоўнік заняты: {self.path} (калі ніхто не працуе — выдаліце)")
+                time.sleep(0.05)
+
+    def __exit__(self, *exc):
+        try:
+            os.remove(self.path)
+        except FileNotFoundError:
+            pass
+
+
+def commit(entries: dict, aliases: dict, path: str | None = None):
+    """Дапісаць свае запісы і псеўданімы: пад блакіроўкай перачытаць слоўнік і ўліць іх.
+
+    Пакуль `wiki` чакае Вікіпедыю (секунды), іншы `wiki` (паралельны агент) можа запісаць
+    свае назвы; save() з копіяй, прачытанай да запыту, іх бы сцёр.
+    """
+    path = path or FILE
+    with _Lock(path):
+        data = load(path)
+        data["entries"].update(entries)
+        data["aliases"].update(aliases)
+        save(data, path)
+
+
 def find(data: dict, src: str, term: str) -> str | None:
     """Ключ запісу для назвы: загаловак артыкула, псеўданім або QID, без уліку рэгістра."""
     if is_qid(term):
@@ -326,6 +375,7 @@ def run(terms: list[str], src="en", refresh=False, offline=False, note=None, ali
     if not LANG.match(src):
         raise SystemExit(f"--from: код мовы (en, it, de…), а не {src!r}")
     data = load(path)
+    before = json.loads(json.dumps(data))       # што змянілася — тое і ўліваецца ў слоўнік
     if list_all:
         for k, e in data["entries"].items():
             be = e.get("be") or (f"{e['be_label']} (метка)" if e.get("be_label") else "—")
@@ -425,5 +475,6 @@ def run(terms: list[str], src="en", refresh=False, offline=False, note=None, ali
         origin = "слоўнік" if t not in ask else ("Вікіданыя" if is_qid(t) else "Вікіпедыя")
         show(k, e, origin)
     if changed:
-        save(data, path)
+        commit({k: e for k, e in data["entries"].items() if before["entries"].get(k) != e},
+               {a: k for a, k in data["aliases"].items() if before["aliases"].get(a) != k}, path)
     return rc
