@@ -101,6 +101,39 @@ class AppTest(Fixture):
         self.assertEqual(p.primary.text(), "Усталяваць")
         self.assertEqual(w.tiles[0].pill.text(), "Можна паставіць")
 
+    def test_cover_from_catalog(self):
+        """Гульні няма ў кэшы Steam — вокладка спампоўваецца па cover з каталога і трапляе ў кэш."""
+        from PySide6.QtCore import QBuffer
+        from PySide6.QtGui import QImage
+        img, buf = QImage(460, 215, QImage.Format_RGB32), QBuffer()
+        img.fill(0x336699)
+        buf.open(QBuffer.WriteOnly)
+        img.save(buf, "PNG")
+        png = bytes(buf.data())
+        url = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7/h/header.png?t=1"
+        e = self.entry()
+        e["cover"] = url
+        self.write_catalog(e)
+        real, asked = catalog._get, []
+
+        def get(src, timeout, limit, cover=False):
+            if cover:
+                asked.append(src)
+                return png
+            return real(src, timeout, limit)
+        catalog._get = get
+        self.addCleanup(setattr, catalog, "_get", real)
+        w = self.window(self.apps)
+        self.addCleanup(w.close)
+        self.assertTrue(wait(lambda: not w.tiles[0].cover.pixmap().isNull()))
+        self.assertTrue(wait(lambda: not w.panel.cover.pixmap().isNull()))
+        self.assertEqual(asked, [url])
+        self.assertTrue(catalog.cached_cover("demo", url))
+        w2 = self.window(self.apps)                     # другі запуск — з кэша, без сеткі
+        self.addCleanup(w2.close)
+        self.assertFalse(w2.tiles[0].cover.pixmap().isNull())
+        self.assertEqual(asked, [url])
+
     def test_panel_fields(self):
         p = self.w.panel
         self.assertEqual(p.name.text(), "Demo")

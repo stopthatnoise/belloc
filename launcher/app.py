@@ -12,8 +12,9 @@
 
 Логіка — games.py (тая ж, што ў кансольным main.py); тут толькі інтэрфейс. Каталог і
 сканаванне — у асобным патоку, усталёўка і выдаленне — у асобным працэсе (start_process).
-Вокладкі — з лакальнага кэша Steam (steam.cover), у сетку лаўнчар ходзіць толькі
-па каталог і пакет перакладу.
+Вокладкі — з лакальнага кэша Steam (steam.cover); калі гульні там няма — па адрасе cover з
+каталога (CDN крамы Steam) у фоне, з уласным кэшам (catalog.fetch_cover). Іначай у сетку
+лаўнчар ходзіць толькі па каталог, пакеты перакладаў і свае абнаўленні.
 
     python launcher/app.py [--catalog <url|файл>]
 """
@@ -129,26 +130,29 @@ def plain(text: str = "", name: str | None = None, wrap: bool = False) -> QLabel
     return lb
 
 
-def set_cover(cover: QLabel, gid: str, appid, name: str, w: int, h: int):
-    """Вокладка з лакальнага кэша Steam (абрэзаная роўна да w×h) або назва на каляровай
-    падкладцы — колер ад id гульні, каб у адной гульні ён быў заўсёды той самы."""
+def cover_path(item: dict) -> str | None:
+    """Файл вокладкі без сеткі: лакальны кэш Steam, потым спампаваная раней з каталога."""
+    return (steam.cover(item["appid"]) if item["appid"] else None) \
+        or catalog.cached_cover(item["id"], item["entry"].get("cover"))
+
+
+def set_cover(cover: QLabel, item: dict, w: int, h: int):
+    """Вокладка (абрэзаная роўна да w×h) або назва на каляровай падкладцы — колер ад id
+    гульні, каб у адной гульні ён быў заўсёды той самы."""
+    gid = item["id"]
     cover.setFixedSize(w, h)
     cover.setAlignment(Qt.AlignLeft | Qt.AlignBottom)
-    path = steam.cover(appid) if appid else None
+    path = cover_path(item)
     pix = QPixmap(path) if path else QPixmap()
     if not pix.isNull():
         pix = pix.scaled(w, h, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
+        cover.setText("")
         cover.setPixmap(pix.copy((pix.width() - w) // 2, (pix.height() - h) // 2, w, h))
         cover.setStyleSheet("padding: 0")
     else:
-        cover.setText(name)
+        cover.setPixmap(QPixmap())
+        cover.setText(item["entry"]["name"])
         cover.setStyleSheet(f"background: {COVER_COLORS[zlib.crc32(gid.encode()) % len(COVER_COLORS)]}")
-
-
-def cover_label(gid: str, appid, name: str, w: int, h: int, obj: str = "cover") -> QLabel:
-    cover = plain("", obj, wrap=True)
-    set_cover(cover, gid, appid, name, w, h)
-    return cover
 
 
 def repolish(w: QWidget, prop: str, value):
@@ -241,7 +245,9 @@ class Tile(QFrame):
         v.setContentsMargins(1, 1, 1, 1)
         v.setSpacing(0)
         e = item["entry"]
-        v.addWidget(cover_label(self.gid, item["appid"], e["name"], TILE_W - 2, COVER_H))
+        self.cover = plain("", "cover", wrap=True)
+        self.update_cover()
+        v.addWidget(self.cover)
         body = QVBoxLayout()
         body.setContentsMargins(10, 8, 10, 10)
         body.setSpacing(6)
@@ -260,6 +266,9 @@ class Tile(QFrame):
         body.addWidget(self.progress)
         v.addLayout(body)
         self.update_view()
+
+    def update_cover(self):
+        set_cover(self.cover, self.item, TILE_W - 2, COVER_H)
 
     def update_view(self):
         state, text = item_state(self.item)
@@ -362,7 +371,7 @@ class Panel(QScrollArea):
             return
         e, row = item["entry"], item["row"]
         # шырыня — з запасам на паласу пракруткі, інакш тэкст панэлі выходзіць за край
-        set_cover(self.cover, item["id"], item["appid"], e["name"], PANEL_W - 44, 120)
+        set_cover(self.cover, item, PANEL_W - 44, 120)
         self.name.setText(e["name"])
         state, text = item_state(item)
         self.pill.setText(text)
@@ -432,6 +441,7 @@ class Window(QMainWindow):
         self.threads: list[tuple[QThread, Job]] = []
         self.root = root                # раскладка з запускальнікам (update.root_of) або None
         self.preparing = False          # спампоўваецца новы лаўнчар
+        self.covers_loading = False     # спампоўваюцца вокладкі з каталога
         self.launcher_ready: str | None = None
         self.launcher_tried: set[str] = set()   # версіі, якія ўжо спрабавалі спампаваць у гэтым сеансе
         self.setWindowTitle(f"{NAME} {VERSION} — {TITLE}")
@@ -834,10 +844,36 @@ class Window(QMainWindow):
         n_pc = sum(1 for i in self.items if i["row"] is not None)
         self.status.setText(f"Перакладаў у каталогу: {len(self.items)} · на гэтым камп'ютары: {n_pc}"
                             if self.items else "")
+        self.load_covers()
         # пастаўленыя пераклады абнаўляюцца самі: новая версія і «зляцеў пасля абнаўлення гульні»
         auto = [(i["id"], "install") for i in self.items if needs_update(i)]
         if auto and not self.busy:
             self.run_queue(auto, auto=True)
+
+    def load_covers(self):
+        """Вокладкі, якіх няма ў кэшы Steam і ў сваім кэшы, — з каталога ў фоне; па адной,
+        не атрымалася — застаецца назва на падкладцы (без дыялогаў і журнала)."""
+        want = [(i["id"], i["entry"]["cover"]) for i in self.items
+                if i["entry"].get("cover") and not cover_path(i)]
+        if not want or self.covers_loading:
+            return
+        self.covers_loading = True
+
+        def work(log):
+            return [gid for gid, url in want if catalog.fetch_cover(gid, url)]
+
+        def done(got):
+            self.covers_loading = False
+            for gid in got:
+                t = self.tile(gid)
+                if t:
+                    t.update_cover()
+            if self.selected in got:
+                self.panel.show_item(self.panel.item)
+
+        def failed(text, busy):
+            self.covers_loading = False
+        self.start(work, done, failed)
 
     def pick_folder(self):
         folder = QFileDialog.getExistingDirectory(self, "Папка гульні")
