@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.5.3",
-  "date": "2026-12-04",
-  "changes": "пытанні і памылкі ў перакладах — у Telegram-канал aliakhnovich",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.5.3",
+  "version": "0.6",
+  "date": "2026-12-12",
+  "changes": "вокладкі ўсіх гульняў каталога, нават тых, якіх няма на камп'ютары; падтрымка Control Resonant (рухавік Northlight)",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.6",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.5.3/belloc-launcher_0.5.3.zip",
-   "sha256": "73049862663fdfb25c5448160ae26abf5a03160a5b472f36e728fae7896e847c",
-   "size": 108480621
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.6/belloc-launcher_0.6.zip",
+   "sha256": "16f9d446fac9677da1d83c704af1dbf214f767d0d8ce4a90b710787a9be20859",
+   "size": 108560642
   }
  },
  "games": {
