@@ -15,7 +15,7 @@ from contextlib import redirect_stdout
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "core"))
 
-from belloc import config, tables  # noqa: E402
+from belloc import catalog, config, tables  # noqa: E402
 from belloc.engines import base, battletech_csv  # noqa: E402
 from belloc.engines.battletech_csv import norm, table, subtitles  # noqa: E402
 
@@ -236,7 +236,9 @@ class BattleTechTest(unittest.TestCase):
         with redirect_stdout(io.StringIO()) as log:
             base.patch(self.loc, battletech_csv)
         self.assertIn("субтытры: запісана 1 файлаў", log.getvalue())
-        self.assertTrue(battletech_csv.installed(self.loc.game_dir, p))
+        probe = catalog.probe_of(p)                # лаўнчар пытае стан і выдаляе па запісе каталога
+        self.assertFalse({"src_hash", "src_lang", "strings"} & set(probe))
+        self.assertTrue(battletech_csv.installed(self.loc.game_dir, probe))
         game_srt = os.path.join(self.game, SUB_DIR, "demo-Russian.srt")
         self.assertTrue(os.path.exists(game_srt + ".orig"))
         self.assertTrue(os.path.exists(game_srt + ".bel"))
@@ -244,9 +246,8 @@ class BattleTechTest(unittest.TestCase):
         self.assertEqual(cues[0][1], "00:00:01,000 --> 00:00:02,000")
         self.assertEqual(cues[0][2], ["Пераклад"])
         self.assertEqual(cues[1][2], ["Пераклад", "другі радок"])
-        # restore: зноў рускі тэкст, .orig/.bel прыбраныя
-        with redirect_stdout(io.StringIO()):
-            base.restore(self.loc, battletech_csv)
+        # restore па probe: зноў рускі тэкст, .orig/.bel прыбраныя
+        battletech_csv.restore(self.loc.game_dir, probe, log=lambda *_: None)
         cues = subtitles.parse(game_srt)
         self.assertEqual(cues[0][2], ["Оригинал"])
         self.assertEqual(cues[1][2], ["Оригинал", "вторая строка"])

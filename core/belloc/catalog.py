@@ -18,8 +18,8 @@
        "page": "https://…/releases/tag/pony-island-v1.0",
        "cover": "https://shared.akamai.steamstatic.com/…/header.jpg?t=…",   — вокладка (Steam header)
        "package": {"url": "…/pony-island-1.0.zip", "sha256": "…", "size": 123},
-       "probe": {…}}}}                                       — payload без strings:
-                                                               хопіць, каб спытаць engine.installed()
+       "probe": {…}}}}                                       — payload без PROBE_DROP:
+                                                               хопіць для check_path, installed і restore
 
 Пакет перакладу — <game_id>-<версія>.zip: payload.json (наш тэкст па ключах і
 апісанне рэліза) і assets/ — тое ж, што ўсярэдзіне exe. Кода ў ім няма: рухавікі —
@@ -87,6 +87,9 @@ MAX_FILES = 10000                   # файлаў у пакеце
 VERSION_RE = re.compile(r"[0-9]+(\.[0-9]+){0,3}")
 SHA_RE = re.compile(r"[0-9a-f]{64}")
 LAUNCHER_ZIP = re.compile(r"belloc-launcher_([0-9.]+)\.zip")
+# не ў probe: тэкст, апісанне рэліза і даныя па радках (хэшы і мовы арыгінала) — іх чытае
+# толькі apply, а ён бярэ поўны payload з пакета; probe спампоўваецца пры кожным запуску лаўнчара
+PROBE_DROP = ("strings", "release", "src_hash", "src_lang")
 
 
 # ---------------------------------------------------------------- версіі
@@ -360,9 +363,14 @@ def steam_header(appid, timeout: float = 10) -> str | None:
         return None
 
 
+def probe_of(p: dict) -> dict:
+    """Payload для запісу каталога: тое, што патрэбна check_path, installed і restore."""
+    return {k: v for k, v in p.items() if k not in PROBE_DROP}
+
+
 def entry(loc: Loc, p: dict, pkg_path: str, url: str, cover: str | None = None) -> dict:
     rel = loc.section("release")
-    probe = {k: v for k, v in payload_mod.dump(p).items() if k not in ("strings", "release")}
+    probe = probe_of(payload_mod.dump(p))
     stores = {"steam": loc.steam_appid} if loc.steam_appid else {}
     return {"name": loc.name, "stores": stores, "engine": loc.engine, "payload_schema": p["schema"],
             "version": rel["version"], "date": p["release"]["date"], "changes": rel.get("changes", ""),

@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from belloc import tables
+from belloc import catalog, tables
 from belloc.engines.northlight import adapter as engine, rmd
 
 
@@ -76,11 +76,14 @@ class NorthlightTests(unittest.TestCase):
 
     def test_install_repeat_restore(self):
         engine.apply(str(self.root), self.p, log=lambda *_: None)
-        self.assertTrue(engine.installed(str(self.root), self.p))
+        probe = catalog.probe_of(self.p)           # лаўнчар пытае стан і выдаляе па запісе каталога
+        self.assertNotIn("src_hash", probe)
+        self.assertTrue(engine.installed(str(self.root), probe))
         first = {f: Path(f).read_bytes() for f in engine._files(str(self.root), self.p, "ru")}
         engine.apply(str(self.root), self.p, log=lambda *_: None)
         self.assertEqual(first, {f: Path(f).read_bytes() for f in first})
-        engine.restore(str(self.root), self.p, log=lambda *_: None)
+        engine.restore(str(self.root), probe, log=lambda *_: None)
+        self.assertFalse(engine.installed(str(self.root), probe))
         self.assertEqual({f.name: f.read_bytes() for f in self.pc.iterdir()}, self.initial)
 
     def test_out_cannot_overwrite_game(self):

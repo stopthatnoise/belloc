@@ -26,8 +26,11 @@ catalog.json + .sig (публічна) ──► лаўнчар / exe: ці ёс
 Адзін публічны `catalog.json`: па запісе на гульню — назва, крамы (`{"steam": appid}`),
 рухавік, `payload_schema`, версія, дата, `changes`, `steam_buildid` (пад якую версію
 гульні), exe гульні, назва мовы і якую яна замяняе, подпіс (`credits`), старонка рэліза, пакет (`url`,
-`sha256`, `size`) і `probe` — payload без тэксту, каб спытаць `engine.installed()`
-да спампоўкі. Поўны прыклад — у docstring `catalog.py`.
+`sha256`, `size`) і `probe` — payload без тэксту і даных па радках (`PROBE_DROP`: `src_hash`,
+`src_lang` чытае толькі `apply`, а ён бярэ поўны payload з пакета): па ім лаўнчар да
+спампоўкі пытае `check_path` і `installed` і выдаляе пераклад (`restore`). Рухавіку, якому
+для гэтага трэба больш, — палі ў сваёй секцыі payload, не па радках: каталог лаўнчар
+спампоўвае пры кожным запуску. Поўны прыклад — у docstring `catalog.py`.
 
 **Дзе ляжыць.** `catalog/catalog.json` у `main` гэтага рэпазіторыя (`CATALOG_URL` — праз
 raw.githubusercontent.com), пакеты і exe — у Releases (тэг `<гульня>-v<версія>`).
