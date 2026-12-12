@@ -61,20 +61,20 @@
    },
    "engine": "battletech-csv",
    "payload_schema": 1,
-   "version": "0.9",
-   "date": "2026-12-04",
-   "changes": "Першы выпуск: увесь тэкст гульні — 21 468 радкоў — і субтытры відэа (228).",
+   "version": "0.9.1",
+   "date": "2026-12-10",
+   "changes": "Праўкі па гульні: «юніт» для баявых адзінак, «эвакуацыя», «сэнсарны захоп», баяздольнасць пілота, род і склон у рэпліках.",
    "contents": "Перакладзена ўсё, што ёсць у моўнай табліцы гульні: кампанія і дыялогі, апісанні мехаў, пілотаў і зброі, падзеі, інтэрфейс, меню (усяго радкоў: 21468), а таксама субтытры відэа. Надпісы, намаляваныя на тэкстурах, і лаўнчар гульні (BattleTechLauncher.exe) застаюцца англійскімі.",
    "steam_buildid": null,
    "exe": "BattleTech.exe",
    "language_name": "руская",
    "replaces": "руская",
    "credits": "Нейрапераклад: мадэль DeepSeek 4.1. Кіраўнік праекта: Антон Макарэвіч",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/battletech-v0.9",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/battletech-v0.9.1",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/battletech-v0.9/battletech-0.9.zip",
-    "sha256": "86d0f69d3aa248d5ba7ccf0e1574fe99b5460048d0b07fa980435e0dba4e85b4",
-    "size": 2136801
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/battletech-v0.9.1/battletech-0.9.1.zip",
+    "sha256": "6e8b57bb836ddb91519e1df74b8a4fb6d099d2f0fabe5969497f3445623c2a4f",
+    "size": 2136726
    },
    "probe": {
     "schema": 1,
@@ -83,7 +83,7 @@
     "game": "BATTLETECH",
     "steam_appid": 637090,
     "steam_buildid": null,
-    "version": "0.9",
+    "version": "0.9.1",
     "battletech_csv": {
      "_about": "Палі рухавіка (дакументацыя — у docstring core/belloc/engines/battletech_csv/__init__.py). Шляхі — адносна папкі гульні. Маніфест правіць не трэба: для CSV у ім ёсць запіс strings_ru-RU без хэша і бандла. extract/apply: CSV, субтытры і TMP 1.x шрыфты (І і Ў ў, FontLocTable).",
      "data_dir": "BattleTech_Data",
@@ -21942,20 +21942,20 @@
    },
    "engine": "liquid",
    "payload_schema": 1,
-   "version": "0.9",
-   "date": "2026-12-04",
-   "changes": "Першы выпуск: увесь тэкст гульні і DLC — 22 744 радкі. Беларуская — асобнай мовай у наладах.",
+   "version": "0.9.1",
+   "date": "2026-12-10",
+   "changes": "Праўкі па здымках з гульні: казанне, «дн.», кнопка «Спыніць», карацейшыя назвы тэхналогій, формы дзеясловаў.",
    "contents": "Перакладзены ўвесь тэкст гульні і DLC: сцэнарыі, законы і падзеі, будынкі, рэплікі жыхароў, інтэрфейс, меню, субтытры (усяго радкоў: 22744). Па-англійску застаюцца спіс аўтараў у тытрах і надпісы, намаляваныя на тэкстурах. У гульні пераклад правераны выбарачна — пішыце, калі нешта не так.",
    "steam_buildid": "20303936",
    "exe": "Frostpunk.exe",
    "language_name": "Беларуская",
    "replaces": null,
    "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9.1",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/frostpunk-v0.9/frostpunk-0.9.zip",
-    "sha256": "8b26f5d625e5499d4f5d611db5094676d23ddf2854e69bdd8fa97e2feb937ba1",
-    "size": 752222
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/frostpunk-v0.9.1/frostpunk-0.9.1.zip",
+    "sha256": "d0c2908238a6da0747770c84e907b39596318160d290b5e1907b1764f2dc7b85",
+    "size": 752202
    },
    "probe": {
     "schema": 1,
@@ -21964,7 +21964,7 @@
     "game": "Frostpunk",
     "steam_appid": 323190,
     "steam_buildid": "20303936",
-    "version": "0.9",
+    "version": "0.9.1",
     "liquid": {
      "pack": "localizations",
      "common": "common",
@@ -22251,5 +22251,5 @@
    }
   }
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-10"
 }

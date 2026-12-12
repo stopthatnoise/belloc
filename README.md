@@ -27,10 +27,10 @@
 | 007 First Light | **[1.2](https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.2)** |
 | Indiana Jones and the Great Circle | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/indiana-jones-great-circle-v0.9.1)** — праверка ў гульні працягваецца |
 | Probably Stolen | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9)** — праверка ў гульні працягваецца |
-| BATTLETECH | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/battletech-v0.9)** — пераклаў DeepSeek 4.1 (не топавая мадэль), у гульні правераны выбарачна; лаўнчар з 0.5.1 |
+| BATTLETECH | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/battletech-v0.9.1)** — пераклаў DeepSeek 4.1 (не топавая мадэль), у гульні правераны выбарачна; лаўнчар з 0.5.1 |
 | Clair Obscur: Expedition 33 | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/expedition-33-v0.9)** — праверка ў гульні працягваецца; лаўнчар з 0.5.1 |
 | Control Resonant | [Тэкставы пераклад](games/control-resonant/README.md) — патрабуе лаўнчара з падтрымкай Northlight |
-| Frostpunk | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9)** — праверка ў гульні працягваецца; лаўнчар з 0.5.2 |
+| Frostpunk | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9.1)** — праверка ў гульні працягваецца; лаўнчар з 0.5.2 |
 
 Усе выпускі — у [Releases](https://github.com/stopthatnoise/belloc/releases). Windows можа
 папярэдзіць пра невядомага выдаўца (exe не падпісаны): «Падрабязней» → «Усё роўна
