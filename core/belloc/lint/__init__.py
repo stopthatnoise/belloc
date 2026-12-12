@@ -34,7 +34,8 @@
 
 --paradox (CK3 і іншыя гульні Paradox): placeholders параўноўвае разметку
   [Scope.Func('ключ', 'тэкст')|E], $KEY$, #T … #!, @icon!, \n — у [...]
-  першы аргумент у двукоссі (ключ) мусіць супадаць, астатнія (бачны тэкст) — не;
+  першы аргумент у двукоссі (ключ) мусіць супадаць, астатнія (бачны тэкст) — не
+  (Glossary('тэкст', 'KEY') — наадварот: ключ — другі);
   слоўныя праверкі глядзяць толькі на бачны тэкст.
 
 --marks CHARS: службовыя знакі, колькасць якіх мусіць супадаць з арыгіналам
@@ -154,6 +155,8 @@ PARADOX = False
 
 
 PDX_CONCEPT_RE = re.compile(r"Concept\(\s*'([^']*)'\s*,\s*'[^']*'\s*\)")
+# Glossary('бачны тэкст', 'KEY_GLOSS'): наадварот — бачны першы аргумент, ключ — другі
+PDX_GLOSSARY_RE = re.compile(r"Glossary\(\s*'([^']*)'\s*,\s*'([^']*)'\s*\)")
 PDX_MOD_RE = re.compile(r"\|[A-Za-z0-9=+%-]*(?=\])")
 
 
@@ -162,6 +165,7 @@ def pdx_skeleton(block: str) -> str:
     [liege|E] ≡ [Concept('liege', 'сюзерэну')|E] (склон паняцця),
     мадыфікатары |E |U |l (рэгістр), прабелы."""
     block = PDX_CONCEPT_RE.sub(r"\1", block)
+    block = PDX_GLOSSARY_RE.sub(r"Glossary(\2)", block)
     block = PDX_QUOTED_RE.sub(lambda m: m.group(0) if m.group(1) else "''", block)
     return PDX_MOD_RE.sub("", re.sub(r"\s+", "", block))
 
@@ -173,7 +177,8 @@ def pdx_tokens(text: str) -> list[str]:
 
 def pdx_body(text: str) -> str:
     def visible(m):
-        return " ".join(q.group(2) for q in PDX_QUOTED_RE.finditer(m.group(0)) if not q.group(1))
+        block = PDX_GLOSSARY_RE.sub(lambda g: f"Glossary(_, '{g.group(1)}')", m.group(0))
+        return " ".join(q.group(2) for q in PDX_QUOTED_RE.finditer(block) if not q.group(1))
     return PDX_TOKEN_RE.sub(" ", PDX_BRACKET_RE.sub(lambda m: f" {visible(m)} ", text))
 
 
