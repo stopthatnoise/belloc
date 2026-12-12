@@ -52,7 +52,8 @@
      }
     },
     "source_lang": "en"
-   }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/02b4d5a10e71ab41ed0258064800f9414852e90d/header_alt_assets_6.jpg?t=1796919836"
   },
   "battletech": {
    "name": "BATTLETECH",
@@ -21889,7 +21890,8 @@
       "застануцца гісторыі."
      ]
     }
-   }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/637090/header.jpg?t=1726497883"
   },
   "expedition-33": {
    "name": "Clair Obscur: Expedition 33",
@@ -21933,7 +21935,8 @@
      "mod": "Sandfall/Content/Paks/~mods/Belarusian_P.pak"
     },
     "source_lang": "en"
-   }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1903340/be3305b02d4db0dffa3458537118423bf2792d7e/header.jpg?t=1794930905"
   },
   "frostpunk": {
    "name": "Frostpunk",
@@ -22000,7 +22003,8 @@
      "spare": "þÞðÐŴŵŶŷĦħŊŋŦŧĸĿŀŉĲĳĈĉĜĝĤĥĴĵŜŝ"
     },
     "source_lang": "en"
-   }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/abcd2bf3c275092d637d7dd98e0061dbdd2fd2da/header.jpg?t=1796730944"
   },
   "indiana-jones-great-circle": {
    "name": "Indiana Jones and the Great Circle",
@@ -22048,7 +22052,8 @@
      ]
     },
     "source_lang": "en"
-   }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2677660/151ae5a881f05ef630defef85d99b38146b7055c/header.jpg?t=1778168392"
   },
   "pony-island": {
    "name": "Pony Island",
@@ -22167,7 +22172,8 @@
      }
     },
     "source_lang": "en"
-   }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/405640/header.jpg?t=1791477267"
   },
   "probably-stolen": {
    "name": "Probably Stolen",
@@ -22205,7 +22211,8 @@
     "data_dir": "Probably Stolen_Data",
     "font_assets": [],
     "crc_catalog": "Probably Stolen_Data/StreamingAssets/aa/catalog.json"
-   }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/8e4007011f88fe325fc27b05f676420682c8c6fd/header_alt_assets_3.jpg?t=1796994197"
   },
   "silver-pines": {
    "name": "Silver Pines",
@@ -22248,8 +22255,9 @@
      "resources.assets"
     ],
     "crc_catalog": null
-   }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2333000/2ce661be5b6e60b8fcc92ecdf3f9dc2dca2a9037/header.jpg?t=1793974979"
   }
  },
- "updated": "2026-12-10"
+ "updated": "2026-12-12"
 }
