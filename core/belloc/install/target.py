@@ -56,9 +56,15 @@ class Target:
         if self.installed():
             return self.orig
         if os.path.exists(self.orig):
-            os.remove(self.orig)
-            print("файл абноўлены Steam — стары .orig адкінуты:", os.path.basename(self.path))
-        shutil.copyfile(self.path, self.orig)
+            print("файл гульні абноўлены — стары .orig адкінуты:", os.path.basename(self.path))
+        # .orig з'яўляецца толькі цэлым: па ім вяртаемся, калі ўсталёўка абарвалася
+        tmp = self.orig + ".tmp"
+        try:
+            shutil.copyfile(self.path, tmp)
+            os.replace(tmp, self.orig)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
         return self.orig
 
     def written(self):

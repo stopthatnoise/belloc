@@ -1,0 +1,395 @@
+{
+ "terms": {
+  "Achievements": {
+   "bel": "Дасягненні"
+  },
+  "Agent Robert Nightingale": {
+   "bel": "агент Роберт Найцінгейл"
+  },
+  "Al": {
+   "bel": "Ал",
+   "note": "Скарот ад Alan."
+  },
+  "Alan Wake": {
+   "bel": "Алан Уэйк"
+  },
+  "Alan Wake Special 1: The Signal": {
+   "bel": "Alan Wake. Спецвыпуск 1: Сігнал"
+  },
+  "Alan Wake Special 2: The Writer": {
+   "bel": "Alan Wake. Спецвыпуск 2: Пісьменнік"
+  },
+  "Alex Casey": {
+   "bel": "Алекс Кейсі"
+  },
+  "Alice Wake": {
+   "bel": "Эліс Уэйк"
+  },
+  "Altered World Event": {
+   "bel": "Анамальнае ўзрушэнне рэальнасці",
+   "alt": [
+    "АУР"
+   ]
+  },
+  "ammo": {
+   "bel": "патроны"
+  },
+  "Anderson Farm": {
+   "bel": "ферма Андэрсанаў"
+  },
+  "AWE": {
+   "bel": "АУР",
+   "alt": [
+    "Анамальнае ўзрушэнне рэальнасці"
+   ]
+  },
+  "Back / Select / Accept / Cancel": {
+   "bel": "Назад / Выбраць / Прыняць / Скасаваць"
+  },
+  "Barbara Jagger": {
+   "bel": "Барбара Джагер"
+  },
+  "Barry Wheeler": {
+   "bel": "Бэры Уілер"
+  },
+  "battery": {
+   "bel": "батарэйка"
+  },
+  "Birch": {
+   "bel": "Бірч",
+   "note": "Санітар."
+  },
+  "Bird Leg Cabin": {
+   "bel": "дом Бёрд-Лег"
+  },
+  "boost": {
+   "bel": "узмацніць",
+   "note": "Пра ліхтарык."
+  },
+  "Bright Falls": {
+   "bel": "Брайт-Фолс"
+  },
+  "Bright Falls Mining Company": {
+   "bel": "Горназдабыўная кампанія Брайт-Фолс"
+  },
+  "Buck-Toothed Charlie": {
+   "bel": "Зубасты Чарлі"
+  },
+  "can pyramid": {
+   "bel": "піраміда з бляшанак"
+  },
+  "Carl Stucky": {
+   "bel": "Карл Стакі"
+  },
+  "Cauldron Lake": {
+   "bel": "возера Колдран"
+  },
+  "Cauldron Lake Lodge": {
+   "bel": "Лецішча на возеры Колдран"
+  },
+  "checkpoint": {
+   "bel": "кантрольная кропка"
+  },
+  "Clay Steward": {
+   "bel": "Клэй Сцюард"
+  },
+  "coal mine": {
+   "bel": "вугальная шахта"
+  },
+  "coffee thermos": {
+   "bel": "тэрмас з кавай"
+  },
+  "Cynthia Weaver": {
+   "bel": "Сінція Уівер"
+  },
+  "Danny": {
+   "bel": "Дэні"
+  },
+  "Dark Place": {
+   "bel": "Цёмнае Месца"
+  },
+  "Dark Presence": {
+   "bel": "Цёмная Сутнасць"
+  },
+  "darkness": {
+   "bel": "цемра"
+  },
+  "Deerfest": {
+   "bel": "Дзень аленя"
+  },
+  "Departure": {
+   "bel": "«Адыход»"
+  },
+  "Difficulty: Easy / Normal / Hard / Nightmare": {
+   "bel": "Складанасць: Лёгкая / Звычайная / Цяжкая / Кашмар"
+  },
+  "Diver's Isle": {
+   "bel": "Дайверс-Айленд"
+  },
+  "Doc Nelson": {
+   "bel": "Док Нэльсан"
+  },
+  "Dr. Emil Hartman": {
+   "bel": "доктар Эміль Хартман"
+  },
+  "Elder God": {
+   "bel": "Старэйшы Бог"
+  },
+  "Children of the Elder God": {
+   "bel": "Дзеці Старэйшага Бога"
+  },
+  "Elderwood National Park": {
+   "bel": "нацыянальны парк Элдэрвуд"
+  },
+  "Emerson": {
+   "bel": "Эмерсан"
+  },
+  "Enabled": {
+   "bel": "Уключаны"
+  },
+  "Disabled": {
+   "bel": "Выключаны"
+  },
+  "Episode 1: Nightmare": {
+   "bel": "Эпізод 1: Кашмар"
+  },
+  "Episode 2: Taken": {
+   "bel": "Эпізод 2: Апанаваныя"
+  },
+  "Episode 3: Ransom": {
+   "bel": "Эпізод 3: Выкуп"
+  },
+  "Episode 4: The Truth": {
+   "bel": "Эпізод 4: Праўда"
+  },
+  "Episode 5: The Clicker": {
+   "bel": "Эпізод 5: Пстрыкач"
+  },
+  "Episode 6: Departure": {
+   "bel": "Эпізод 6: Адыход"
+  },
+  "Episodes": {
+   "bel": "Эпізоды"
+  },
+  "Extras": {
+   "bel": "Дадаткова"
+  },
+  "flare": {
+   "bel": "фальшфеер"
+  },
+  "flare gun": {
+   "bel": "ракетніца"
+  },
+  "flashbang": {
+   "bel": "святлошумавая граната"
+  },
+  "flashlight": {
+   "bel": "ліхтарык"
+  },
+  "hitchhiker": {
+   "bel": "аўтастопшчык"
+  },
+  "hunting rifle": {
+   "bel": "паляўнічая стрэльба"
+  },
+  "Janes": {
+   "bel": "Джэйнс"
+  },
+  "KBF-FM": {
+   "bel": "KBF-FM"
+  },
+  "The Night Owl": {
+   "bel": "«Начная сава»"
+  },
+  "Lady of the Light": {
+   "bel": "Пані Святла"
+  },
+  "lantern": {
+   "bel": "ліхтар"
+  },
+  "Lovers' Peak": {
+   "bel": "Лаверз-Пік"
+  },
+  "Majestic": {
+   "bel": "матэль «Majestic»"
+  },
+  "manuscript": {
+   "bel": "рукапіс"
+  },
+  "manuscript page": {
+   "bel": "старонка рукапісу"
+  },
+  "Milt Peabody": {
+   "bel": "Мілт Пібадзі"
+  },
+  "Lorna Miles": {
+   "bel": "Лорна Майлз"
+  },
+  "Mirror Peak": {
+   "bel": "Мірар-Пік"
+  },
+  "Mott": {
+   "bel": "Мот"
+  },
+  "Mr. Randolph": {
+   "bel": "містар Рэндальф"
+  },
+  "Mr. Scratch": {
+   "bel": "містар Скрэтч"
+  },
+  "Mulligan": {
+   "bel": "Маліган"
+  },
+  "New Game": {
+   "bel": "Новая гульня"
+  },
+  "Continue Game": {
+   "bel": "Працягнуць гульню"
+  },
+  "Load Game": {
+   "bel": "Загрузіць гульню"
+  },
+  "New York": {
+   "bel": "Нью-Ёрк"
+  },
+  "Night Springs": {
+   "bel": "«Найт-Спрынгс»"
+  },
+  "Nurse Sinclair": {
+   "bel": "медсястра Сінклер"
+  },
+  "Odin and Tor Anderson": {
+   "bel": "Одзін і Тор Андэрсаны"
+  },
+  "Oh Deer Diner": {
+   "bel": "закусачная «Oh Deer Diner»"
+  },
+  "Old Gods of Asgard": {
+   "bel": "Old Gods of Asgard"
+  },
+  "On / Off": {
+   "bel": "Укл. / Выкл."
+  },
+  "Options": {
+   "bel": "Налады"
+  },
+  "Pastor Howard": {
+   "bel": "пастар Говард"
+  },
+  "Pat Maine": {
+   "bel": "Пэт Мэйн"
+  },
+  "Paul Randolph": {
+   "bel": "Пол Рэндальф"
+  },
+  "Pick up": {
+   "bel": "Узяць"
+  },
+  "Picked up": {
+   "bel": "Узята"
+  },
+  "Poets of the Fall": {
+   "bel": "Poets of the Fall"
+  },
+  "Possessed object": {
+   "bel": "апанаваны прадмет"
+  },
+  "poltergeist": {
+   "bel": "палтэргейст"
+  },
+  "Previously on Alan Wake": {
+   "bel": "Раней у «Alan Wake»"
+  },
+  "Quit": {
+   "bel": "Выйсці"
+  },
+  "radio show": {
+   "bel": "радыёперадача"
+  },
+  "TV show": {
+   "bel": "тэлеперадача"
+  },
+  "Rain Cove Point": {
+   "bel": "Рэйн-Коў-Пойнт"
+  },
+  "revolver": {
+   "bel": "рэвальвер"
+  },
+  "Rose Marigold": {
+   "bel": "Роўз Мэрыгалд"
+  },
+  "Rudolf Lane": {
+   "bel": "Рудольф Лэйн"
+  },
+  "Rusty": {
+   "bel": "Расці"
+  },
+  "Safe Haven": {
+   "bel": "бяспечны прытулак"
+  },
+  "Sheriff Sarah Breaker": {
+   "bel": "шэрыф Сара Брэйкер"
+  },
+  "shotgun": {
+   "bel": "драбавік"
+  },
+  "pump-action shotgun": {
+   "bel": "помпавы драбавік"
+  },
+  "sign": {
+   "bel": "шыльда",
+   "note": "Калекцыйны прадмет."
+  },
+  "Subtitles": {
+   "bel": "Субтытры"
+  },
+  "supply cache": {
+   "bel": "схованка"
+  },
+  "Taken": {
+   "bel": "Апанаваныя",
+   "alt": [
+    "Апанаваны"
+   ]
+  },
+  "The Clicker": {
+   "bel": "Пстрыкач"
+  },
+  "The Sudden Stop": {
+   "bel": "«Раптоўны прыпынак»"
+  },
+  "Thomas Zane": {
+   "bel": "Томас Зэйн"
+  },
+  "Tom Zane": {
+   "bel": "Том Зэйн"
+  },
+  "Thornton": {
+   "bel": "Торнтан"
+  },
+  "Toby": {
+   "bel": "Тобі"
+  },
+  "Unread": {
+   "bel": "Не прачытана"
+  },
+  "Valhalla": {
+   "bel": "Вальгала"
+  },
+  "Visitor Center": {
+   "bel": "інфармацыйны цэнтр"
+  },
+  "Walter": {
+   "bel": "Уолтэр"
+  },
+  "Walter Snyder": {
+   "bel": "Уолтэр Снайдэр"
+  },
+  "Washington": {
+   "bel": "штат Вашынгтон"
+  },
+  "Well-Lit Room": {
+   "bel": "Ярка асветлены пакой"
+  }
+ }
+}

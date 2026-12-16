@@ -1,0 +1,30 @@
+{
+ "engine": "northlight",
+ "name": "Alan Wake",
+ "steam_appid": 108710,
+ "source_lang": "en",
+ "northlight": {
+  "format": "alan-wake",
+  "en_sha256": [
+   "a601ef6f3e65e63754e12acc27569fe150fb7f4bf1845e378552f7a1e7b7ca83",
+   "541593bb8b26ab6908058fa02aa43e3435df29b173b02b636b8524e4c0f9573e"
+  ]
+ },
+ "lint_args": [
+  "--tag-re",
+  "(?i)</?(?:p|b|i|u|s|em|strong|br|font|color|size|img|span|div|ul|ol|li|h[1-6]|o|copyright|shy|no-wrap|svg-icon|action(?:-[a-z0-9-]+)?|status-effect-[a-z0-9-]+|shape-[a-z0-9-]+|currency-symbol|bf-[a-z0-9-]+)(?=\\s|/?>)[^<>]*>"
+ ],
+ "release": {
+  "title": "Alan Wake — беларускі пераклад",
+  "file": "alan-wake-bel",
+  "version": "0.9",
+  "exe": "AlanWake.exe",
+  "language_name": "English",
+  "replaces": "English",
+  "contents": "Інтэрфейс, дыялогі, субтытры, рукапіс і два шрыфты з беларускімі літарамі.",
+  "how": "Зачыніце гульню. Калі ўжо стаіць асобны пераклад, спачатку выдаліце яго. Усталюйце пераклад праз belloc і выберыце «English» як мову тэксту.",
+  "changes": "Першы выпуск для belloc."
+ },
+ "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Кіраўнік праекта — Дзед Агей (https://t.me/Dzed_Ahey).",
+ "hint_lang": null
+}
