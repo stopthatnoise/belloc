@@ -99,6 +99,16 @@ class GlossaryLayersTest(unittest.TestCase):
         self.assertIn("Знаходак: 3", result)
         self.assertNotIn("чакаецца", self.lint_pairs({"Credits": "Тытры"}, "glossary"))
 
+    def test_grammar_labels(self):
+        for label in ("м", "ж", "н", "мн", ""):
+            data = {"terms": {"Demo": {"bel": "Узор", "gender": label}}}
+            self.assertEqual(glossary.validate(data), [])
+            self.assertIn(glossary.row("Demo", "Узор", label, ""), glossary.render(data, "Demo"))
+        for section in ("terms", "menu"):
+            data = {section: {"Demo": {"bel": "Узор", "gender": "невядома"}}}
+            self.assertTrue(glossary.validate(data))
+            self.assertNotIn("невядома", glossary.render(data, "Demo"))
+
     def test_menu_validation(self):
         for bad in ({"bel": ""}, {"bel": "А", "alt": "Б"}, {"bel": "А", "by_key": {"x": "Б"}},
                     {"bel": "А", "by_key": {"t/k": 5}}):

@@ -36,6 +36,8 @@ import re
 
 from .ortho import text_problems
 
+GRAMMAR_LABELS = ("м", "ж", "н", "мн")
+
 TITLES = {
     "characters": "Персанажы", "places": "Месцы", "items": "Прадметы",
     "organizations": "Арганізацыі", "races": "Расы", "terms": "Тэрміны",
@@ -80,6 +82,8 @@ def validate(data: dict) -> list[str]:
             if not isinstance(info, dict):
                 errors.append(f"{sec}/{en}: запіс мусіць быць аб'ектам")
                 continue
+            if info.get("gender", "") not in (*GRAMMAR_LABELS, ""):
+                errors.append(f"{sec}/{en}: невядомы род")
             if sec == "menu":
                 label = " ".join(en.split()).casefold()
                 if not label or label in seen:
@@ -104,8 +108,6 @@ def validate(data: dict) -> list[str]:
                                   info.get("bel", "")):
                 if ref.strip().lower() not in heads:
                     errors.append(f"{sec}/{en}: спасылка на неіснуючы ключ «{ref.strip()}»")
-            if info.get("gender", "м") not in ("м", "ж", "н", "мн", ""):
-                errors.append(f"{sec}/{en}: невядомы род «{info['gender']}»")
             bel = info.get("bel", "")
             if isinstance(bel, str):
                 for msg in text_problems(bel):
@@ -136,7 +138,9 @@ def render(data: dict, title: str) -> str:
                     details.append("Таксама можна «" + "», «".join(info["alt"]) + "»")
                 details.extend(f"`{key}` → {bel}" for key, bel in info.get("by_key", {}).items())
                 note = " · ".join(filter(None, details))
-            out.append(row(en, info.get("bel", ""), info.get("gender", ""), note))
+            # У даведнік ідзе толькі ўмоўная пазнака граматычнага роду або ліку.
+            label = next((s for s in GRAMMAR_LABELS if s == info.get("gender")), "")
+            out.append(row(en, info.get("bel", ""), label, note))
         out.append("")
     return "\n".join(out)
 
