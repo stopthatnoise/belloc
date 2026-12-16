@@ -36,7 +36,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "core"))
 sys.path.insert(0, HERE)
 
-from belloc import engines, oodle, release  # noqa: E402
+from belloc import engines, oodle, release, retoc  # noqa: E402
 import update  # noqa: E402
 
 NAME = "belloc"
@@ -74,6 +74,7 @@ def build() -> str:
     from games import VERSION
     release.check_lock()                 # тыя ж залежнасці, што ў requirements-release.txt
     oodle.check()                        # лаўнчар нясе ўсе рухавікі, у тым ліку ooz.pyd
+    tools = retoc.bundle_args()
     work = os.path.join(ROOT, "local", "launcher")
     for d in ("dist", "stub"):
         shutil.rmtree(os.path.join(work, d), ignore_errors=True)
@@ -86,7 +87,7 @@ def build() -> str:
            "--icon", os.path.join(HERE, "icon.ico"),            # exe ў Правадніку і на панэлі задач
            "--add-data", os.path.join(HERE, "icon.ico") + os.pathsep + ".",   # акно (app.ICON)
            "--exclude-module", "tkinter",
-           *engine_args(), os.path.join(HERE, "app.py")]
+           *tools, *engine_args(), os.path.join(HERE, "app.py")]
     print("PyInstaller: лаўнчар…")
     subprocess.run(cmd, check=True, cwd=work, stdout=subprocess.DEVNULL)
     print("PyInstaller: запускальнік…")

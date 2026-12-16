@@ -1,0 +1,41 @@
+{
+ "name": "Drunken Goddess Reflux",
+ "engine": "unreal-iostore",
+ "steam_appid": 4150720,
+ "source_lang": "en",
+ "hint_lang": "ru",
+ "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Кіраўнік праекта — Дзед Агей (https://t.me/Dzed_Ahey).",
+ "unreal_iostore": {
+  "tables": {
+   "BarTalk": "3ecb230f48b5dc2300000001",
+   "Bar_Femme": "ad3734c84f9e340c00000001",
+   "Bar_Souls": "3956b0b41075f66000000001",
+   "Battle": "31197314d065c84600000001",
+   "DEMO": "d86652730a1b7c6000000001",
+   "Drink": "b4d2a8a96160e53c00000001",
+   "EndingCall": "4301a670f6e0216d00000001",
+   "Event": "13fcf296fbfa478c00000001",
+   "FamRule": "5c455768103bde4c00000001",
+   "Help": "7756255b14b17b9500000001",
+   "Item": "4e6657a96c6f96ed00000001",
+   "Past": "219d7b3f3095ebc600000001",
+   "SoulsSkill": "15eac899b2ec314d00000001",
+   "System": "a69dbfbd09204f8600000001",
+   "Trick": "66224bdf6d6579d300000001",
+   "Trophy": "ed74f54ca71c991800000001",
+   "UI": "86576b83958fc56a00000001"
+  },
+  "font": true
+ },
+ "release": {
+  "title": "Drunken Goddess Reflux — беларускі пераклад",
+  "version": "0.9",
+  "exe": "PUKEY_GODDESS_SHOT_TRICK.exe",
+  "file": "drunken-goddess-reflux-bel",
+  "language_name": "Беларуская",
+  "replaces": "English",
+  "contents": "Інтэрфейс, навучанне, назвы і апісанні прадметаў, субтытры і шрыфт з беларускімі літарамі.",
+  "how": "Калі ўжо ўсталяваны асобны беларусізатар DGR_BE_P, выдаліце яго перад усталёўкай. Выберыце «Беларуская» ў наладах мовы гульні.",
+  "changes": "Першы выпуск перакладу для belloc на аснове асобнай зборкі 0.9.0."
+ }
+}

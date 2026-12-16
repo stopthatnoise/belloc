@@ -10,6 +10,7 @@ ENGINES = {
     "unity-textasset-csv": "unity_textasset_csv",
     "csv-folder": "csv_folder",
     "unreal-locres": "unreal_locres",
+    "unreal-iostore": "unreal_iostore",
     "paradox": "paradox",
     "telltale": "telltale",
     "idtech": "idtech",

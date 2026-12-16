@@ -44,7 +44,7 @@ import subprocess
 import sys
 import zipfile
 
-from . import catalog, engines, oodle, payload as payload_mod, tables
+from . import catalog, engines, oodle, payload as payload_mod, retoc, tables
 from .config import ROOT, Loc
 from .install import paths
 
@@ -302,6 +302,7 @@ def build(loc: Loc) -> str:
     check_lock()
     if "ooz" in getattr(engine, "PYINSTALLER", []):
         oodle.check()                    # у exe — толькі наша зборка pyooz (GPL: зыходнікі побач)
+    tools = retoc.bundle_args() if loc.engine == "unreal-iostore" else []
     work = os.path.join(loc.build, "package")
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
@@ -326,7 +327,7 @@ def build(loc: Loc) -> str:
            # --collect-submodules з --paths модулі не знаходзіць (exe быў без рухавіка), таму яўна
            *[x for m in engine_modules(engine) for x in ("--hidden-import", m)],
            *[x for d in data for x in ("--add-data", d)],
-           *getattr(engine, "PYINSTALLER", []), INSTALLER]
+           *tools, *getattr(engine, "PYINSTALLER", []), INSTALLER]
     print("PyInstaller…")
     subprocess.run(cmd, check=True, cwd=work, stdout=subprocess.DEVNULL)
     exe = os.path.join(work, "dist", name + ".exe")

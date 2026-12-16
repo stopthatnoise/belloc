@@ -9,6 +9,7 @@
 | `unity-localization` | Silver Pines, Zero Parades | пакет com.unity.localization: табліца мовы-падказкі ў Addressables-бандле перапісваецца нашым тэкстам (StringTable або адна маналітная табліца на ўсе радкі); І/і/Ў/ў — у TMP-шрыфты |
 | `unity-textasset-csv` | Pony Island | CSV-табліца ў TextAsset класічных `.assets`: слупок рускай ← наш тэкст; шрыфты, надпісы сцэн |
 | `unreal-locres` | Clair Obscur: Expedition 33, Dispatch | `.locres` з `.pak` → свой мод-пак у `~mods` з культурай, якую займае беларуская |
+| `unreal-iostore` | Drunken Goddess Reflux | Уласныя табліцы LocalizeSystem з пары `.utoc`/`.ucas` → свой мод з тэкстам і шрыфтам у `~mods` |
 | `glacier` | 007 First Light | LOCR/DLGE у `.rpkg` → свой `chunkNpatchM.rpkg` і `patchlevel` |
 | `idtech` | Indiana Jones and the Great Circle | `lang/strings` мовы, якую займае беларуская, у кантэйнеры `.resources` (id Tech 7): новыя даныя — у канец таго ж файла, хэшы FarmHash кантэйнера пералічваюцца |
 | `telltale` | The Wolf Among Us | `.landb` у `.ttarch2` → наборы-перавызначэнні BelLoc побач з архівамі гульні; бітмапавыя шрыфты, Lua, надпісы на тэкстурах |
@@ -23,7 +24,21 @@ SHA-256 таго, што мы запісалі (`core/belloc/install/target.py`)
 гульню або праверыў цэласнасць, `.bel` не супадае — за аснову бярэцца свежы файл, а
 не стары `.orig`. Архівы на сотні МБ, у якія мы толькі дапісваем, — без `.orig`:
 `AppendTarget` памятае ў `.bel` памер арыгінала і абразае файл. Рухавікі-моды (`telltale`, `glacier`, `unreal-locres`, `paradox`,
-`csv-folder`) файлы гульні не мяняюць — толькі дадаюць свае.
+`csv-folder`, `unreal-iostore`) файлы гульні не мяняюць — толькі дадаюць свае.
+
+`unreal-iostore` чытае табліцы `DA_LocalizeTextData_*` версіі Steam 1.0.1 з
+арыгінальнага IoStore пры дапамозе pyooz. [retoc](https://github.com/trumank/retoc)
+Трумана Кілена і Archengius збірае і правярае несціснуты патч. Падмена працуе
+па `src_hash`. У англійскім слоце
+з'яўляецца беларускі тэкст, а назва выбару «Беларуская» бачная з усіх моў.
+У публічны пакет ідуць CSV і вольны шрыфт з ліцэнзіяй. Беларускія файлы
+IoStore ствараюцца на камп'ютары гульца.
+
+Перад зборкай лаўнчара ці асобнага EXE гэтага рухавіка запусціце
+`python -X utf8 -m belloc.retoc`. Каманда кладзе retoc v0.1.5 у
+`local/tools` і правярае SHA-256 ZIP і EXE. PyInstaller уключае правераны
+retoc разам з [ліцэнзіяй MIT](../core/belloc/engines/unreal_iostore/RETOC-LICENSE.txt).
+Гатовы лаўнчар і EXE запускаюць гэтую копію.
 
 ## Новы рухавік
 

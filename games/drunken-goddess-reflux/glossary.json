@@ -1,0 +1,17 @@
+{
+ "characters": {
+  "Femme": {"bel": "Фам", "gender": "ж"},
+  "Femme Soule": {"bel": "Фам Суль", "gender": "ж"}
+ },
+ "places": {
+  "Pandemonium": {"bel": "Пандэмоніум", "gender": "м"}
+ },
+ "terms": {
+  "Drunken Deception": {"bel": "хмельны трук"},
+  "Femme's Deception": {"bel": "трук Фам"},
+  "Pukey Kiss": {"bel": "Ванітны пацалунак"},
+  "Bad Buzz": {"bel": "Кепскі хмель"},
+  "Hellspirytus": {"bel": "Пекласпірытус"},
+  "Astaquila": {"bel": "Астакіла"}
+ }
+}
