@@ -6,14 +6,13 @@
 запісы ў cmap, паказаўшы на тыя ж гліфы. Ў/ў так не зробіш — калі іх няма,
 скрыпт толькі паведамляе (для TMP-атласаў ёсць belloc.engines.unity_localization.tmp_fonts).
 
-    python -m belloc ttf-glyphs <папка>            # праверыць (нічога не мяняе)
+    python -m belloc ttf-glyphs <папка>            # праверыць (нічога не мяняе); з падпапкамі
     python -m belloc ttf-glyphs <папка> --apply    # запісаць змены
 
 Патрабуе fonttools.
 """
 from __future__ import annotations
 
-import glob
 import os
 
 ALIASES = {
@@ -28,9 +27,11 @@ BEL_ALPHABET = (
 )
 
 
-def patch(path, apply_changes):
+def patch(path, apply_changes, name=None):
+    """name — як назваць шрыфт у справаздачы (шлях ад папкі); без яго — імя файла."""
     from fontTools.ttLib import TTFont
 
+    name = name or os.path.basename(path)
     font = TTFont(path)
     cmap = font.getBestCmap()
     added = []
@@ -39,14 +40,13 @@ def patch(path, apply_changes):
             continue
         glyph = cmap.get(source)
         if glyph is None:
-            print(f"  {os.path.basename(path)}: няма нават U+{source:04X} — прапускаю")
+            print(f"  {name}: няма нават U+{source:04X} — прапускаю")
             continue
         for table in font["cmap"].tables:
             table.cmap[target] = glyph
         added.append((target, glyph))
 
     missing = [c for c in BEL_ALPHABET if ord(c) not in font.getBestCmap()]
-    name = os.path.basename(path)
     if added:
         chars = ", ".join(f"U+{u:04X}→{g}" for u, g in added)
         print(f"  {name}: {'дадана' if apply_changes else 'трэба дадаць'} {chars}")
@@ -58,14 +58,13 @@ def patch(path, apply_changes):
 
 
 def run(fonts_dir: str, apply_changes: bool) -> int:
-    paths = sorted(glob.glob(os.path.join(fonts_dir, "*.ttf")) +
-                   glob.glob(os.path.join(fonts_dir, "*.otf")))
-    if not paths:
-        raise SystemExit(f"Шрыфтоў не знойдзена ў {fonts_dir}")
-    print(f"Шрыфтоў: {len(paths)} у {fonts_dir}")
+    from .coverage import font_files      # тыя ж шрыфты, што бачыць font-coverage
+
+    files = font_files([fonts_dir])
+    print(f"Шрыфтоў: {len(files)} у {fonts_dir}")
     changed = False
-    for path in paths:
-        c, _ = patch(path, apply_changes)
+    for path, name in files:
+        c, _ = patch(path, apply_changes, name)
         changed = changed or c
     if changed and not apply_changes:
         print("\nЗапусці з --apply, каб запісаць змены.")
