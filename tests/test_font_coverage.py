@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "core"))
 
@@ -138,14 +139,24 @@ class CoverageTest(unittest.TestCase):
             self.assertEqual(cli.main(["font-coverage", self.full, "--game", game]), 0)
         self.assertIn("full.ttf: усё ёсць", out.getvalue())
 
-    def test_ttf_glyphs_finds_fonts_as_font_coverage_does(self):
-        """ttf-glyphs бярэ шрыфты так, як font-coverage: з падпапак і з .TTF вялікімі літарамі."""
-        sub = os.path.join(self.tmp, "fonts", "Bold")
-        os.makedirs(sub)
-        make_font(os.path.join(sub, "LATIN.TTF"), "Ii" + coverage.BELARUSIAN.replace("І", "").replace("і", ""))
+    def test_ttf_glyphs_leaves_backups_untouched(self):
+        """І праверка, і запіс ахопліваюць толькі шрыфты ў самой папцы."""
+        folder = Path(self.tmp) / "fonts"
+        backup = folder / "backup" / "original.ttf"
+        backup.parent.mkdir(parents=True)
+        font = folder / "LATIN.TTF"
+        make_font(font, "Ii" + coverage.BELARUSIAN.replace("І", "").replace("і", ""))
+        original = font.read_bytes()
+        backup.write_bytes(original)
         with redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(cli.main(["ttf-glyphs", os.path.join(self.tmp, "fonts")]), 1)
-        self.assertIn(os.path.join("Bold", "LATIN.TTF") + ": трэба дадаць U+0406", out.getvalue())
+            self.assertEqual(cli.main(["ttf-glyphs", str(folder)]), 1)
+        self.assertIn("LATIN.TTF: трэба дадаць U+0406", out.getvalue())
+        self.assertNotIn("original.ttf", out.getvalue())
+        self.assertEqual(font.read_bytes(), original)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(["ttf-glyphs", str(folder), "--apply"]), 0)
+        self.assertEqual(coverage.missing(font, "Іі"), "")
+        self.assertEqual(backup.read_bytes(), original)
 
     def test_empty_folder_is_an_error(self):
         d = os.path.join(self.tmp, "empty")

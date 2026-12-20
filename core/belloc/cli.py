@@ -36,7 +36,7 @@
                         пункты, што датычаць назвы (pravapis.py)
   pravapis --find СЛОВА… [--word|--part|--exact-match] [--limit N]  дзе слова ў Правілах
                         (без уліку націскаў і рэгістра)
-  ttf-glyphs ПАПКА [--apply]  дапісаць І/і ў cmap TTF/OTF (fonts/ttf_glyphs.py)
+  ttf-glyphs ПАПКА [--apply]  дапісаць І/і ў cmap TTF/OTF без падпапак (fonts/ttf_glyphs.py)
   font-coverage ШРЫФТ|ПАПКА … [--game ГУЛЬНЯ] [--text ФАЙЛ] [--script he]  ці хапае знакаў
                         для беларускага тэксту: літары, двукоссі, працяжнікі, №; --game —
                         і знакаў перакладу гульні (bel), папкі — з падпапкамі (fonts/coverage.py)
@@ -155,7 +155,7 @@ def main(argv=None):
                    help="таксама ўсе знакі перакладу гульні (слупок bel, без ключоў і заўваг)")
     p.add_argument("--script", action="append", default=[], help="таксама пісьменства: he, pl, lacinka…")
     p = sub.add_parser("ttf-glyphs", help="дапісаць І/і ў TTF")
-    p.add_argument("dir")
+    p.add_argument("dir", help="папка са шрыфтамі, без падпапак")
     p.add_argument("--apply", action="store_true")
     sub.add_parser("catalog-key", help="новы ключ подпісу каталога")
     p = sub.add_parser("catalog-sign", help="падпісаць каталог нанова")

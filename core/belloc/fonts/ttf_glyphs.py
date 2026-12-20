@@ -6,9 +6,10 @@
 запісы ў cmap, паказаўшы на тыя ж гліфы. Ў/ў так не зробіш — калі іх няма,
 скрыпт толькі паведамляе (для TMP-атласаў ёсць belloc.engines.unity_localization.tmp_fonts).
 
-    python -m belloc ttf-glyphs <папка>            # праверыць (нічога не мяняе); з падпапкамі
+    python -m belloc ttf-glyphs <папка>            # праверыць (нічога не мяняе)
     python -m belloc ttf-glyphs <папка> --apply    # запісаць змены
 
+Абодва рэжымы працуюць толькі ў зададзенай папцы. У падпапках могуць быць арыгіналы.
 Патрабуе fonttools.
 """
 from __future__ import annotations
@@ -27,11 +28,10 @@ BEL_ALPHABET = (
 )
 
 
-def patch(path, apply_changes, name=None):
-    """name — як назваць шрыфт у справаздачы (шлях ад папкі); без яго — імя файла."""
+def patch(path, apply_changes):
     from fontTools.ttLib import TTFont
 
-    name = name or os.path.basename(path)
+    name = os.path.basename(path)
     font = TTFont(path)
     cmap = font.getBestCmap()
     added = []
@@ -58,13 +58,18 @@ def patch(path, apply_changes, name=None):
 
 
 def run(fonts_dir: str, apply_changes: bool) -> int:
-    from .coverage import font_files      # тыя ж шрыфты, што бачыць font-coverage
-
-    files = font_files([fonts_dir])
-    print(f"Шрыфтоў: {len(files)} у {fonts_dir}")
+    if not os.path.isdir(fonts_dir):
+        raise SystemExit(f"Папкі не знойдзена: {fonts_dir}")
+    with os.scandir(fonts_dir) as entries:
+        paths = sorted(entry.path for entry in entries
+                       if entry.name.lower().endswith((".ttf", ".otf"))
+                       and entry.is_file(follow_symlinks=False))
+    if not paths:
+        raise SystemExit(f"Шрыфтоў не знойдзена ў {fonts_dir}")
+    print(f"Шрыфтоў: {len(paths)} у {fonts_dir}")
     changed = False
-    for path, name in files:
-        c, _ = patch(path, apply_changes, name)
+    for path in paths:
+        c, _ = patch(path, apply_changes)
         changed = changed or c
     if changed and not apply_changes:
         print("\nЗапусці з --apply, каб запісаць змены.")
