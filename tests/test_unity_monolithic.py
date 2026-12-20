@@ -327,6 +327,10 @@ class TargetsTest(unittest.TestCase):
         base = "localization-string-tables-example(ru)_assets_all"
         plain, hashed = root / (base + ".bundle"), root / (base + "_" + "ab" * 16 + ".bundle")
         (root / (base + "_copy.bundle")).touch()
+        (root / (base + "_copy_assets_all.bundle")).touch()
+        (root / (base + "_" + "a" * 31 + ".bundle")).touch()
+        with self.assertRaises(SystemExit):
+            _string_bundle(str(root), "ru")
         hashed.touch()
         self.assertEqual(_string_bundle(str(root), "ru"), str(hashed))
         plain.touch()
@@ -371,6 +375,16 @@ class TargetsTest(unittest.TestCase):
                 if out:
                     self.assertEqual(binary.read_bytes(), orig)
                     self.assertEqual(bundle.read_bytes(), b"abc")
+            # Steam можа аднавіць толькі каталог або яго хэш, пакінуўшы наш бандл.
+            for path, original in ((binary, orig), (digest, b"0" * 32)):
+                with self.subTest(restored=path.name):
+                    path.write_bytes(original)
+                    self.assertEqual(bundle.read_bytes(), b"changed")
+                    self.assertFalse(unity_localization.installed(self.game, p))
+                    unity_localization.apply(self.game, p, log=lambda _: None)
+                    self.assertTrue(unity_localization.installed(self.game, p))
+                    self.assertEqual(binary.read_bytes(), expected)
+                    self.assertEqual(digest.read_bytes(), catalog_bin.hash_hex(expected))
         unity_localization.restore(self.game, p, log=lambda _: None)
         self.assertEqual(binary.read_bytes(), orig)
         self.assertEqual(digest.read_bytes(), b"0" * 32)

@@ -256,10 +256,17 @@ def restore(game_dir: str, payload: dict, log=print):
 
 def installed(game_dir: str, payload: dict) -> bool:
     bundles = inside(game_dir, payload["bundles_dir"])
-    if payload.get("monolithic_table"):
-        try:
-            return Target(_one(bundles, payload["table_bundle"])).installed()
-        except SystemExit:
-            return False                   # бандла няма (іншая версія гульні)
-    strings = _string_bundles(bundles, one(payload["locale"]))
-    return bool(strings) and Target(strings[0]).installed()
+    try:
+        if payload.get("monolithic_table"):
+            table = _one(bundles, payload["table_bundle"])
+        else:
+            table = _string_bundle(bundles, one(payload["locale"]))
+    except SystemExit:
+        return False  # бандла няма або выбар неадназначны
+    if not Target(table).installed():
+        return False
+    # Пасля абнаўлення гульні бандл можа застацца нашым, а каталог — ужо не.
+    if payload.get("crc_catalog_bin"):
+        return all(Target(inside(game_dir, payload[key])).installed()
+                   for key in ("crc_catalog_bin", "hash_file"))
+    return True
