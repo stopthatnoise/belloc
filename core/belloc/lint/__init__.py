@@ -27,9 +27,12 @@
                  дзе няма ніводнага ангельскага службовага слова, прапускаюцца:
                  «Ah. Bon.» так і мусіць застацца)
   glossary     — тэрмін з гласарыя не знойдзены ў перакладзе (патрабуе --glossary;
+                 правярае бачны тэкст; тэрмін унутры даўжэйшай назвы — толькі
+                 калі сама назва перададзена не цалкам;
                  з --ink-prefix глядзіць толькі на цела радка, бо ва ўмовах
                  флагаў уласныя назвы наўмысна застаюцца англійскімі;
                  поле "alt" у гласарыі дадае іншыя законныя перадачы тэрміна)
+  ui           — цэлы подпіс меню разыходзіцца з секцыяй menu гласарыя
   prefix       — службовая ink-умова ў пачатку радка зменена (патрабуе --ink-prefix)
 
 --paradox (CK3 і іншыя гульні Paradox): placeholders параўноўвае разметку
@@ -70,10 +73,12 @@ import re
 import subprocess
 import sys
 import unicodedata
+from bisect import bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 from ..ortho import word_problems
+from ..tables import src_hash
 
 CYR_VOWELS = "аеёіоуыэюя"
 CYR_VOWELS_ALL = CYR_VOWELS + CYR_VOWELS.upper()
@@ -90,11 +95,12 @@ CYR_WORD_RE = re.compile(r"[А-Яа-яЁёІіЎў][А-Яа-яЁёІіЎў'’-]
 LAT_WORD_RE = re.compile(r"[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'-]*")
 RU_LETTERS_RE = re.compile(r"[иИщЩъЪ]")
 RU_SUFFIX_RE = re.compile(r"[А-Яа-яЁёІіЎў]+(?:ть|тся|ться)\b")
+SENTENCE_END_RE = re.compile(r"""[.!?…]+[»”"')\]]*(?=\s|$)\s*|\n+""")
 
 MONO_CHECKS = ["spell", "names", "ruwords", "ruletters", "rusuffix", "ushort",
                "ortho", "latin", "dash"]
 BI_CHECKS = ["tags", "placeholders", "ws", "endpunct", "lenratio", "dupes",
-             "untranslated", "glossary", "prefix", "gender"]
+             "untranslated", "glossary", "ui", "prefix", "gender"]
 ALL_CHECKS = MONO_CHECKS + BI_CHECKS
 
 
@@ -188,6 +194,7 @@ class Finding:
     file: str
     key: str
     msg: str
+    source_excerpt: str | None = None
 
 
 def clean_markup(text: str) -> str:
@@ -206,9 +213,46 @@ def clean_markup(text: str) -> str:
                    if unicodedata.category(ch) != "Mn" or ch == "\u0301")
 
 
-def excerpt(s: str, limit: int = 70) -> str:
+def excerpt(s: str, limit: int = 70, *, span: tuple[int, int] | None = None) -> str:
     s = s.replace("\n", "⏎")
-    return s if len(s) <= limit else s[: limit - 1] + "…"
+    if len(s) <= limit:
+        return s
+    if span and span[1] >= limit:
+        focus_start, focus_end = span
+        width = max(limit - 2, focus_end - focus_start)
+        start = max(0, min((focus_start + focus_end - width) // 2, len(s) - width))
+        end = start + width
+        return ("…" if start else "") + s[start:end] + ("…" if end < len(s) else "")
+    return s[: limit - 1] + "…"
+
+
+def corresponding_position(source: str, translation: str, position: int) -> int:
+    """Прыблізная пазіцыя ў арыгінале паводле сказа або долі ўсяго радка."""
+    def boundaries(text):
+        return [0, *(m.end() for m in SENTENCE_END_RE.finditer(text) if m.end() < len(text)), len(text)]
+
+    src_bounds = boundaries(source)
+    dst_bounds = boundaries(translation)
+    if len(src_bounds) != len(dst_bounds):
+        return position * len(source) // len(translation)
+    index = bisect_right(dst_bounds, position) - 1
+    src_start, src_end = src_bounds[index:index + 2]
+    dst_start, dst_end = dst_bounds[index:index + 2]
+    return src_start + (position - dst_start) * (src_end - src_start) // (dst_end - dst_start)
+
+
+def word_excerpts(seg: Segment, word: str) -> tuple[str, str | None]:
+    translation = clean_markup(seg.dst_body)
+    pattern = r"(?<!\w)" + re.escape(word.replace("’", "'")) + r"(?!\w)"
+    match = re.search(pattern, translation.replace("’", "'"))
+    if not match:
+        return excerpt(translation), None
+    source_excerpt = None
+    if seg.src_body:
+        source = clean_markup(seg.src_body)
+        position = corresponding_position(source, translation, (match.start() + match.end()) // 2)
+        source_excerpt = excerpt(source, 96, span=(position, position + 1))
+    return excerpt(translation, span=match.span()), source_excerpt
 
 
 # ---------------------------------------------------------------- уваход
@@ -315,6 +359,7 @@ class Allowlist:
     def __init__(self):
         self.exact: set[str] = set()
         self.prefixes: set[str] = set()
+        self.glossary_stems: set[str] = set()
 
     def load_file(self, path: str):
         with open(path, encoding="utf-8") as f:
@@ -330,13 +375,13 @@ class Allowlist:
     def add_glossary_stem(self, word: str):
         stem = word.lower().replace("’", "'").rstrip(CYR_VOWELS + "ьй")
         if len(stem) >= 3:
-            self.prefixes.add(stem)
+            self.glossary_stems.add(stem)
 
-    def allows(self, word: str) -> bool:
+    def allows(self, word: str, *, include_glossary: bool = True) -> bool:
         w = word.lower().replace("’", "'")
-        if w in self.exact:
+        if w in self.exact or any(w.startswith(p) for p in self.prefixes):
             return True
-        return any(w.startswith(p) for p in self.prefixes)
+        return include_glossary and any(w.startswith(p) for p in self.glossary_stems)
 
 
 # ---------------------------------------------------------------- моўныя праверкі
@@ -387,9 +432,10 @@ def check_spell_and_ruwords(segs, be_dict, ru_dict, allow, enabled, wordlist=())
         for lw in sorted(merged, key=lambda x: (-freq(x), x)):
             variants = sorted(merged[lw], key=lambda v: -len(word_locs[v]))
             ex = word_locs[variants[0]][0]
+            context, source_excerpt = word_excerpts(ex, variants[0])
             findings.append(Finding(
                 check, ex.file, ex.key,
-                f"«{'/'.join(variants)}» ×{freq(lw)} — {excerpt(ex.dst)}"))
+                f"«{'/'.join(variants)}» ×{freq(lw)} — {context}", source_excerpt))
 
     def looks_like_name(lw):
         """Слова з вялікай літары, якое ніводнага разу не бачылі з малой.
@@ -445,7 +491,7 @@ def check_ushort(seg):
 def check_ortho(seg, allow):
     text = clean_markup(seg.dst_body)
     for w in CYR_WORD_RE.findall(text):
-        if allow.allows(w):
+        if allow.allows(w, include_glossary=False):
             continue
         for msg in word_problems(w):
             yield f"{msg} — {excerpt(seg.dst)}"
@@ -465,8 +511,9 @@ def check_latin(segs, allow):
         if allow.allows(w):
             continue
         locs = word_locs[w]
+        context, source_excerpt = word_excerpts(locs[0], w)
         findings.append(Finding("latin", locs[0].file, locs[0].key,
-                                f"«{w}» ×{len(locs)} — {excerpt(locs[0].dst)}"))
+                                f"«{w}» ×{len(locs)} — {context}", source_excerpt))
     return findings
 
 
@@ -753,18 +800,65 @@ def check_dupes(segs):
     return findings
 
 
-def load_glossary(path: str) -> tuple[list[tuple[str, str]], list[str]]:
+def ui_label(text: str) -> str:
+    """Увесь подпіс без разметкі, незалежна ад рэгістра і пераносаў."""
+    # Сума з назвай валюты пасля выдалення колькасці выглядала б як пункт меню.
+    if PLACEHOLDER_RE.search(text):
+        return ""
+    return " ".join(clean_markup(text).split()).casefold()
+
+
+def ui_from_hashes(loc, labels):
+    """Без extract пазнаём толькі дакладныя хэшы вядомых варыянтаў подпісу."""
+    from ..tables import expand, from_original, load_repo
+
+    known = {src_hash(s): s for label in labels
+             for s in (label, label.lower(), label.upper(), label.title(), label.capitalize())}
+    pat = from_original(loc.raw.get("from_original"))
+    for table, rows in load_repo(loc).items():
+        for r in rows:
+            src = known.get(r["src_hash"])
+            if src and r["bel"].strip():
+                yield Segment(table, r["key"], src, expand(r["bel"], src, pat))
+
+
+def check_ui(seg, info, locations):
+    """Адзін арыгінал можа мець розныя значэнні нават у адной пачцы."""
+    rows = locations.get(seg.src) if locations else None
+    for table, key, bel in rows or [(seg.file, seg.key, seg.dst)]:
+        override = info.get("by_key", {}).get(f"{table}/{key}")
+        expected = [override] if override else [info["bel"], *info.get("alt", [])]
+        if ui_label(bel) not in map(ui_label, expected):
+            msg = f"«{excerpt(seg.src)}» → чакаецца «{expected[0]}» — {excerpt(bel)}"
+            yield Finding("ui", table, key, msg)
+
+
+def _strings(value) -> list[str]:
+    """Спіс непустых радкоў з поля гласарыя; іншае (радок, null) — пусты спіс.
+
+    Радок замест спісу інакш разабраўся б на асобныя літары, і кожная стала б
+    «асновай» (праверка заўсёды праходзіла б) ці «назвай» (спрацоўвала б усюды).
+    """
+    return [v for v in value if isinstance(v, str) and v.strip()] if isinstance(value, list) else []
+
+
+def load_glossary(path: str, *, menu=None) -> tuple[list[tuple[str, str, list[str], dict[str, str], list[str]]], list[str]]:
     """Вяртае (тэрміны для праверкі glossary, усе беларускія значэнні).
 
-    Правяраюцца толькі адназначныя ўласныя назвы, а вось у белы спіс
-    арфаграфіі ідуць значэнні ўсіх артыкулаў: калі слова ёсць у гласарыі,
-    яно не памылка, незалежна ад рэгістру англійскага ключа.
+    Правяраюцца толькі адназначныя ўласныя назвы. У белы спіс ідуць
+    асновы з усіх артыкулаў. Праверка ortho ўлічвае толькі ручныя
+    выключэнні, бо памылка можа быць і ў канчатку знаёмай назвы.
     """
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     terms, all_bel = [], []
     for cat, entries in data.items():
         if cat.startswith("_") or not isinstance(entries, dict):
+            continue
+        # Подпісы кнопак не шукаем у сказах і не дадаём у белы спіс арфаграфіі.
+        if cat == "menu":
+            if menu is not None:
+                menu.update(entries)
             continue
         for en, info in entries.items():
             bel = info.get("bel") if isinstance(info, dict) else info
@@ -773,13 +867,20 @@ def load_glossary(path: str) -> tuple[list[tuple[str, str]], list[str]]:
             all_bel.append(bel)
             # «alt» — іншыя законныя перадачы тэрміна (Coast War →
             # Берагавая вайна): іх асновы таксама лічацца за трапленне
-            alt = info.get("alt", []) if isinstance(info, dict) else []
+            info = info if isinstance(info, dict) else {}
+            alt = _strings(info.get("alt"))
+            # «aliases» — іншыя напісанні назвы ў арыгінале (Motele, Motol):
+            # любое з іх у арыгінале патрабуе тэрміна ў перакладзе. Як і ключ,
+            # з малой літары — агульнае слова (motel), а не назва; пісьменствы
+            # без рэгістру (іўрыт) праходзяць
+            aliases = [a for a in _strings(info.get("aliases")) if not a[:1].islower()]
             all_bel += alt
             # крыжаваныя спасылкі («гл. …»), агульныя словы (з малой літары)
             # і запісы з некалькімі варыянтамі перакладу не правяраюцца
             if not en[:1].isupper() or bel.startswith("гл.") or "1)" in bel:
                 continue
-            terms.append((en, bel, alt))
+            overrides = info.get("lint_overrides", {})
+            terms.append((en, bel, alt, overrides if isinstance(overrides, dict) else {}, aliases))
     return terms, all_bel
 
 
@@ -815,13 +916,50 @@ def glossary_stem(word: str) -> str:
 
 def compile_glossary(terms):
     compiled = []
-    for en, bel, alt in terms:
-        en_re = re.compile(r"\b" + re.escape(en) + r"\b")
-        stems = [glossary_stem(w)
-                 for variant in [bel, *alt]
-                 for w in CYR_WORD_RE.findall(fold(variant))]
-        compiled.append((en, bel, en_re, stems))
+    for en, bel, alt, *rest in terms:
+        overrides = rest[0] if rest else {}
+        # en_re — адзінае месца, дзе вырашаецца, якія напісанні ў арыгінале
+        # азначаюць тэрмін: ключ, «aliases» і тое ж КАПСАМ (загалоўкі, крыкі,
+        # інтэрфейс). Таму ўкладзеныя назвы і lint_overrides працуюць для іх
+        # без асобных правілаў. Пісьменствы без рэгістру не мяняюцца.
+        names = [n for n in (en, *(rest[1] if len(rest) > 1 else [])) if n]
+        names += [n.upper() for n in names if n.upper() != n]
+        # Даўжэйшае напісанне першым: інакш «Ono» перахапіла б «Ono Puncho»
+        # і назва накрыла б менш тэксту.
+        names = sorted(dict.fromkeys(names), key=len, reverse=True)
+        en_re = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
+        variants = [stems for variant in [bel, *alt]
+                    if (stems := [glossary_stem(w) for w in CYR_WORD_RE.findall(fold(variant))])]
+        compiled_overrides = {
+            source: (variant, re.compile(r"(?<!\w)" + re.escape(fold(variant).lower()) + r"(?!\w)"))
+            for source, variant in overrides.items()
+            if isinstance(variant, str) and variant.strip()
+        }
+        compiled.append((en, bel, en_re, variants, compiled_overrides))
     return compiled
+
+
+def matching_glossary_terms(source, compiled):
+    """Тэрміны арыгінала: ([самастойныя], {укладзены: назвы, што яго накрываюць}) — індэксы.
+
+    Тэрмін, які сустрэўся і ўнутры назвы, і асобна, лічыцца самастойным.
+    """
+    spans = [
+        (match.start(), match.end(), index)
+        for index, (_, _, pattern, _, _) in enumerate(compiled)
+        for match in pattern.finditer(source)
+    ]
+    # Пры аднолькавым пачатку даўжэйшая назва ідзе першай.
+    spans.sort(key=lambda span: (span[0], -span[1]))
+    matched, nested = set(), defaultdict(set)
+    covered_until, cover = 0, None
+    for _, end, index in spans:
+        if end > covered_until:
+            matched.add(index)
+            covered_until, cover = end, index
+        else:
+            nested[index].add(cover)
+    return sorted(matched), {i: covers for i, covers in sorted(nested.items()) if i not in matched}
 
 
 def check_glossary(seg, compiled):
@@ -831,24 +969,62 @@ def check_glossary(seg, compiled):
         return
     # службовыя ink-умовы (.Snell==0-) змяшчаюць уласныя назвы, якія
     # наўмысна НЕ перакладаюцца — правяраем толькі цела радка
-    dst_low = fold(seg.dst_body).lower()
-    dst_text = None
-    for en, bel, en_re, stems in compiled:
-        if en_re.search(seg.src_body) and stems and \
-                not any(st in dst_low for st in stems):
-            # назва, якую перакладчык свядома пакінуў лацінкай (ESCHATON, Quisach),
-            # — гэта рашэнне, а не разыходжанне з гласарыем. Шукаем яе цэлым словам
-            # і па-за разметкай: «Ash» у «Flash» ці «player» у {player} — не назва.
-            if dst_text is None:
-                dst_text = clean_markup(seg.dst_body)
-            if en_re.search(dst_text):
-                continue
-            yield f"«{en}» → чакаецца «{bel}» — {excerpt(seg.dst)}"
+    src_text = clean_markup(seg.src_body)
+    dst_text = clean_markup(seg.dst_body)
+    # Асновы шукаем і ў тэксце з разметкай: у падстаноўках бываюць бачныя словы
+    # ({0:plural:крэдыт|крэдыты|крэдытаў}), якія clean_markup выкідае.
+    dst_low = fold(f"{dst_text}\n{seg.dst_body}").lower()
+    source_id = None
+
+    def check(index):
+        """(чаканы выраз або None, ці перададзены тэрмін цалкам)."""
+        nonlocal source_id
+        en, bel, en_re, variants, overrides = compiled[index]
+        if overrides:
+            if source_id is None:
+                source_id = "hash:" + src_hash(seg.src)
+            override = overrides.get(seg.src_body) or overrides.get(source_id)
+            if override is not None:
+                bel, variant_re = override
+                if variant_re.search(dst_low):
+                    return None, True
+                return (None, True) if en_re.search(dst_text) else (bel, False)
+        # Назву, пакінутую лацінкай, шукаем цэлым словам па-за разметкай.
+        if not variants or en_re.search(dst_text):
+            return None, True
+        if any(all(st in dst_low for st in stems) for stems in variants):
+            return None, True
+        # Частка асноў не знаходзіцца і ў правільным перакладзе (шахта → шахце),
+        # таму для самой назвы хапае аднаго слова.
+        return (None if any(st in dst_low for stems in variants for st in stems) else bel), False
+
+    def finding(index, bel):
+        # Называем напісанне, знойдзенае ў арыгінале: «Motol (Motele)», «ANNA (Anna)».
+        en = compiled[index][0]
+        found = compiled[index][2].search(src_text)
+        name = en if found is None or found.group() == en else f"{found.group()} ({en})"
+        return f"«{name}» → чакаецца «{bel}» — {excerpt(seg.dst)}"
+
+    matched, nested = matching_glossary_terms(src_text, compiled)
+    partial = set()
+    for index in matched:
+        bel, whole = check(index)
+        if bel is not None:
+            yield finding(index, bel)
+        elif not whole:
+            partial.add(index)
+    # Назва супала толькі часткова («Children's Mine» → «вугальная шахта») —
+    # укладзены ў яе тэрмін правяраем асобна.
+    for index, covers in nested.items():
+        if covers & partial:
+            bel, _ = check(index)
+            if bel is not None:
+                yield finding(index, bel)
 
 
 # ---------------------------------------------------------------- запуск
 
-def main():
+def main(*, locations=None, ui_repo=None):
     ap = argparse.ArgumentParser(
         description="Лінтэр беларускіх перакладаў",
         formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
@@ -870,7 +1046,7 @@ def main():
                     help="дадатковы спіс вядомых беларускіх формаў "
                          "(адна на радок, можна .gz) — да hunspell-слоўніка")
     ap.add_argument("--glossary", action="append", default=[], metavar="FILE",
-                    help="гласарый JSON (можна некалькі: публічны і лакальны слой)")
+                    help="гласарый JSON (можна некалькі: ад агульнага да лакальнага)")
     ap.add_argument("--allow", nargs="*", default=[], metavar="FILE",
                     help="белы спіс словаў (адзін на радок, * у канцы = прэфікс)")
     ap.add_argument("--ink-prefix", action="store_true",
@@ -899,7 +1075,11 @@ def main():
                     help="колькі знаходак кожнай праверкі паказваць у кансолі")
     args = ap.parse_args()
 
-    if not (args.pairs or args.mono or args.text or args.csv):
+    if ui_repo is not None:
+        if args.checks != "ui":
+            sys.exit(f"{ui_repo.id}: спачатку extract. Без тэксту даступна толькі --checks ui")
+        print("Без extract: толькі дакладныя хэшы подпісаў меню ў асноўных варыянтах рэгістра.")
+    elif not (args.pairs or args.mono or args.text or args.csv):
         ap.error("трэба хаця б адзін уваходны файл "
                  "(--pairs / --mono / --text / --csv)")
 
@@ -916,7 +1096,7 @@ def main():
     if not args.ru_dict:
         enabled -= {"ruwords"}
     if not args.glossary:
-        enabled -= {"glossary"}
+        enabled -= {"glossary", "ui"}
     if not args.ink_prefix:
         enabled -= {"prefix"}
     if args.hint:
@@ -953,27 +1133,30 @@ def main():
             seg.dst_body = pdx_body(seg.dst_body)
             if seg.src is not None:
                 seg.src_body = pdx_body(seg.src_body)
-    bi_segs = [s for s in segs if s.src is not None]
 
     allow = Allowlist()
     for path in args.allow:
         allow.load_file(path)
     glossary = []
+    menu = {}
     if args.glossary:
         by_en, all_bel = {}, []
         for path in args.glossary:          # аднолькавы тэрмін у наступным слоі перамагае
-            t, b = load_glossary(path)
+            t, b = load_glossary(path, menu=menu)
             by_en.update((term[0], term) for term in t)
             all_bel += b
-        glossary = compile_glossary(list(by_en.values()))
+        if "glossary" in enabled:
+            glossary = compile_glossary(list(by_en.values()))
         for bel in all_bel:
             # націск разрэзаў бы слова напалам, таму спачатку strip_stress
             for w in CYR_WORD_RE.findall(strip_stress(bel)):
                 allow.add_glossary_stem(w)
 
+    if ui_repo is not None:
+        segs.extend(ui_from_hashes(ui_repo, menu))
+    bi_segs = [s for s in segs if s.src is not None]
+    menu = {ui_label(k): v for k, v in menu.items()} if "ui" in enabled else {}
     findings: list[Finding] = []
-
-    wordlist = load_wordlist(args.wordlist) if args.wordlist else set()
 
     if "gender" in enabled:
         # слоўнік усіх формаў перакладу — каб адрозніць дзеяслоў ад назоўніка
@@ -984,6 +1167,7 @@ def main():
             HINT_WORDS.update(_ru(w) for w in CYR_WORD_RE.findall(clean_markup(text)))
 
     if enabled & {"spell", "names", "ruwords"}:
+        wordlist = load_wordlist(args.wordlist) if args.wordlist else set()
         findings += check_spell_and_ruwords(
             segs, args.be_dict, args.ru_dict, allow, enabled, wordlist)
     if "latin" in enabled:
@@ -999,7 +1183,6 @@ def main():
     per_seg_bi = {"tags": check_tags, "placeholders": check_placeholders,
                   "ws": check_ws, "endpunct": check_endpunct,
                   "lenratio": check_lenratio, "untranslated": check_untranslated,
-                  "glossary": lambda s: check_glossary(s, glossary),
                   "prefix": check_prefix, "gender": check_gender}
 
     for seg in segs:
@@ -1008,6 +1191,14 @@ def main():
                 for msg in fn(seg):
                     findings.append(Finding(name, seg.file, seg.key, msg))
     for seg in bi_segs:
+        # Для цэлага подпісу дзейнічае рашэнне меню, нават калі ў гульні
+        # ёсць аднайменны тэрмін (напрыклад, назва валюты).
+        info = menu.get(ui_label(seg.src)) if menu else None
+        if info:
+            findings.extend(check_ui(seg, info, locations))
+        elif "glossary" in enabled:
+            for msg in check_glossary(seg, glossary):
+                findings.append(Finding("glossary", seg.file, seg.key, msg))
         for name, fn in per_seg_bi.items():
             if name in enabled:
                 for msg in fn(seg):
@@ -1025,7 +1216,8 @@ def main():
         items = by_check[check]
         print(f"── {check}: {len(items)}")
         for f in items[: args.max_print]:
-            print(f"   [{f.key[:50]!r}] {f.msg}")
+            source = f.source_excerpt or f.key[:50]
+            print(f"   [{source!r}] {f.msg}")
         if len(items) > args.max_print:
             print(f"   … і яшчэ {len(items) - args.max_print} (гл. --report)")
         print()
@@ -1038,7 +1230,8 @@ def main():
                 items = by_check[check]
                 out.write(f"## {check} ({len(items)})\n\n")
                 for f in items:
-                    out.write(f"- `{f.file}` `{f.key[:80]!r}`\n  {f.msg}\n")
+                    source = f.source_excerpt or f.key[:80]
+                    out.write(f"- `{f.file}` `{source!r}`\n  {f.msg}\n")
                 out.write("\n")
         print(f"Поўны даклад: {args.report}")
 

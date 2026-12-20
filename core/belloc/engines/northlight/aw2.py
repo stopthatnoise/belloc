@@ -16,7 +16,7 @@ from . import aw2_archive as archive, rmd
 from .generic import FormatError
 from .writes import file_state, recover, transaction
 
-SCHEMA = 5
+SCHEMA = 6
 DIR = "data_pack2/pc"
 TABLE = "strings"
 TEXT = ("base-en.rmdtoc", "base-en-000.rmdblob")

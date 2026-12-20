@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from belloc import tables
+from belloc import catalog, payload, tables
 from belloc.engines.northlight import adapter, aw2, rmd
 from belloc.engines.northlight import aw2_archive as archive
 
@@ -61,6 +61,14 @@ class AlanWakeII(unittest.TestCase):
             "strings": {"strings": {"hello": "Вітаю", "bye": "Бывай"}},
             "src_hash": {"strings": {"hello": tables.src_hash("Hello"), "bye": tables.src_hash("Old")}},
         }
+
+    def test_old_launcher_must_upgrade(self):
+        schema = aw2.payload(self.payload)["schema"]
+        self.assertEqual(schema, 6)
+        entry = {"engine": "northlight", "payload_schema": schema}
+        self.assertTrue(catalog.supported(entry))
+        with patch.object(payload, "SCHEMA", 5):
+            self.assertFalse(catalog.supported(entry))
 
     def test_text_preserves_companion_resource(self):
         toc, blob = (self.pc / n for n in aw2.TEXT)

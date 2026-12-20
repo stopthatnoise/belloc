@@ -70,6 +70,7 @@ from .install import paths
 
 CATALOG_URL = "https://raw.githubusercontent.com/stopthatnoise/belloc/main/catalog/catalog.json"
 RELEASES = "https://github.com/stopthatnoise/belloc/releases"
+LINUX_DOCS = "https://github.com/stopthatnoise/belloc/blob/main/docs/linux.md#абнаўленне"   # лаўнчар не з exe: як абнавіць
 FEEDBACK = "https://t.me/aliakhnovich"   # памылкі і пытанні гульцоў — Telegram-канал, не issues на GitHub
 CATALOG_FILE = os.path.join(ROOT, "catalog", "catalog.json")       # копія ў рэпазіторыі
 PUBLIC_KEY = "1d33b5d384a5588a3d497f6f9724ee3f587d6990b261128db38b1424e647d5ac"                                        # Ed25519, сыры ключ у hex
@@ -146,8 +147,11 @@ def verify(data: bytes, sig: bytes, public_key: str | None = None) -> bool:
     """Ці sig — сапраўдны подпіс data ключом PUBLIC_KEY."""
     from Crypto.Signature import eddsa
     # eddsa грузіць іх па імені — без яўнага імпарту PyInstaller іх у exe не кладзе
-    from Crypto.Math import _IntegerNat  # noqa: F401
-    from Crypto.PublicKey import _edwards, _ec_lib  # noqa: F401
+    try:
+        from Crypto.Math import _IntegerNat  # noqa: F401
+        from Crypto.PublicKey import _edwards, _ec_lib  # noqa: F401
+    except ImportError:  # pycryptodome 3.x (Linux, Nix): гэтых модуляў няма, а eddsa яны не патрэбныя
+        pass
     try:
         key = eddsa.import_public_key(bytes.fromhex(public_key or PUBLIC_KEY))
         eddsa.new(key, "rfc8032").verify(data, base64.b64decode(sig.strip(), validate=True))
@@ -504,7 +508,7 @@ def publish_launcher(zip_path: str, changes: str = "", catalog_path: str | None 
 
 
 def cache_dir() -> str:
-    base = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~/.cache")
+    base = os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
     return os.path.join(base, "belloc", "packages")
 
 

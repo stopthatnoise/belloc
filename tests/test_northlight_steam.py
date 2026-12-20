@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from belloc import tables
+from belloc import catalog, payload, tables
 from belloc.engines.northlight import adapter, aw2_archive as cotr, legacy, rmd, steam
 from belloc.install.target import sha256
 
@@ -38,6 +38,19 @@ class NorthlightSteam(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+
+    def test_old_launcher_must_upgrade(self):
+        for kind in (steam.ALAN_WAKE, steam.CONTROL, steam.FIREBREAK):
+            with self.subTest(kind=kind):
+                section = {"format": kind}
+                if kind == steam.ALAN_WAKE:
+                    section["en_sha256"] = ["a" * 64, "b" * 64]
+                schema = steam.payload({"northlight": section})["schema"]
+                self.assertEqual(schema, 7)
+                entry = {"engine": "northlight", "payload_schema": schema}
+                self.assertTrue(catalog.supported(entry))
+                with patch.object(payload, "SCHEMA", 6):
+                    self.assertFalse(catalog.supported(entry))
 
     def test_firebreak_text_padding_and_failed_write(self):
         pc = self.root / "data_pack2/pc"

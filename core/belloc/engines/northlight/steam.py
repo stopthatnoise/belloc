@@ -17,7 +17,7 @@ from . import alan_font, aw2_archive as cotr, firebreak, legacy, rmd
 from .aw2_archive import require
 from .writes import file_state, recover, transaction
 
-SCHEMA = 6
+SCHEMA = 7
 TABLE = "strings"
 FIREBREAK, CONTROL, ALAN_WAKE = "firebreak", "control", "alan-wake"
 FORMATS = (FIREBREAK, CONTROL, ALAN_WAKE)

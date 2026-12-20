@@ -22,9 +22,9 @@ Target захоўвае арыгіналы як .orig і хэшы выніку �
 Рэжым out піша ў іншую папку і не мяняе гульню.
 Залежнасці модуля — толькі стандартная бібліятэка Python.
 Alan Wake II: `format: "aw2"`, англійскі слот, асобны blob для заставак.
-`ui_sha256` змяшчае адбіткі main, menu і computer. Пакет патрабуе schema 5.
+`ui_sha256` змяшчае адбіткі main, menu і computer. Пакет патрабуе schema 6.
 
-Профілі schema 6:
+Профілі schema 7
   firebreak  COTR v2, en → ru. `ui_sha256` уключае сем SVG у mission_titles/.
              `keep_source_keys` бярэ выбраныя значэнні з табліцы EN гульні.
   control    .bin v9 і .rmdp, en → ru, уключаючы ключы толькі з EN.

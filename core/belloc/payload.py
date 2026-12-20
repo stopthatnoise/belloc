@@ -7,8 +7,9 @@
                 рухавік падымае яе, калі стары код прапусціў бы новае поле і
                 зламала б гульню (2 — unity-localization з crc_catalog; 3 — тое ж з
                 crc_catalog_bin/hash_file або з маналітнай табліцай; 4 — Northlight
-                з застаўкамі раёнаў; 5 — Northlight COTR v2 для Alan Wake II;
-                6 — Northlight для Firebreak, Control і першага Alan Wake). SCHEMA —
+                з застаўкамі раёнаў; 5 — Unity StringTable з catalog.bin;
+                6 — Northlight COTR v2 для Alan Wake II;
+                7 — Northlight для Firebreak, Control і першага Alan Wake). SCHEMA —
                 найбольшая версія, якую разумее гэты код
   engine        імя рухавіка ("engine" з game.json)
   game_id, game імя папкі ў games/ і назва гульні
@@ -34,7 +35,7 @@ import os
 from . import tables
 from .config import Loc
 
-SCHEMA = 6
+SCHEMA = 7
 
 
 def build_payload(loc: Loc, engine) -> dict:
