@@ -90,6 +90,19 @@ class GlossaryLayersTest(unittest.TestCase):
             cli.run_lint(self.loc, pairs, os.path.join(self.tmp, "lint.md"), ["--checks", checks])
         return out.getvalue()
 
+    def test_menu_and_aliases_with_overrides(self):
+        """Выключэнне для назвы не замінае праверцы кнопкі з такім жа подпісам."""
+        dump(self.loc.glossary, {
+            "menu": {"Harbor": {"bel": "Гавань"}},
+            "places": {"Port": {"bel": "Порт", "aliases": ["Harbor"],
+                                "lint_overrides": {"Old HARBOR": "Прыстань"}}},
+        })
+        result = self.lint_pairs({"HARBOR": "Гавань", "Old HARBOR": "Прыстань",
+                                  "Visit HARBOR": "Наведайце горад"}, "ui,glossary")
+        self.assertIn("Знаходак: 1", result)
+        self.assertIn("HARBOR (Port)", result)
+        self.assertIn("чакаецца «Порт»", result)
+
     def test_only_complete_labels(self):
         result = self.lint_pairs({"<b>NEW\n   GAME</b>": "НОВАЯ ГУЛЬНЯ",
                                   "Show Credits later": "Пазней",
