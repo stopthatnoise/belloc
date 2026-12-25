@@ -16,6 +16,8 @@ HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, "..", "launcher"))
 
 try:
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QApplication, QMessageBox
 except ImportError:                      # PySide6 — толькі для лаўнчара (extra "launcher")
     QApplication = None
@@ -227,16 +229,42 @@ class AppTest(Fixture):
         self.assertFalse(w.tile("demo").new.isVisible())
         shown[1].click()
         self.assertEqual(w.panel.name.text(), "Demo 1")
+        self.assertTrue(w.tile("demo1").new.isHidden())
         w.search.setText("Demo 2")                                  # у пошуку паласа не замінае
         self.assertFalse(w.news.isVisible())
+        self.assertEqual(w.selected, "demo2")
+        tile = w.tile("demo2")
+        self.assertFalse(tile.new.isHidden())                       # аўтавыбар пры пошуку
+        QTest.mouseClick(tile.cover, Qt.RightButton)
+        self.assertFalse(tile.new.isHidden())
+        QTest.mouseClick(tile.cover, Qt.LeftButton)                 # ужо выбраная гульня
+        self.assertTrue(tile.new.isHidden())
         w.search.setText("")
         self.assertTrue(w.news.isVisible())
+        self.assertFalse(w.tile("demo3").new.isHidden())
         w.news.hide_btn.click()
         self.assertFalse(w.news.isVisible())
         w2 = self.window(self.apps)
         self.addCleanup(w2.close)
         self.assertEqual(w2.news.cards, [])                         # схаваныя застаюцца схаванымі
+        self.assertTrue(w2.tile("demo1").new.isHidden())
+        self.assertTrue(w2.tile("demo2").new.isHidden())
         self.assertFalse(w2.tile("demo3").new.isHidden())
+
+    def test_badge_on_start_and_reload(self):
+        entry = {**self.entry(), "added": datetime.date.today().isoformat()}
+        write_catalog_file(self.cat, {"schema": 1, "games": {"demo": entry}})
+        w = self.window(self.apps)
+        self.addCleanup(w.close)
+        self.assertEqual(w.selected, "demo")
+        self.assertFalse(w.tile("demo").new.isHidden())
+        with patch.object(self.app.games, "save_settings", side_effect=OSError("test")):
+            w.news.cards[0].click()
+        self.assertTrue(w.tile("demo").new.isHidden())
+        self.assertIn("Не ўдалося захаваць прагляд", w.log_view.toPlainText())
+        w.load()
+        self.assertTrue(wait(w.refresh_btn.isEnabled))
+        self.assertTrue(w.tile("demo").new.isHidden())
 
     def test_links_in_text(self):
         self.assertIsNone(self.app.linkify("Нейрапераклад <b>."))

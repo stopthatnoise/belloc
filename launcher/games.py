@@ -68,6 +68,18 @@ def is_new(entry: dict, today: datetime.date | None = None) -> bool:
     return bool(added) and ((today or datetime.date.today()) - datetime.date.fromisoformat(added)).days < NEW_DAYS
 
 
+def seen_news() -> set[str]:
+    """Адкрытыя гульцом карткі. Схаваная паласа навінак захоўваецца асобна."""
+    seen = load_settings().get("news_seen")
+    return {gid for gid in seen if isinstance(gid, str)} if isinstance(seen, list) else set()
+
+
+def save_seen_news(seen: set[str]):
+    s = load_settings()
+    s["news_seen"] = sorted(seen)
+    save_settings(s)
+
+
 def news(items: list[dict]) -> list[dict]:
     """Навінкі, якія гулец яшчэ не схаваў: спачатку навейшыя."""
     hidden = load_settings().get("news_hidden")

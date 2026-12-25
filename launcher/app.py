@@ -407,7 +407,7 @@ class Tile(QFrame):
         self.new = plain("Новы", "newBadge")
         self.new.setParent(self)
         self.new.move(13, 13)
-        self.new.setVisible(games.is_new(item["entry"]))
+        self.new.setVisible(self.gid not in window.seen and games.is_new(item["entry"]))
         self.update_view()
 
     def set_width(self, width: int):
@@ -446,7 +446,8 @@ class Tile(QFrame):
             repolish(self, "selected", on)
 
     def mousePressEvent(self, event):
-        self.window.select(self.gid)
+        if event.button() == Qt.LeftButton:
+            self.window.select(self.gid, clicked=True)
         super().mousePressEvent(event)
 
 
@@ -468,7 +469,7 @@ class NewsCard(QPushButton):
         for label in (self.cover, self.name):
             label.setAttribute(Qt.WA_TransparentForMouseEvents)
             v.addWidget(label)
-        self.clicked.connect(lambda: window.select(item["id"]))
+        self.clicked.connect(lambda: window.select(item["id"], clicked=True))
 
     def set_width(self, width: int):
         set_cover(self.cover, self.item, width)
@@ -726,6 +727,7 @@ class Window(QMainWindow):
         self.items: list[dict] = []
         self.tiles: list[Tile] = []
         self.selected: str | None = None
+        self.seen = games.seen_news()
         self.busy = False
         self.cols = 0
         self.threads: list[tuple[QThread, Job]] = []
@@ -919,7 +921,8 @@ class Window(QMainWindow):
     def tile(self, gid: str) -> Tile | None:
         return next((t for t in self.tiles if t.gid == gid), None)
 
-    def select(self, gid: str | None):
+    def select(self, gid: str | None, *, clicked: bool = False):
+        """Аўтавыбар пры запуску і пошуку не здымае пазнаку «Новы»."""
         self.selected = gid
         for t in self.tiles:
             t.set_selected(t.gid == gid)
@@ -928,6 +931,13 @@ class Window(QMainWindow):
         t = self.tile(gid) if gid else None
         if t is not None:
             self.grid_scroll.ensureWidgetVisible(t, 0, 8)
+            if clicked and not t.new.isHidden():
+                t.new.hide()
+                self.seen.add(t.gid)
+                try:
+                    games.save_seen_news(self.seen)
+                except OSError as exc:
+                    self.log(f"Не ўдалося захаваць прагляд навінкі: {exc}")
 
     def update_counts(self):
         n_pc = sum(1 for i in self.items if i["row"] is not None)
