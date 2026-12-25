@@ -33,7 +33,7 @@
   (key_path(), па-за git);
 - сетка — толькі https на хасты HOSTS (і пасля перанакіраванняў), памеры абмежаваныя;
   спасылкі, якія адкрывае сістэма (page), — тое ж (safe_url), steam — толькі лік;
-- вокладка (cover) — толькі https на *.steamstatic.com (cover_url), толькі JPEG/PNG да
+- вокладка (cover) — толькі https на CDN Steam або Epic (cover_url), толькі JPEG/PNG да
   MAX_COVER байтаў; яе бярэ publish з Steam appdetails, лаўнчар — калі вокладкі няма ў
   лакальным кэшы Steam (гульні на камп'ютары няма), і трымае ў cover_dir();
 - пакет — па sha256 з каталога да распакоўкі, у zip — толькі payload.json і assets/,
@@ -84,6 +84,7 @@ MAX_CATALOG = 8 << 20               # catalog.json, байтаў
 MAX_SIG = 1024
 MAX_COVER = 2 << 20                 # вокладка, байтаў (header.jpg Steam — дзясяткі КБ)
 COVER_DOMAIN = ".steamstatic.com"   # CDN крамы Steam: shared.akamai.…, shared.cloudflare.… і г. д.
+COVER_HOSTS = {"cdn2.unrealengine.com"}      # CDN крамы Epic: гульні, якіх няма ў Steam (release.cover)
 APPDETAILS = "https://store.steampowered.com/api/appdetails?appids={}&filters=basic"
 MAX_PACKAGE = 256 << 20             # пакет: спампаваны zip і ўсё, што ў ім, разам
 MAX_FILES = 10000                   # файлаў у пакеце
@@ -199,9 +200,11 @@ def link_url(u) -> str | None:
 
 
 def cover_url(u) -> str | None:
-    """Вокладка: https на CDN крамы Steam (*.steamstatic.com), файл .jpg/.png; інакш None."""
+    """Вокладка: https на CDN крамы Steam (*.steamstatic.com) або Epic (COVER_HOSTS), файл .jpg/.png; інакш None."""
     p = _https(u)
-    if not p or not p.hostname.endswith(COVER_DOMAIN) or not p.path.lower().endswith((".jpg", ".jpeg", ".png")):
+    if not p or not (p.hostname.endswith(COVER_DOMAIN) or p.hostname in COVER_HOSTS):
+        return None
+    if not p.path.lower().endswith((".jpg", ".jpeg", ".png")):
         return None
     return u
 
@@ -451,8 +454,11 @@ def publish(loc: Loc, catalog_path: str | None = None) -> tuple[str, dict]:
     if os.path.exists(catalog_path):
         with open(catalog_path, encoding="utf-8") as f:
             cat = json.load(f)
-    # вокладка — свежая са Steam; не адказаў — застаецца ранейшая
-    cover = steam_header(loc.steam_appid) or (cat["games"].get(loc.id) or {}).get("cover")
+    # вокладка — свая з game.json (гульні няма ў Steam) або свежая са Steam; не адказаў — застаецца ранейшая
+    own = loc.section("release").get("cover")
+    if own and not cover_url(own):
+        raise SystemExit(f"{loc.id}: release.cover — толькі https на *.steamstatic.com або {', '.join(sorted(COVER_HOSTS))}")
+    cover = own or steam_header(loc.steam_appid) or (cat["games"].get(loc.id) or {}).get("cover")
     if not cover and loc.steam_appid:
         print("вокладка: Steam не адказаў — у каталогу яе не будзе (python -m belloc catalog-covers)")
     e = entry(loc, p, pkg, f"{RELEASES}/download/{loc.id}-v{version}/{name}", cover)

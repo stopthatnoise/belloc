@@ -19,6 +19,10 @@ class CoverUrlTest(unittest.TestCase):
     def test_only_steam_cdn_images(self):
         self.assertEqual(catalog.cover_url(URL), URL)
         self.assertTrue(catalog.cover_url("https://shared.cloudflare.steamstatic.com/a/header.png"))
+        self.assertTrue(catalog.cover_url("https://cdn2.unrealengine.com/a-2560x1440.jpg?w=920&resize=1"))
+        for bad in ("https://cdn2.unrealengine.com.example.org/a.jpg", "https://x.cdn2.unrealengine.com/a.jpg",
+                    "https://cdn2.unrealengine.com/a.exe"):
+            self.assertIsNone(catalog.cover_url(bad), bad)
         for bad in ("http://shared.akamai.steamstatic.com/a/header.jpg",       # не https
                     "https://steamstatic.com.example.org/a/header.jpg",       # чужы хост
                     "https://examplesteamstatic.com/a/header.jpg",

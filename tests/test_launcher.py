@@ -287,6 +287,18 @@ class LauncherTest(Fixture):
             self.write_catalog({**self.entry(), "added": bad})
             self.assertIsNone(catalog.fetch(self.cat)["games"]["demo"]["added"])
 
+    def test_own_cover(self):
+        """release.cover — для гульні, якой няма ў Steam; чужы адрас спыняе выпуск."""
+        path = os.path.join(self.tmp, "new.json")
+        good = "https://cdn2.unrealengine.com/demo.jpg?w=920"
+        with redirect_stdout(io.StringIO()), patch.object(catalog, "key_path", return_value=KEY), \
+                patch.object(catalog, "steam_header", return_value=None):
+            with patch.dict(self.loc.raw["release"], cover=good):
+                self.assertEqual(catalog.publish(self.loc, path)[1]["cover"], good)
+            with patch.dict(self.loc.raw["release"], cover="https://example.com/a.jpg"), \
+                    self.assertRaisesRegex(SystemExit, "release.cover"):
+                catalog.publish(self.loc, path)
+
     def test_news(self):
         day = datetime.date(2026, 12, 25)
         for added, new in (("2026-12-25", True), ("2026-12-26", True), ("2026-11-26", True), ("2026-11-25", False),
