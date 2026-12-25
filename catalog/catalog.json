@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.8.0",
+  "version": "0.8.1",
   "date": "2026-12-25",
-  "changes": "Пяць новых перакладаў: Alan Wake, Alan Wake II, Control, FBC: Firebreak і Drunken Goddess Reflux.",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.8.0",
+  "changes": "Лаўнчар заўважае, калі Steam адключыў пераклад 007 First Light, і прапануе пераўсталяваць яго. Выпраўлены паказ версіі і праверка сумяшчальнасці лакальных перакладаў.",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.8.1",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.8.0/belloc-launcher_0.8.0.zip",
-   "sha256": "c0119c09eb6cc79caca7907fdcea6aeb8876299d95c6ab5737abd3fb4c7dc629",
-   "size": 111466091
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.8.1/belloc-launcher_0.8.1.zip",
+   "sha256": "ed7a76a114d42d5df5a1193bef92f6e7b3e9d3a7bef1fd8a8295947971d01075",
+   "size": 110925584
   }
  },
  "games": {
@@ -19,21 +19,21 @@
    },
    "engine": "glacier",
    "payload_schema": 1,
-   "version": "1.3",
-   "date": "2026-12-15",
-   "changes": "Выпраўлены правапіс: «у Гняздзе», «Браян», «куцюр», «абарона Грунфельда» і іншае — 9 радкоў.",
-   "contents": "Перакладзены інтэрфейс і ўсе субтытры (36915 радкоў). Агучка і юрыдычныя тэксты застаюцца англійскімі.",
-   "steam_buildid": "26430236",
+   "version": "1.4",
+   "date": "2026-12-25",
+   "changes": "Новы рэжым «Падвой стаўку або памры», акуляры G2, рэжым «Жывеш толькі раз» і абноўленыя субтытры.",
+   "contents": "Перакладзены інтэрфейс і ўсе субтытры (37373 радкоў). Агучка і юрыдычныя тэксты застаюцца англійскімі.",
+   "steam_buildid": "27382578",
    "exe": "007FirstLight.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
-   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.3",
-   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/02b4d5a10e71ab41ed0258064800f9414852e90d/header_alt_assets_6.jpg?t=1796919836",
+   "credits": "Нейрапераклад: Claude (Anthropic), абнаўленне — GPT (OpenAI). Кіраўнік праекта: Віталь Аляхновіч.",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.4",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/dbe86ebd2edb4c77d113e9e2feefeb90189fabc9/header.jpg?t=1796919836",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/007-first-light-v1.3/007-first-light-1.3.zip",
-    "sha256": "70ba41fce2174e7920b503ebc2c2269589967ca72fb2b9bf3941f38d680a7995",
-    "size": 992137
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/007-first-light-v1.4/007-first-light-1.4.zip",
+    "sha256": "f698413c9deb04b462972804339b8cbd2da33153a2e6d2e70022843640e9ea42",
+    "size": 1002537
    },
    "probe": {
     "schema": 1,
@@ -41,8 +41,8 @@
     "game_id": "007-first-light",
     "game": "007 First Light",
     "steam_appid": 3768760,
-    "steam_buildid": "26430236",
-    "version": "1.3",
+    "steam_buildid": "27382578",
+    "version": "1.4",
     "from_original": "(?s)\\A(?:\\[\\]|.{1000,})\\Z",
     "glacier": {
      "runtime": "Runtime",
@@ -1190,20 +1190,21 @@
    },
    "engine": "unity-localization",
    "payload_schema": 2,
-   "version": "0.9",
-   "date": "2026-11-11",
-   "changes": "Першы выпуск: увесь тэкст гульні — 6896 радкоў.",
-   "contents": "Перакладзена ўсё, што ёсць у моўных табліцах гульні: дыялогі, прадметы, механікі, інтэрфейс, меню (усяго радкоў: 6896). Надпісы, намаляваныя на тэкстурах, застаюцца англійскімі.",
-   "steam_buildid": "26525552",
+   "version": "0.9.1",
+   "date": "2026-12-25",
+   "changes": "Перакладзены налады складанасці, разборка машын, новыя прадметы, перкі і дыялогі.",
+   "contents": "Перакладзена ўсё, што ёсць у моўных табліцах гульні: дыялогі, прадметы, механікі, інтэрфейс, меню (усяго радкоў: 7374). Надпісы, намаляваныя на тэкстурах, застаюцца англійскімі.",
+   "steam_buildid": "27316719",
    "exe": "Probably Stolen.exe",
    "language_name": "Russian",
    "replaces": "Russian",
-   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9",
+   "credits": "Нейрапераклад: Claude (Anthropic), абнаўленне — GPT (OpenAI). Кіраўнік праекта: Віталь Аляхновіч.",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9.1",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/837d8597c8e8f6c8f75c4b35fc435d780803a922/header.jpg?t=1798042675",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/probably-stolen-v0.9/probably-stolen-0.9.zip",
-    "sha256": "f2b51788f1a3332b67e1cf6af707e8a63b120bb788c1871ffb6358b4c46996b0",
-    "size": 194925
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/probably-stolen-v0.9.1/probably-stolen-0.9.1.zip",
+    "sha256": "5ec366601d69e78d7e639f3e57f453b5ab0fe76a744680307d5419c393c24e10",
+    "size": 209810
    },
    "probe": {
     "schema": 2,
@@ -1211,16 +1212,15 @@
     "game_id": "probably-stolen",
     "game": "Probably Stolen",
     "steam_appid": 4348910,
-    "steam_buildid": "26525552",
-    "version": "0.9",
+    "steam_buildid": "27316719",
+    "version": "0.9.1",
     "bundles_dir": "Probably Stolen_Data/StreamingAssets/aa/StandaloneWindows64",
     "locale": "ru",
     "font_bundles": [],
     "data_dir": "Probably Stolen_Data",
     "font_assets": [],
     "crc_catalog": "Probably Stolen_Data/StreamingAssets/aa/catalog.json"
-   },
-   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/8e4007011f88fe325fc27b05f676420682c8c6fd/header_alt_assets_3.jpg?t=1796994197"
+   }
   },
   "silver-pines": {
    "name": "Silver Pines",
@@ -1229,20 +1229,21 @@
    },
    "engine": "unity-localization",
    "payload_schema": 1,
-   "version": "1.2",
-   "date": "2026-12-04",
-   "changes": "Пераклад пад новую версію гульні: новыя радкі (у тым ліку налада хуткага меню), абноўленыя нататкі.",
-   "contents": "Перакладзена ўсё, што ёсць у моўных табліцах гульні: дыялогі, нататкі, прадметы, меню, падказкі (усяго радкоў: 3463). Надпісы, намаляваныя на тэкстурах (шыльды, коміксы), застаюцца англійскімі.",
-   "steam_buildid": "26489514",
+   "version": "1.3",
+   "date": "2026-12-25",
+   "changes": "Новыя мадыфікатары, кантрольныя пункты перад босамі і ўдакладненае апісанне пісталета.",
+   "contents": "Перакладзена ўсё, што ёсць у моўных табліцах гульні: дыялогі, нататкі, прадметы, меню, падказкі (усяго радкоў: 3470). Надпісы, намаляваныя на тэкстурах (шыльды, коміксы), застаюцца англійскімі.",
+   "steam_buildid": "27470357",
    "exe": "Carpenter.exe",
    "language_name": "Беларуская",
    "replaces": "Русский",
-   "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.2",
+   "credits": "Нейрапераклад: Claude (Anthropic), абнаўленне — GPT (OpenAI). Кіраўнік праекта: Віталь Аляхновіч.",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.3",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2333000/2ce661be5b6e60b8fcc92ecdf3f9dc2dca2a9037/header.jpg?t=1793974979",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/silver-pines-v1.2/silver-pines-1.2.zip",
-    "sha256": "541d1c479832ab137d8f0500c67a4fe54a1db671930a286098ec29bdc28bd2a7",
-    "size": 98827
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/silver-pines-v1.3/silver-pines-1.3.zip",
+    "sha256": "9b69f98aff08a1254fc98bdb351f7af1a3b4450924f2a1ff44f2b1ba9a254110",
+    "size": 99037
    },
    "probe": {
     "schema": 1,
@@ -1250,8 +1251,8 @@
     "game_id": "silver-pines",
     "game": "Silver Pines",
     "steam_appid": 2333000,
-    "steam_buildid": "26489514",
-    "version": "1.2",
+    "steam_buildid": "27470357",
+    "version": "1.3",
     "bundles_dir": "Carpenter_Data/StreamingAssets/aa/StandaloneWindows64",
     "locale": "ru",
     "font_bundles": [
@@ -1263,8 +1264,7 @@
      "resources.assets"
     ],
     "crc_catalog": null
-   },
-   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2333000/2ce661be5b6e60b8fcc92ecdf3f9dc2dca2a9037/header.jpg?t=1793974979"
+   }
   }
  },
  "updated": "2026-12-25"
