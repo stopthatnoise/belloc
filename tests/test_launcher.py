@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from unittest.mock import patch
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
@@ -163,6 +164,21 @@ class LauncherTest(Fixture):
         self.write_catalog({**e, "payload_schema": payload.SCHEMA + 1})
         _, out = self.run_launcher("list")
         self.assertIn("патрэбна новая версія лаўнчара", out)
+
+    def test_windows_only_engine(self):
+        """Рухавік толькі для Windows: на Linux лаўнчар папярэджвае і нічога не ставіць."""
+        with patch.object(paradox, "WINDOWS_ONLY", True, create=True):
+            for platform, action in (("win32", "install"), ("linux", None)):
+                with patch.object(launcher_games.sys, "platform", platform):
+                    row, = launcher_games.scan(catalog.fetch(self.cat), self.apps)
+                    self.assertEqual(launcher_games.action(row), action)
+                    told = any("толькі на Windows" in n for n in launcher_games.notes(row))
+                    self.assertEqual(told, action is None)
+                    self.assertEqual("можна паставіць" in launcher_games.describe(row), action is not None)
+            with patch.object(launcher_games.sys, "platform", "linux"), \
+                    self.assertRaisesRegex(SystemExit, "толькі на Windows"):
+                launcher_games.install(row, log=lambda *_: None)
+        self.assertFalse(paradox.installed(self.gamedir, self.entry()["probe"]))
 
     def test_bad_package_refused(self):
         e = self.entry()

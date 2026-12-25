@@ -103,6 +103,8 @@ python3 -m venv .venv
 - **Дзе ляжаць файлы.** Кэш (пакеты, вокладкі) — у `~/.cache/belloc` (`$XDG_CACHE_HOME`),
   яго можна чысціць. `launcher.json` з папкамі, пазначанымі ўручную, — у
   `~/.config/belloc` (`$XDG_CONFIG_HOME`); стары з `~/.cache/belloc` лаўнчар прачытае сам.
+- **Толькі на Windows.** Пераклад Drunken Goddess Reflux на Linux пакуль не ставіцца:
+  яго збірае праграма для Windows (`retoc.exe`). Лаўнчар пра гэта папярэджвае.
 - **Ярлык у меню** робіць толькі пакет для NixOS.
 
 ## Абнаўленне

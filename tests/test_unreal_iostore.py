@@ -6,10 +6,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from belloc import tables
+from belloc import retoc, tables
 from belloc.engines import unreal_iostore as engine
 from belloc.engines.unreal_iostore import mod_files as mod, text_asset
 from belloc.engines.unreal_iostore.container import Container, MAGIC
+from belloc.install.target import sha256
+
+SOURCE = "0" * 64
 
 
 def string(value):
@@ -46,6 +49,11 @@ class IoStoreTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+
+    def source(self):
+        toc = self.root / "game.utoc"
+        toc.write_bytes(b"game 1")
+        return sha256(str(toc))
 
     def test_asset_changes_only_english_except_language_label(self):
         a = text_asset.read_asset(text_fixture())
@@ -87,17 +95,17 @@ class IoStoreTest(unittest.TestCase):
         stage = fake_mod(self.root / "stage", b"new")
         before = mod.hashes(mod.paths(folder))
         with self.assertRaisesRegex(ValueError, "чужы"):
-            mod.install(folder, stage, self.root / "backup")
+            mod.install(folder, stage, self.root / "backup", SOURCE)
         with self.assertRaisesRegex(ValueError, "чужы"):
             mod.restore(folder)
         self.assertEqual(mod.hashes(mod.paths(folder)), before)
-        self.assertFalse(mod.installed(folder))
+        self.assertFalse(mod.installed(folder, self.root / "game.utoc"))
 
     def test_failed_update_rolls_back_and_can_be_retried(self):
         folder = self.root / "mods"
         folder.mkdir()
         stage = fake_mod(self.root / "old", b"old")
-        mod.install(folder, stage, self.root / "backup1")
+        mod.install(folder, stage, self.root / "backup1", self.source())
         before = mod.hashes(mod.paths(folder))
         new_stage = fake_mod(self.root / "new", b"new")
         real_replace = mod.os.replace
@@ -108,10 +116,10 @@ class IoStoreTest(unittest.TestCase):
             return real_replace(source, target)
 
         with patch.object(mod.os, "replace", side_effect=fail_on_second), self.assertRaises(OSError):
-            mod.install(folder, new_stage, self.root / "backup2")
+            mod.install(folder, new_stage, self.root / "backup2", self.source())
         self.assertEqual(mod.hashes(mod.paths(folder)), before)
-        self.assertTrue(mod.installed(folder))
-        mod.install(folder, fake_mod(self.root / "retry", b"new"), self.root / "backup3")
+        self.assertTrue(mod.installed(folder, self.root / "game.utoc"))
+        mod.install(folder, fake_mod(self.root / "retry", b"new"), self.root / "backup3", self.source())
         mod.restore(folder)
         self.assertEqual(list(folder.iterdir()), [])
 
@@ -119,7 +127,7 @@ class IoStoreTest(unittest.TestCase):
         folder = fake_mod(self.root / "mods", b"incoming")
         mod.write_mark(folder, {"current": {}, "pending": mod.hashes(mod.paths(folder))})
         (folder / mod.FILES[-1]).unlink()
-        self.assertFalse(mod.installed(folder))
+        self.assertFalse(mod.installed(folder, self.root / "game.utoc"))
         mod.restore(folder)
         self.assertEqual(list(folder.iterdir()), [])
 
@@ -139,6 +147,53 @@ class IoStoreTest(unittest.TestCase):
         self.assertEqual({item.name for item in folder.iterdir()}, {busy.name, mod.MARK})
         mod.restore(folder)
         self.assertEqual(list(folder.iterdir()), [])
+
+    def test_game_update_asks_to_install_again(self):
+        """Мод замяняе табліцы цалкам, таму са старой версіі гульні не лічыцца ўсталяваным."""
+        paks = self.root.joinpath(*mod.PAKS)
+        paks.mkdir(parents=True)
+        toc = paks / engine.TOC_NAME
+        toc.write_bytes(b"toc 1")
+        toc.with_suffix(".ucas").write_bytes(b"blob")
+
+        def build(root, p, stage, work):
+            for name in mod.FILES:
+                (stage / name).write_bytes(toc.read_bytes() + name.encode("ascii"))
+            return {"strings": 1, "stale": 0}
+
+        def quiet(*_):
+            pass
+
+        with patch.object(engine, "build", side_effect=build):
+            engine.apply(str(self.root), {}, log=quiet)
+            self.assertTrue(engine.installed(str(self.root), {}))
+            toc.write_bytes(b"toc 2")
+            self.assertFalse(engine.installed(str(self.root), {}))
+            engine.apply(str(self.root), {}, log=quiet)
+        self.assertTrue(engine.installed(str(self.root), {}))
+        toc.write_bytes(b"toc 3")           # выдаліць можна і пасля абнаўлення гульні
+        engine.restore(str(self.root), {}, log=quiet)
+        self.assertEqual(list(mod.mod_dir(self.root).iterdir()), [])
+
+    def test_mark_with_bad_source_is_refused(self):
+        folder = fake_mod(self.root / "mods", b"installed")
+        for source in ("0" * 63, 1, None):
+            mod.write_mark(folder, {"current": mod.hashes(mod.paths(folder)), "source": source})
+            with self.subTest(source=source), self.assertRaisesRegex(ValueError, "Некарэктная метка"):
+                mod.read_mark(folder)
+
+    def test_missing_retoc_is_explained(self):
+        missing = self.root / retoc.FILE
+        with patch.object(retoc, "tool_path", return_value=missing):
+            with patch.object(retoc.sys, "platform", "linux"), self.assertRaisesRegex(ValueError, "толькі на Windows"):
+                retoc.executable()
+            with patch.object(retoc.sys, "platform", "win32"):
+                with self.assertRaisesRegex(ValueError, "python -m belloc.retoc"):
+                    retoc.executable()
+                missing.write_bytes(b"changed")
+                with patch.object(retoc.sys, "frozen", True, create=True), \
+                        self.assertRaisesRegex(ValueError, "антывірус"):
+                    retoc.executable()
 
     def test_partial_original_pair_links_to_steam_verification(self):
         paks = self.root.joinpath(*mod.PAKS)

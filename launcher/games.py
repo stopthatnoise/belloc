@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 
 from belloc import catalog, engines, steam
 from belloc.install import state
@@ -141,14 +142,21 @@ def installed_version(row: dict) -> str | None:
     return (row["mark"] or {}).get("version") if row["state"] == "installed" else None
 
 
+def windows_only(row: dict) -> bool:
+    """Рухавік збірае пераклад праграмай для Windows, а мы на іншай сістэме."""
+    return (sys.platform != "win32" and row["supported"]
+            and getattr(engines.get(row["entry"]["engine"]), "WINDOWS_ONLY", False))
+
+
 def update_available(row: dict) -> bool:
     v = installed_version(row)
     return bool(v) and catalog.newer(row["entry"]["version"], v)
 
 
 def action(row: dict) -> str | None:
-    """Што прапанаваць: "install", "update", "reinstall" (зляцеў) або None (усё стаіць)."""
-    if not row["supported"]:
+    """Што прапанаваць: "install", "update", "reinstall" (зляцеў) або None (усё стаіць
+    або паставіць тут нельга)."""
+    if not row["supported"] or windows_only(row):
         return None
     if row["state"] == "installed":
         return "update" if update_available(row) else None
@@ -160,6 +168,8 @@ def notes(row: dict) -> list[str]:
     e, out = row["entry"], []
     if not row["supported"]:
         out.append("патрэбна новая версія лаўнчара")
+    elif windows_only(row):
+        out.append("гэты пераклад пакуль ставіцца толькі на Windows")
     if e.get("steam_buildid") and row["buildid"] and e["steam_buildid"] != row["buildid"]:
         out.append("версія гульні іншая, чым пры перакладзе — новыя радкі могуць быць неперакладзенымі")
     return out
@@ -181,7 +191,7 @@ def describe(row: dict) -> str:
         s += f" — {installed_version(row)}"
         if update_available(row):
             s += f"; ёсць новая версія {e['version']}"
-    else:
+    elif not windows_only(row):
         s += f"; можна паставіць {e['version']}"
     return s + "".join(f" ({n})" for n in notes(row))
 
@@ -191,6 +201,8 @@ def install(row: dict, log=print):
     e = row["entry"]
     if not row["supported"]:
         raise SystemExit("Гэты пераклад патрабуе навейшага лаўнчара.")
+    if windows_only(row):
+        raise SystemExit("Гэты пераклад пакуль ставіцца толькі на Windows.")
     if game_running(e["exe"], row["dir"], row["appid"]):
         raise Busy(f"Зачыніце {e['name']} і паспрабуйце нанова.")
     log("Спампоўваю пакет перакладу…")

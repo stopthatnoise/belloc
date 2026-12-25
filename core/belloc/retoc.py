@@ -30,11 +30,16 @@ def tool_path():
 
 
 def executable():
+    if sys.platform != "win32":
+        raise ValueError("Гэты пераклад пакуль збіраецца толькі на Windows.")
     tool = tool_path()
-    if not tool.is_file() or sha256(str(tool)) != EXE_SHA256:
-        raise ValueError(f"Патрэбны правераны retoc {VERSION}. "
-                         "У зыходніках belloc запусціце python -m belloc.retoc.")
-    return tool
+    if tool.is_file() and sha256(str(tool)) == EXE_SHA256:
+        return tool
+    if getattr(sys, "frozen", False):
+        raise ValueError(f"Няма файла {FILE}, або ён зменены: яго мог выдаліць антывірус. "
+                         "Спампуйце лаўнчар або ўсталёўшчык нанова.")
+    raise ValueError(f"Патрэбны правераны retoc {VERSION}. "
+                     "У зыходніках belloc запусціце python -m belloc.retoc.")
 
 
 def bundle_args():

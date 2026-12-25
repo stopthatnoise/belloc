@@ -127,6 +127,8 @@ def item_state(item: dict) -> tuple[str, str]:
         return "absent", "Гульня не знойдзена"
     if not row["supported"]:
         return "old", "Патрэбны новы лаўнчар"
+    if row["state"] == "none" and games.windows_only(row):
+        return "old", "Толькі для Windows"
     if games.update_available(row):
         return "update", f"Абнаўленне {row['entry']['version']}"
     if row["state"] in ("installed", "unknown"):

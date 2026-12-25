@@ -3,7 +3,10 @@
 
 unreal_iostore.tables — {суфікс асета DA_LocalizeTextData: ID блока};
 unreal_iostore.font — уключыць вольны Cormorant Garamond у пак шрыфту гульні.
-Чытае табліцы з файлаў гульца і збірае тры файлы DGR_BE_P у ~mods.
+Чытае табліцы з файлаў гульца і збірае тры файлы DGR_BE_P у ~mods. Мод замяняе
+табліцы цалкам, таму ў метцы ёсць хэш .utoc, з якога ён сабраны: пасля абнаўлення
+гульні installed() кажа «не», і лаўнчар прапануе паставіць пераклад нанова.
+Збірае толькі на Windows (retoc.exe), выдаліць можна ўсюды.
 """
 
 import json
@@ -15,12 +18,14 @@ import tempfile
 
 from ... import payload as package, retoc, tables
 from ...install.paths import inside
+from ...install.target import sha256
 from ..unreal_locres import pak
 from . import mod_files as mod, text_asset
 from .container import Container
 
 NAME = "unreal-iostore"
 SECTION = "unreal_iostore"
+WINDOWS_ONLY = True
 TOC_NAME = mod.GAME + "-Windows.utoc"
 FONT = "fonts/cormorant-garamond-semibold.ttf"
 FONT_LICENSE = "fonts/OFL.txt"
@@ -190,6 +195,7 @@ def apply(game_dir, p, out=None, log=print):
         folder = mod.mod_dir(root)
         originals = source_files(root)
         before = source_stamp(originals)
+        source = sha256(str(originals[0]))
         if out:
             dest = Path(out).resolve()
             if dest.is_relative_to(root):
@@ -212,7 +218,7 @@ def apply(game_dir, p, out=None, log=print):
                     if before != source_stamp(originals):
                         raise ValueError("Файлы гульні змяніліся падчас зборкі. Паўтарыце пасля абнаўлення.")
                     folder.mkdir(parents=True, exist_ok=True)
-                    mod.install(folder, stage, work / "backup")
+                    mod.install(folder, stage, work / "backup", source)
     except ERRORS as exc:
         raise SystemExit(f"Unreal IoStore: {exc}") from exc
     log(f"Unreal IoStore: {result['strings']} замен, {result['stale']} прапушчана па адбітку арыгінала.")
@@ -221,7 +227,7 @@ def apply(game_dir, p, out=None, log=print):
 
 def installed(game_dir, p):
     try:
-        return mod.installed(mod.mod_dir(game_dir))
+        return mod.installed(mod.mod_dir(game_dir), Path(inside(str(game_dir), *mod.PAKS, TOC_NAME)))
     except SystemExit:
         return False
 

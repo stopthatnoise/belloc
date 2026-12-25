@@ -17,6 +17,7 @@ PAKS = (GAME, "Content", "Paks")
 STEM = "DGR_BE_P"
 FILES = tuple(STEM + ext for ext in (".pak", ".ucas", ".utoc"))
 MARK = STEM + ".bel"
+GENERATIONS = ("current", "pending")
 
 
 def mod_dir(root):
@@ -35,18 +36,26 @@ def mark_at(folder):
     return Path(inside(str(folder), MARK))
 
 
+def is_hash(value):
+    return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
+
+
+def generations(mark):
+    return [mark[name] for name in GENERATIONS if name in mark]
+
+
 def read_mark(folder):
     try:
         with mark_at(folder).open(encoding="utf-8") as f:
             mark = json.load(f)
     except FileNotFoundError:
         return {}
-    if not isinstance(mark, dict) or not mark or not mark.keys() <= {"current", "pending"}:
+    if (not isinstance(mark, dict) or not mark.keys() & set(GENERATIONS)
+            or not mark.keys() <= {*GENERATIONS, "source"} or not is_hash(mark.get("source", "0" * 64))):
         raise ValueError("Некарэктная метка ўсталёўкі " + MARK)
-    for generation in mark.values():
+    for generation in generations(mark):
         if (not isinstance(generation, dict) or not generation.keys() <= set(FILES)
-                or any(not isinstance(value, str) or not re.fullmatch("[0-9a-f]{64}", value)
-                       for value in generation.values())):
+                or not all(map(is_hash, generation.values()))):
             raise ValueError("Некарэктныя кантрольныя сумы ў " + MARK)
     return mark
 
@@ -60,7 +69,7 @@ def owned(folder):
 
 
 def check_hash(mark, name, digest):
-    if not any(values.get(name) == digest for values in mark.values()):
+    if not any(values.get(name) == digest for values in generations(mark)):
         raise ValueError("Ужо існуе чужы або зменены мод DGR_BE_P. "
                          "Выдаліце яго сваім усталёўшчыкам або адсуньце з ~mods.")
 
@@ -101,7 +110,8 @@ def lock(root):
         yield
 
 
-def install(folder, stage, backup):
+def install(folder, stage, backup, source):
+    """source — хэш .utoc гульні, з якога сабраны мод."""
     existing, previous = owned(folder)
     incoming = hashes(paths(stage))
     if incoming.keys() != set(FILES):
@@ -117,7 +127,7 @@ def install(folder, stage, backup):
         for name in FILES:
             os.replace(stage / name, targets[name])
             moved.append(name)
-        write_mark(folder, {"current": incoming})
+        write_mark(folder, {"current": incoming, "source": source})
     except BaseException:
         rollback_errors = []
         for name in moved:
@@ -135,11 +145,13 @@ def install(folder, stage, backup):
         raise
 
 
-def installed(folder):
+def installed(folder, toc):
+    """Ці стаіць наш мод і ці сабраны ён з цяперашніх файлаў гульні (toc — яе .utoc)."""
     try:
         mark = read_mark(folder)
         saved = mark.get("current", {})
-        return "pending" not in mark and saved.keys() == set(FILES) and hashes(paths(folder)) == saved
+        return ("pending" not in mark and saved.keys() == set(FILES) and hashes(paths(folder)) == saved
+                and mark.get("source") == sha256(str(toc)))
     except (OSError, ValueError, SystemExit):
         return False
 

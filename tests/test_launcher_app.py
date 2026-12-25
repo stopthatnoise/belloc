@@ -8,6 +8,7 @@ import sys
 import time
 import unittest
 from contextlib import redirect_stdout
+from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 HERE = os.path.dirname(__file__)
@@ -276,6 +277,15 @@ class AppTest(Fixture):
         self.assertEqual(w.tiles[0].pill.text(), "Пераклад усталяваны")
         self.assertEqual(w.tiles[0].version.text(), "1.1")
         self.assertIn("Аўтаабнаўленне перакладаў: 1", w.log_view.toPlainText())
+
+    def test_windows_only_translation(self):
+        row = dict(self.w.tiles[0].item["row"], state="none")
+        item = {"row": row}
+        self.assertEqual(self.app.item_state(item)[0], "available")
+        with patch.object(self.app.games, "windows_only", return_value=True):
+            self.assertEqual(self.app.item_state(item), ("old", "Толькі для Windows"))
+            row["state"] = "installed"          # ужо стаіць — можна выдаліць, як звычайна
+            self.assertEqual(self.app.item_state(item)[0], "installed")
 
     def test_not_installed_stays(self):
         w = self.w
