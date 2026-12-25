@@ -4,6 +4,7 @@
     python -X utf8 -m unittest discover -s tests
 """
 import atexit
+import datetime
 import io
 import json
 import os
@@ -266,6 +267,42 @@ class LauncherTest(Fixture):
         self.write_with_launcher(None)                                       # каталог без лаўнчара
         _, out = self.run_launcher("list")
         self.assertNotIn("новы лаўнчар", out)
+
+    def test_added_date(self):
+        """added: дата з'яўлення гульні ў каталогу; новая версія яе не мяняе, чужое смецце адкідаецца."""
+        path = os.path.join(self.tmp, "new.json")
+        with redirect_stdout(io.StringIO()), patch.object(catalog, "steam_header", return_value=None), \
+                patch.object(catalog, "key_path", return_value=KEY):
+            _, first = catalog.publish(self.loc, path)
+            self.assertEqual(first["added"], first["date"])
+            with open(path, encoding="utf-8") as f:
+                cat = json.load(f)
+            for old, want in (("2026-01-02", "2026-01-02"), (None, None)):
+                cat["games"]["demo"].pop("added", None)
+                if old:
+                    cat["games"]["demo"]["added"] = old
+                write_catalog_file(path, cat)
+                self.assertEqual(catalog.publish(self.loc, path)[1].get("added"), want)
+        for bad in ("учора", 5, "2026-13-01"):
+            self.write_catalog({**self.entry(), "added": bad})
+            self.assertIsNone(catalog.fetch(self.cat)["games"]["demo"]["added"])
+
+    def test_news(self):
+        day = datetime.date(2026, 12, 25)
+        for added, new in (("2026-12-25", True), ("2026-12-26", True), ("2026-11-26", True), ("2026-11-25", False),
+                           (None, False), ("учора", False)):
+            with self.subTest(added=added):
+                self.assertEqual(launcher_games.is_new({"added": added}, day), new)
+        today = datetime.date.today()
+        items = [{"id": i, "entry": {"name": i, "added": (today - datetime.timedelta(d)).isoformat()}}
+                 for i, d in (("b", 1), ("a", 1), ("c", 0), ("old", 90))]
+        self.assertEqual([i["id"] for i in launcher_games.news(items)], ["c", "a", "b"])
+        launcher_games.hide_news(items[:2])
+        self.assertEqual([i["id"] for i in launcher_games.news(items)], ["c"])
+        launcher_games.save_settings({"news_hidden": "сапсавана", "folders": {"x": "y"}})
+        self.assertEqual(len(launcher_games.news(items)), 3)
+        launcher_games.hide_news(items)
+        self.assertEqual(launcher_games.load_settings()["folders"], {"x": "y"})     # астатнія налады цэлыя
 
     def test_publish_launcher(self):
         z = os.path.join(self.tmp, "belloc-launcher_9.9.zip")

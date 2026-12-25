@@ -43,6 +43,13 @@ QPushButton#bannerBtn:hover { background: #4682e0; }
          border-top-right-radius: 10px; padding: 8px; }
 #coverBig { background: #262a31; color: #ffffff; font-size: 15px; font-weight: 600;
             border-radius: 8px; padding: 10px; }
+#news { background: #191b21; border: 1px solid #292b33; border-radius: 12px; }
+#newsTitle { color: #f6f7fa; font-size: 15px; font-weight: 600; }
+#newsName { color: #d6d9de; font-size: 13px; font-weight: 600; }
+QPushButton#newsCard { background: transparent; padding: 0; border-radius: 8px; text-align: left; }
+QPushButton#newsCard:hover, QPushButton#newsCard:focus { background: #2a2d36; }
+#coverSmall { background: #262a31; color: #ffffff; font-size: 12px; font-weight: 600; border-radius: 8px; padding: 7px; }
+#newBadge { background: #db163b; color: #ffffff; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; }
 #dot { border-radius: 3px; background: #828997; }
 #dot[state="available"] { background: #8cbaff; }
 #dot[state="installed"] { background: #6ad6a4; }

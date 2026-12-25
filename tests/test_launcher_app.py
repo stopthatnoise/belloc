@@ -2,6 +2,7 @@
 
     python -X utf8 -m unittest discover -s tests
 """
+import datetime
 import io
 import os
 import sys
@@ -190,6 +191,41 @@ class AppTest(Fixture):
         self.assertEqual(value.text(), "Нейрапераклад.")
         self.assertFalse(p.fields["changes"][0].isVisibleTo(p))   # «што новага» — толькі для абнаўлення
         self.assertFalse(p.folder.isVisibleTo(p))                  # гульня знойдзена — папка не патрэбна
+
+    def test_new_translations(self):
+        self.assertTrue(self.w.news.isHidden())                     # без added навінак няма
+        self.assertTrue(self.w.tiles[0].new.isHidden())
+        today = datetime.date.today().isoformat()
+        e = self.entry()
+        games = {f"demo{i}": {**e, "name": f"Demo {i}", "added": today, "stores": {}} for i in range(9)}
+        write_catalog_file(self.cat, {"schema": 1, "games": {"demo": e, **games}})
+        w = self.window(self.apps)
+        self.addCleanup(w.close)
+        w.show()
+        QApplication.processEvents()
+        self.assertEqual(len(w.news.cards), 9)
+        self.assertTrue(w.news.isVisible())
+        shown = [c for c in w.news.cards if c.isVisible()]
+        self.assertTrue(0 < len(shown) < 9)
+        self.assertEqual(w.news.more.text(), f"і яшчэ {9 - len(shown)}")
+        self.assertLessEqual(shown[-1].geometry().right(), w.news.width())
+        badge = w.tile("demo3").new
+        self.assertTrue(badge.isVisible())
+        self.assertLess(badge.width(), w.tile("demo3").cover.width() // 2)
+        self.assertLess(badge.height(), w.tile("demo3").cover.height() // 2)
+        self.assertFalse(w.tile("demo").new.isVisible())
+        shown[1].click()
+        self.assertEqual(w.panel.name.text(), "Demo 1")
+        w.search.setText("Demo 2")                                  # у пошуку паласа не замінае
+        self.assertFalse(w.news.isVisible())
+        w.search.setText("")
+        self.assertTrue(w.news.isVisible())
+        w.news.hide_btn.click()
+        self.assertFalse(w.news.isVisible())
+        w2 = self.window(self.apps)
+        self.addCleanup(w2.close)
+        self.assertEqual(w2.news.cards, [])                         # схаваныя застаюцца схаванымі
+        self.assertFalse(w2.tile("demo3").new.isHidden())
 
     def test_links_in_text(self):
         self.assertIsNone(self.app.linkify("Нейрапераклад <b>."))

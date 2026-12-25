@@ -11,6 +11,7 @@
        "name": "Pony Island", "stores": {"steam": 405640},   — пакуль толькі steam
        "engine": "unity-textasset-csv", "payload_schema": 1,
        "version": "1.0", "date": "2026-10-31", "changes": "…",
+       "added": "2026-10-31",                                — калі пераклад з'явіўся ў каталогу (для «Новыя пераклады»)
        "contents": "Перакладзены ўвесь тэкст… (1232 радкі)",     — што перакладзена (release.contents)
        "steam_buildid": "25928685",                          — пад якую версію гульні
        "exe": "PonyIsland.exe", "language_name": "Беларуская", "replaces": "Русский",   — null: асобная мова
@@ -236,6 +237,14 @@ def _get(src: str, timeout: float, limit: int, cover: bool = False) -> bytes:
     return data
 
 
+def iso_date(x) -> str | None:
+    """Дата РРРР-ММ-ДД або None."""
+    try:
+        return datetime.date.fromisoformat(x).isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
 def _entry_ok(e, local: bool) -> bool:
     """Запіс каталога, з якім можна працаваць: steam — лік, пакет — па safe_url
     (у лакальным каталогу — і лакальны файл), page — па safe_url або None."""
@@ -249,6 +258,7 @@ def _entry_ok(e, local: bool) -> bool:
         return False
     e["page"] = safe_url(e.get("page"))
     e["cover"] = cover_url(e.get("cover"))
+    e["added"] = iso_date(e.get("added"))
     return True
 
 
@@ -446,6 +456,10 @@ def publish(loc: Loc, catalog_path: str | None = None) -> tuple[str, dict]:
     if not cover and loc.steam_appid:
         print("вокладка: Steam не адказаў — у каталогу яе не будзе (python -m belloc catalog-covers)")
     e = entry(loc, p, pkg, f"{RELEASES}/download/{loc.id}-v{version}/{name}", cover)
+    old = cat["games"].get(loc.id)
+    added = p["release"]["date"] if old is None else old.get("added")   # новая версія навінкай не робіцца
+    if added:
+        e["added"] = added
     cat["games"][loc.id] = e
     cat["games"] = dict(sorted(cat["games"].items()))
     signed = _write_signed(cat, catalog_path)

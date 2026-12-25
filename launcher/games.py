@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import sys
@@ -16,6 +17,9 @@ from belloc.install.process import game_running
 VERSION = "0.8.0"               # версія лаўнчара; каталог: "launcher" — навейшы лаўнчар
 LABELS = {"none": "не ўсталяваны", "installed": "усталяваны", "unknown": "усталяваны (версія невядомая)",
           "wiped": "зляцеў пасля абнаўлення гульні"}
+
+
+NEW_DAYS = 30                   # столькі дзён пераклад лічыцца новым пасля з'яўлення ў каталогу
 
 
 class Busy(Exception):
@@ -54,6 +58,31 @@ def save_settings(s: dict):
     os.makedirs(os.path.dirname(settings_path()), exist_ok=True)
     with open(settings_path(), "w", encoding="utf-8", newline="\n") as f:
         json.dump(s, f, ensure_ascii=False, indent=1)
+
+
+# ---------------------------------------------------------------- новыя пераклады
+
+def is_new(entry: dict, today: datetime.date | None = None) -> bool:
+    """Пераклад нядаўна з'явіўся ў каталогу (новая версія старога — не навінка)."""
+    added = catalog.iso_date(entry.get("added"))
+    return bool(added) and ((today or datetime.date.today()) - datetime.date.fromisoformat(added)).days < NEW_DAYS
+
+
+def news(items: list[dict]) -> list[dict]:
+    """Навінкі, якія гулец яшчэ не схаваў: спачатку навейшыя."""
+    hidden = load_settings().get("news_hidden")
+    hidden = hidden if isinstance(hidden, list) else []
+    fresh = [i for i in items if is_new(i["entry"]) and i["id"] not in hidden]
+    fresh.sort(key=lambda i: i["entry"].get("name", i["id"]).casefold())
+    return sorted(fresh, key=lambda i: i["entry"]["added"], reverse=True)
+
+
+def hide_news(items: list[dict]):
+    """Схаваць гэтыя навінкі; наступныя пакажуцца зноў."""
+    s = load_settings()
+    old = s.get("news_hidden")
+    s["news_hidden"] = sorted({*(old if isinstance(old, list) else []), *(i["id"] for i in items)})
+    save_settings(s)
 
 
 # ---------------------------------------------------------------- пошук гульняў
