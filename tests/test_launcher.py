@@ -163,6 +163,52 @@ class Fixture(unittest.TestCase):
 
 
 class LauncherTest(Fixture):
+    def test_sort_games(self):
+        games = [{"id": gid, "entry": {"name": name, "date": date, "added": added}, "row": None}
+                 for gid, name, date, added in (("x", "Z", "2026-03-01", "2026-12-01"),
+                                                 ("y", "A", "2026-03-01", None),
+                                                 ("silver-pines", "b", "2026-04-01", None))]
+        for mode, ids in (("name", ["y", "silver-pines", "x"]), ("date", ["silver-pines", "y", "x"]),
+                          ("added", ["x", "silver-pines", "y"])):
+            launcher_games.sort_items(games, mode)
+            self.assertEqual([i["id"] for i in games], ids)
+
+    def test_download_progress_and_limits(self):
+        path = os.path.join(self.tmp, "bytes")
+        data = bytes(450000)
+        Path(path).write_bytes(data)
+        seen = []
+        self.assertEqual(catalog._get(path, 1, len(data), progress=seen.append), data)
+        self.assertGreater(len(seen), 1)
+        self.assertEqual(seen, sorted(seen))
+        self.assertEqual(seen[-1], len(data))
+        with self.assertRaises(ValueError):
+            catalog._get(path, 1, len(data) - 1, progress=seen.append)
+        row, = launcher_games.scan(catalog.fetch(self.cat), self.apps)
+        stages = []
+        launcher_games.install(row, log=lambda _: None, progress=lambda s, pct: stages.append((s, pct)))
+        self.assertIn(("Спампоўванне", 100), stages)
+        self.assertEqual([s for s, p in stages if p is None],
+                         ["Спампоўванне", "Распакоўванне", "Усталёўка", "Праверка"])
+
+    def test_history(self):
+        path = os.path.join(self.tmp, "history.json")
+        with redirect_stdout(io.StringIO()), patch.object(catalog, "steam_header", return_value=None), \
+                patch.object(catalog, "key_path", return_value=KEY):
+            for v in ("1.0", "1.1", "1.1", "1.10"):
+                self.loc.raw["release"].update(version=v, changes="Абнаўленне " + v)
+                catalog.publish(self.loc, path)
+        entry = catalog.fetch(path)["games"]["demo"]
+        items = launcher_games.change_history("demo", entry)
+        self.assertEqual([v for v, _, _ in items], ["1.10", "1.1", "1.0"])
+        self.assertEqual(items[1][2], "Абнаўленне 1.1")
+        with self.assertRaises(SystemExit):
+            launcher_games.change_history("../demo", entry)
+        with patch.object(sys, "_MEIPASS", self.tmp, create=True):
+            Path(self.tmp, "games", "demo", "CHANGELOG.md").write_text(
+                "## 2.0\n\n- Яшчэ няма\n\n## 1.1 — 2026-01-03\n\n- Больш\n  звестак", encoding="utf-8")
+            self.assertEqual(launcher_games.change_history("demo", entry)[1], ("1.1", "03.01.2026", "• Больш звестак"))
+
     def test_probe_without_row_data(self):
         """Запіс каталога не нясе тэксту і даных па радках — толькі тое, што трэба да спампоўкі."""
         probe = self.entry()["probe"]
@@ -344,7 +390,8 @@ class LauncherTest(Fixture):
 
     def test_news(self):
         day = datetime.date(2026, 12, 25)
-        for added, new in (("2026-12-25", True), ("2026-12-26", True), ("2026-11-26", True), ("2026-11-25", False),
+        for added, new in (("2026-12-25", True), ("2026-12-26", True), ("2026-12-19", True), ("2026-12-18", False),
+                           ("2026-11-26", False),
                            (None, False), ("учора", False)):
             with self.subTest(added=added):
                 self.assertEqual(launcher_games.is_new({"added": added}, day), new)

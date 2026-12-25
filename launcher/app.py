@@ -6,7 +6,7 @@
 што перакладзена, версія, хто пераклаў (credits з каталога), якую мову замяняе, кнопкі.
 Унізе — выбар папкі гульні, журнал, радок стану і сувязь з камандай.
 
-Пасля загрузкі каталога пастаўленыя пераклады абнаўляюцца самі (run_queue(auto=True)), а
+Пры ўключаным аўтаабнаўленні пастаўленыя пераклады абнаўляюцца самі (run_queue(auto=True)), а
 лаўнчар у сталым месцы спампоўвае і правярае сваю новую версію (update.py) і прапануе
 перазапуск; распакаваны абы-дзе — прапануе пераехаць.
 
@@ -33,14 +33,15 @@ import zlib
 
 from PySide6.QtCore import QEvent, QObject, QSize, Qt, QThread, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QIcon, QPainter, QPainterPath, QPixmap
-from PySide6.QtWidgets import (QApplication, QBoxLayout, QButtonGroup, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
-                               QLabel, QLineEdit, QMainWindow, QMessageBox, QPlainTextEdit, QProgressBar,
-                               QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QBoxLayout, QButtonGroup, QDialog, QFileDialog, QFrame, QGridLayout,
+                               QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QProgressBar,
+                               QPushButton, QScrollArea, QSizePolicy, QSplitter, QTextBrowser, QVBoxLayout, QWidget)
 
 from belloc import catalog, steam
 
-from appearance import STYLE, icon
+from appearance import STYLE, icon, switch_icon
 import games
+from journal import Event, Journal
 import stub
 import update
 
@@ -49,6 +50,8 @@ TITLE = "беларускія пераклады гульняў"
 VERSION = games.VERSION                 # версія лаўнчара (у загалоўку акна; каталог: "launcher")
 GRID_MARGIN = 19                        # да рамкі карткі; да вокладкі яшчэ 4 px
 GAP = 8
+SORTS = {"default": "Спачатку абнаўленні і свае гульні", "name": "Паводле назвы",
+         "date": "Паводле даты абнаўлення ↓", "added": "Паводле даты дадання ↓"}
 ICON = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "icon.ico")
 
 ACTION_LABEL = {"install": "Усталяваць", "update": "Абнавіць да {v}", "reinstall": "Паставіць нанова"}
@@ -310,6 +313,13 @@ class Header(QFrame):
         self.search.setFixedHeight(37)
         self.search.addAction(icon("search"), QLineEdit.LeadingPosition).triggered.connect(lambda: self.search.setFocus())
         self.tools.addWidget(self.search, 1)
+        self.sort_btn = QPushButton(icon("sort", "#f6f7fa"), "")
+        self.sort_btn.setObjectName("icon")
+        self.sort_btn.setIconSize(QSize(20, 20))
+        self.sort_btn.setFixedSize(40, 37)
+        self.sort_btn.setCursor(Qt.PointingHandCursor)
+        self.sort_btn.setMenu(QMenu(self.sort_btn))
+        self.tools.addWidget(self.sort_btn)
         self.refresh = QPushButton()
         self.refresh.setIcon(icon("sync", "#f6f7fa"))
         self.refresh.setIconSize(QSize(20, 20))
@@ -440,6 +450,10 @@ class Tile(QFrame):
         self.version.setText(version or "")
         self.version.setVisible(bool(version))
         self.progress.setVisible(bool(self.item.get("busy")))
+        percent = self.item.get("percent")
+        self.progress.setRange(0, 100 if percent is not None else 0)
+        if percent is not None:
+            self.progress.setValue(percent)
 
     def set_selected(self, on: bool):
         if self.property("selected") != on:
@@ -508,6 +522,7 @@ class News(QFrame):
     def set_items(self, items: list[dict]):
         for card in self.cards:
             self.row.removeWidget(card)
+            card.hide()
             card.deleteLater()
         self.cards = [NewsCard(i, self.window) for i in items]
         for i, card in enumerate(self.cards):
@@ -599,6 +614,11 @@ class Panel(QScrollArea):
             fl.addWidget(value)
             self.lay.addWidget(box)
             self.fields[key] = (box, value)
+        self.history = QPushButton(icon("log", "#8cbaff"), "Гісторыя змен")
+        self.history.setObjectName("link")
+        self.history.setCursor(Qt.PointingHandCursor)
+        self.history.clicked.connect(self.show_history)
+        self.lay.addWidget(self.history, 0, Qt.AlignLeft)
         self.lay.addStretch()
         self.page = QPushButton(icon("out", "#8cbaff"), "Старонка перакладу")
         self.page.setObjectName("link")
@@ -618,6 +638,31 @@ class Panel(QScrollArea):
         self.setWidget(body)
         self.set_compact(False)
         self.show_item(None)
+
+    def show_history(self):
+        if not self.item:
+            return
+        e = self.item["entry"]
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Гісторыя змен — " + e["name"])
+        dialog.resize(min(610, self.window.width() - 48), min(540, self.window.height() - 50))
+        layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.addWidget(plain(e["name"], "detailName", wrap=True))
+        browser = QTextBrowser()
+        browser.setOpenLinks(False)
+        parts = []
+        for version, date, body in games.change_history(self.item["id"], e):
+            title = f"Версія {version}" + (f"  ·  {date}" if date else "")
+            lines = html.escape(body or "Апісання змен няма.").replace("\n", "<br>")
+            parts.append(f'<p style="color:#8cbaff"><b>{html.escape(title)}</b></p><p>{lines}</p>')
+        browser.setHtml("<br>".join(parts))
+        layout.addWidget(browser)
+        close = QPushButton("Закрыць")
+        close.clicked.connect(dialog.accept)
+        layout.addWidget(close, 0, Qt.AlignRight)
+        dialog.setAttribute(Qt.WA_DeleteOnClose)
+        dialog.open()
 
     def set_compact(self, compact: bool):
         width, margin = (300, 16) if compact else (359, 23)
@@ -726,7 +771,11 @@ class Window(QMainWindow):
         self.catalog_src, self.apps = catalog_src, apps
         self.items: list[dict] = []
         self.tiles: list[Tile] = []
-        self.selected: str | None = None
+        settings = games.load_settings()
+        view = settings.get("view")
+        view = view if isinstance(view, dict) else {}
+        self.selected = view.get("game") if isinstance(view.get("game"), str) else None
+        self.last_game = self.selected
         self.seen = games.seen_news()
         self.busy = False
         self.cols = 0
@@ -740,14 +789,28 @@ class Window(QMainWindow):
         self.setWindowTitle(f"{NAME} {VERSION} — {TITLE}")
         self.setMinimumSize(640, 480)
         screen = self.screen().availableGeometry()
-        self.resize(min(1216, screen.width() - 48), min(796, screen.height() - 72))
+        width, height = view.get("width"), view.get("height")
+        self.resize(min(width if type(width) is int and width >= 640 else 1216, screen.width() - 48),
+                    min(height if type(height) is int and height >= 480 else 796, screen.height() - 72))
+        self.restore_maximized = view.get("maximized") is True
         self.setStyleSheet(STYLE)
         self.header = Header()
         self.filter_group = self.header.group
         self.chips = self.header.buttons
+        tab = view.get("tab")
+        if type(tab) is int and 0 <= tab < len(self.chips):
+            self.chips[tab].setChecked(True)
+        self.sort_actions = {}
+        for mode, title in SORTS.items():
+            action = self.header.sort_btn.menu().addAction(title)
+            action.setCheckable(True)
+            action.triggered.connect(lambda checked, key=mode: self.sort_by(key))
+            self.sort_actions[mode] = action
+        mode = view.get("sort")
+        self.sort_by(mode if isinstance(mode, str) and mode in SORTS else "default")
         self.search = self.header.search
         self.refresh_btn = self.header.refresh
-        self.filter_group.idClicked.connect(lambda _: self.relayout(force=True))
+        self.filter_group.idClicked.connect(self.change_tab)
         self.search.textChanged.connect(lambda _: self.relayout(force=True))
         self.refresh_btn.clicked.connect(self.load)
         self.tile_width = self.news_width = 0
@@ -759,6 +822,24 @@ class Window(QMainWindow):
             "bannerLauncher", "Перанесці", self.move_launcher)
         self.update_bar, self.update_label, self.update_all_btn = self.banner(
             "banner", "Абнавіць усё", self.update_all)
+        self.auto_update = QPushButton("Аўтаабнаўленне перакладаў")
+        self.auto_update.setObjectName("autoUpdate")
+        self.auto_update.setCheckable(True)
+        self.auto_update.setCursor(Qt.PointingHandCursor)
+        self.auto_update.setIconSize(QSize(32, 18))
+        self.auto_update.toggled.connect(self.show_auto_update)
+        self.auto_update.clicked.connect(self.save_auto_update)
+        self.auto_update.setChecked(settings.get("auto_update_translations") is True)
+        self.show_auto_update(self.auto_update.isChecked())
+        self.update_bar.layout().insertWidget(1, self.auto_update)
+        self.summary_bar, self.summary_label, self.summary_btn = self.banner(
+            "banner", "Адкрыць журнал", self.open_journal)
+        dismiss = QPushButton("×")
+        dismiss.setAccessibleName("Схаваць зводку")
+        dismiss.setFixedSize(28, 28)
+        dismiss.setObjectName("dismiss")
+        dismiss.clicked.connect(self.dismiss_summary)
+        self.summary_bar.layout().addWidget(dismiss)
 
         # --- сетка і панэль гульні
         grid_host = QWidget()
@@ -775,6 +856,10 @@ class Window(QMainWindow):
             w.setVisible(False)
             gv.addWidget(w)
         self.news = News(self)
+        self.news_day = time.localtime()[:3]
+        self.news_clock = QTimer(self)
+        self.news_clock.timeout.connect(self.check_news_day)
+        self.news_clock.start(60_000)
         gv.addWidget(self.news)
         grid_row = QHBoxLayout()
         self.grid = QGridLayout()
@@ -797,11 +882,9 @@ class Window(QMainWindow):
         middle.addWidget(self.panel)
 
         # --- журнал (згорнуты) і ніжняя панэль
-        self.log_view = QPlainTextEdit()
-        self.log_view.setObjectName("log")
-        self.log_view.setReadOnly(True)
-        self.log_view.setFixedHeight(150)
-        self.log_view.setVisible(False)
+        self.journal = Journal()
+        self.log_view = self.journal.raw
+        self.journal.retry.connect(self.retry)
         bottom = QFrame()
         bottom.setObjectName("bottombar")
         bl = QHBoxLayout(bottom)
@@ -812,7 +895,9 @@ class Window(QMainWindow):
         self.folder_link.hide()
         self.log_btn = QPushButton(icon("log"), "Журнал")
         self.log_btn.setCheckable(True)
-        self.log_btn.toggled.connect(self.log_view.setVisible)
+        self.log_btn.toggled.connect(self.toggle_journal)
+        self.journal.unread_changed.connect(self.show_unread)
+        self.show_unread(self.journal.unread())
         self.status = ElidedLabel("status")
         self.ask = QPushButton(icon("out"), "Пытанні і памылкі ў Telegram")
         self.ask.setLayoutDirection(Qt.RightToLeft)
@@ -833,10 +918,19 @@ class Window(QMainWindow):
         v = QVBoxLayout(body)
         v.setContentsMargins(0, 0, 0, 0)
         v.setSpacing(0)
-        for w in (self.header, self.launcher_bar, self.move_bar, self.update_bar):
+        for w in (self.header, self.launcher_bar, self.move_bar, self.update_bar, self.summary_bar):
             v.addWidget(w)
-        v.addLayout(middle, 1)
-        v.addWidget(self.log_view)
+        library = QWidget()
+        library.setLayout(middle)
+        library.setMinimumHeight(76)
+        self.split = QSplitter(Qt.Vertical)
+        self.split.setChildrenCollapsible(False)
+        self.split.setHandleWidth(6)
+        self.split.addWidget(library)
+        self.split.addWidget(self.journal)
+        self.split.setStretchFactor(0, 1)
+        v.addWidget(self.split, 1)
+        self.journal_height = None
         v.addWidget(bottom)
         self.setCentralWidget(body)
         self.grid_scroll.setFocus()
@@ -858,13 +952,63 @@ class Window(QMainWindow):
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        narrow = self.width() < 880
+        narrow = self.width() < 970
         self.header.arrange(narrow)
         self.panel.set_compact(self.width() < 1120)
         self.ask.setText("Telegram" if narrow else "Пытанні і памылкі ў Telegram")
         self.folder_link.setText("Папка гульні" if narrow else "Пазначыць папку гульні")
 
     # ------------------------------------------------------------ сетка
+    def check_news_day(self):
+        """Акно засталося адкрытым на ноч. Абнавіць пазнакі без сеткі і праверкі гульняў."""
+        today = time.localtime()[:3]
+        if self.news_day != today:
+            self.news_day = today
+            for tile in self.tiles:
+                tile.new.setVisible(tile.gid not in self.seen and games.is_new(tile.item["entry"]))
+            self.news.set_items(games.news(self.items))
+            self.relayout(force=True)
+
+    def change_tab(self, tab):
+        if tab == 2:
+            self.summary_bar.hide()
+        self.update_counts()
+        self.relayout(force=True)
+
+    def show_auto_update(self, enabled):
+        self.auto_update.setIcon(switch_icon(enabled))
+        state = "Уключана" if enabled else "Выключана"
+        self.auto_update.setToolTip(
+            f"{state}. Пры запуску і абнаўленні спіса аўтаматычна абнаўляць і аднаўляць "
+            "усе раней усталяваныя пераклады. Налады самога лаўнчара не змяняюцца.")
+
+    def save_auto_update(self, enabled):
+        settings = games.load_settings()
+        settings["auto_update_translations"] = enabled
+        try:
+            games.save_settings(settings)
+        except OSError as exc:
+            self.auto_update.setChecked(False)
+            self.show_error(f"{exc}\nНе ўдалося захаваць выбар. У гэтым сеансе аўтаабнаўленне выключана.")
+            return
+        self.status.setText("Пераклады абновяцца пры наступнай праверцы спіса." if enabled else
+                            "Аўтаабнаўленне перакладаў выключана.")
+
+    def sort_by(self, mode):
+        self.sort_mode = mode
+        for key, action in self.sort_actions.items():
+            action.setChecked(mode == key)
+        hint = "Сартаванне · " + SORTS[mode]
+        self.header.sort_btn.setToolTip(hint)
+        self.header.sort_btn.setAccessibleName(hint)
+        if self.items:
+            games.sort_items(self.items, mode)
+            by_id = {t.gid: t for t in self.tiles}
+            self.tiles = [by_id[i["id"]] for i in self.items]
+            self.relayout(force=True)
+            if self.selected:
+                self.grid_scroll.ensureWidgetVisible(by_id[self.selected], 0, 8)
+
     def eventFilter(self, obj, event):
         try:
             if event.type() == QEvent.Resize and obj is self.grid_scroll.viewport():
@@ -904,7 +1048,10 @@ class Window(QMainWindow):
             t.set_width(tile_width)
             self.grid.addWidget(t, i // cols, i % cols, Qt.AlignTop | Qt.AlignLeft)
         if self.items and not shown:
-            self.show_message("Нічога не знойдзена", "Змяніце пошук або фільтр.")
+            if self.filter_group.checkedId() == 2 and not self.search.text().strip():
+                self.show_message("Абнаўленняў няма", "Новыя версіі ўсталяваных перакладаў з’явяцца тут.")
+            else:
+                self.show_message("Нічога не знойдзена", "Змяніце пошук або фільтр.")
         elif self.items:
             self.show_message("", "")
         if force:
@@ -924,6 +1071,8 @@ class Window(QMainWindow):
     def select(self, gid: str | None, *, clicked: bool = False):
         """Аўтавыбар пры запуску і пошуку не здымае пазнаку «Новы»."""
         self.selected = gid
+        if gid:
+            self.last_game = gid
         for t in self.tiles:
             t.set_selected(t.gid == gid)
         item = next((i for i in self.items if i["id"] == gid), None)
@@ -944,7 +1093,9 @@ class Window(QMainWindow):
         n_upd = sum(1 for i in self.items if needs_update(i))
         for chip, n in zip(self.chips, (len(self.items), n_pc, n_upd)):
             chip.set_count(n)
-        self.update_bar.setVisible(n_upd > 0)
+        self.update_bar.setVisible(self.filter_group.checkedId() == 2 or (n_upd > 0 and self.summary_bar.isHidden()))
+        self.update_all_btn.setVisible(n_upd > 0)
+        self.update_label.setText("Налады абнаўленняў")
         if n_upd:
             self.update_label.setText(f"Абнаўленні перакладаў: {n_upd}" if n_upd > 1
                                       else "Ёсць абнаўленне перакладу")
@@ -994,6 +1145,18 @@ class Window(QMainWindow):
         return not self.threads
 
     def closeEvent(self, event):
+        if self.busy:
+            self.status.setText("Дачакайцеся заканчэння аперацыі перад выхадам.")
+            event.ignore()
+            return
+        size = self.normalGeometry().size() if self.isMaximized() else self.size()
+        settings = games.load_settings()
+        settings["view"] = dict(width=size.width(), height=size.height(), maximized=self.isMaximized(),
+                                tab=self.filter_group.checkedId(), game=self.last_game, sort=self.sort_mode)
+        try:
+            games.save_settings(settings)
+        except OSError as exc:
+            self.log(f"Не ўдалося захаваць налады акна: {exc}")
         self.closing = True
         super().closeEvent(event)
 
@@ -1003,15 +1166,60 @@ class Window(QMainWindow):
         if last:
             self.status.setText(last)
 
+    def show_unread(self, count):
+        self.log_btn.setText(f"Журнал  • {count}" if count else "Журнал")
+        repolish(self.log_btn, "unread", bool(count))
+
+    def toggle_journal(self, show):
+        if show:
+            self.dismiss_summary()
+            height = self.journal_height or min(360, self.split.height() * 3 // 5)
+            self.journal.open(True)
+            self.split.setSizes([max(76, self.split.height() - height - self.split.handleWidth()), height])
+        else:
+            self.journal_height = self.journal.height()
+            self.journal.open(False)
+
+    def open_journal(self):
+        if self.log_btn.isChecked():
+            self.journal.filter(False)
+            self.dismiss_summary()
+        else:
+            self.log_btn.setChecked(True)
+
+    def dismiss_summary(self):
+        self.summary_bar.hide()
+        self.update_counts()
+
+    def retry(self, event):
+        if self.busy or not self.refresh_btn.isEnabled():
+            return
+        tile = self.tile(event.gid)
+        row = tile.item["row"] if tile else None
+        if row is None:
+            self.status.setText("Гульня не знойдзена. Абнавіце спіс ці пазначце папку гульні.")
+            return
+        games.refresh(row)
+        self.refresh_item(event.gid)
+        remove = event.action == "remove"
+        if (remove and row["state"] == "none") or (not remove and games.action(row) is None):
+            self.status.setText("Дзеянне больш не патрэбнае або недаступнае.")
+            return
+        self.run_action(event.gid, "remove" if remove else "install")
+
     def show_error(self, text: str, busy: bool = False):
         self.log(text)
         (QMessageBox.warning if busy else QMessageBox.critical)(self, NAME, text.strip().splitlines()[-1])
 
     def set_busy(self, busy: bool):
         self.busy = busy
+        self.journal.busy = busy
+        if not self.journal.isHidden():
+            self.journal.render(keep_scroll=True)
         self.refresh_btn.setEnabled(not busy)
         self.folder_link.setEnabled(not busy)
         self.update_all_btn.setEnabled(not busy)
+        self.auto_update.setEnabled(not busy)
         self.launcher_btn.setEnabled(not busy)          # перазапуск — не пасярэдзіне ўсталёўкі
         self.move_btn.setEnabled(not busy)
         self.panel.update_buttons()
@@ -1019,6 +1227,7 @@ class Window(QMainWindow):
     # ------------------------------------------------------------ спіс
     def load(self):
         self.refresh_btn.setEnabled(False)
+        self.summary_bar.hide()
         self.status.setText("Загружаю каталог перакладаў і шукаю гульні Steam…")
 
         def work(log):
@@ -1034,6 +1243,9 @@ class Window(QMainWindow):
         def failed(text, busy):
             self.refresh_btn.setEnabled(True)
             self.status.setText("Каталог недаступны")
+            event = Event("belloc.catalog", "Каталог перакладаў", "catalog", stage="Загрузка")
+            self.journal.begin(event)
+            self.journal.finish(event, "error", text)
             self.show_error(text, busy)
         self.start(work, self.show_games, failed)
 
@@ -1081,15 +1293,20 @@ class Window(QMainWindow):
     def prepare_launcher(self, upd: dict):
         """Новы лаўнчар — у фоне: спампоўка, самаправерка, пераключэнне (update.prepare)."""
         self.preparing = True
+        event = Event("belloc.launcher", "Лаўнчар belloc", "launcher", VERSION, upd["version"],
+                      stage="Падрыхтоўка абнаўлення")
+        self.journal.begin(event)
         self.launcher_tried.add(upd["version"])          # не атрымалася — да наступнага запуску не паўтараем
 
         def done(version):
             self.preparing = False
+            self.journal.finish(event, "ok")
             self.launcher_ready = version
             self.show_launcher(getattr(self, "cat", None))
 
         def failed(text, busy):
             self.preparing = False
+            self.journal.finish(event, "error", text)
             self.log(text)                                  # без дыялогу: застаецца «Спампаваць»
             self.status.setText(f"Лаўнчар {upd['version']} не абноўлены — гл. журнал")
             self.show_launcher(getattr(self, "cat", None))
@@ -1125,16 +1342,19 @@ class Window(QMainWindow):
     def show_games(self, result):
         cat, rows, steam_ok = result
         self.cat = cat
+        if any(group[0].action == "catalog" and group[0].result == "error" for group in self.journal.groups()):
+            event = Event("belloc.catalog", "Каталог перакладаў", "catalog")
+            self.journal.begin(event)
+            self.journal.finish(event, "ok")
         self.show_launcher(cat)
         self.refresh_btn.setEnabled(True)
         for t in self.tiles:
+            t.hide()
             t.deleteLater()
         by_id = {r["id"]: r for r in rows}
         self.items = [{"id": gid, "entry": e, "row": by_id.get(gid), "appid": e.get("stores", {}).get("steam")}
                       for gid, e in cat.get("games", {}).items()]
-        # спачатку тое, што трэба абнавіць, потым гульні на камп'ютары, потым астатнія
-        self.items.sort(key=lambda i: (0 if needs_update(i) else 1 if i["row"] is not None else 2,
-                                       i["entry"].get("name", i["id"]).casefold()))
+        games.sort_items(self.items, self.sort_mode)
         self.tiles = [Tile(i, self) for i in self.items]
         self.news.set_items(games.news(self.items))
 
@@ -1150,9 +1370,9 @@ class Window(QMainWindow):
         self.relayout(force=True)
         self.status.setText("")
         self.load_covers()
-        # пастаўленыя пераклады абнаўляюцца самі: новая версія і «зляцеў пасля абнаўлення гульні»
+        # Толькі пры яўнай згодзе, у тым ліку для перакладаў, якія зляцелі пасля абнаўлення гульні.
         auto = [(i["id"], "install") for i in self.items if needs_update(i)]
-        if auto and not self.busy:
+        if auto and self.auto_update.isChecked() and not self.busy:
             self.run_queue(auto, auto=True)
 
     def load_covers(self):
@@ -1206,6 +1426,8 @@ class Window(QMainWindow):
 
     # ------------------------------------------------------------ дзеянні
     def run_action(self, gid: str, what: str):
+        if self.busy or not self.refresh_btn.isEnabled():
+            return
         item = next(i for i in self.items if i["id"] == gid)
         e, row = item["entry"], item["row"]
         if what == "remove":
@@ -1220,7 +1442,8 @@ class Window(QMainWindow):
         self.run_queue([(gid, what)])
 
     def update_all(self):
-        self.run_queue([(i["id"], "install") for i in self.items if needs_update(i)])
+        if self.refresh_btn.isEnabled():
+            self.run_queue([(i["id"], "install") for i in self.items if needs_update(i)])
 
     def run_queue(self, jobs: list[tuple[str, str]], auto: bool = False):
         """Усталёўкі і выдаленні па чарзе; падчас — паласа на картцы, кнопкі выключаныя.
@@ -1228,6 +1451,9 @@ class Window(QMainWindow):
         адкрывае дыялог, а пішацца ў журнал і радок стану."""
         if not jobs or self.busy:
             return
+        total = len(jobs)
+        self.summary_bar.hide()
+        self.journal.summary.setText("Апошнія 30 дзён")
         self.set_busy(True)
         done_names, failed_names = [], []
         if auto:
@@ -1237,6 +1463,15 @@ class Window(QMainWindow):
             if not jobs:
                 self.set_busy(False)
                 self.update_counts()
+                if auto:
+                    summary = f"Аўтаабнаўленне · абноўлена {len(done_names)} з {total}"
+                    if failed_names:
+                        summary += f" · засталося {len(failed_names)}"
+                    self.summary_label.setText(summary)
+                    self.journal.summary.setText(summary)
+                    if self.journal.isHidden():
+                        self.summary_bar.show()
+                        self.update_counts()
                 if failed_names:
                     self.status.setText(f"Не абноўлена: {', '.join(failed_names)} — гл. журнал")
                 elif done_names:
@@ -1245,23 +1480,31 @@ class Window(QMainWindow):
                 return
             gid, what = jobs.pop(0)
             item = next(i for i in self.items if i["id"] == gid)
-            e = item["entry"]
-            item["busy"] = "Выдаляецца…" if what == "remove" else "Ставіцца…"
+            e, row = item["entry"], item["row"]
+            action = "remove" if what == "remove" else games.action(row) or "install"
+            previous = (row.get("mark") or {}).get("version") or ""
+            event = Event(gid, e["name"], action, old=str(previous),
+                          version="" if what == "remove" else e["version"], build=str(row.get("buildid") or ""),
+                          language="" if what == "remove" else (e.get("language_name") or ""))
+            self.journal.begin(event)
+            item["busy"] = "Праверка…"
             self.refresh_item(gid)
             self.log(f"— {e['name']}: {'выдаленне' if what == 'remove' else 'усталёўка'}")
 
-            def finish():
+            def finish(result, text=""):
                 item.pop("busy", None)
+                item.pop("percent", None)
+                self.journal.finish(event, result, text)
                 self.refresh_item(gid)
 
             def done(_):
-                finish()
+                finish("ok")
                 done_names.append(f"{e['name']} — пераклад выдалены." if what == "remove" else
                                   f"{e['name']} {e['version']}. У гульні выберыце мову «{e['language_name']}».")
                 next_job()
 
             def failed(text, busy):
-                finish()
+                finish("busy" if busy else "error", text)
                 if auto:
                     self.log(text)
                     failed_names.append(e["name"])
@@ -1271,10 +1514,24 @@ class Window(QMainWindow):
                 self.set_busy(False)
                 self.update_counts()
                 self.show_error(text, busy)
-            self.start_process(what, item["row"], done, failed)
+
+            def progress(stage, percent):
+                event.stage = stage
+                item["busy"] = stage + ("…" if percent is None else f" · {percent}%")
+                item["percent"] = percent
+                self.tile(gid).update_view()
+                if self.selected == gid:
+                    self.panel.pill.setText(item["busy"])
+                self.status.setText(f"{total - len(jobs)}/{total} · {e['name']} · {item['busy']}")
+                self.journal.stage(event, item["busy"])
+
+            try:
+                self.start_process(what, row, done, failed, progress)
+            except OSError as exc:
+                failed(str(exc), False)
         next_job()
 
-    def start_process(self, what: str, row: dict, on_done, on_failed):
+    def start_process(self, what: str, row: dict, on_done, on_failed, on_progress):
         """Усталёўка і выдаленне — у асобным працэсе: UnityPy і сціск трымаюць GIL
         секундамі, і акно ў патоку таго ж працэсу «не адказвала» б; а падзенне рухавіка
         не кране лаўнчар. Журнал і вынік прыходзяць праз чаргу, акно правярае яе таймерам."""
@@ -1292,6 +1549,9 @@ class Window(QMainWindow):
                     break
                 if kind == "log":
                     self.log(val)
+                    continue
+                if kind == "progress":
+                    on_progress(*val)
                     continue
                 timer.stop()
                 proc.join(5)
@@ -1316,7 +1576,8 @@ def ping(q):
 def work_process(what: str, row: dict, q):
     """Цела асобнага працэсу: games.install / remove, журнал і вынік — у чаргу."""
     try:
-        (games.install if what == "install" else games.remove)(row, lambda s: q.put(("log", s)))
+        (games.install if what == "install" else games.remove)(
+            row, lambda s: q.put(("log", s)), lambda stage, pct: q.put(("progress", (stage, pct))))
         q.put(("done", {"state": row["state"], "mark": row["mark"]}))
     except games.Busy as e:
         q.put(("busy", str(e)))
@@ -1388,6 +1649,7 @@ def selftest(out: str, catalog_src: str, apps: dict | None = None) -> int:
     app.setWindowIcon(icon)
     lines.append("іконка: " + ("ok" if not icon.isNull() and icon.availableSizes() else f"ПАМЫЛКА — няма {ICON}"))
     w = Window(catalog_src, {} if apps is None else apps)
+    w.auto_update.setChecked(False)          # самаправерка не змяняе файлы гульняў
     w.show_error = lambda text, busy=False: w.log(text)     # без мадальных акон: самаправерка не чакае клікаў
     w.resize(1000, 680)
     w.show()
@@ -1422,7 +1684,10 @@ def main(argv=None) -> int:
     w = Window(args.catalog, root=root)
     if update.can_update(root) and sys.platform == "win32":
         update.make_shortcuts(os.path.join(root, update.STUB), w.log, repair=True)
-    w.show()
+    if w.restore_maximized:
+        w.showMaximized()
+    else:
+        w.show()
     w.load()
     QTimer.singleShot(1500, lambda: update.mark_good(root, VERSION))   # акно паднялося — версія жывая
     return leave(w, app.exec(), 15)

@@ -8,18 +8,20 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import re
 import sys
+import tempfile
 
 from belloc import catalog, engines, steam
-from belloc.install import state
+from belloc.install import paths, state
 from belloc.install.process import game_running
 
-VERSION = "0.8.1"               # версія лаўнчара; каталог: "launcher" — навейшы лаўнчар
+VERSION = "0.9.0"               # версія лаўнчара; каталог: "launcher" — навейшы лаўнчар
 LABELS = {"none": "не ўсталяваны", "installed": "усталяваны", "unknown": "усталяваны (версія невядомая)",
           "wiped": "зляцеў пасля абнаўлення гульні"}
 
 
-NEW_DAYS = 30                   # столькі дзён пераклад лічыцца новым пасля з'яўлення ў каталогу
+NEW_DAYS = 7                    # дзень з'яўлення ў каталогу і наступныя шэсць дзён
 
 
 class Busy(Exception):
@@ -46,7 +48,8 @@ def load_settings() -> dict:
     for path in (settings_path(), _old_settings_path()):
         try:
             with open(path, encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+                return data if isinstance(data, dict) else {}
         except OSError:
             continue
         except ValueError:
@@ -54,10 +57,72 @@ def load_settings() -> dict:
     return {}
 
 
+def save_json(path: str, data):
+    """Пасля перапыненага запісу застанецца ранейшы файл."""
+    folder = os.path.dirname(path)
+    os.makedirs(folder, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=folder)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
 def save_settings(s: dict):
-    os.makedirs(os.path.dirname(settings_path()), exist_ok=True)
-    with open(settings_path(), "w", encoding="utf-8", newline="\n") as f:
-        json.dump(s, f, ensure_ascii=False, indent=1)
+    save_json(settings_path(), s)
+
+
+# Даты першай публікацыі ў catalog.json да з'яўлення поля added. Толькі для сартавання.
+FIRST_ADDED = {
+    "007-first-light": "2026-11-02", "pony-island": "2026-11-02", "silver-pines": "2026-11-02",
+    "indiana-jones-great-circle": "2026-11-04", "probably-stolen": "2026-11-11",
+    "battletech": "2026-12-04", "expedition-33": "2026-12-04", "frostpunk": "2026-12-04",
+    "control-resonant": "2026-12-12", "how-to-fish": "2026-12-20",
+}
+
+
+def sort_items(items: list[dict], mode: str):
+    """Аднолькавыя даты — паводле назвы, невядомыя — у канцы."""
+    items.sort(key=lambda i: (i["entry"].get("name", i["id"]).casefold(), i["id"]))
+    if mode == "added":
+        items.sort(key=lambda i: catalog.iso_date(i["entry"].get("added")) or FIRST_ADDED.get(i["id"], ""),
+                   reverse=True)
+    elif mode == "date":
+        items.sort(key=lambda i: catalog.iso_date(i["entry"].get("date")) or "", reverse=True)
+    elif mode == "default":
+        def rank(i):
+            row = i["row"]
+            return 2 if row is None else 0 if action(row) in ("update", "reinstall") else 1
+        items.sort(key=rank)
+
+
+def change_history(gid: str, entry: dict) -> list[tuple[str, str, str]]:
+    """Апісанні з падпісанага каталога і падрабязныя запісы з камплекта лаўнчара."""
+    releases = {}
+    past = entry.get("history")
+    for r in [entry, *(past[:50] if isinstance(past, list) else [])]:
+        v = r.get("version") if isinstance(r, dict) else None
+        if isinstance(v, str) and len(v) <= 32 and catalog.VERSION_RE.fullmatch(v):
+            releases.setdefault(v, (catalog.show_date(catalog.iso_date(r.get("date"))), str(r.get("changes") or "")))
+    root = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    path = paths.inside(root, "games", paths.game_id(gid), "CHANGELOG.md")
+    try:
+        with open(path, encoding="utf-8") as f:
+            sections = re.split(r"^## ", f.read(), flags=re.M)[1:]
+    except (OSError, UnicodeError):
+        sections = []
+    for section in sections:
+        heading, _, body = section.partition("\n")
+        version, _, date = heading.strip().partition(" — ")
+        if not catalog.VERSION_RE.fullmatch(version) or catalog.newer(version, entry["version"]):
+            continue
+        text = re.sub(r"^[-*] ", "• ", re.sub(r"\n +", " ", body.strip()), flags=re.M)
+        if text:
+            releases[version] = (catalog.show_date(date) or date or releases.get(version, ("", ""))[0], text)
+    return [(v, *releases[v]) for v in sorted(releases, key=catalog.version_key, reverse=True)]
 
 
 # ---------------------------------------------------------------- новыя пераклады
@@ -240,7 +305,7 @@ def describe(row: dict) -> str:
     return s + "".join(f" ({n})" for n in notes(row))
 
 
-def install(row: dict, log=print):
+def install(row: dict, log=print, progress=None):
     """Спампаваць пакет (sha256), паставіць, пакінуць метку. Busy — гульня запушчаная."""
     e = row["entry"]
     if not row["supported"]:
@@ -249,22 +314,47 @@ def install(row: dict, log=print):
         raise SystemExit("Гэты пераклад пакуль ставіцца толькі на Windows.")
     if game_running(e["exe"], row["dir"], row["appid"]):
         raise Busy(f"Зачыніце {e['name']} і паспрабуйце нанова.")
-    log("Спампоўваю пакет перакладу…")
-    pkg = catalog.download(e, catalog.cache_dir())
+    log("Атрымліваю пакет перакладу…")
+    size = e["package"].get("size")
+    last_percent = None
+
+    def received(n):
+        nonlocal last_percent
+        if type(size) is int and 0 < n <= size:
+            percent = n * 100 // size
+            if percent != last_percent:
+                progress("Спампоўванне", percent)
+                last_percent = percent
+
+    if progress:
+        progress("Спампоўванне", None)
+    pkg = catalog.download(e, catalog.cache_dir(), progress=received if progress else None)
+    if progress:
+        progress("Распакоўванне", None)
     p = catalog.open_package(pkg, catalog.unpack_dir(row["id"]))
     if p.get("game_id") != row["id"] or p.get("engine") != e["engine"]:
         raise SystemExit("Пакет перакладу не для гэтай гульні — усталёўка спынена.")
+    if progress:
+        progress("Усталёўка", None)
     engines.get(p["engine"]).apply(row["dir"], p, None, log)
+    if progress:
+        progress("Праверка", None)
     state.write(row["dir"], p, "launcher")
-    log(f"Гатова. У гульні выберыце мову «{e['language_name']}».")
     refresh(row)
+    if row["state"] != "installed":
+        raise SystemExit("Пасля ўсталёўкі не ўдалося пацвердзіць наяўнасць перакладу. Праверце файлы гульні.")
+    log(f"Гатова. У гульні выберыце мову «{e['language_name']}».")
 
 
-def remove(row: dict, log=print):
+def remove(row: dict, log=print, progress=None):
     e = row["entry"]
     if game_running(e["exe"], row["dir"], row["appid"]):
         raise Busy(f"Зачыніце {e['name']} і паспрабуйце нанова.")
+    if progress:
+        progress("Аднаўленне файлаў", None)
     engines.get(e["engine"]).restore(row["dir"], e["probe"], log)
     state.remove(row["dir"])
-    log("Гатова: гульня зноў з арыгінальнымі файламі.")
     refresh(row)
+    if row["state"] != "none":
+        raise SystemExit("Пасля выдалення засталіся файлы перакладу.")
+    log("Гатова: гульня зноў з арыгінальнымі файламі.")
