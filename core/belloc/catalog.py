@@ -77,6 +77,7 @@ PUBLIC_KEY = "1d33b5d384a5588a3d497f6f9724ee3f587d6990b261128db38b1424e647d5ac" 
 SIG = ".sig"                                                        # catalog.json + SIG — подпіс
 HOSTS = {"github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com",
          "raw.githubusercontent.com", "store.steampowered.com"}
+LINK_HOSTS = HOSTS | {"t.me"}            # куды могуць весці спасылкі ў тэкстах каталога (адкрывае браўзер)
 SCHEMA = 1
 MAX_CATALOG = 8 << 20               # catalog.json, байтаў
 MAX_SIG = 1024
@@ -188,6 +189,12 @@ def safe_url(u) -> str | None:
     """Спасылка, якую можна адкрыць або спампаваць: https на хост з HOSTS; інакш None."""
     p = _https(u)
     return u if p and p.hostname in HOSTS else None
+
+
+def link_url(u) -> str | None:
+    """Спасылка з тэксту каталога (аўтары, «Што новага»), якую можна адкрыць у браўзеры; інакш None."""
+    p = _https(u)
+    return u if p and p.hostname in LINK_HOSTS else None
 
 
 def cover_url(u) -> str | None:

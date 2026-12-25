@@ -191,6 +191,23 @@ class AppTest(Fixture):
         self.assertFalse(p.fields["changes"][0].isVisibleTo(p))   # «што новага» — толькі для абнаўлення
         self.assertFalse(p.folder.isVisibleTo(p))                  # гульня знойдзена — папка не патрэбна
 
+    def test_links_in_text(self):
+        self.assertIsNone(self.app.linkify("Нейрапераклад <b>."))
+        url = "https://t.me/Dzed_Ahey"
+        rich = self.app.linkify(f"A & <b>\nКіраўнік ({url}).")
+        self.assertEqual(rich, f'A &amp; &lt;b&gt;<br>Кіраўнік (<a href="{url}" style="color:#8cbaff">{url}</a>).')
+        for bad in ("http://t.me/x", "https://example.com/x", "https://t.me@example.com/", "file:///C:/x"):
+            with self.subTest(bad=bad):
+                self.assertIsNone(self.app.linkify(f"гл. {bad}"))
+                self.app.open_link(bad)
+        self.assertEqual(self.opened, [])
+        _, value = self.w.panel.fields["credits"]
+        self.app.show_text(value, f"Пераклаў {url}")
+        value.linkActivated.emit(url)
+        self.assertEqual(self.opened, [url])
+        self.app.show_text(value, "без <спасылак>")
+        self.assertEqual((value.text(), value.textFormat()), ("без <спасылак>", self.app.Qt.PlainText))
+
     def test_filters_and_search(self):
         w = self.w
         self.assertEqual([c.accessibleName() for c in w.chips], ["Усе гульні 1", "На камп’ютары 1", "Абнаўленні 0"])

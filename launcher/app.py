@@ -25,6 +25,7 @@ import html
 import multiprocessing
 import os
 import queue
+import re
 import sys
 import time
 import traceback
@@ -116,6 +117,36 @@ def repolish(w: QWidget, prop: str, value):
     w.style().unpolish(w)
     w.style().polish(w)
     w.update()
+
+
+LINK = re.compile(r"https://[^\s<>()\"«»]+")
+
+
+def linkify(text: str) -> str | None:
+    """Тэкст з каталога як HTML з клікабельнымі спасылкамі або None, калі спасылак няма.
+    Усё астатняе экрануецца; адрас не з LINK_HOSTS застаецца звычайным тэкстам."""
+    out, pos = [], 0
+    for m in LINK.finditer(text):
+        url = m.group().rstrip(".,;:!?")
+        if not catalog.link_url(url):
+            continue
+        safe = html.escape(url)
+        out += [html.escape(text[pos:m.start()]), f'<a href="{safe}" style="color:#8cbaff">{safe}</a>']
+        pos = m.start() + len(url)
+    if not out:
+        return None
+    return "".join([*out, html.escape(text[pos:])]).replace("\n", "<br>")
+
+
+def show_text(label: QLabel, text: str):
+    rich = linkify(text)
+    label.setTextFormat(Qt.RichText if rich else Qt.PlainText)
+    label.setText(rich or text)
+
+
+def open_link(url: str):
+    if catalog.link_url(url):
+        QDesktopServices.openUrl(QUrl(url))
 
 
 def item_state(item: dict) -> tuple[str, str]:
@@ -470,6 +501,8 @@ class Panel(QScrollArea):
             fl.setSpacing(7)
             fl.addWidget(plain(caption, "caption"))
             value = plain("", "value", wrap=True)
+            value.setTextInteractionFlags(Qt.LinksAccessibleByMouse | Qt.LinksAccessibleByKeyboard)
+            value.linkActivated.connect(open_link)
             fl.addWidget(value)
             self.lay.addWidget(box)
             self.fields[key] = (box, value)
@@ -544,7 +577,7 @@ class Panel(QScrollArea):
         if state == "installed" and e.get("language_name") == e.get("replaces"):
             values["replaces"] = ""
         for key, (box, value) in self.fields.items():
-            value.setText(str(values.get(key) or ""))
+            show_text(value, str(values.get(key) or ""))
             box.setVisible(bool(values.get(key)))
         notes = games.notes(row) if row is not None else []
         self.note.setText("\n".join(n[:1].upper() + n[1:] for n in notes))
