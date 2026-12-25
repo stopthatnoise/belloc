@@ -4,7 +4,7 @@
  "steam_appid": 4348910,
  "source_lang": "en",
  "hint_lang": "ru",
- "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.",
+ "credits": "Нейрапераклад: Claude (Anthropic), абнаўленне — GPT (OpenAI). Кіраўнік праекта: Віталь Аляхновіч.",
  "unity": {
   "data_dir": "Probably Stolen_Data",
   "bundles": "Probably Stolen_Data/StreamingAssets/aa/StandaloneWindows64",
@@ -21,8 +21,8 @@
  ],
  "release": {
   "title": "Беларускі пераклад Probably Stolen",
-  "version": "0.9",
-  "changes": "Першы выпуск: увесь тэкст гульні — 6896 радкоў.",
+  "version": "0.9.1",
+  "changes": "Перакладзены налады складанасці, разборка машын, новыя прадметы, перкі і дыялогі.",
   "exe": "Probably Stolen.exe",
   "file": "ProbablyStolen_BE",
   "language_name": "Russian",

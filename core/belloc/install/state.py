@@ -37,6 +37,8 @@ def write(game_dir: str, payload: dict, by: str):
     mark = {"game_id": payload.get("game_id"), "version": payload.get("version"),
             "engine": payload.get("engine"), "installed_at": datetime.date.today().isoformat(),
             "steam_buildid": steam.buildid(game_dir, payload.get("steam_appid")), "by": by}
+    if payload.get("steam_buildid"):
+        mark["translation_buildid"] = payload["steam_buildid"]
     schema = payload.get("schema")
     if type(schema) is int and schema > 1:
         mark["payload_schema"] = schema

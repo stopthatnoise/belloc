@@ -232,7 +232,10 @@ def sha256(path: str) -> str:
 def ours(path: str) -> bool:
     """Файл запісаны намі: побач <файл>.bel з яго SHA-256 (Steam мог падмяніць)."""
     mark = path + ".bel"
-    return os.path.exists(path) and os.path.exists(mark) and open(mark).read().strip() == sha256(path)
+    if not os.path.isfile(path) or not os.path.isfile(mark):
+        return False
+    with open(mark, "rb") as f:
+        return f.read().strip() == sha256(path).encode("ascii")
 
 
 def mark_ours(path: str):

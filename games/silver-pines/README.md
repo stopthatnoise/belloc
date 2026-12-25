@@ -5,12 +5,12 @@
 [STYLE.md](STYLE.md) (тон, ты/вы, галасы персанажаў, лаянка, тыпаграфіка пад шрыфты
 гульні); пачкі для паралельнай працы — `batches.json`.
 
-> Нейрапераклад: мадэль Claude (Anthropic), чалавекам цалкам не вычытаны.
+> Нейрапераклад: Claude (Anthropic), абнаўленне — GPT (OpenAI), чалавекам цалкам не вычытаны.
 > Кіраўнік праекта: Віталь Аляхновіч.
 
 ## Спампаваць
 
-Апошняя версія перакладу — **[1.2](https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.2)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
+Апошняя апублікаваная версія перакладу — **[1.2](https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.2)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
 
 - **[Лаўнчар belloc](https://github.com/stopthatnoise/belloc/releases/latest)** — сам знойдзе гульню, паставіць пераклад і будзе
   яго абнаўляць.
@@ -31,7 +31,7 @@ python -X utf8 -m belloc sync silver-pines      # і stats / lint / glossary / f
 |---|---|
 | exe | `Carpenter.exe` (унутраная назва праекта — Carpenter) |
 | рухавік | Unity **6000.3.15f1**, **IL2CPP** (`GameAssembly.dll`) |
-| Steam buildid | 26489514 (на 2026-12-04; бягучы — `local/silver-pines/source/meta.json`) |
+| Steam buildid | 27470357 (на 2026-12-25; бягучы — `local/silver-pines/source/meta.json`) |
 | лакалізацыя | штатны пакет **Unity Localization** у Addressables 2.9.1 |
 | лог | `%USERPROFILE%/AppData/LocalLow/Wych Elm/Silver Pines/Player.log` |
 | рухавік у belloc | `unity-localization` (`core/belloc/engines/unity_localization/`) |
@@ -65,10 +65,9 @@ python -X utf8 -m belloc sync silver-pines      # і stats / lint / glossary / f
 
 ## Аб'ём
 
-3470 радкоў (3463 непустыя), ~25,8 тыс. англійскіх слоў, 142 тыс. сімвалаў: Dialogue
-1187, Items 722, Examinable 327, Levels 222, SystemMenu 186, Lore 160, UIGame 149,
-Television 87, астатняе — дробныя табліцы. Рускі пераклад поўны, апроч 24 службовых
-пропускаў (`Misc_NullItem_*` і пад.).
+3477 радкоў (3470 непустых), каля 25,9 тыс. англійскіх слоў. Dialogue
+1187, Items 728, Examinable 327, Levels 222, SystemMenu 193, Lore 160, UIGame 149,
+Television 87, астатняе — дробныя табліцы.
 
 ## Асаблівасці тэксту
 
@@ -107,7 +106,8 @@ python -X utf8 -m belloc patch silver-pines --restore                           
 
 - У гульні выбраць мову «Русский» — пасля патча яна завецца «Беларуская»;
   неперакладзенае застаецца рускім.
-- Табліца `Save` у рускім бандле пустая (няма запісаў) — не трапляе.
+- Патч запісвае 3455 радкоў. У рускім бандле няма 14 запісаў з `Save` і аднаго
+  з `Team17-Engagement`.
 - CRC у `catalog.bin` для ўсіх трох бандлаў = 0 — гульня змены не правярае.
 - Праверана ў гульні 2026-10-19: меню налад з «ў»/«і» выглядае чыста.
 - Абнаўленне гульні або праверка цэласнасці ў Steam вяртае арыгінальныя бандлы —
@@ -117,13 +117,13 @@ python -X utf8 -m belloc patch silver-pines --restore                           
 catalog silver-pines` (пакет для лаўнчара). Тэкст гайда для Steam — `release/steam_guide.txt`
 (версія 1.0, са спасылкамі на стары рэпазіторый; пры наступным рэлізе — абнавіць).
 
-## Стан (2026-10-31)
+## Стан (2026-12-25)
 
-- **Перакладзена 3462 / 3462 (100%)**; фінальная вычытка — 2026-10-20 (нататкі `?:`
+- **Перакладзена 3470 / 3470 (100%)**. Вычытка першай версіі — 2026-10-20 (нататкі `?:`
   разабраныя, назвы адзіныя, `idioms` — праўкі ў 5 месцах). Рашэнні: канцоўкі Leave
   «Уцёкі», Rest «Спакой», Live «Жыццё»; складанасці «Спакойны», «Напружаны»,
   «Выжыванне і жах», «Кашмар»; Memento — «памятная рэч»; Reverse — «Наадварот».
 - Лінтэр са слоўнікамі: spell/names/ruwords — 0; астатнія знаходкі ілжывыя (літары ў
   нумарах, Укл./Выкл., двукоссе перад «ў», «Cat»/«TV»/«Man» унутры складаных назваў).
 - **Рэліз 1.0 — 2026-10-20** у старым рэпазіторыі stopthatnoise/silver-pines-bel-translation.
-  Пасля яго — рэдактура (CHANGELOG.md), наступны рэліз — **1.1**.
+  Пасля яго — рэдактура (CHANGELOG.md), выйшлі **1.1** і **1.2**.

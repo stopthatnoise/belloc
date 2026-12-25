@@ -195,4 +195,10 @@ def restore(game_dir: str, payload: dict, log=print):
 
 
 def installed(game_dir: str, payload: dict) -> bool:
-    return bool(our_patches(inside(game_dir, payload["glacier"]["runtime"])))
+    rt = inside(game_dir, payload["glacier"]["runtime"])
+    # Steam можа скінуць patchlevel, пакінуўшы ўсе нашы архівы на месцы.
+    if not rpkg.ours(os.path.join(rt, "packagedefinition.txt")):
+        return False
+    patches = [os.path.join(rt, n.removesuffix(".bel")) for n in os.listdir(rt)
+               if re.fullmatch(r"chunk\d+patch\d+\.rpkg\.bel", n)]
+    return bool(patches) and all(rpkg.ours(p) for p in patches)

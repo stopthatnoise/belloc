@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
 from unittest.mock import patch
 
 HERE = os.path.dirname(__file__)
@@ -22,6 +23,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "launcher"))
 
 from belloc import catalog, config, payload, release, tables  # noqa: E402
 from belloc.engines import paradox  # noqa: E402
+from belloc.engines.glacier import rpkg  # noqa: E402
 from belloc.install import state  # noqa: E402
 import games as launcher_games  # noqa: E402
 import main as launcher  # noqa: E402
@@ -46,6 +48,47 @@ def write_catalog_file(path: str, cat: dict, sign: bool = True):
         json.dump(cat, f, ensure_ascii=False)
     if sign:
         catalog.sign_file(path, KEY)
+
+
+class GlacierStatusTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        rt = Path(tmp.name) / "Runtime"
+        rt.mkdir()
+        self.definition = rt / "packagedefinition.txt"
+        self.patch = rt / "chunk1patch1.rpkg"
+        for path in (self.definition, rt / "chunk0patch1.rpkg", self.patch):
+            path.write_bytes(b"demo")
+            rpkg.mark_ours(str(path))
+        probe = {"glacier": {"runtime": "Runtime"}, "engine": "glacier", "version": "1.0"}
+        state.write(tmp.name, probe, "launcher")
+        self.row = {"dir": tmp.name, "supported": True,
+                    "entry": {"engine": "glacier", "version": "1.0", "probe": probe}}
+
+    def test_reset_patchlevel(self):
+        self.assertIsNone(launcher_games.action(launcher_games.refresh(self.row)))
+        self.definition.write_bytes(b"updated")
+        self.assertEqual(launcher_games.action(launcher_games.refresh(self.row)), "reinstall")
+
+    def test_missing_patch(self):
+        self.patch.unlink()
+        self.assertEqual(launcher_games.action(launcher_games.refresh(self.row)), "reinstall")
+
+    def test_build_warning_uses_installed_translation(self):
+        self.row["buildid"] = "20"
+        self.row["entry"]["steam_buildid"] = "10"
+        # Старая метка без зборкі перакладу — параўноўваем з каталогам.
+        self.assertTrue(launcher_games.notes(launcher_games.refresh(self.row)))
+        probe = self.row["entry"]["probe"]
+        state.write(self.row["dir"], dict(probe, steam_buildid="20"), "belloc patch")
+        self.assertEqual(launcher_games.notes(launcher_games.refresh(self.row)), [])
+        self.row["buildid"] = "30"
+        self.assertTrue(launcher_games.notes(self.row))
+        # Калі патч зляцеў, метка больш не апісвае даступны пераклад.
+        self.row["buildid"] = "20"
+        self.definition.unlink()
+        self.assertTrue(launcher_games.notes(launcher_games.refresh(self.row)))
 
 
 class VersionTest(unittest.TestCase):

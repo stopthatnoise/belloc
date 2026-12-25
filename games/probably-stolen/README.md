@@ -5,11 +5,11 @@
 [STYLE.md](STYLE.md); ацэнка і доследы — [RESEARCH.md](RESEARCH.md); пачкі — `batches.json`.
 
 > Нейрапераклад: тэкст перакладзены моўнай мадэллю, чалавекам цалкам не вычытаны.
-> Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.
+> Нейрапераклад: Claude (Anthropic), абнаўленне — GPT (OpenAI). Кіраўнік праекта: Віталь Аляхновіч.
 
 ## Спампаваць
 
-Апошняя версія перакладу — **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
+Апошняя апублікаваная версія перакладу — **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
 
 - **[Лаўнчар belloc](https://github.com/stopthatnoise/belloc/releases/latest)** — сам знойдзе гульню, паставіць пераклад і будзе
   яго абнаўляць.
@@ -29,16 +29,16 @@
 | лакалізацыя | Unity Localization у Addressables, `catalog.json` з CRC бандлаў |
 | рухавік у belloc | `unity-localization`, `crc_catalog` абнуляе CRC |
 | лог | `%USERPROFILE%/AppData/LocalLow/Questing Goose Studio/Probably Stolen/Player.log` |
-| стан | 2026-11-11: **уся гульня перакладзена** — 6896 / 6896 (15 пачак у 3 хвалях), вычытка па лінтэры. **Рэліз 0.9**; праверка ў гульні працягваецца — гл. «Праверана ў гульні» |
+| стан | 2026-12-25, Steam 27316719. Перакладзены ўсе 7374 радкі. Патч запісвае 7372. Праверка ў гульні працягваецца |
 
-Спіс моў зашыты ў коде гульні, новую мову туды не дадаць. Два радкі (дзверы і перк
+Спіс моў зашыты ў кодзе гульні, новую мову туды не дадаць. Два радкі (дзверы і перк
 пра агарафобію) у рускай табліцы гульні адсутнічаюць — там застаецца тэкст гульні.
 
 ## Ключы і табліцы
 
-14 табліц, 6896 радкоў, ~51 тыс. слоў: Dialogue 2544, Mechanic 1578, Item 980,
-UI 804, MainMenu 203, ClientName 192, RepPerkTable 141, NetworkUpgrade 119,
-PerkTable 104, PhoneDialogue 82, NewGame 77, Hint 34, Tutorial 26, Interactable 12.
+14 табліц, 7374 радкі, каля 55,8 тыс. слоў. Dialogue 2553, Mechanic 1704, Item 1160,
+UI 882, MainMenu 266, ClientName 192, RepPerkTable 141, NetworkUpgrade 131,
+PerkTable 113, PhoneDialogue 82, NewGame 78, Hint 34, Tutorial 26, Interactable 12.
 
 - Dialogue: `dialog_<персанаж або тып>_<сцэна>_<n>`; рэплікі гульца — з `_player`.
 - Item: `item_<рэч>_name` / `_desc` / `_flavor`.

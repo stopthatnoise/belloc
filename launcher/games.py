@@ -14,7 +14,7 @@ from belloc import catalog, engines, steam
 from belloc.install import state
 from belloc.install.process import game_running
 
-VERSION = "0.8.0"               # версія лаўнчара; каталог: "launcher" — навейшы лаўнчар
+VERSION = "0.8.1"               # версія лаўнчара; каталог: "launcher" — навейшы лаўнчар
 LABELS = {"none": "не ўсталяваны", "installed": "усталяваны", "unknown": "усталяваны (версія невядомая)",
           "wiped": "зляцеў пасля абнаўлення гульні"}
 
@@ -199,7 +199,10 @@ def notes(row: dict) -> list[str]:
         out.append("патрэбна новая версія лаўнчара")
     elif windows_only(row):
         out.append("гэты пераклад пакуль ставіцца толькі на Windows")
-    if e.get("steam_buildid") and row["buildid"] and e["steam_buildid"] != row["buildid"]:
+    # Зборка пры ўсталёўцы можа быць навейшая за тую, з якой бралі тэкст.
+    mark = row.get("mark") if row.get("state") == "installed" else None
+    expected = (mark or {}).get("translation_buildid") or e.get("steam_buildid")
+    if expected and row["buildid"] and expected != row["buildid"]:
         out.append("версія гульні іншая, чым пры перакладзе — новыя радкі могуць быць неперакладзенымі")
     return out
 

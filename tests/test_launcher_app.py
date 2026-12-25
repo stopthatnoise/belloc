@@ -183,6 +183,17 @@ class AppTest(Fixture):
         self.assertEqual(exits, [3])
         self.assertFalse(w.threads)
 
+    def test_panel_newer_local_translation(self):
+        p = self.w.panel
+        item = p.item
+        item["row"].update(state="installed", buildid="20",
+                           mark={"version": "1.1", "translation_buildid": "20"})
+        item["entry"].update(version="1.0", date="2026-01-01", steam_buildid="10")
+        p.show_item(item)
+        self.assertEqual(p.version.text(), "Версія 1.1")
+        self.assertFalse(p.note.isVisibleTo(p))
+        self.assertEqual(p.primary.text(), "Запусціць гульню")
+
     def test_panel_fields(self):
         p = self.w.panel
         self.assertEqual(p.name.text(), "Demo")

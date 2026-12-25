@@ -657,11 +657,13 @@ class Panel(QScrollArea):
         self.pill.setText(text)
         repolish(self.pill, "state", state)
         self.pill.setVisible(state not in ("installed", "available"))
-        version = f"Версія {e['version']}"
-        if e.get("date"):
+        installed = games.installed_version(row) if row is not None else None
+        local_newer = installed and catalog.newer(installed, e["version"])
+        version = f"Версія {installed if local_newer else e['version']}"
+        if e.get("date") and not local_newer:
             version += f"    ·    {catalog.show_date(e['date'])}"
         if row is not None and games.update_available(row):
-            version += f" (у вас {games.installed_version(row)})"
+            version += f" (у вас {installed})"
         self.version.setText(version)
         values = dict(e)
         if not needs_update(item):

@@ -7,11 +7,11 @@
 падтрымліваюцца); вычытка — [REVIEW.md](REVIEW.md).
 
 > Нейрапераклад: тэкст перакладзены моўнай мадэллю, чалавекам цалкам не вычытаны.
-> Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч.
+> Нейрапераклад: Claude (Anthropic), абнаўленне — GPT (OpenAI). Кіраўнік праекта: Віталь Аляхновіч.
 
 ## Спампаваць
 
-Апошняя версія перакладу — **[1.3](https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.3)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
+Апошняя апублікаваная версія перакладу — **[1.3](https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.3)**, што змянілася — [CHANGELOG.md](CHANGELOG.md).
 
 - **[Лаўнчар belloc](https://github.com/stopthatnoise/belloc/releases/latest)** — сам знойдзе гульню, паставіць пераклад і будзе
   яго абнаўляць.
@@ -31,11 +31,11 @@ python -X utf8 -m belloc lint 007-first-light
 
 | | |
 |---|---|
-| exe | `Retail/007FirstLight.exe` 1.3.2.0 (Steam build 26430236), даныя — `Runtime/chunk0.rpkg`, `chunk1.rpkg`; афіцыйных патчаў няма (`patchlevel=0`) |
+| exe | `Retail/007FirstLight.exe` 1.4.1.0 (Steam build 27382578), даныя — `Runtime/chunk0.rpkg`, `chunk1.rpkg`; афіцыйных патчаў няма (`patchlevel=0`) |
 | рухавік | Glacier 2 (як Hitman World of Assassination) |
 | рухавік у belloc | `glacier` (`core/belloc/engines/glacier/`) |
 | мовы | 16 слотаў: `xx en fr it de es ru mx br pl cn jp tc kr tr uk`; падказкі ў CSV — `ru`, `uk` |
-| ключы XTEA | `glacier.keys` у game.json — канстанты exe 1.3.1.0 (як знайшлі — RESEARCH.md), падыходзяць і да 1.3.2.0; пасля абнаўлення гульні праверыць |
+| ключы XTEA | `glacier.keys` у game.json — канстанты exe 1.3.1.0 (як знайшлі — RESEARCH.md), падыходзяць і да 1.4.1.0; пасля абнаўлення гульні праверыць |
 
 ## Як уладкаваны тэкст
 
@@ -128,16 +128,18 @@ python -X utf8 -m belloc patch 007-first-light --restore                        
 з перабудаванымі LOCR/DLGE і падымае `patchlevel` партыцый у `packagedefinition.txt`
 (арыгінал — `.orig`). Нашы файлы пазначаныя `<файл>.bel` (SHA-256): `extract` іх не
 чытае, `--restore` выдаляе толькі іх. Калі Steam абнавіў гульню — за аснову бярэцца
-новы `packagedefinition.txt`. Файлы гульні не перазапісваюцца.
+новы `packagedefinition.txt`. Для праверкі ўсталёўкі лаўнчар звярае з меткамі і сам файл
+`packagedefinition.txt`, і ўсе пазначаныя архівы. Пасля скіду `patchlevel`
+патрэбная пераўсталёўка, нават калі архівы засталіся.
 
 **Для гульцоў** — `belloc package 007-first-light` (exe ~21 МБ + кароткі ЧЫТАЙ.txt з
 `release/readme.txt`) і `belloc catalog 007-first-light` (пакет для лаўнчара). У
 payload — ключы-хэшы і ключы XTEA, англійскага тэксту няма.
 
-## Стан (2026-10-31)
+## Стан (2026-12-25)
 
-- **Перакладзена 36 915 / 36 915**: інтэрфейс 8 870 радкоў, субтытры 28 045 (з
-  паўторамі), 154 імёны прамоўцаў. Лінтэр: tags/ws чыстыя, placeholders — толькі
+- **Перакладзена 37 373 / 37 373** з улікам 6 юрыдычных радкоў на мове арыгінала.
+  Інтэрфейс — 9 249 радкоў, субтытры — 27 970 рэплік, імёны прамоўцаў — 154. Лінтэр: tags/ws чыстыя, placeholders — толькі
   `{Hold}`/`{Press}`. Вычытка — REVIEW.md (засталося праверыць у гульні 3 радкі даўжыні).
 - **1.0 выйшла 2026-10-27** у старым рэпазіторыі stopthatnoise/007-first-light-bel-translation
   (усталёўшчык і архіў гатовых файлаў), да праверкі ў гульні. Далей — 1.1, 1.2 і 1.3 (CHANGELOG.md).
