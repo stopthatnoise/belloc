@@ -64,8 +64,12 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          /tmp/venv/bin/python -X utf8 launcher/app.py --selftest /tmp/st
-          cat /tmp/st.txt
+          # Каталог — з рэпазіторыя: збой сеткі не павінен валіць праверку. Справаздачу
+          # паказваем заўсёды, інакш пры падзенні ў логу няма прычыны.
+          code=0
+          /tmp/venv/bin/python -X utf8 launcher/app.py --catalog catalog/catalog.json --selftest /tmp/st || code=$?
+          cat /tmp/st.txt || true
+          test "$code" -eq 0
           grep -qx 'подпіс каталога: ok' /tmp/st.txt
           grep -q '^працэс усталёўкі: ok' /tmp/st.txt
           grep -q '^каталог: [1-9][0-9]* гульняў' /tmp/st.txt
