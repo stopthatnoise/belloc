@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.7.1",
-  "date": "2026-12-20",
-  "changes": "Лаўнчар цяпер усталёўвае і абнаўляе беларускі пераклад How to Fish.",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.7.1",
+  "version": "0.8.0",
+  "date": "2026-12-25",
+  "changes": "Пяць новых перакладаў: Alan Wake, Alan Wake II, Control, FBC: Firebreak і Drunken Goddess Reflux.",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.8.0",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.7.1/belloc-launcher_0.7.1.zip",
-   "sha256": "146768dc035f1cbe9f3d3b5c102ef4ccd2d687d72c1d837e9e8519d9f1556830",
-   "size": 108053048
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.8.0/belloc-launcher_0.8.0.zip",
+   "sha256": "c0119c09eb6cc79caca7907fdcea6aeb8876299d95c6ab5737abd3fb4c7dc629",
+   "size": 111466091
   }
  },
  "games": {
@@ -54,6 +54,114 @@
     },
     "source_lang": "en"
    }
+  },
+  "alan-wake": {
+   "name": "Alan Wake",
+   "stores": {
+    "steam": 108710
+   },
+   "engine": "northlight",
+   "payload_schema": 7,
+   "version": "0.9",
+   "date": "2026-12-25",
+   "changes": "Першы выпуск для belloc.",
+   "contents": "Інтэрфейс, дыялогі, субтытры, рукапіс і два шрыфты з беларускімі літарамі. Тэставая версія.",
+   "steam_buildid": null,
+   "exe": "AlanWake.exe",
+   "language_name": "English",
+   "replaces": "English",
+   "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Кіраўнік праекта — Дзед Агей (https://t.me/Dzed_Ahey).",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/alan-wake-v0.9",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108710/9c1728f937c2a7e632b447b02e442f6a5d88515c/header.jpg?t=1769717716",
+   "package": {
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/alan-wake-v0.9/alan-wake-0.9.zip",
+    "sha256": "8b80a61f6a405ea066414cfe260077d9a0114230213709f4feebbf4f4f4820f1",
+    "size": 362332
+   },
+   "probe": {
+    "schema": 7,
+    "engine": "northlight",
+    "game_id": "alan-wake",
+    "game": "Alan Wake",
+    "steam_appid": 108710,
+    "steam_buildid": null,
+    "version": "0.9",
+    "northlight": {
+     "format": "alan-wake",
+     "en_sha256": [
+      "a601ef6f3e65e63754e12acc27569fe150fb7f4bf1845e378552f7a1e7b7ca83",
+      "541593bb8b26ab6908058fa02aa43e3435df29b173b02b636b8524e4c0f9573e"
+     ]
+    },
+    "assets": [
+     "fonts/aw-typewriter.awt",
+     "fonts/TT2020_LICENSE.txt"
+    ]
+   },
+   "added": "2026-12-25"
+  },
+  "alan-wake-2": {
+   "name": "Alan Wake II",
+   "stores": {},
+   "engine": "northlight",
+   "payload_schema": 6,
+   "version": "0.9",
+   "date": "2026-12-25",
+   "changes": "Першы выпуск для belloc на аснове асобнай зборкі перакладу 1.000.",
+   "contents": "Інтэрфейс, дыялогі, субтытры, рукапіс і тэкставыя матэрыялы асноўнай гульні і двух дадаткаў, пачатковыя тытры і застаўкі глаў. Тэставая версія.",
+   "steam_buildid": null,
+   "exe": "AlanWake2.exe",
+   "language_name": "English",
+   "replaces": "English",
+   "credits": "Нейрапераклад з некалькімі кругамі рэдактуры, цалкам чалавекам не вычытаны. Кіраўнік праекта: Дзед Агей (https://t.me/Dzed_Ahey).",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/alan-wake-2-v0.9",
+   "cover": "https://cdn2.unrealengine.com/egs-alanwake2-remedyentertainment-s1-2560x1440-309c7412b7bc.jpg?w=920&resize=1&quality=medium",
+   "package": {
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/alan-wake-2-v0.9/alan-wake-2-0.9.zip",
+    "sha256": "db07f8b220a2012804830c8e5aae0fd7ab501f47cf465559aa4b539f51243526",
+    "size": 1446190
+   },
+   "probe": {
+    "schema": 6,
+    "engine": "northlight",
+    "game_id": "alan-wake-2",
+    "game": "Alan Wake II",
+    "steam_appid": null,
+    "steam_buildid": null,
+    "version": "0.9",
+    "northlight": {
+     "format": "aw2",
+     "ui_sha256": {
+      "main": "c428e7642d501ff7f051ae097c842e4c10e2be4b90b480ba47ab4daa777d6096",
+      "menu": "4a39ecdabe78cba4fc4e35eb438e93273ef9bff18da5040edbd96cffab1deb63",
+      "computer": "6fc9a0d04bbaacfee5a1e0cb530c75476b67626e79ab59b2ed8ee688d835f7c3"
+     }
+    },
+    "assets": [
+     "title_cards/chapter_initiation_01_be.svg",
+     "title_cards/chapter_initiation_02_be.svg",
+     "title_cards/chapter_initiation_03_be.svg",
+     "title_cards/chapter_initiation_04_be.svg",
+     "title_cards/chapter_initiation_05_be.svg",
+     "title_cards/chapter_initiation_06_be.svg",
+     "title_cards/chapter_initiation_07_be.svg",
+     "title_cards/chapter_initiation_08_be.svg",
+     "title_cards/chapter_initiation_09_be.svg",
+     "title_cards/chapter_return_00_be.svg",
+     "title_cards/chapter_return_01_be.svg",
+     "title_cards/chapter_return_02_be.svg",
+     "title_cards/chapter_return_03_be.svg",
+     "title_cards/chapter_return_04_be.svg",
+     "title_cards/chapter_return_06_be.svg",
+     "title_cards/chapter_return_07_be.svg",
+     "title_cards/chapter_return_08_be.svg",
+     "title_cards/chapter_return_09_be.svg",
+     "title_cards/chapter_tlh_be.svg",
+     "title_cards/title_sequence_alan_be.svg",
+     "title_cards/title_sequence_wake_be.svg"
+    ]
+   },
+   "added": "2026-12-25"
   },
   "battletech": {
    "name": "BATTLETECH",
@@ -421,6 +529,44 @@
     }
    }
   },
+  "control": {
+   "name": "Control",
+   "stores": {
+    "steam": 870780
+   },
+   "engine": "northlight",
+   "payload_schema": 7,
+   "version": "0.9",
+   "date": "2026-12-25",
+   "changes": "Першы выпуск для belloc.",
+   "contents": "Інтэрфейс, дыялогі, субтытры і ўнутрыгульнявыя тэксты, у тым ліку Foundation і AWE. Тэставая версія.",
+   "steam_buildid": null,
+   "exe": "Control.exe",
+   "language_name": "Русский",
+   "replaces": "Русский",
+   "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Кіраўнік праекта — Дзед Агей (https://t.me/Dzed_Ahey).",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/control-v0.9",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/ec621653454cdad232187af4eb79f23c05aceca5/header.jpg?t=1781607969",
+   "package": {
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/control-v0.9/control-0.9.zip",
+    "sha256": "4988c1ebd0acf72d717dca2cdda37bcd40046e7c5939582837c044e856a899cf",
+    "size": 678808
+   },
+   "probe": {
+    "schema": 7,
+    "engine": "northlight",
+    "game_id": "control",
+    "game": "Control",
+    "steam_appid": 870780,
+    "steam_buildid": null,
+    "version": "0.9",
+    "northlight": {
+     "format": "control"
+    },
+    "assets": []
+   },
+   "added": "2026-12-25"
+  },
   "control-resonant": {
    "name": "Control Resonant",
    "stores": {
@@ -554,6 +700,66 @@
     ]
    }
   },
+  "drunken-goddess-reflux": {
+   "name": "Drunken Goddess Reflux",
+   "stores": {
+    "steam": 4150720
+   },
+   "engine": "unreal-iostore",
+   "payload_schema": 1,
+   "version": "0.9",
+   "date": "2026-12-25",
+   "changes": "Першы выпуск перакладу для belloc на аснове асобнай зборкі 0.9.0.",
+   "contents": "Інтэрфейс, навучанне, назвы і апісанні прадметаў, субтытры і шрыфт з беларускімі літарамі. Тэставая версія.",
+   "steam_buildid": null,
+   "exe": "PUKEY_GODDESS_SHOT_TRICK.exe",
+   "language_name": "Беларуская",
+   "replaces": "English",
+   "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Кіраўнік праекта — Дзед Агей (https://t.me/Dzed_Ahey).",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1797536596",
+   "package": {
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/drunken-goddess-reflux-v0.9/drunken-goddess-reflux-0.9.zip",
+    "sha256": "7d4100c4ad6716eecac2817b8052bf6645df7c9ca49f5099e23123b19d00306f",
+    "size": 381708
+   },
+   "probe": {
+    "schema": 1,
+    "engine": "unreal-iostore",
+    "game_id": "drunken-goddess-reflux",
+    "game": "Drunken Goddess Reflux",
+    "steam_appid": 4150720,
+    "steam_buildid": null,
+    "version": "0.9",
+    "unreal_iostore": {
+     "tables": {
+      "BarTalk": "3ecb230f48b5dc2300000001",
+      "Bar_Femme": "ad3734c84f9e340c00000001",
+      "Bar_Souls": "3956b0b41075f66000000001",
+      "Battle": "31197314d065c84600000001",
+      "DEMO": "d86652730a1b7c6000000001",
+      "Drink": "b4d2a8a96160e53c00000001",
+      "EndingCall": "4301a670f6e0216d00000001",
+      "Event": "13fcf296fbfa478c00000001",
+      "FamRule": "5c455768103bde4c00000001",
+      "Help": "7756255b14b17b9500000001",
+      "Item": "4e6657a96c6f96ed00000001",
+      "Past": "219d7b3f3095ebc600000001",
+      "SoulsSkill": "15eac899b2ec314d00000001",
+      "System": "a69dbfbd09204f8600000001",
+      "Trick": "66224bdf6d6579d300000001",
+      "Trophy": "ed74f54ca71c991800000001",
+      "UI": "86576b83958fc56a00000001"
+     },
+     "font": true
+    },
+    "assets": [
+     "fonts/cormorant-garamond-semibold.ttf",
+     "fonts/OFL.txt"
+    ]
+   },
+   "added": "2026-12-25"
+  },
   "expedition-33": {
    "name": "Clair Obscur: Expedition 33",
    "stores": {
@@ -598,6 +804,106 @@
     },
     "source_lang": "en"
    }
+  },
+  "fbc-firebreak": {
+   "name": "FBC: Firebreak",
+   "stores": {
+    "steam": 2272540
+   },
+   "engine": "northlight",
+   "payload_schema": 7,
+   "version": "0.9",
+   "date": "2026-12-25",
+   "changes": "Першы выпуск для belloc.",
+   "contents": "Інтэрфейс, дыялогі, субтытры і сем заставак з назвамі заданняў. Тэставая версія.",
+   "steam_buildid": null,
+   "exe": "FBCFirebreak.exe",
+   "language_name": "Русский",
+   "replaces": "Русский",
+   "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Кіраўнік праекта — Дзед Агей (https://t.me/Dzed_Ahey).",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/fbc-firebreak-v0.9",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272540/1b84265bbe36de58f8c81340152d181eddd23196/header.jpg?t=1773771620",
+   "package": {
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/fbc-firebreak-v0.9/fbc-firebreak-0.9.zip",
+    "sha256": "d1b97e04ba9d132545318650a52d9d03af50237de477a37571f20f6faecd0a4c",
+    "size": 409662
+   },
+   "probe": {
+    "schema": 7,
+    "engine": "northlight",
+    "game_id": "fbc-firebreak",
+    "game": "FBC: Firebreak",
+    "steam_appid": 2272540,
+    "steam_buildid": null,
+    "version": "0.9",
+    "northlight": {
+     "format": "firebreak",
+     "ui_sha256": "582256b09d3ad0d38be5b9ced6f94a9aa097f54a8fdf34fd318bbbe888dcc617",
+     "keep_source_keys": [
+      "GPU_FEATURE_SHADER_MODEL_65",
+      "MAINMENU_IDLES_JERRY_11425",
+      "MENU_OPTIONS_PSSR",
+      "VP_FB01_BASE_REACT_SELFDEATH_FIREBREAKER_01_2129",
+      "VP_FB01_BASE_REACT_SELFDEATH_FIREBREAKER_01_2130",
+      "VP_FB01_BASE_REACT_SELFDEATH_FIREBREAKER_01_2131",
+      "VP_FB01_BASE_REACT_SELFDEATH_FIREBREAKER_01_2132",
+      "VP_FB01_BASE_REACT_SHOCKED_FIREBREAKER_01_2121",
+      "VP_FB01_BASE_REACT_SHOCKED_FIREBREAKER_01_2122",
+      "VP_FB01_BASE_REACT_SHOCKED_FIREBREAKER_01_2123",
+      "VP_FB01_BASE_REACT_SHOCKED_FIREBREAKER_01_2124",
+      "VP_FB01_BASE_REACT_STAGGER_FIREBREAKER_01_2125",
+      "VP_FB01_BASE_REACT_STAGGER_FIREBREAKER_01_2126",
+      "VP_FB01_BASE_REACT_STAGGER_FIREBREAKER_01_2127",
+      "VP_FB01_BASE_REACT_STAGGER_FIREBREAKER_01_2128",
+      "VP_FB02_BASE_REACT_SELFDEATH_FIREBREAKER_02_3694",
+      "VP_FB02_BASE_REACT_SELFDEATH_FIREBREAKER_02_3695",
+      "VP_FB02_BASE_REACT_SELFDEATH_FIREBREAKER_02_3696",
+      "VP_FB02_BASE_REACT_SELFDEATH_FIREBREAKER_02_3697",
+      "VP_FB02_BASE_REACT_SHOCKED_FIREBREAKER_02_3544",
+      "VP_FB02_BASE_REACT_SHOCKED_FIREBREAKER_02_3545",
+      "VP_FB02_BASE_REACT_SHOCKED_FIREBREAKER_02_3546",
+      "VP_FB02_BASE_REACT_SHOCKED_FIREBREAKER_02_3547",
+      "VP_FB02_BASE_REACT_STAGGER_FIREBREAKER_02_3579",
+      "VP_FB02_BASE_REACT_STAGGER_FIREBREAKER_02_3580",
+      "VP_FB02_BASE_REACT_STAGGER_FIREBREAKER_02_3581",
+      "VP_FB02_BASE_REACT_STAGGER_FIREBREAKER_02_3582",
+      "VP_FB03_BASE_REACT_SELFDEATH_FIREBREAKER_03_4786",
+      "VP_FB03_BASE_REACT_SELFDEATH_FIREBREAKER_03_4787",
+      "VP_FB03_BASE_REACT_SELFDEATH_FIREBREAKER_03_4788",
+      "VP_FB03_BASE_REACT_SELFDEATH_FIREBREAKER_03_4789",
+      "VP_FB03_BASE_REACT_SHOCKED_FIREBREAKER_03_4636",
+      "VP_FB03_BASE_REACT_SHOCKED_FIREBREAKER_03_4637",
+      "VP_FB03_BASE_REACT_SHOCKED_FIREBREAKER_03_4638",
+      "VP_FB03_BASE_REACT_SHOCKED_FIREBREAKER_03_4639",
+      "VP_FB03_BASE_REACT_STAGGER_FIREBREAKER_03_4671",
+      "VP_FB03_BASE_REACT_STAGGER_FIREBREAKER_03_4672",
+      "VP_FB03_BASE_REACT_STAGGER_FIREBREAKER_03_4673",
+      "VP_FB03_BASE_REACT_STAGGER_FIREBREAKER_03_4674",
+      "VP_FB04_BASE_REACT_SELFDEATH_FIREBREAKER_04_5332",
+      "VP_FB04_BASE_REACT_SELFDEATH_FIREBREAKER_04_5333",
+      "VP_FB04_BASE_REACT_SELFDEATH_FIREBREAKER_04_5334",
+      "VP_FB04_BASE_REACT_SELFDEATH_FIREBREAKER_04_5335",
+      "VP_FB04_BASE_REACT_SHOCKED_FIREBREAKER_04_5182",
+      "VP_FB04_BASE_REACT_SHOCKED_FIREBREAKER_04_5183",
+      "VP_FB04_BASE_REACT_SHOCKED_FIREBREAKER_04_5184",
+      "VP_FB04_BASE_REACT_SHOCKED_FIREBREAKER_04_5185",
+      "VP_FB04_BASE_REACT_STAGGER_FIREBREAKER_04_5217",
+      "VP_FB04_BASE_REACT_STAGGER_FIREBREAKER_04_5218",
+      "VP_FB04_BASE_REACT_STAGGER_FIREBREAKER_04_5219",
+      "VP_FB04_BASE_REACT_STAGGER_FIREBREAKER_04_5220"
+     ]
+    },
+    "assets": [
+     "mission_titles/jobsite_01_be.svg",
+     "mission_titles/jobsite_02_be.svg",
+     "mission_titles/jobsite_03_be.svg",
+     "mission_titles/jobsite_04_be.svg",
+     "mission_titles/jobsite_06_be.svg",
+     "mission_titles/jobsite_07_be.svg",
+     "mission_titles/jobsite_firefight_be.svg"
+    ]
+   },
+   "added": "2026-12-25"
   },
   "frostpunk": {
    "name": "Frostpunk",
@@ -961,5 +1267,5 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2333000/2ce661be5b6e60b8fcc92ecdf3f9dc2dca2a9037/header.jpg?t=1793974979"
   }
  },
- "updated": "2026-12-20"
+ "updated": "2026-12-25"
 }
