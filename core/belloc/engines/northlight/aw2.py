@@ -14,7 +14,7 @@ from ...install.paths import inside
 from ...install.target import Target
 from . import aw2_archive as archive, rmd
 from .generic import FormatError
-from .writes import file_state, recover, transaction
+from .writes import file_state, give_back, journal_path, publish, recover, transaction
 
 SCHEMA = 6
 DIR = "data_pack2/pc"
@@ -108,7 +108,7 @@ def apply(game_dir, p, out, log):
     hashes = _hashes(p)
     a, b, generic, overlay = targets = _files(game_dir)
     if not out:
-        recover((a, b), (generic, overlay))
+        recover((a, b, generic), journal_path((a, b)), overlay)
     _verify_ownership((a, b, generic), overlay)
     _verify_text_pair((a, b))
     if not Path(generic.path).is_file():
@@ -157,12 +157,7 @@ def apply(game_dir, p, out, log):
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(stage / name, dest)
             else:
-                with transaction(targets):
-                    for t in (a, b, generic):
-                        t.base()
-                    for name, target in zip(NAMES, targets, strict=True):
-                        shutil.copyfile(stage / name, target.path)
-                        target.written()
+                publish([stage / name for name in NAMES], (a, b, generic), journal_path((a, b)), overlay)
     except (FormatError, rmd.PairMismatch, OSError, struct.error, UnicodeError, IndexError, KeyError) as exc:
         raise SystemExit(f"Northlight: не ўдалося сабраць Alan Wake II. {exc}. {VERIFY}") from exc
     log(f"Northlight: {len(changed)} замен, {len(stale)} змененых арыгіналаў прапушчана.")
@@ -171,7 +166,7 @@ def apply(game_dir, p, out, log):
 
 def restore(game_dir, p, log):
     a, b, generic, overlay = targets = _files(game_dir)
-    recover((a, b), (generic, overlay))
+    recover((a, b, generic), journal_path((a, b)), overlay)
     if not any(Path(t.mark).exists() or Path(t.orig).exists() for t in targets):
         log("Northlight: пераклад ужо выдалены")
         return
@@ -188,8 +183,8 @@ def restore(game_dir, p, log):
             raise SystemExit(VERIFY) from exc
         if archive.OVERLAY_PATH in toc.blobs:
             raise SystemExit(VERIFY)
-    with transaction(targets):
-        messages = [t.restore() for t in (a, b, generic) if Path(t.mark).exists()]
+    with transaction(targets, journal_path((a, b))):
+        messages = [give_back(t) for t in (a, b, generic) if Path(t.mark).exists()]
         if overlay.ours():
             Path(overlay.path).unlink()
         Path(overlay.mark).unlink(missing_ok=True)

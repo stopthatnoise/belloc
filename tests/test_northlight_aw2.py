@@ -7,8 +7,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 from belloc import catalog, payload, tables
-from belloc.engines.northlight import adapter, aw2, rmd
+from belloc.engines.northlight import adapter, aw2, rmd, writes
 from belloc.engines.northlight import aw2_archive as archive
+
+from test_northlight_writes import every_step
 
 
 def language_fixture(pc, lang="en", rows=None, padded=False):
@@ -106,7 +108,7 @@ class AlanWakeII(unittest.TestCase):
             copy = shutil.copyfile
 
             def fail_overlay(src, dst, **kwargs):
-                if Path(dst) == self.pc / archive.BLOB_NAME:
+                if Path(dst) == self.pc / (archive.BLOB_NAME + writes.TMP):
                     raise OSError("synthetic write failure")
                 return copy(src, dst, **kwargs)
 
@@ -130,6 +132,61 @@ class AlanWakeII(unittest.TestCase):
         self.assertFalse(adapter.installed(str(self.root), self.payload))
         self.assertFalse((self.pc / archive.BLOB_NAME).exists())
         self.assertEqual({name: (self.pc / name).read_bytes() for name in aw2.REPLACED}, original)
+
+    def test_interrupted_reinstall_is_recovered(self):
+        """Абрыў паўторнай усталёўкі і выдалення: свае застаўкі не прымаюцца за чужыя."""
+        (self.pc / archive.TOC_NAME).write_bytes(b"original toc")
+        original = {f.name: f.read_bytes() for f in self.pc.iterdir()}
+        version = 0
+
+        class SyntheticUI:
+            blobs = ()
+
+            def verify_blob_headers(self, directory):
+                pass
+
+        def stage(_, toc, p, hashes, out):
+            (out / archive.TOC_NAME).write_bytes(b"patched toc %d" % version)
+            (out / archive.BLOB_NAME).write_bytes(b"overlay %d" % version)
+
+        def quiet(*_):
+            pass
+
+        def apply(root):
+            nonlocal version
+            version += 1
+            adapter.apply(str(root), self.payload, log=quiet)
+
+        def restore(root):
+            adapter.restore(str(root), self.payload, log=quiet)
+
+        def installed():
+            for f in self.pc.iterdir():
+                f.unlink()
+            for name, data in original.items():
+                (self.pc / name).write_bytes(data)
+            apply(self.root)
+            return self.root
+
+        with patch.object(archive, "Archive", side_effect=lambda data, kind="generic":
+                          SyntheticUI() if kind == "generic" else real_archive(data, kind)), \
+                patch.object(archive, "build_title_cards", side_effect=stage):
+            for action in (apply, restore):
+                for resume in (apply, restore):
+                    for verified in (False, True):
+                        steps = 0
+                        for step, root in every_step(installed, action):
+                            steps += 1
+                            with self.subTest(action=action.__name__, resume=resume.__name__,
+                                              verified=verified, step=step):
+                                if verified:        # крама вярнула свае файлы, лішнія не чапала
+                                    for name, data in original.items():
+                                        (self.pc / name).write_bytes(data)
+                                resume(root)
+                                self.assertEqual(adapter.installed(str(root), self.payload), resume is apply)
+                                restore(root)
+                                self.assertEqual({f.name: f.read_bytes() for f in self.pc.iterdir()}, original)
+                        self.assertGreater(steps, 8)
 
     def test_foreign_overlay_survives(self):
         foreign = self.pc / archive.BLOB_NAME

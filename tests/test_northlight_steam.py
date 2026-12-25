@@ -1,5 +1,6 @@
 """Новыя моўныя пакеты на штучных файлах."""
 import json
+import os
 import shutil
 import struct
 import tempfile
@@ -10,10 +11,11 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from belloc import catalog, payload, tables
-from belloc.engines.northlight import adapter, aw2_archive as cotr, legacy, rmd, steam
+from belloc.engines.northlight import adapter, aw2_archive as cotr, legacy, rmd, steam, writes
 from belloc.install.target import sha256
 
 from test_northlight_aw2 import language_fixture
+from test_northlight_writes import every_step
 
 
 def control_fixture(pair, rows):
@@ -63,7 +65,7 @@ class NorthlightSteam(unittest.TestCase):
         copy = shutil.copyfile
 
         def fail_once(src, dst, **kwargs):
-            if Path(dst) == Path(target[1].path) and Path(src).name == Path(dst).name:
+            if dst == target[1].path + writes.TMP and Path(src).name == Path(target[1].path).name:
                 raise OSError("synthetic write failure")
             return copy(src, dst, **kwargs)
 
@@ -118,45 +120,59 @@ class NorthlightSteam(unittest.TestCase):
         control_fixture(source, [("one", "One")])
         control_fixture(target, [("one", "Один")])
         originals = [Path(t.path).read_bytes() for t in target]
-        copy = shutil.copyfile
+        replace = os.replace
 
         def locked(src, dst, **kwargs):
-            if Path(dst) == Path(target[0].path):
+            if dst == target[0].path:
                 raise PermissionError("synthetic lock")
-            return copy(src, dst, **kwargs)
+            return replace(src, dst, **kwargs)
 
-        with patch.object(steam.shutil, "copyfile", side_effect=locked):
+        with patch.object(os, "replace", side_effect=locked):
             with self.assertRaisesRegex(SystemExit, "synthetic lock"):
                 adapter.apply(self.root, p)
         self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
         self.assertFalse(any(Path(f).exists() for t in target for f in (t.orig, t.mark)))
         self.assertEqual(adapter.apply(self.root, p), {"strings": 1, "stale": 0})
 
-    def test_interrupted_install_is_recovered(self):
+    def test_interrupted_work_is_recovered(self):
+        """Control: абрыў на кожным кроку, потым або выдаленне, або новая ўсталёўка."""
         p = translation(steam.CONTROL, {"one": "Адзін"}, {"one": "One"})
-        source, target = steam.inputs(self.root, p)
-        control_fixture(source, [("one", "One")])
-        control_fixture(target, [("one", "Один")])
-        originals = [Path(t.path).read_bytes() for t in target]
-        copy = shutil.copyfile
+        originals, count = [], 0
 
-        def killed(src, dst, **kwargs):
-            if Path(dst) == Path(target[1].path):
-                Path(dst).write_bytes(b"partial")
-                raise KeyboardInterrupt      # як закрыты лаўнчар: адкату няма
-            return copy(src, dst, **kwargs)
+        def fresh():
+            nonlocal originals, count
+            count += 1
+            root = self.root / str(count)
+            source, target = steam.inputs(root, p)
+            control_fixture(source, [("one", "One")])
+            control_fixture(target, [("one", "Один")])
+            originals = [Path(t.path).read_bytes() for t in target]
+            return root
 
-        for resume in (adapter.restore, adapter.apply):
-            with patch.object(steam.shutil, "copyfile", side_effect=killed):
-                with self.assertRaises(KeyboardInterrupt):
-                    adapter.apply(self.root, p)
-            self.assertTrue(Path(target[1].orig).exists())
-            self.assertFalse(Path(target[1].mark).exists())
-            resume(self.root, p)
-        self.assertTrue(adapter.installed(self.root, p))
-        adapter.restore(self.root, p)
-        self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
-        self.assertFalse(any(Path(f).exists() for t in target for f in (t.orig, t.mark)))
+        def installed():
+            root = fresh()
+            adapter.apply(root, p, log=quiet)
+            return root
+
+        def quiet(*_):
+            pass
+
+        for prepare, action in ((fresh, adapter.apply), (installed, adapter.apply), (installed, adapter.restore)):
+            for resume in (adapter.restore, adapter.apply):
+                steps = 0
+                for step, root in every_step(prepare, lambda r: action(r, p, log=quiet)):
+                    steps += 1
+                    with self.subTest(prepare=prepare.__name__, action=action.__name__,
+                                      resume=resume.__name__, step=step):
+                        resume(root, p, log=quiet)
+                        self.assertEqual(adapter.installed(root, p), resume is adapter.apply)
+                        adapter.restore(root, p, log=quiet)
+                        _, target = steam.inputs(root, p)
+                        self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
+                        self.assertEqual(sorted(f.name for f in Path(target[0].path).parent.iterdir()
+                                                if "-ru" in f.name),
+                                         sorted(Path(t.path).name for t in target))
+                self.assertGreater(steps, 3)
 
     def test_alan_wake_requires_matching_pair_hashes(self):
         p = translation(steam.ALAN_WAKE, {"hello": "Вітаю"}, {"hello": "Hello"})

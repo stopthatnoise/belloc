@@ -15,7 +15,7 @@ from ...install.paths import inside
 from ...install.target import Target, sha256
 from . import alan_font, aw2_archive as cotr, firebreak, legacy, rmd
 from .aw2_archive import require
-from .writes import file_state, recover, transaction
+from .writes import file_state, give_back, journal_path, publish, recover, transaction
 
 SCHEMA = 7
 TABLE = "strings"
@@ -242,7 +242,7 @@ def apply(game_dir, p, out, log):
     fonts = alan_donors(game_dir) if kind == ALAN_WAKE else []
     files = [*source, *target, *graphics, *(t for pair in fonts for t in pair)]
     if not out:
-        recover(target, graphics)
+        recover([*target, *graphics[:1]], journal_path(target), *graphics[1:])
     original = file_state(files)
     try:
         donors = []
@@ -275,7 +275,10 @@ def apply(game_dir, p, out, log):
                 firebreak.stage(pc, toc, blob_names, p, firebreak.config(section(p)), stage)
             if file_state(files) != original or file_state(donors) != donor_state:
                 raise SystemExit(VERIFY)
-            publish(game_dir, p, out, target, graphics, staged, files + donors)
+            if out:
+                copy_out(game_dir, p, out, staged, files + donors)
+            else:
+                publish(staged, [*target, *graphics[:1]], journal_path(target), *graphics[1:])
     except DATA_ERRORS as exc:
         raise SystemExit(f"Northlight: не ўдалося сабраць пераклад. {exc}. {VERIFY}") from exc
     log(f"Northlight: {changed} замен, {stale} змененых арыгіналаў прапушчана.")
@@ -287,37 +290,28 @@ def apply(game_dir, p, out, log):
     return report
 
 
-def publish(game_dir, p, out, target, graphics, staged, inputs):
-    files = target + graphics
-    if out:
-        kind = mode(p)
-        outs = text_pair(out, kind, target_language(kind)) + graphics_pair(out, p)
-        if Path(game_dir).resolve() == Path(out).resolve():
-            raise SystemExit("Northlight: --out не можа перапісваць файлы гульні.")
-        for t in outs:
-            dest = Path(t.path)
-            for source in inputs:
-                for name in (source.path, source.orig, source.mark):
-                    other = Path(name)
-                    if dest.resolve() == other.resolve() or (dest.exists() and other.exists() and dest.samefile(other)):
-                        raise SystemExit("Northlight: --out не можа перапісваць файлы гульні.")
-        for src, t in zip(staged, outs, strict=True):
-            Path(t.path).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, t.path)
-        return
-    with transaction(files):
-        for t in target + graphics[:1]:
-            t.base()
-        for src, t in zip(staged, files, strict=True):
-            shutil.copyfile(src, t.path)
-            t.written()
+def copy_out(game_dir, p, out, staged, inputs):
+    kind = mode(p)
+    outs = text_pair(out, kind, target_language(kind)) + graphics_pair(out, p)
+    if Path(game_dir).resolve() == Path(out).resolve():
+        raise SystemExit("Northlight: --out не можа перапісваць файлы гульні.")
+    for t in outs:
+        dest = Path(t.path)
+        for source in inputs:
+            for name in (source.path, source.orig, source.mark):
+                other = Path(name)
+                if dest.resolve() == other.resolve() or (dest.exists() and other.exists() and dest.samefile(other)):
+                    raise SystemExit("Northlight: --out не можа перапісваць файлы гульні.")
+    for src, t in zip(staged, outs, strict=True):
+        Path(t.path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, t.path)
 
 
 def restore(game_dir, p, log):
     kind = mode(p)
     target = text_pair(game_dir, kind, target_language(kind))
     graphics = graphics_pair(game_dir, p)
-    recover(target, graphics)
+    recover([*target, *graphics[:1]], journal_path(target), *graphics[1:])
     text_tracked = any(Path(x).exists() for t in target for x in (t.mark, t.orig))
     graphics_tracked = any(Path(x).exists() for t in graphics for x in (t.mark, t.orig))
     if text_tracked:
@@ -332,10 +326,10 @@ def restore(game_dir, p, log):
             except DATA_ERRORS as exc:
                 raise SystemExit(VERIFY) from exc
     files = (target if text_tracked else []) + (graphics if graphics_tracked else [])
-    with transaction(files):
-        messages = [t.restore() for t in target if text_tracked]
+    with transaction(files, journal_path(target) if files else None):
+        messages = [give_back(t) for t in target if text_tracked]
         if graphics_tracked:
-            messages.append(generic.restore())
+            messages.append(give_back(generic))
             if overlay.ours():
                 Path(overlay.path).unlink()
             Path(overlay.mark).unlink(missing_ok=True)
