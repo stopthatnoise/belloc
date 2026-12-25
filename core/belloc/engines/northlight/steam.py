@@ -15,7 +15,7 @@ from ...install.paths import inside
 from ...install.target import Target, sha256
 from . import alan_font, aw2_archive as cotr, firebreak, legacy, rmd
 from .aw2_archive import require
-from .writes import file_state, give_back, journal_path, publish, recover, transaction
+from .writes import file_state, journal_path, publish, recover, remove, unfinished
 
 SCHEMA = 7
 TABLE = "strings"
@@ -228,6 +228,8 @@ def installed(game_dir, p):
     kind = mode(p)
     files = text_pair(game_dir, kind, target_language(kind))
     graphics = graphics_pair(game_dir, p)
+    if unfinished(files):
+        return False
     if graphics:
         toc, overlay = graphics
         if not (toc.ours() and overlay.ours() and Path(toc.orig).is_file()):
@@ -325,15 +327,11 @@ def restore(game_dir, p, log):
                 require(cotr.OVERLAY_PATH not in current.blobs, "Мета захоўвае спасылку на застаўкі")
             except DATA_ERRORS as exc:
                 raise SystemExit(VERIFY) from exc
-    files = (target if text_tracked else []) + (graphics if graphics_tracked else [])
-    with transaction(files, journal_path(target) if files else None):
-        messages = [give_back(t) for t in target if text_tracked]
-        if graphics_tracked:
-            messages.append(give_back(generic))
-            if overlay.ours():
-                Path(overlay.path).unlink()
-            Path(overlay.mark).unlink(missing_ok=True)
-    for message in messages:
-        log(message)
-    if not files:
+    if not (text_tracked or graphics_tracked):
         log("Northlight: пераклад ужо выдалены")
+        return
+    files = [*target, *graphics[:1]]
+    if not all(Path(t.path).is_file() for t in files):
+        raise SystemExit(VERIFY)
+    for message in remove(files, journal_path(target), *graphics[1:]):
+        log(message)

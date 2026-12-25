@@ -14,7 +14,7 @@ from ...install.paths import inside
 from ...install.target import Target
 from . import aw2_archive as archive, rmd
 from .generic import FormatError
-from .writes import file_state, give_back, journal_path, publish, recover, transaction
+from .writes import file_state, journal_path, publish, recover, remove, unfinished
 
 SCHEMA = 6
 DIR = "data_pack2/pc"
@@ -57,7 +57,7 @@ def _complete(target):
 
 def installed(game_dir, p):
     *files, overlay = _files(game_dir)
-    return all(_complete(t) for t in files) and overlay.ours()
+    return not unfinished(files) and all(_complete(t) for t in files) and overlay.ours()
 
 
 def _verify_text_pair(pair):
@@ -183,11 +183,6 @@ def restore(game_dir, p, log):
             raise SystemExit(VERIFY) from exc
         if archive.OVERLAY_PATH in toc.blobs:
             raise SystemExit(VERIFY)
-    with transaction(targets, journal_path((a, b))):
-        messages = [give_back(t) for t in (a, b, generic) if Path(t.mark).exists()]
-        if overlay.ours():
-            Path(overlay.path).unlink()
-        Path(overlay.mark).unlink(missing_ok=True)
-    for message in messages:
-        log(message.replace("Steam", "Epic Games"))
+    for message in remove((a, b, generic), journal_path((a, b)), overlay):
+        log(message)
     log("Northlight: застаўкі Alan Wake II выдаленыя")

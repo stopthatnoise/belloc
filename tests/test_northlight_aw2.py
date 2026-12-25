@@ -1,5 +1,6 @@
 """COTR v2 і жыццёвы цыкл Alan Wake II на штучных файлах."""
 import hashlib
+import os
 import shutil
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ from belloc import catalog, payload, tables
 from belloc.engines.northlight import adapter, aw2, rmd, writes
 from belloc.engines.northlight import aw2_archive as archive
 
-from test_northlight_writes import every_step
+from test_northlight_writes import every_step, put_snapshot, snapshot
 
 
 def language_fixture(pc, lang="en", rows=None, padded=False):
@@ -161,16 +162,14 @@ class AlanWakeII(unittest.TestCase):
             adapter.restore(str(root), self.payload, log=quiet)
 
         def installed():
-            for f in self.pc.iterdir():
-                f.unlink()
-            for name, data in original.items():
-                (self.pc / name).write_bytes(data)
-            apply(self.root)
+            put_snapshot(self.pc, ready)
             return self.root
 
         with patch.object(archive, "Archive", side_effect=lambda data, kind="generic":
                           SyntheticUI() if kind == "generic" else real_archive(data, kind)), \
-                patch.object(archive, "build_title_cards", side_effect=stage):
+                patch.object(archive, "build_title_cards", side_effect=stage), patch.object(os, "fsync"):
+            apply(self.root)
+            ready = snapshot(self.pc)
             for action in (apply, restore):
                 for resume in (apply, restore):
                     for verified in (False, True):
@@ -182,6 +181,8 @@ class AlanWakeII(unittest.TestCase):
                                 if verified:        # крама вярнула свае файлы, лішнія не чапала
                                     for name, data in original.items():
                                         (self.pc / name).write_bytes(data)
+                                if (self.pc / (aw2.TEXT[0] + writes.JOURNAL)).exists():
+                                    self.assertFalse(adapter.installed(str(root), self.payload))
                                 resume(root)
                                 self.assertEqual(adapter.installed(str(root), self.payload), resume is apply)
                                 restore(root)

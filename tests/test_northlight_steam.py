@@ -15,7 +15,7 @@ from belloc.engines.northlight import adapter, aw2_archive as cotr, legacy, rmd,
 from belloc.install.target import sha256
 
 from test_northlight_aw2 import language_fixture
-from test_northlight_writes import every_step
+from test_northlight_writes import every_step, put_snapshot, snapshot
 
 
 def control_fixture(pair, rows):
@@ -157,22 +157,77 @@ class NorthlightSteam(unittest.TestCase):
         def quiet(*_):
             pass
 
-        for prepare, action in ((fresh, adapter.apply), (installed, adapter.apply), (installed, adapter.restore)):
-            for resume in (adapter.restore, adapter.apply):
-                steps = 0
-                for step, root in every_step(prepare, lambda r: action(r, p, log=quiet)):
-                    steps += 1
-                    with self.subTest(prepare=prepare.__name__, action=action.__name__,
-                                      resume=resume.__name__, step=step):
-                        resume(root, p, log=quiet)
-                        self.assertEqual(adapter.installed(root, p), resume is adapter.apply)
-                        adapter.restore(root, p, log=quiet)
-                        _, target = steam.inputs(root, p)
-                        self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
-                        self.assertEqual(sorted(f.name for f in Path(target[0].path).parent.iterdir()
-                                                if "-ru" in f.name),
-                                         sorted(Path(t.path).name for t in target))
-                self.assertGreater(steps, 3)
+        with patch.object(os, "fsync"):
+            for prepare, action in ((fresh, adapter.apply), (installed, adapter.apply), (installed, adapter.restore)):
+                for resume in (adapter.restore, adapter.apply):
+                    steps = 0
+                    for step, root in every_step(prepare, lambda r: action(r, p, log=quiet)):
+                        steps += 1
+                        with self.subTest(prepare=prepare.__name__, action=action.__name__,
+                                          resume=resume.__name__, step=step):
+                            _, target = steam.inputs(root, p)
+                            if writes.unfinished(target):
+                                self.assertFalse(adapter.installed(root, p))
+                            resume(root, p, log=quiet)
+                            self.assertEqual(adapter.installed(root, p), resume is adapter.apply)
+                            adapter.restore(root, p, log=quiet)
+                            _, target = steam.inputs(root, p)
+                            self.assertEqual([Path(t.path).read_bytes() for t in target], originals)
+                            self.assertEqual(sorted(f.name for f in Path(target[0].path).parent.iterdir()
+                                                    if "-ru" in f.name),
+                                             sorted(Path(t.path).name for t in target))
+                    self.assertGreater(steps, 3)
+
+    def test_firebreak_with_title_cards_is_recovered(self):
+        """Firebreak: тэкст і застаўкі разам, абрыў і паўторнай усталёўкі, і выдалення."""
+        p = translation(steam.FIREBREAK, {"hello": "Вітаю"}, {"hello": "Hello"})
+        p["northlight"]["ui_sha256"] = "a" * 64
+        pc = self.root / "data_pack2/pc"
+        pc.mkdir(parents=True)
+        language_fixture(pc, "en")
+        language_fixture(pc, "ru", [("hello", "Здравствуй")])
+        (pc / cotr.TOC_NAME).write_bytes(b"original toc")
+        original = {f.name: f.read_bytes() for f in pc.iterdir()}
+        archive, version = cotr.Archive, 0
+
+        def stage(pc, toc, names, p, digest, output):
+            (output / cotr.TOC_NAME).write_bytes(b"patched toc %d" % version)
+            (output / cotr.BLOB_NAME).write_bytes(b"overlay %d" % version)
+
+        def quiet(*_):
+            pass
+
+        def apply(root):
+            nonlocal version
+            version += 1
+            adapter.apply(root, p, log=quiet)
+
+        def restore(root):
+            adapter.restore(root, p, log=quiet)
+
+        def installed():
+            put_snapshot(pc, ready)
+            return self.root
+
+        with patch.object(cotr, "Archive", side_effect=lambda data, kind="generic":
+                          SimpleNamespace(blobs=()) if kind == "generic" else archive(data, kind)), \
+                patch.object(steam.firebreak, "donors", return_value=([], [])), \
+                patch.object(steam.firebreak, "stage", side_effect=stage), patch.object(os, "fsync"):
+            apply(self.root)
+            ready = snapshot(pc)
+            for action in (apply, restore):
+                for resume in (apply, restore):
+                    steps = 0
+                    for step, root in every_step(installed, action):
+                        steps += 1
+                        with self.subTest(action=action.__name__, resume=resume.__name__, step=step):
+                            if (pc / ("base-ru.rmdtoc" + writes.JOURNAL)).exists():
+                                self.assertFalse(adapter.installed(root, p))
+                            resume(root)
+                            self.assertEqual(adapter.installed(root, p), resume is apply)
+                            restore(root)
+                            self.assertEqual({f.name: f.read_bytes() for f in pc.iterdir()}, original)
+                    self.assertGreater(steps, 8)
 
     def test_alan_wake_requires_matching_pair_hashes(self):
         p = translation(steam.ALAN_WAKE, {"hello": "Вітаю"}, {"hello": "Hello"})

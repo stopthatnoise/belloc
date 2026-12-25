@@ -1,4 +1,5 @@
 """Абрыў запісу Northlight на кожнай файлавай аперацыі: пасля яго ўсё аднаўляецца само."""
+import json
 import os
 import shutil
 import tempfile
@@ -17,15 +18,16 @@ class Killed(BaseException):
 
 
 @contextmanager
-def killed_at(step, root):
+def killed_at(step, root, locked=None):
     """Абарваць працу перад аперацыяй нумар step у папцы root.
 
     Копія абрываецца напалову запісанай. Пасля абрыву «мёртвы» працэс файлы не чапае, хоць
     блокі finally у Python яшчэ выконваюцца. Калі аперацый меней за step, абрыву няма.
+    locked — імя файла, які адзін раз не даецца падмяніць: так абрыў трапляе і на адкат.
     """
     real = {name: getattr(os, name) for name in ("replace", "remove", "unlink")}
     copy, root = shutil.copyfile, os.path.realpath(root)
-    count, dead = 0, False
+    count, dead, refused = 0, False, False
 
     def tick(path):
         """True — выканаць, False — працэс ужо мёртвы."""
@@ -41,7 +43,11 @@ def killed_at(step, root):
         return True
 
     def replace(src, dst, **kwargs):
+        nonlocal refused
         if tick(dst):
+            if os.path.basename(dst) == locked and not refused:
+                refused = True
+                raise PermissionError("synthetic lock")
             real["replace"](src, dst, **kwargs)
 
     def remover(name):
@@ -64,18 +70,33 @@ def killed_at(step, root):
         yield
 
 
-def every_step(prepare, action):
+def every_step(prepare, action, locked=None):
     """Абарваць action на кожным кроку па чарзе; prepare кожны раз дае свежую папку."""
     for step in range(200):
         root = prepare()
         try:
-            with killed_at(step, root), redirect_stdout(StringIO()):
+            with killed_at(step, root, locked), redirect_stdout(StringIO()):
                 action(root)
         except Killed:
             yield step, root
+        except PermissionError:
+            return          # адкат дайшоў да канца
         else:
             return
     raise AssertionError("занадта шмат крокаў: абрыў не спыняецца")
+
+
+def snapshot(root):
+    return {f.name: f.read_bytes() for f in Path(root).iterdir()}
+
+
+def put_snapshot(root, files):
+    """Папка роўна з гэтымі файламі: танней, чым кожны раз ставіць пераклад нанова."""
+    for f in Path(root).iterdir():
+        if f.name not in files:
+            f.unlink()
+    for name, data in files.items():
+        (Path(root) / name).write_bytes(data)
 
 
 NAMES = ("text.toc", "text.blob", "generic.toc")
@@ -91,6 +112,7 @@ class InterruptedWrites(unittest.TestCase):
         fsync.start()
         self.addCleanup(fsync.stop)
         self.count = 0
+        self.old = None
 
     def game(self, root, version):
         for name in NAMES:
@@ -125,19 +147,16 @@ class InterruptedWrites(unittest.TestCase):
 
     def installed_old(self):
         root = self.fresh()
-        self.install(root, "old")
+        if self.old is None:
+            self.install(root, "old")
+            self.old = snapshot(root)
+        put_snapshot(root, self.old)
         return root
 
     def remove(self, root):
         self.recover(root)
         files, overlay = self.files(root)
-        with writes.transaction([*files, overlay], writes.journal_path(files)):
-            for target in files:
-                writes.give_back(target)
-            if overlay.ours():
-                os.remove(overlay.path)
-            if os.path.exists(overlay.mark):
-                os.remove(overlay.mark)
+        writes.remove(files, writes.journal_path(files), overlay)
 
     def check_clean(self, root, version):
         self.assertEqual(sorted(p.name for p in root.iterdir()), sorted(NAMES))
@@ -161,13 +180,16 @@ class InterruptedWrites(unittest.TestCase):
             self.assertTrue(os.path.exists(files[-1].mark))
         self.assertEqual([p.name for p in root.iterdir() if "tmp" in p.name or "journal" in p.name], [])
 
-    def crash_everywhere(self, prepare, action):
+    def crash_everywhere(self, prepare, action, locked=None):
         # што зрабіла крама паміж абрывам і наступным запускам лаўнчара
-        for event, version in (("nothing", 1), ("verified", 1), ("updated", 2)):
-            steps = 0
-            for step, root in every_step(prepare, action):
-                steps += 1
-                with self.subTest(event=event, step=step):
+        steps = 0
+        for step, root in every_step(prepare, action, locked):
+            steps += 1
+            crashed = snapshot(root)
+            for event, version in (("nothing", 1), ("verified", 1), ("updated", 2)):
+                put_snapshot(root, crashed)
+                with self.subTest(event=event, step=step, locked=locked):
+                    self.check_mixture_is_unfinished(root)
                     for target in self.files(root)[0]:
                         # недапісаных файлаў у гульні не бывае
                         self.assertRegex(Path(target.path).read_bytes(), rb"^(?:(?:old|new) )?game 1 \S+$")
@@ -184,7 +206,57 @@ class InterruptedWrites(unittest.TestCase):
                     self.check_recovered(root, version)
                     self.remove(root)
                     self.check_clean(root, version)
-            self.assertGreater(steps, 8)
+        self.assertGreater(steps, 8)
+
+    def check_mixture_is_unfinished(self, root):
+        """Пакуль файлы ад розных перакладаў, журнал на месцы: installed() кажа «не»."""
+        files, _ = self.files(root)
+        if len({Path(t.path).read_bytes().split(b" ")[0] for t in files}) > 1:
+            self.assertTrue(writes.unfinished(files))
+
+    def test_crash_during_first_install_rollback(self):
+        for locked in (NAMES[1], NAMES[2], OVERLAY):
+            self.crash_everywhere(self.fresh, self.install, locked)
+
+    def test_crash_during_reinstall_rollback(self):
+        for locked in (NAMES[1], NAMES[2], OVERLAY):
+            self.crash_everywhere(self.installed_old, self.install, locked)
+
+    def test_crash_during_remove_rollback(self):
+        for locked in NAMES[1:]:
+            self.crash_everywhere(self.installed_old, self.remove, locked)
+
+    def test_store_updates_single_file(self):
+        """Крама паспела замяніць не ўсе файлы: змешаную пару не разбіраем, а просім праверыць."""
+        refused = 0
+        for prepare, action in ((self.fresh, self.install), (self.installed_old, self.install),
+                                (self.installed_old, self.remove)):
+            for updated in NAMES:
+                for step, root in every_step(prepare, action):
+                    files, overlay = self.files(root)
+                    if not writes.unfinished(files):
+                        continue
+                    with self.subTest(action=action.__name__, updated=updated, step=step):
+                        (root / updated).write_bytes(f"game 2 {updated}".encode())
+                        before = {p.name: p.read_bytes() for p in root.iterdir()}
+                        try:
+                            self.recover(root)
+                        except SystemExit as exc:
+                            refused += 1
+                            self.assertIn("Праверце цэласнасць", str(exc))
+                            self.assertNotEqual(updated, NAMES[2])
+                            self.assertEqual({p.name: p.read_bytes() for p in root.iterdir()}, before)
+                            self.game(root, 2)          # гулец праверыў файлы
+                            self.recover(root)
+                            self.check_recovered(root, 2)
+                        else:
+                            ours = [t.ours() for t in files[:2]]
+                            if updated != NAMES[2]:
+                                self.assertEqual(ours, [False, False])
+                        self.remove(root)
+                        self.assertEqual((root / updated).read_bytes(), f"game 2 {updated}".encode())
+                        self.assertEqual(sorted(p.name for p in root.iterdir()), sorted(NAMES))
+        self.assertGreater(refused, 10)
 
     def test_first_install(self):
         self.crash_everywhere(self.fresh, self.install)
@@ -237,7 +309,8 @@ class InterruptedWrites(unittest.TestCase):
     def test_foreign_overlay_is_left_alone(self):
         root = self.fresh()
         files, overlay = self.files(root)
-        Path(writes.journal_path(files)).write_text('{"belloc.blob": "%s"}' % ("0" * 64), encoding="utf-8")
+        Path(writes.journal_path(files)).write_text(json.dumps(
+            {name: {"orig": None, "old": None, "new": "0" * 64} for name in (*NAMES, OVERLAY)}), encoding="utf-8")
         Path(overlay.path).write_bytes(b"foreign")
         self.recover(root)
         self.assertEqual(Path(overlay.path).read_bytes(), b"foreign")
