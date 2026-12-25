@@ -2,7 +2,7 @@
 
 Секцыя "release" у game.json:
 
-  "release": {"title": "Беларускі пераклад Silver Pines", "version": "1.0",
+  "release": {"title": "Беларускі пераклад гульні", "version": "0.9.0",
               "exe": "Carpenter.exe", "file": "SilverPines_BE",
               "language_name": "Беларуская", "replaces": "Русский",   — без replaces: асобная
                                                          мова, нічога не замяняе (Esoteric Ebb);

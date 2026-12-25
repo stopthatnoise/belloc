@@ -105,6 +105,24 @@ class AppTest(Fixture):
         self.assertEqual(p.primary.text(), "Усталяваць")
         self.assertEqual(w.tiles[0].pill.text(), "Пераклад даступны")
 
+    def test_community_translation(self):
+        from test_external import PAGE, prepare, release
+        dest = prepare(self.gamedir)
+        self.write_catalog(release(self.tmp, self.entry()))
+        w = self.window(self.apps)
+        self.addCleanup(w.close)
+        p = w.panel
+        self.assertIn("Пераклад супольнасці", p.version.text())
+        self.assertEqual(p.page.text(), "Праект аўтара")
+        p.page.click()
+        self.assertEqual(self.opened, [PAGE])
+        p.primary.click()
+        self.assertTrue(self.idle(w))
+        self.assertEqual(dest.read_bytes(), b"mod")
+        p.remove.click()
+        self.assertTrue(self.idle(w))
+        self.assertFalse(dest.exists())
+
     def test_cover_from_catalog(self):
         """Гульні няма ў кэшы Steam — вокладка спампоўваецца па cover з каталога і трапляе ў кэш."""
         from PySide6.QtCore import QBuffer

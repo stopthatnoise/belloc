@@ -46,6 +46,12 @@ from .install.paths import inside
 PKG = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(PKG))
 GAMES = os.path.join(ROOT, "games")
+FIRST_NEURAL_VERSION = "0.9.0"
+
+
+def neural(credits: str) -> bool:
+    """У подпісе нейраперакладу ёсць абавязковая пазнака."""
+    return "нейрапераклад" in credits.casefold()
 
 
 def local_root() -> str:
@@ -169,6 +175,9 @@ def load(name_or_path: str) -> Loc:
     d = resolve(name_or_path)
     gid = os.path.basename(d)
     raw = _json(os.path.join(d, "game.json"))
+    rel = raw.get("release")
+    if rel and neural(raw.get("credits") or rel.get("credits") or ""):
+        rel.setdefault("version", FIRST_NEURAL_VERSION)
     local = os.path.join(local_root(), gid)
     return Loc(id=gid, dir=d, local=local, name=raw["name"], engine=raw["engine"],
                source_lang=raw.get("source_lang", "en"),
