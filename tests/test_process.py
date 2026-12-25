@@ -2,6 +2,7 @@
 import os
 import subprocess
 import sys
+import time
 import unittest
 from unittest import mock
 
@@ -37,6 +38,10 @@ class SteamLaunchTest(unittest.TestCase):
                               "SteamLaunch", "AppId=424242", "--", "Game.exe"])
         self.addCleanup(p.wait)
         self.addCleanup(p.kill)
+        # Popen вяртаецца крыху раней, чым ядро паказвае новы cmdline у /proc
+        end = time.monotonic() + 5
+        while not game_running("Game.exe", "/games/x", 424242) and time.monotonic() < end:
+            time.sleep(0.01)
         self.assertTrue(game_running("Game.exe", "/games/x", 424242))
         self.assertFalse(game_running("Game.exe", "/games/x", 4242420))   # не прэфікс
         self.assertFalse(game_running("Game.exe", "/games/x", None))       # без appid не ведаем
