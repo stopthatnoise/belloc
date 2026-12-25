@@ -1,0 +1,27 @@
+{
+ "engine": "northlight",
+ "name": "Control",
+ "steam_appid": 870780,
+ "source_lang": "en",
+ "northlight": {
+  "format": "control"
+ },
+ "lint_args": [
+  "--tag-re",
+  "(?i)</?(?:p|b|i|u|s|em|strong|br|font|color|size|img|span|div|ul|ol|li|h[1-6]|o|copyright|shy|no-wrap|svg-icon|action(?:-[a-z0-9-]+)?|status-effect-[a-z0-9-]+|shape-[a-z0-9-]+|currency-symbol|bf-[a-z0-9-]+)(?=\\s|/?>)[^<>]*>"
+ ],
+ "release": {
+  "title": "Control — беларускі пераклад",
+  "file": "control-bel",
+  "version": "0.9",
+  "exe": "Control.exe",
+  "language_name": "Русский",
+  "replaces": "Русский",
+  "contents": "Інтэрфейс, дыялогі, субтытры і ўнутрыгульнявыя тэксты, у тым ліку Foundation і AWE.",
+  "how": "Зачыніце гульню. Калі ўжо стаіць асобны пераклад, спачатку выдаліце яго. Усталюйце пераклад праз belloc і выберыце «Русский» як мову тэксту.",
+  "changes": "Першы выпуск для belloc."
+ },
+ "fallback_lang": "ru",
+ "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Кіраўнік праекта — Дзед Агей (https://t.me/Dzed_Ahey).",
+ "hint_lang": "ru"
+}

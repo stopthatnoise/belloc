@@ -1,0 +1,1522 @@
+{
+  "chapters": {
+    "Initiation 1: Late Night": {
+      "bel": "«Ініцыяцыя» 1: Позняе шоу"
+    },
+    "Initiation 2: Casey": {
+      "bel": "«Ініцыяцыя» 2: Кейсі"
+    },
+    "Initiation 3: Haunting": {
+      "bel": "«Ініцыяцыя» 3: Насланне"
+    },
+    "Initiation 4: We Sing": {
+      "bel": "«Ініцыяцыя» 4: Мы спяваем"
+    },
+    "Initiation 5: Room 665": {
+      "bel": "«Ініцыяцыя» 5: Нумар 665"
+    },
+    "Initiation 6: Return": {
+      "bel": "«Ініцыяцыя» 6: Вяртанне"
+    },
+    "Initiation 7: Masks": {
+      "bel": "«Ініцыяцыя» 7: Маскі"
+    },
+    "Initiation 8: Zane's Film": {
+      "bel": "«Ініцыяцыя» 8: Фільм Зэйна"
+    },
+    "Initiation 9: Gone": {
+      "bel": "«Ініцыяцыя» 9: Знікненне"
+    },
+    "Return 0: The Cult": {
+      "bel": "«Вяртанне» 0: Культ"
+    },
+    "Return 1: Invitation": {
+      "bel": "«Вяртанне» 1: Запрашэнне"
+    },
+    "Return 2: The Heart": {
+      "bel": "«Вяртанне» 2: Сэрца"
+    },
+    "Return 3: Local Girl": {
+      "bel": "«Вяртанне» 3: Мясцовая"
+    },
+    "Return 4: No Chance": {
+      "bel": "«Вяртанне» 4: Без шанцаў"
+    },
+    "Return 5: Old Gods": {
+      "bel": "«Вяртанне» 5: Old Gods"
+    },
+    "Return 6: Scratch": {
+      "bel": "«Вяртанне» 6: Скрэтч"
+    },
+    "Return 7: Summoning": {
+      "bel": "«Вяртанне» 7: Заклінанне"
+    },
+    "Return 8: Deerfest": {
+      "bel": "«Вяртанне» 8: Дзень аленя"
+    },
+    "Return 9: Come Home": {
+      "bel": "«Вяртанне» 9: Вярніся дадому"
+    }
+  },
+  "characters": {
+    "Abigail Barrows": {
+      "bel": "Эбігейл Бэраўз"
+    },
+    "Ada Lovelace": {
+      "bel": "Ада Лаўлейс"
+    },
+    "Agent Young": {
+      "bel": "агент Янг"
+    },
+    "Ahti": {
+      "bel": "Ахці"
+    },
+    "Alan Wake": {
+      "bel": "Алан Уэйк"
+    },
+    "Alaska Onion Grass": {
+      "bel": "аляскінская цыбульная трава"
+    },
+    "Aleksi Kesä": {
+      "bel": "Алексі Кеся"
+    },
+    "Alex Casey": {
+      "bel": "Алекс Кейсі"
+    },
+    "Alice Wake": {
+      "bel": "Эліс Уэйк"
+    },
+    "Alén": {
+      "bel": "Ален"
+    },
+    "Amanda Smith": {
+      "bel": "Аманда Сміт"
+    },
+    "Anna": {
+      "bel": "Ана"
+    },
+    "Ash Act": {
+      "bel": "Закон Эша"
+    },
+    "Ava Rahmani, Supervisory Agent": {
+      "bel": "Ава Рахмані, агент-кіраўнік"
+    },
+    "BREW-TIFUL": {
+      "bel": "КАВАСКОШНАЯ"
+    },
+    "Baba Jakala": {
+      "bel": "Баба Якала"
+    },
+    "Bailey": {
+      "bel": "Бэйлі"
+    },
+    "Barbara Jagger": {
+      "bel": "Барбара Джагер"
+    },
+    "Barry Wheeler": {
+      "bel": "Бэры Уілер"
+    },
+    "Blankie Blankerson": {
+      "bel": "Коўдрачка Коўдраўна"
+    },
+    "Blum": {
+      "bel": "Блум"
+    },
+    "Branch": {
+      "bel": "Брэнч"
+    },
+    "Brian Lopez": {
+      "bel": "Браян Лопес"
+    },
+    "Casper Darling": {
+      "bel": "Каспер Дарлінг"
+    },
+    "Cathy": {
+      "bel": "Кэці"
+    },
+    "Charline": {
+      "bel": "Шарлін"
+    },
+    "Charlie": {
+      "bel": "Чарлі"
+    },
+    "Chester": {
+      "bel": "Чэстэр"
+    },
+    "Chet Yazzie": {
+      "bel": "Чэт Язі"
+    },
+    "Containment Cell": {
+      "bel": "ізалятар"
+    },
+    "Cynthia Weaver": {
+      "bel": "Сінція Уівер"
+    },
+    "Darrel": {
+      "bel": "Дарэл"
+    },
+    "Diana Marmont": {
+      "bel": "Дыяна Мармонт"
+    },
+    "Jules Marmont": {
+      "bel": "Жуль Мармонт"
+    },
+    "Donna": {
+      "bel": "Дона"
+    },
+    "Dr. Campbell": {
+      "bel": "доктар Кэмбел"
+    },
+    "Dr. Darling": {
+      "bel": "доктар Дарлінг"
+    },
+    "Dr. Emil Hartman": {
+      "bel": "доктар Эміль Хартман"
+    },
+    "Dylan": {
+      "bel": "Дылан"
+    },
+    "P6": {
+      "bel": "P6"
+    },
+    "Ed Randall": {
+      "bel": "Эд Рэндал"
+    },
+    "Edward Booker": {
+      "bel": "Эдвард Букер"
+    },
+    "Edward Franklin Booker": {
+      "bel": "Эдвард Франклін Букер"
+    },
+    "Emmett Elwood": {
+      "bel": "Эмет Элвуд"
+    },
+    "Esteri": {
+      "bel": "Эстэры"
+    },
+    "Eugene Campbell": {
+      "bel": "доктар Юджын Кэмбел"
+    },
+    "Fancy Pants": {
+      "bel": "Містар Франт"
+    },
+    "Fred Jones": {
+      "bel": "Фрэд Джонс"
+    },
+    "Freya": {
+      "bel": "Фрэя"
+    },
+    "Gail Barrows": {
+      "bel": "Гейл Бэраўз"
+    },
+    "Hannah Oshinoya": {
+      "bel": "Хана Ашыноя"
+    },
+    "Harris Krus": {
+      "bel": "Харыс Крус"
+    },
+    "Harry": {
+      "bel": "Гары"
+    },
+    "Harry Kingston": {
+      "bel": "Гары Кінгстан"
+    },
+    "Hedy Lamarr": {
+      "bel": "Хедзі Ламар"
+    },
+    "Huotari": {
+      "bel": "Хуатары"
+    },
+    "Ilmari Huotari": {
+      "bel": "Ільмары Хуатары"
+    },
+    "Jaakoppi Huotari": {
+      "bel": "Яакопі Хуатары"
+    },
+    "Ilmo Koskela": {
+      "bel": "Ільма Каскела"
+    },
+    "Jaakko": {
+      "bel": "Яака"
+    },
+    "Jaakko Koskela": {
+      "bel": "Яака Каскела"
+    },
+    "Jack Daniels": {
+      "bel": "доктар Джэк Дэніэлс"
+    },
+    "James Cooper": {
+      "bel": "Джэймс Купер"
+    },
+    "James Johnson": {
+      "bel": "Джэймс Джонсан"
+    },
+    "Jay Waterson": {
+      "bel": "Джэй Уотэрсан"
+    },
+    "Jeff": {
+      "bel": "Джэф"
+    },
+    "Jesbet": {
+      "bel": "Джэсбет"
+    },
+    "Jesse": {
+      "bel": "Джэсі"
+    },
+    "Jesse Faden": {
+      "bel": "Джэсі Фэйдэн"
+    },
+    "Jim Figamore": {
+      "bel": "Джым Фігамор"
+    },
+    "Terry": {
+      "bel": "Тэры"
+    },
+    "Joel Skarsgaard": {
+      "bel": "Джоэл Скарсгард"
+    },
+    "Jules": {
+      "bel": "Джулз"
+    },
+    "Jules Francois Marmont": {
+      "bel": "Жуль Франсуа Мармонт"
+    },
+    "Karla": {
+      "bel": "Карла"
+    },
+    "Karla Livingston": {
+      "bel": "Карла Лівінгстан"
+    },
+    "Kathy Wahler": {
+      "bel": "Кэці Уолер"
+    },
+    "Kesä": {
+      "bel": "Кеся"
+    },
+    "Kiran Estevez": {
+      "bel": "Кіран Эстэвес"
+    },
+    "Kurt Mill": {
+      "bel": "Курт Міл"
+    },
+    "Lady Fortuna": {
+      "bel": "пані Фартуна"
+    },
+    "Lady of the Light": {
+      "bel": "Пані Святла"
+    },
+    "Laika": {
+      "bel": "Лайка"
+    },
+    "Light Arrays": {
+      "bel": "пражэктары"
+    },
+    "Lin": {
+      "bel": "Лін"
+    },
+    "Lisa": {
+      "bel": "Ліза"
+    },
+    "Lisa, Eliza, Elizabeth, Liz, Savage": {
+      "bel": "Ліза, Эліза, Элізабет, Ліз, Сэвідж"
+    },
+    "Logan": {
+      "bel": "Логан"
+    },
+    "Madame Agnieszka": {
+      "bel": "Мадам Агнешка"
+    },
+    "Mandy-May": {
+      "bel": "Мэндзі-Мэй"
+    },
+    "Marcie": {
+      "bel": "Марсі"
+    },
+    "Marco": {
+      "bel": "Марка"
+    },
+    "Margaret": {
+      "bel": "Маргарэт"
+    },
+    "Marge": {
+      "bel": "Мардж"
+    },
+    "Marv": {
+      "bel": "Марв"
+    },
+    "Marvin Williams": {
+      "bel": "Марвін Уільямс"
+    },
+    "Mayor Setter": {
+      "bel": "мэр Сэтэр"
+    },
+    "Megan Johnson": {
+      "bel": "Меган Джонсан"
+    },
+    "Methuselah’s Beard": {
+      "bel": "барада Мафусаіла"
+    },
+    "Michaels": {
+      "bel": "Майклз"
+    },
+    "Midge": {
+      "bel": "Мідж"
+    },
+    "Miranda": {
+      "bel": "Міранда"
+    },
+    "Mocha Moose": {
+      "bel": "Лось Мока"
+    },
+    "Mocha's Signature Blend": {
+      "bel": "фірмовая сумесь Мокі"
+    },
+    "Monica Thomson": {
+      "bel": "Моніка Томсан"
+    },
+    "Moosefest": {
+      "bel": "Свята лася"
+    },
+    "Mr. Door": {
+      "bel": "Містар Дор"
+    },
+    "Warlin Door": {
+      "bel": "Уорлін Дор"
+    },
+    "Mr. Drippy": {
+      "bel": "Містар Дрыпі"
+    },
+    "Mulligan": {
+      "bel": "Маліган"
+    },
+    "Thornton": {
+      "bel": "Торнтан"
+    },
+    "Nelson": {
+      "bel": "Нэльсан"
+    },
+    "Norah Hesberg": {
+      "bel": "Нора Хесберг"
+    },
+    "Norman": {
+      "bel": "Норман"
+    },
+    "Norman MacDonald": {
+      "bel": "Норман Макдональд"
+    },
+    "O. Cragg": {
+      "bel": "О. Крэг"
+    },
+    "T. Howard": {
+      "bel": "Т. Хоўард"
+    },
+    "OH": {
+      "bel": "НД"
+    },
+    "Odin Anderson": {
+      "bel": "Одзін Андэрсан"
+    },
+    "Tor Anderson": {
+      "bel": "Тор Андэрсан"
+    },
+    "Officer Lightfoot": {
+      "bel": "афіцэр Лайтфут"
+    },
+    "Page Development": {
+      "bel": "Распрацоўка старонак"
+    },
+    "Painting Production": {
+      "bel": "Вытворчасць карцін"
+    },
+    "Pat Maine": {
+      "bel": "Пэт Мэйн"
+    },
+    "Paul Jensen": {
+      "bel": "Пол Джэнсен"
+    },
+    "Paula": {
+      "bel": "Пола"
+    },
+    "Paula Greenberg": {
+      "bel": "Пола Грынберг"
+    },
+    "Percy Wolfe": {
+      "bel": "Персі Вулф"
+    },
+    "Perry Levine": {
+      "bel": "Пэры Левін"
+    },
+    "Pete": {
+      "bel": "Піт"
+    },
+    "Ph.D": {
+      "bel": "доктар філасофіі"
+    },
+    "Ranger Stevenson": {
+      "bel": "рэйнджар Стывенсан"
+    },
+    "Research Archives": {
+      "bel": "Даследчы архіў"
+    },
+    "Riley": {
+      "bel": "Райлі"
+    },
+    "Robert Nightingale": {
+      "bel": "агент Роберт Найцінгейл"
+    },
+    "Rose Marigold": {
+      "bel": "Роўз Мэрыгалд"
+    },
+    "Rudolf Lane": {
+      "bel": "Рудольф Лэйн"
+    },
+    "Russ Hammond": {
+      "bel": "Рас Хамонд"
+    },
+    "Saga Anderson": {
+      "bel": "Сага Андэрсан"
+    },
+    "Sally Upton": {
+      "bel": "Салі Аптан"
+    },
+    "Sam": {
+      "bel": "Сэм"
+    },
+    "Sam Lake": {
+      "bel": "Сэм Лэйк"
+    },
+    "Sarah Breaker": {
+      "bel": "Сара Брэйкер"
+    },
+    "Scratch": {
+      "bel": "Скрэтч / Містар Скрэтч"
+    },
+    "Shawn Ashmore": {
+      "bel": "Шон Эшмор"
+    },
+    "Shawn": {
+      "bel": "Шон"
+    },
+    "Shoebox": {
+      "bel": "Абутковая скрынка"
+    },
+    "Stacey Marrow": {
+      "bel": "Стэйсі Мэраў"
+    },
+    "Steven Lin, Chief Technician": {
+      "bel": "Стывен Лін, галоўны тэхнік"
+    },
+    "Tamitha Madison Booker": {
+      "bel": "Таміта Мэдысан Букер"
+    },
+    "Tapio": {
+      "bel": "Тапіа"
+    },
+    "Ted": {
+      "bel": "Тэд"
+    },
+    "Ted Lane": {
+      "bel": "Тэд Лэйн"
+    },
+    "Terry Feldman": {
+      "bel": "Тэры Фелдман"
+    },
+    "Thomas Emerson": {
+      "bel": "Томас Эмерсан"
+    },
+    "Thomas Seine": {
+      "bel": "Томас Сэйне"
+    },
+    "Thomas Zane": {
+      "bel": "Томас Зэйн"
+    },
+    "Tom Zane": {
+      "bel": "Том Зэйн"
+    },
+    "Threshold Experimentation": {
+      "bel": "Эксперыменты з Разломам"
+    },
+    "Tim Breaker": {
+      "bel": "Цім Брэйкер"
+    },
+    "Sheriff Breaker": {
+      "bel": "шэрыф Брэйкер"
+    },
+    "Time Breaker Solidifier": {
+      "bel": "Ушчыльняльнік Разбуральнікаў часу"
+    },
+    "Tony Tennenbaum": {
+      "bel": "Тоні Тэненбаўм"
+    },
+    "Tricia Howard": {
+      "bel": "Трыша Хаўард"
+    },
+    "Uncle Frank": {
+      "bel": "дзядзька Фрэнк"
+    },
+    "Vega": {
+      "bel": "Вега"
+    },
+    "Veikko": {
+      "bel": "Вейка"
+    },
+    "Vine Maple": {
+      "bel": "клён круглалісты"
+    },
+    "Vlad": {
+      "bel": "Улад"
+    },
+    "Vladimir Blum": {
+      "bel": "Уладзімір Блум"
+    },
+    "Walter": {
+      "bel": "Уолтэр"
+    },
+    "Wendy Davis": {
+      "bel": "Вэндзі Дэйвіс"
+    },
+    "Gil Davis": {
+      "bel": "Гіл Дэйвіс"
+    },
+    "Wildlife Rescue": {
+      "bel": "служба выратавання дзікіх жывёл"
+    },
+    "William Deveraux": {
+      "bel": "Уільям Дэверо"
+    },
+    "William Portman": {
+      "bel": "Уільям Портман"
+    },
+    "William Shakespeare": {
+      "bel": "Уільям Шэкспір"
+    },
+    "Zachariah Trench": {
+      "bel": "Захарыя Трэнч"
+    }
+  },
+  "interface": {
+    "Altered Items": {
+      "bel": "змененыя прадметы"
+    },
+    "Black Rock Launcher": {
+      "bel": "гранатамёт з Чорным каменем"
+    },
+    "Black Rock gun": {
+      "bel": "зброя з Чорным каменем"
+    },
+    "Break Room": {
+      "bel": "Пакой адпачынку"
+    },
+    "Campaign Worker": {
+      "bel": "Агітатар"
+    },
+    "Case": {
+      "bel": "справа"
+    },
+    "Cold Case": {
+      "bel": "нераскрытая справа"
+    },
+    "Case Board": {
+      "bel": "Дошка справы"
+    },
+    "Celebrity Suit": {
+      "bel": "«Касцюм знакамітасці»"
+    },
+    "Charm": {
+      "bel": "падвеска"
+    },
+    "Charm Bracelet": {
+      "bel": "бранзалет"
+    },
+    "Clue": {
+      "bel": "зачэпка"
+    },
+    "Evidence": {
+      "bel": "доказ"
+    },
+    "Co-Heads of Research": {
+      "bel": "сукіраўнікі даследчага аддзела"
+    },
+    "Coffee Mascot": {
+      "bel": "Кававы маскот"
+    },
+    "Coffee Mascots": {
+      "bel": "кававыя маскоты"
+    },
+    "Coffee Monster": {
+      "bel": "Кававая пачвара"
+    },
+    "Cosmetics": {
+      "bel": "«Знешні выгляд»"
+    },
+    "Cult Stash": {
+      "bel": "схованка культу"
+    },
+    "Customer": {
+      "bel": "Наведвальнік"
+    },
+    "Dark Substance": {
+      "bel": "цёмнае рэчыва"
+    },
+    "Darkness Barrier": {
+      "bel": "бар’ер цемры"
+    },
+    "Darkness Nodes": {
+      "bel": "вузлы цемры"
+    },
+    "Darkness Projectile": {
+      "bel": "снарад цемры"
+    },
+    "Deduction": {
+      "bel": "выснова"
+    },
+    "Energy Node": {
+      "bel": "Энергавузел"
+    },
+    "FBC Pistol": {
+      "bel": "пісталет ФБК"
+    },
+    "Flare": {
+      "bel": "фальшфеер"
+    },
+    "Hand Flare": {
+      "bel": "фальшфеер"
+    },
+    "Flare Gun": {
+      "bel": "ракетніца"
+    },
+    "Flashbang": {
+      "bel": "святлошумавая граната"
+    },
+    "Flashlight": {
+      "bel": "ліхтарык"
+    },
+    "Boost": {
+      "bel": "узмацніць",
+      "note": "Пра ліхтарык.",
+      "alt": [
+        "узмацненне"
+      ]
+    },
+    "Float Builder": {
+      "bel": "Майстар платформаў"
+    },
+    "Gear": {
+      "bel": "«Рыштунак»"
+    },
+    "Items": {
+      "bel": "«Прадметы»"
+    },
+    "Get Up and Go Pills": {
+      "bel": "пігулкі «Устань і ідзі»"
+    },
+    "Glitch": {
+      "bel": "збой"
+    },
+    "Glitching Shadow": {
+      "bel": "Збойны Цень"
+    },
+    "Grapple": {
+      "bel": "захоп"
+    },
+    "Hater": {
+      "bel": "Хейтар"
+    },
+    "Heavy Shadow": {
+      "bel": "Цяжкі Цень"
+    },
+    "Hostile Shadows": {
+      "bel": "варожыя цені"
+    },
+    "Investigation Unit Beta": {
+      "bel": "Следчая група «Бэта»"
+    },
+    "Key Image": {
+      "bel": "Ключавая выява"
+    },
+    "Keycard": {
+      "bel": "ключ-карта"
+    },
+    "Lamp Pulse": {
+      "bel": "Імпульс Лямпы"
+    },
+    "Leaky Propane Tank": {
+      "bel": "газавы балон, што цячэ"
+    },
+    "Light Charges": {
+      "bel": "зарады святла"
+    },
+    "Light Shift": {
+      "bel": "перанос святла"
+    },
+    "Lightshifter": {
+      "bel": "перанос святла"
+    },
+    "Loud Sneezer": {
+      "bel": "«Гучная чхальніца»"
+    },
+    "Lunchbox": {
+      "bel": "ланч-бокс"
+    },
+    "Manuscript": {
+      "bel": "рукапіс"
+    },
+    "Manuscript Fragments": {
+      "bel": "«Абрыўкі рукапісу»"
+    },
+    "Manuscript Page": {
+      "bel": "старонка рукапісу"
+    },
+    "Mind Place": {
+      "bel": "Палац розуму"
+    },
+    "Nursery Rhyme": {
+      "bel": "дзіцячы вершык"
+    },
+    "Outfit": {
+      "bel": "«Адзенне»"
+    },
+    "Plot Board": {
+      "bel": "Дошка сюжэта"
+    },
+    "Plot Element": {
+      "bel": "сюжэтны элемент"
+    },
+    "Point of Interest Cases": {
+      "bel": "справы пра цікавыя месцы"
+    },
+    "Power Core": {
+      "bel": "энергаядро"
+    },
+    "Profiling": {
+      "bel": "прафіляванне"
+    },
+    "Propane Tank": {
+      "bel": "газавы балон"
+    },
+    "Quick Select": {
+      "bel": "«Хуткі выбар»"
+    },
+    "Quick Slot": {
+      "bel": "хуткі слот"
+    },
+    "REC Pistol": {
+      "bel": "пісталет КЭХ"
+    },
+    "Rocket Flare": {
+      "bel": "сігнальная ракета"
+    },
+    "Safe Haven": {
+      "bel": "бяспечны прытулак"
+    },
+    "Sauna-Goer": {
+      "bel": "«Аматар сауны»"
+    },
+    "Security Clearance 0X Keycard": {
+      "bel": "Ключ-карта допуску 0X"
+    },
+    "Sheriff's Spare Pistol": {
+      "bel": "запасны пісталет шэрыфа"
+    },
+    "Story Fragments": {
+      "bel": "фрагменты гісторыі"
+    },
+    "Tactical Pump-Action Shotgun": {
+      "bel": "тактычны помпавы драбавік"
+    },
+    "Taken Bruiser": {
+      "bel": "апанаваны здаравяк"
+    },
+    "tank": {
+      "bel": "апанаваны здаравяк"
+    },
+    "Taken Cultists": {
+      "bel": "апанаваныя культысты"
+    },
+    "Taken Diver": {
+      "bel": "Апанаваны нырэц"
+    },
+    "Taken Slasher": {
+      "bel": "Апанаваны рэзнік"
+    },
+    "Taken Thrower": {
+      "bel": "Апанаваны кідальшчык"
+    },
+    "The Final Draft": {
+      "bel": "«Апошні чарнавік»"
+    },
+    "The Painted": {
+      "bel": "Намаляваныя"
+    },
+    "Trusty Automatic Shotgun": {
+      "bel": "Верны аўтаматычны драбавік"
+    },
+    "Weapon Skin": {
+      "bel": "«Выгляд зброі»"
+    },
+    "Writer's Room": {
+      "bel": "Пакой пісьменніка"
+    },
+    "clearance": {
+      "bel": "допуск"
+    },
+    "containment cell": {
+      "bel": "ізалятар"
+    },
+    "the cell": {
+      "bel": "ізалятар"
+    },
+    "fuse": {
+      "bel": "засцерагальнік"
+    },
+    "fuse box": {
+      "bel": "скрыня з засцерагальнікамі"
+    },
+    "intercom": {
+      "bel": "інтэркам"
+    },
+    "light array": {
+      "bel": "пражэктар"
+    }
+  },
+  "names": {
+    "Anger’s Remorse": {
+      "bel": "Anger’s Remorse"
+    },
+    "Balance Slays the Demon": {
+      "bel": "Balance Slays the Demon"
+    },
+    "Dark Ocean Summoning": {
+      "bel": "Dark Ocean Summoning"
+    },
+    "Hero’s Tango": {
+      "bel": "Hero’s Tango"
+    },
+    "Kippis": {
+      "bel": "Kippis"
+    },
+    "Marshall Security": {
+      "bel": "Marshall Security"
+    },
+    "Vileda": {
+      "bel": "Vileda"
+    },
+    "löyly": {
+      "bel": "löyly"
+    },
+    "nakki": {
+      "bel": "nakki"
+    },
+    "näkki": {
+      "bel": "näkki"
+    },
+    "puukko": {
+      "bel": "puukko"
+    },
+    "vihta": {
+      "bel": "vihta"
+    }
+  },
+  "places": {
+    "ALLEY": {
+      "bel": "ЗАВУЛАК"
+    },
+    "Anderson Farm": {
+      "bel": "ферма Андэрсанаў"
+    },
+    "Barrows University": {
+      "bel": "Універсітэт Бэраўз"
+    },
+    "Boatyard": {
+      "bel": "верф"
+    },
+    "Billie's Boat Yard": {
+      "bel": "верф Білі"
+    },
+    "Bony-Legged Path": {
+      "bel": "Сцежка Касцяной Нагі"
+    },
+    "Bright Falls": {
+      "bel": "Брайт-Фолс"
+    },
+    "Bright Falls Bookstore": {
+      "bel": "«Кнігарня Брайт-Фолс»"
+    },
+    "Bright Falls Film Society": {
+      "bel": "Таварыства аматараў кіно Брайт-Фолс"
+    },
+    "Bright Falls Herald": {
+      "bel": "«Брайт-Фолс Геральд»"
+    },
+    "Bunker Woods": {
+      "bel": "лес каля бункера"
+    },
+    "Abandoned Bunker": {
+      "bel": "закінуты бункер"
+    },
+    "Caldera Street Plaza": {
+      "bel": "плошча Калдэра-стрыт"
+    },
+    "Caldera Street Station": {
+      "bel": "станцыя «Калдэра-стрыт»"
+    },
+    "Cascade": {
+      "bel": "Каскадныя горы"
+    },
+    "Olympic Ranges": {
+      "bel": "Алімпійскія горы"
+    },
+    "Cauldron Lake": {
+      "bel": "возера Колдран"
+    },
+    "Cauldron Lake Lodge": {
+      "bel": "Лецішча на возеры Колдран"
+    },
+    "Cauldron Lake Rental Cabins": {
+      "bel": "домікі ў арэнду на возеры Колдран"
+    },
+    "Cauldron Lake Spring Water": {
+      "bel": "крынічная вада «Колдран-Лэйк»"
+    },
+    "Coffee World": {
+      "bel": "«Свет кавы»"
+    },
+    "Crow's Foot Hills": {
+      "bel": "Пагоркі Варонінай Лапы"
+    },
+    "Elderwood National Park": {
+      "bel": "нацыянальны парк Элдэрвуд"
+    },
+    "Elderwood Palace Lodge": {
+      "bel": "гасцініца «Элдэрвуд-Палас»"
+    },
+    "End of the Line": {
+      "bel": "Канцавая"
+    },
+    "Entrance Hall": {
+      "bel": "Вестыбюль"
+    },
+    "Founders’ Park": {
+      "bel": "парк Заснавальнікаў"
+    },
+    "Fresh Pot Gift Shop": {
+      "bel": "сувенірная крама «Свежы кафейнік»"
+    },
+    "General Store": {
+      "bel": "Крама"
+    },
+    "Getaway Club": {
+      "bel": "клуб «Getaway»"
+    },
+    "Green Room": {
+      "bel": "грымёрка"
+    },
+    "Hall of Heroes": {
+      "bel": "«Зала герояў»"
+    },
+    "High-Line Station": {
+      "bel": "станцыя «Хай-Лайн»"
+    },
+    "Hunting Shack": {
+      "bel": "Паляўнічая хаціна"
+    },
+    "Huotari Well": {
+      "bel": "калодзеж Хуатары"
+    },
+    "Koskela Brothers Book Club": {
+      "bel": "Кніжны клуб братоў Каскела"
+    },
+    "Lighthouse Trailer Park": {
+      "bel": "трэйлерны парк «Маяк»"
+    },
+    "Main Street": {
+      "bel": "Мэйн-стрыт"
+    },
+    "Downtown": {
+      "bel": "цэнтр горада"
+    },
+    "Mirror Peak": {
+      "bel": "Мірар-Пік"
+    },
+    "Mortar Falls": {
+      "bel": "вадаспад Ступа"
+    },
+    "New York": {
+      "bel": "Нью-Ёрк"
+    },
+    "NYPD": {
+      "bel": "паліцыя Нью-Ёрка"
+    },
+    "Nice Tackle Shop Woman": {
+      "bel": "«Мілая жанчына з крамы снасцей»"
+    },
+    "Nite’s Diner": {
+      "bel": "закусачная «Nite’s Diner»"
+    },
+    "Oceanview Hotel": {
+      "bel": "гасцініца «Оўшэнв’ю»"
+    },
+    "Oceanview Motel": {
+      "bel": "матэль «Оўшэнв’ю»"
+    },
+    "Oh Deer Diner": {
+      "bel": "закусачная «Oh Deer Diner»"
+    },
+    "Out in the Night": {
+      "bel": "Сярод ночы"
+    },
+    "Pacific Northwest": {
+      "bel": "Ціхаакіянскі Паўночны Захад"
+    },
+    "Parliament Tower": {
+      "bel": "Парламенц-таўэр"
+    },
+    "Tower Plaza": {
+      "bel": "плошча Таўэр"
+    },
+    "Parliament Tower Plaza": {
+      "bel": "плошча Парламенц-таўэр"
+    },
+    "Poet's Cinema": {
+      "bel": "кінатэатр «Паэт»"
+    },
+    "Quantico": {
+      "bel": "Куантыка"
+    },
+    "Ranger Cabin": {
+      "bel": "Хаціна рэйнджара"
+    },
+    "Ranger Station": {
+      "bel": "станцыя рэйнджараў"
+    },
+    "Sea of Night": {
+      "bel": "Мора Ночы"
+    },
+    "Sheriff's Station": {
+      "bel": "аддзяленне шэрыфа"
+    },
+    "Streamside": {
+      "bel": "«Ля ручая»"
+    },
+    "Sublevel 1–5": {
+      "bel": "Падузровень 1–5"
+    },
+    "Suomi Hall": {
+      "bel": "Суомі-хол"
+    },
+    "Suomi Hiking Trail": {
+      "bel": "пешаходны маршрут «Суомі»"
+    },
+    "The Bright Falls Record": {
+      "bel": "«Веснік Брайт-Фолс»"
+    },
+    "The Gap": {
+      "bel": "Прарва"
+    },
+    "The Lake House": {
+      "bel": "«Дом на возеры»"
+    },
+    "Theater Hall": {
+      "bel": "Глядзельная зала"
+    },
+    "Underwood Station": {
+      "bel": "станцыя «Андэрвуд»"
+    },
+    "Underwood Subway Station": {
+      "bel": "станцыя метро «Андэрвуд»"
+    },
+    "Valhalla Nursing Home": {
+      "bel": "дом састарэлых «Вальгала»"
+    },
+    "Watery": {
+      "bel": "Уотэры"
+    },
+    "Watery Lighthouse Trailer Park": {
+      "bel": "уотэрскі трэйлерны парк «Маяк»"
+    },
+    "Welcome Center": {
+      "bel": "Цэнтр наведвальнікаў"
+    },
+    "Wellness Center": {
+      "bel": "Цэнтр аздараўлення"
+    },
+    "Witch of Cauldron Lake": {
+      "bel": "Ведзьма возера Колдран"
+    },
+    "Witch's Ladle": {
+      "bel": "«Каўш ведзьмы»"
+    },
+    "Witchfinder's Station": {
+      "bel": "станцыя «Ведзьмалоў»"
+    },
+    "Witch’s Hut": {
+      "bel": "Хатка ведзьмы"
+    },
+    "tackle shop": {
+      "bel": "крама рыбацкіх снасцей"
+    }
+  },
+  "terms": {
+    "AWE": {
+      "bel": "АУР",
+      "note": "Абрэвіятура сярэдняга роду."
+    },
+    "Admin": {
+      "bel": "Адміністратар"
+    },
+    "Agent Marrow": {
+      "bel": "агент Мэраў"
+    },
+    "All-Father": {
+      "bel": "Усебацька"
+    },
+    "Altered World Event": {
+      "bel": "Анамальнае ўзрушэнне рэальнасці"
+    },
+    "Angel Lamp": {
+      "bel": "Лямпа-анёл"
+    },
+    "Assistant Researcher": {
+      "bel": "памочнік даследчыка"
+    },
+    "Barbara Morgan": {
+      "bel": "Барбара Морган"
+    },
+    "Barb": {
+      "bel": "Барб"
+    },
+    "Black Rock": {
+      "bel": "Чорны камень"
+    },
+    "Bright Falls AWE": {
+      "bel": "АУР Брайт-Фолс"
+    },
+    "Bullet of Light": {
+      "bel": "Куля Святла"
+    },
+    "Category Orange risk status": {
+      "bel": "аранжавы ўзровень рызыкі"
+    },
+    "Christopher Greenhill": {
+      "bel": "Крыстафер Грынхіл"
+    },
+    "Chris": {
+      "bel": "Крыс"
+    },
+    "Cult of the Word": {
+      "bel": "Культ Слова"
+    },
+    "Dallas": {
+      "bel": "Далас"
+    },
+    "Kansas": {
+      "bel": "Канзас"
+    },
+    "Dark Place": {
+      "bel": "Цёмнае Месца"
+    },
+    "Dark Presence": {
+      "bel": "Цёмная Сутнасць"
+    },
+    "Darkness Shield": {
+      "bel": "шчыт цемры"
+    },
+    "Deerfest": {
+      "bel": "Дзень аленя"
+    },
+    "Department of Parafictional Research": {
+      "bel": "Аддзел парафікцыйных даследаванняў"
+    },
+    "Diana innovated": {
+      "bel": "Дыяна прыдумляла новае"
+    },
+    "Director": {
+      "bel": "дырэктарка"
+    },
+    "Echo": {
+      "bel": "Водгулле"
+    },
+    "Echoes": {
+      "bel": "водгуллі"
+    },
+    "FBC": {
+      "bel": "ФБК"
+    },
+    "Federal Bureau of Control": {
+      "bel": "Федэральнае бюро кантролю"
+    },
+    "FBI": {
+      "bel": "ФБР"
+    },
+    "Facility Administrator": {
+      "bel": "адміністратар аб’екта"
+    },
+    "Head of Research": {
+      "bel": "кіраўнік даследчага аддзела"
+    },
+    "Hedron": {
+      "bel": "Гедрон"
+    },
+    "Hiss": {
+      "bel": "Хіс"
+    },
+    "Holding & Observation": {
+      "bel": "Утрыманне і назіранне"
+    },
+    "Hubert": {
+      "bel": "Х’юберт"
+    },
+    "Hester": {
+      "bel": "Хестэр"
+    },
+    "Initiation": {
+      "bel": "«Ініцыяцыя»"
+    },
+    "JAVA great time": {
+      "bel": "КАВАлосны"
+    },
+    "Joe and Cindy": {
+      "bel": "Джо і Сіндзі"
+    },
+    "Junior Assistant Researcher": {
+      "bel": "малодшы памочнік даследчыка"
+    },
+    "Kalevala Knights": {
+      "bel": "«Рыцары Калевалы»"
+    },
+    "Law of Three": {
+      "bel": "Закон трох"
+    },
+    "Lawyer": {
+      "bel": "Адвакат"
+    },
+    "Lead Agent": {
+      "bel": "вядучы агент"
+    },
+    "Lead Researcher": {
+      "bel": "вядучы даследчык"
+    },
+    "Luck and Probability Department": {
+      "bel": "Аддзел удачы і імавернасці"
+    },
+    "Midsummer": {
+      "bel": "Купалле"
+    },
+    "Midsummer's Eve": {
+      "bel": "купальская ноч"
+    },
+    "Missing FBI Agent": {
+      "bel": "«Зніклы агент ФБР»"
+    },
+    "Mocha the Moose": {
+      "bel": "лось Мока"
+    },
+    "Nightless Night": {
+      "bel": "«Белая ноч»"
+    },
+    "Object of Power": {
+      "bel": "прадмет сілы"
+    },
+    "OOP": {
+      "bel": "ПС"
+    },
+    "Oldest House": {
+      "bel": "Найстарэйшы Дом"
+    },
+    "Overlap": {
+      "bel": "Накладанне"
+    },
+    "Panopticon": {
+      "bel": "Паноптыкум"
+    },
+    "Parafictional research": {
+      "bel": "парафікцыйныя даследаванні"
+    },
+    "Paranatural": {
+      "bel": "паранатуральны"
+    },
+    "Place of Power": {
+      "bel": "Месца Сілы"
+    },
+    "Prince of Darkness": {
+      "bel": "Князь Цемры"
+    },
+    "Project Arbutus": {
+      "bel": "праект «Арбутус»"
+    },
+    "Project Rhamnus": {
+      "bel": "праект «Рамнус»"
+    },
+    "Prop item": {
+      "bel": "прадмет рэквізіту"
+    },
+    "Return Addendum": {
+      "bel": "Дадатак да «Вяртання»"
+    },
+    "Senior Researcher": {
+      "bel": "старэйшы даследчык"
+    },
+    "Shaded": {
+      "bel": "апанаваныя Ценем"
+    },
+    "Shaded Individuals": {
+      "bel": "апанаваныя Ценем"
+    },
+    "Shadow": {
+      "bel": "Цень"
+    },
+    "Fade-Out": {
+      "bel": "Цені"
+    },
+    "Source Point": {
+      "bel": "крыніца"
+    },
+    "Spatial recurrence": {
+      "bel": "прасторавы паўтор"
+    },
+    "Subject P": {
+      "bel": "суб’ект P"
+    },
+    "Supervisory Special Agent": {
+      "bel": "кіраўнік групы, спецыяльны агент"
+    },
+    "Thomas the Rhymer": {
+      "bel": "Томас-Рыфмач"
+    },
+    "Threshold": {
+      "bel": "Разлом"
+    },
+    "Threshold event": {
+      "bel": "падзея Разлому"
+    },
+    "Tree of Life": {
+      "bel": "Дрэва Жыцця"
+    },
+    "World Tree": {
+      "bel": "Сусветнае Дрэва"
+    },
+    "Trench": {
+      "bel": "Трэнч"
+    },
+    "Watery Wanda": {
+      "bel": "Уотэрская Ванда"
+    },
+    "Shellie": {
+      "bel": "марская пачвара Шэлі"
+    },
+    "Well-Lit Room": {
+      "bel": "Ярка асветлены пакой"
+    },
+    "Words of Power": {
+      "bel": "Словы Сілы"
+    },
+    "amp": {
+      "bel": "узмацняльнік"
+    },
+    "arrangements": {
+      "bel": "кампазіцыі"
+    },
+    "containment unit": {
+      "bel": "ізаляцыйны блок"
+    },
+    "fadeouts": {
+      "bel": "Цені"
+    },
+    "fanfiction": {
+      "bel": "фанфік"
+    },
+    "haters": {
+      "bel": "хейтары"
+    },
+    "light switch": {
+      "bel": "выключальнік"
+    },
+    "lunchbox writer": {
+      "bel": "аўтар з ланч-бокса"
+    },
+    "method acting": {
+      "bel": "метаднае акцёрства"
+    },
+    "mission statement": {
+      "bel": "заява пра місію"
+    },
+    "mortar and pestle": {
+      "bel": "ступа і таўкач"
+    },
+    "nakki": {
+      "bel": "nakki"
+    },
+    "näkki": {
+      "bel": "näkki"
+    },
+    "orange crowned warbler": {
+      "bel": "рыжашапачны чарвяед"
+    },
+    "paracriminal": {
+      "bel": "паразлачынца / паразлачынны"
+    },
+    "paracriminal affiliations": {
+      "bel": "сувязі з паразлачыннымі арганізацыямі"
+    },
+    "parautilitarian": {
+      "bel": "парапрактык"
+    },
+    "procedural writing machines": {
+      "bel": "працэдурныя пішучыя машыны"
+    },
+    "ritual": {
+      "bel": "рытуал"
+    },
+    "ritual murder": {
+      "bel": "рытуальнае забойства"
+    },
+    "roasting bar": {
+      "bel": "бар абсмажвання"
+    },
+    "rogue bean": {
+      "bel": "зярнятка-адступнік"
+    },
+    "seer": {
+      "bel": "празорца"
+    },
+    "tasting room": {
+      "bel": "дэгустацыйная зала"
+    },
+    "the Bookers": {
+      "bel": "Букеры"
+    },
+    "the Coffee": {
+      "bel": "Кава"
+    },
+    "the Darkness": {
+      "bel": "Цемра"
+    },
+    "the Janitor": {
+      "bel": "Прыбіральшчык"
+    },
+    "the Marms": {
+      "bel": "Мармы"
+    },
+    "the Mug": {
+      "bel": "Кубак"
+    },
+    "the Muse": {
+      "bel": "Муза"
+    },
+    "the Percolation": {
+      "bel": "Заварванне"
+    },
+    "percolation": {
+      "bel": "Заварванне"
+    },
+    "the Torchbearers": {
+      "bel": "Факеланосцы"
+    },
+    "the fed": {
+      "bel": "федэрал"
+    },
+    "feds": {
+      "bel": "федэралы"
+    }
+  }
+}

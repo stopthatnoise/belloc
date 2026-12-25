@@ -1,0 +1,29 @@
+{
+ "name": "Alan Wake II",
+ "engine": "northlight",
+ "source_lang": "en",
+ "credits": "Нейрапераклад з некалькімі кругамі рэдактуры. Кіраўнік праекта: Дзед Агей (https://t.me/Dzed_Ahey).",
+ "lint_args": [
+  "--tag-re",
+  "(?i)</?(?:p|b|i|u|s|em|strong|br|font|color|size|img|span|div|ul|ol|li|h[1-6]|o|copyright|shy|no-wrap|svg-icon|action(?:-[a-z0-9-]+)?|status-effect-[a-z0-9-]+|shape-[a-z0-9-]+|currency-symbol|bf-[a-z0-9-]+)(?=\\s|/?>)[^<>]*>"
+ ],
+ "northlight": {
+  "format": "aw2",
+  "ui_sha256": {
+   "main": "c428e7642d501ff7f051ae097c842e4c10e2be4b90b480ba47ab4daa777d6096",
+   "menu": "4a39ecdabe78cba4fc4e35eb438e93273ef9bff18da5040edbd96cffab1deb63",
+   "computer": "6fc9a0d04bbaacfee5a1e0cb530c75476b67626e79ab59b2ed8ee688d835f7c3"
+  }
+ },
+ "release": {
+  "title": "Alan Wake II — беларускі пераклад",
+  "version": "0.9",
+  "exe": "AlanWake2.exe",
+  "file": "alan-wake-2-bel",
+  "language_name": "English",
+  "replaces": "English",
+  "contents": "Інтэрфейс, дыялогі, субтытры, рукапіс і тэкставыя матэрыялы асноўнай гульні і двух дадаткаў, пачатковыя тытры і застаўкі глаў.",
+  "how": "Зачыніце гульню. У belloc дадайце папку з AlanWake2.exe ўручную. Калі пераклад ужо стаіць асобна, спачатку выдаліце яго. Пасля ўсталёўкі выберыце English як мову тэксту.",
+  "changes": "Першы выпуск для belloc на аснове асобнай зборкі перакладу 1.000."
+ }
+}

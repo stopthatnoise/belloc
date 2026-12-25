@@ -1,0 +1,75 @@
+# Лаўнчар з зыходнікаў на іншых дыстрыбутывах: пакеты дыстрыбутыва, venv і pip па
+# docs/linux.md, тэсты на сінтэтычных фікстурах, самаправерка. Steam і гульняў тут няма.
+# Бяспека — як у ci.yml: толькі pull_request, токен на чытанне, actions па поўным SHA.
+# Не рабіць абавязковай праверкай (required check): з `paths:` PR, які мяняе толькі CSV,
+# гэты job не запускае, і абавязковая праверка вісела б у стане «чакае».
+name: Дыстрыбутывы
+
+on:
+  pull_request:
+    paths: ["core/**", "launcher/**", "installer/**", "tests/**", "pyproject.toml",
+            "docs/linux.md", ".github/workflows/distros.yml"]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"     # раз на тыдзень: Arch і Fedora мяняюць Python без нашых камітаў
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: distros-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  distro:
+    name: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: fedora:43
+            deps: dnf -y install git python3 mesa-libEGL mesa-libGL libxkbcommon fontconfig dbus-libs glib2
+          - image: debian:trixie
+            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git python3-venv libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3 libglib2.0-0t64 ca-certificates
+          - image: ubuntu:24.04
+            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git python3-venv libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3 libglib2.0-0t64 ca-certificates
+          - image: archlinux:latest
+            deps: pacman -Syu --noconfirm git python mesa libxkbcommon fontconfig dbus glib2
+          - image: opensuse/tumbleweed
+            deps: zypper -n in git python3 Mesa-libEGL1 Mesa-libGL1 libxkbcommon0 fontconfig libdbus-1-3 libglib-2_0-0 libgthread-2_0-0
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    timeout-minutes: 20
+    steps:
+      - name: Пакеты дыстрыбутыва
+        run: ${{ matrix.deps }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: venv і залежнасці (як у docs/linux.md)
+        run: |
+          python3 --version
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --no-cache-dir ".[launcher,unity,glacier,unreal,telltale]"
+      - name: PySide6 імпартуецца (без яго тэсты акна моўчкі прапускаюцца)
+        run: /tmp/venv/bin/python -c "from PySide6.QtWidgets import QApplication"
+      - name: Тэсты
+        env:
+          PYTHONPATH: core
+          QT_QPA_PLATFORM: offscreen
+        run: /tmp/venv/bin/python -X utf8 -m unittest discover -s tests
+      - name: Самаправерка (рухавікі, бібліятэкі, працэс усталёўкі, каталог, акно)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          # Каталог — з рэпазіторыя: збой сеткі не павінен валіць праверку. Справаздачу
+          # паказваем заўсёды, інакш пры падзенні ў логу няма прычыны.
+          code=0
+          /tmp/venv/bin/python -X utf8 launcher/app.py --catalog catalog/catalog.json --selftest /tmp/st || code=$?
+          cat /tmp/st.txt || true
+          test "$code" -eq 0
+          grep -qx 'подпіс каталога: ok' /tmp/st.txt
+          grep -q '^працэс усталёўкі: ok' /tmp/st.txt
+          grep -q '^каталог: [1-9][0-9]* гульняў' /tmp/st.txt

@@ -1,0 +1,79 @@
+# Пакет для NixOS (flake.nix, nix/): зборка і самаправерка лаўнчара на Linux.
+# Для PR выкарыстоўваем pull_request, токен на чытанне, actions па поўным SHA.
+# Праз фільтр шляхоў праверка неабавязковая: змены толькі ў CSV яе не запускаюць.
+name: Nix
+
+on:
+  pull_request:
+    paths: &nix_paths
+      - "core/**"
+      - "launcher/**"
+      - "pyproject.toml"
+      - "flake.nix"
+      - "flake.lock"
+      - "nix/**"
+      - ".github/workflows/nix.yml"
+  push:
+    branches: [main]
+    paths: *nix_paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nix-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Без старонніх actions: афіцыйны ўсталёўшчык Nix пэўнай версіі, па sha256
+      - name: Nix
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/install-nix" https://releases.nixos.org/nix/nix-2.34.9/install
+          echo "a03ce2e9eaf4ea1560260b9a93e311dbaf589d28fb5c9318f8d9e768ee6339d8  $RUNNER_TEMP/install-nix" | sha256sum -c
+          sh "$RUNNER_TEMP/install-nix" --daemon --yes
+          echo /nix/var/nix/profiles/default/bin >> "$GITHUB_PATH"
+      - name: Зборка
+        env:
+          NIX_CONFIG: experimental-features = nix-command flakes
+        run: nix build .#default -L
+      - name: Самаправерка (подпіс каталога, рухавікі, працэс усталёўкі)
+        shell: python
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          out = Path(os.environ["RUNNER_TEMP"]) / "selftest"
+          result = subprocess.run(["./result/bin/belloc", "--catalog", "catalog/catalog.json",
+                                   "--selftest", str(out)])
+          report = out.with_suffix(".txt").read_text(encoding="utf-8")
+          print(report)
+
+          # Код 1 дапушчальны толькі праз адсутнасць гэтых неабавязковых бібліятэк.
+          optional = ("UnityPy", "cv2", "ooz", "PIL.Image", "fontTools.ttLib", "etcpak", "texture2ddecoder")
+          allowed = {f"{lib}: ПАМЫЛКА ModuleNotFoundError: No module named '{lib.split('.')[0]}'"
+                     for lib in optional}
+          lines = set(report.splitlines())
+          errors = {line for line in lines if "ПАМЫЛКА" in line}
+          if errors - allowed or result.returncode != (1 if errors else 0):
+              raise SystemExit(f"Самаправерка не прайшла (код {result.returncode})")
+
+          for item in ("подпіс каталога", "іконка", "liquid", "northlight", "glacier"):
+              if f"{item}: ok" not in lines:
+                  raise SystemExit(f"Не прайшла праверка «{item}»")
+          if not re.search(r"^працэс усталёўкі: ok \([1-9][0-9]* рухавікоў\)$", report, re.M):
+              raise SystemExit("Не ўдалося праверыць працэс усталёўкі")
+          if not re.search(r"^каталог: [1-9][0-9]* гульняў$", report, re.M):
+              raise SystemExit("Каталог пусты або не загрузіўся")
+      - name: Ярлык у меню
+        run: test -f result/share/applications/belloc.desktop

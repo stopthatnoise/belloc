@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from contextlib import contextmanager
 import os
 import shutil
 import tempfile
@@ -12,12 +11,23 @@ from pathlib import Path
 from ... import tables
 from ...install import paths, state
 from ...install.target import Target
-from . import districts, rmd
+from . import aw2, districts, rmd, steam
 from .generic import FormatError
+from .writes import file_state as _file_state, transaction as _transaction
 
 NAME, SECTION = "northlight", "northlight"
 TABLE = "strings"
 STEAM_CHANGED = "Northlight: файлы змяніліся звонку. Спачатку праверце цэласнасць гульні ў Steam."
+
+
+def _profile(p):
+    if aw2.enabled(p):
+        return aw2
+    if steam.enabled(p):
+        return steam
+    if steam.mode(p) is not None:
+        raise SystemExit("Northlight: невядомы фармат моўнага пакета")
+    return None
 
 
 def _config(p):
@@ -35,6 +45,9 @@ def _files(root, p, lang):
 
 
 def check_path(p):
+    profile = _profile(p)
+    if profile:
+        return profile.check_path(p)
     return _files("", p, "ru")[0]
 
 
@@ -57,6 +70,9 @@ def payload(loc):
     hashes = {r["key"]: r["src_hash"] for r in tables.load_repo(loc).get(TABLE, []) if r["bel"]}
     section = loc.section(SECTION)
     data = {SECTION: section, "src_hash": {TABLE: hashes}}
+    profile = _profile(data)
+    if profile:
+        return {**data, **profile.payload(data)}
     settings = districts.config(section)
     if settings:
         data.update(schema=districts.SCHEMA, assets=districts.assets(settings))
@@ -65,6 +81,9 @@ def payload(loc):
 
 def extract(loc, out=None):
     p = {SECTION: loc.section(SECTION)}
+    profile = _profile(p)
+    if profile:
+        return profile.extract(loc, p, out)
     dest = Path(out or loc.source)
     texts = {lang: dict(_read(loc.game_dir, p, lang)) for lang in ("en", "ru")}
     # Мэта перакладу — рускі слот; EN-only не дадаюцца ў яго без праверкі.
@@ -79,6 +98,9 @@ def extract(loc, out=None):
 
 
 def installed(game_dir, p):
+    profile = _profile(p)
+    if profile:
+        return profile.installed(game_dir, p)
     if not all(_installed(Target(f)) for f in _files(game_dir, p, "ru")):
         return False
     settings = districts.config(_config(p))
@@ -100,18 +122,6 @@ def _tracked(targets):
     return any(os.path.exists(f) for t in targets for f in (t.orig, t.mark))
 
 
-def _file_state(targets):
-    snapshot = {}
-    for target in targets:
-        for path in (target.path, target.orig, target.mark):
-            try:
-                info = os.stat(path)
-                snapshot[path] = info.st_size, info.st_mtime_ns
-            except FileNotFoundError:
-                snapshot[path] = None
-    return snapshot
-
-
 def _check_pair(targets):
     if not all(os.path.exists(t.path) for t in targets):
         raise SystemExit("Northlight: няма поўнай пары файлаў. Праверце цэласнасць гульні ў Steam.")
@@ -122,6 +132,9 @@ def _check_pair(targets):
 
 
 def apply(game_dir, p, out=None, log=print):
+    profile = _profile(p)
+    if profile:
+        return profile.apply(game_dir, p, out, log)
     settings = districts.config(_config(p))
     text_targets = [Target(f) for f in _files(game_dir, p, "ru")]
     graphics = districts.targets(game_dir, settings) if settings else []
@@ -190,6 +203,9 @@ def apply(game_dir, p, out=None, log=print):
 
 
 def restore(game_dir, p, log=print):
+    profile = _profile(p)
+    if profile:
+        return profile.restore(game_dir, p, log)
     groups = [[Target(f) for f in _files(game_dir, p, "ru")]]
     settings = districts.config(_config(p))
     if settings:
@@ -209,26 +225,3 @@ def restore(game_dir, p, log=print):
         messages = [t.restore() for t in targets]
     for message in messages:
         log(message)
-
-
-@contextmanager
-def _transaction(targets):
-    """Адкаціць звычайны збой запісу: файлы і іх службовыя меткі разам."""
-    with tempfile.TemporaryDirectory(prefix="belloc-northlight-rollback-") as temp:
-        snapshot = []
-        for i, t in enumerate(targets):
-            for j, f in enumerate((t.path, t.orig, t.mark)):
-                backup = os.path.join(temp, f"{i}-{j}")
-                exists = os.path.exists(f)
-                if exists:
-                    shutil.copyfile(f, backup)
-                snapshot.append((f, backup, exists))
-        try:
-            yield
-        except Exception:
-            for f, backup, exists in snapshot:
-                if exists:
-                    shutil.copyfile(backup, f)
-                elif os.path.exists(f):
-                    os.remove(f)
-            raise

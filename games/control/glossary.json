@@ -1,0 +1,2855 @@
+{
+ "terms": {
+  "A Captive Audience": {
+   "bel": "Зачараваная публіка"
+  },
+  "A Dark Place": {
+   "bel": "Цёмнае месца"
+  },
+  "It's Happening Again": {
+   "bel": "Гэта адбываецца зноў"
+  },
+  "A Good Defense": {
+   "bel": "Добрая абарона"
+  },
+  "A Matter of Time": {
+   "bel": "Справа часу"
+  },
+  "A Merry Chase": {
+   "bel": "Вясёлая пагоня"
+  },
+  "A Song for the Others": {
+   "bel": "«Песня для Іншых»"
+  },
+  "A True Believer": {
+   "bel": "Сапраўдны вернік"
+  },
+  "A.I. Containment": {
+   "bel": "Утрыманне змененых прадметаў",
+   "note": "Шыльда."
+  },
+  "Ability Points": {
+   "bel": "ачкі здольнасцей"
+  },
+  "Abraham Lewis": {
+   "bel": "Абрахам Льюіс",
+   "note": "Доктар."
+  },
+  "Abe Lewis": {
+   "bel": "Эйб Льюіс"
+  },
+  "Abrupt Physical Relocation": {
+   "bel": "раптоўнае фізічнае перамяшчэнне"
+  },
+  "APR": {
+   "bel": "РФП"
+  },
+  "ActionMaxx Camera": {
+   "bel": "Камера ActionMaxx"
+  },
+  "Active Investigations": {
+   "bel": "Бягучыя расследаванні"
+  },
+  "Balcony": {
+   "bel": "Балкон"
+  },
+  "Active Threshold": {
+   "bel": "актыўны Разлом"
+  },
+  "Active Threshold Sublevel": {
+   "bel": "Падузровень актыўнага Разлому"
+  },
+  "ADDENDUM": {
+   "bel": "ДАДАТАК"
+  },
+  "Adhesive grenades": {
+   "bel": "ліпкія гранаты",
+   "note": "Зброя Surge."
+  },
+  "ADMIN": {
+   "bel": "АДМІНІСТРАЦЫЯ"
+  },
+  "Your Admin Team": {
+   "bel": "Ваша адміністрацыя"
+  },
+  "Agent Estevez": {
+   "bel": "агент Эстэвес"
+  },
+  "Agent Fischer": {
+   "bel": "агент Фішэр"
+  },
+  "Agent Gibson": {
+   "bel": "агент Гібсан"
+  },
+  "Agent Grayson": {
+   "bel": "агент Грэйсан"
+  },
+  "Agent Guthrie": {
+   "bel": "агент Гатры"
+  },
+  "Agent Hardy": {
+   "bel": "агент Хардзі"
+  },
+  "Agent Hewitt": {
+   "bel": "агент Х’юіт"
+  },
+  "Agent L. Heinz": {
+   "bel": "агент Л. Хайнц"
+  },
+  "Agent Rowley": {
+   "bel": "агент Роўлі"
+  },
+  "Ahti": {
+   "bel": "Ахці"
+  },
+  "Aim Assist": {
+   "bel": "дапамога пры прыцэльванні"
+  },
+  "Aim Snapping": {
+   "bel": "прыцягванне прыцэла"
+  },
+  "Alan Wake": {
+   "bel": "Алан Уэйк"
+  },
+  "Albany, New York": {
+   "bel": "Олбані, штат Нью-Ёрк"
+  },
+  "Alberto Tommasi": {
+   "bel": "Альберта Тамасі"
+  },
+  "A. Tommasi": {
+   "bel": "А. Тамасі"
+  },
+  "Alex Casey": {
+   "bel": "Алекс Кейсі"
+  },
+  "Alfred": {
+   "bel": "Альфрэд"
+  },
+  "Alfie": {
+   "bel": "Альфі"
+  },
+  "Alice Wake": {
+   "bel": "Эліс Уэйк"
+  },
+  "Alpine Chimera": {
+   "bel": "Альпійская Хімера"
+  },
+  "Altered Item": {
+   "bel": "зменены прадмет"
+  },
+  "Altered Items": {
+   "bel": "змененыя прадметы"
+  },
+  "Altered Speech of AI14": {
+   "bel": "«Змененае маўленне AI14»"
+  },
+  "Altered World Event": {
+   "bel": "Анамальнае ўзрушэнне рэальнасці",
+   "alt": [
+    "АУР"
+   ]
+  },
+  "America Overnight": {
+   "bel": "«Начная Амерыка»"
+  },
+  "Ammo": {
+   "bel": "боепрыпасы (інтэрфейс) / патроны (у рэпліках)"
+  },
+  "Ammo Refund": {
+   "bel": "вяртанне боепрыпасаў"
+  },
+  "Ammo Recovery": {
+   "bel": "аднаўленне боепрыпасаў"
+  },
+  "ANALYSIS OF HISS THREAT": {
+   "bel": "АНАЛІЗ ПАГРОЗЫ ХІС"
+  },
+  "Anchor": {
+   "bel": "Якар"
+  },
+  "ancient tree": {
+   "bel": "«старажытнае дрэва»",
+   "note": "Разьба."
+  },
+  "Anderson brothers": {
+   "bel": "браты Андэрсаны"
+  },
+  "Anderson Farm": {
+   "bel": "ферма Андэрсанаў"
+  },
+  "Andy": {
+   "bel": "Эндзі"
+  },
+  "Annikki Tähti": {
+   "bel": "Аннікі Тэхці"
+  },
+  "Another Fine Mess": {
+   "bel": "Зноў гармідар"
+  },
+  "Apollo 14": {
+   "bel": "«Апалон-14»"
+  },
+  "Arcade Challenge": {
+   "bel": "Аркаднае выпрабаванне"
+  },
+  "Expeditions Objective": {
+   "bel": "Мэта экспедыцый"
+  },
+  "Arcade Machines": {
+   "bel": "гульнявыя аўтаматы"
+  },
+  "Arcade Mode": {
+   "bel": "аркадны рэжым"
+  },
+  "Arcade Game": {
+   "bel": "аркадная гульня"
+  },
+  "Arcade Machine": {
+   "bel": "гульнявы аўтамат"
+  },
+  "Archival Mandates 8.A": {
+   "bel": "Архіўныя распараджэнні 8.A"
+  },
+  "Archives": {
+   "bel": "Архіў"
+  },
+  "Archives and Records Chief": {
+   "bel": "кіраўнік Архіва і справаводства"
+  },
+  "Arctic Queen": {
+   "bel": "«Арктычная каралева»"
+  },
+  "Ash": {
+   "bel": "Эш"
+  },
+  "Director Ash": {
+   "bel": "дырэктар Эш"
+  },
+  "Ash Act": {
+   "bel": "Закон Эша"
+  },
+  "Ash Jr.": {
+   "bel": "Эш-малодшы"
+  },
+  "Dr. Theodore Ash Jr.": {
+   "bel": "доктар Тэадор Эш-малодшы"
+  },
+  "Ash Tapes": {
+   "bel": "Касеты Эша"
+  },
+  "FBC Recordings": {
+   "bel": "Запісы ФБК"
+  },
+  "Darling Presentations": {
+   "bel": "Прэзентацыі Дарлінга"
+  },
+  "Ashtray and Cigarette": {
+   "bel": "Попельніца і цыгарэта",
+   "note": "OOP11-KE."
+  },
+  "Ashtray Maze": {
+   "bel": "Лабірынт Попельніцы"
+  },
+  "Assets": {
+   "bel": "Рэсурсы",
+   "note": "Меню."
+  },
+  "Assist Mode": {
+   "bel": "рэжым дапамогі"
+  },
+  "Force Walk": {
+   "bel": "Прымусовая хада"
+  },
+  "Astral Bleed": {
+   "bel": "астральны прарыў"
+  },
+  "Astral Bleeding": {
+   "bel": "астральны прарыў"
+  },
+  "Astral Collision": {
+   "bel": "Астральнае сутыкненне"
+  },
+  "Astral Conduit": {
+   "bel": "Астральны праваднік"
+  },
+  "Astral Constructs": {
+   "bel": "Астральныя канструкты"
+  },
+  "Construct": {
+   "bel": "сканструяваць"
+  },
+  "Astral Copy": {
+   "bel": "астральная копія"
+  },
+  "Astral Mimic": {
+   "bel": "астральны пераймальнік"
+  },
+  "Astral dilation": {
+   "bel": "астральнае расцяжэнне часу"
+  },
+  "Astral Exhibition": {
+   "bel": "Астральная экспазіцыя"
+  },
+  "Mirror Testing": {
+   "bel": "Выпрабаванне Люстэрка"
+  },
+  "Astral Mimics": {
+   "bel": "астральныя пераймальнікі"
+  },
+  "Astral Plane": {
+   "bel": "Астральнае вымярэнне"
+  },
+  "Astral Spike": {
+   "bel": "астральны шып"
+  },
+  "Astral Tower PE": {
+   "bel": "Астральная вежа PE"
+  },
+  "Astral Tower PW": {
+   "bel": "Астральная вежа PW"
+  },
+  "Astral Platform PE": {
+   "bel": "Астральная платформа PE"
+  },
+  "Astral Platform PW": {
+   "bel": "Астральная платформа PW"
+  },
+  "Astralnaut program": {
+   "bel": "праграма «Астралнаўт»"
+  },
+  "Astralnaut": {
+   "bel": "астралнаўт"
+  },
+  "Astralnauts": {
+   "bel": "астралнаўты"
+  },
+  "Atlas": {
+   "bel": "«Атлас»"
+  },
+  "Auditory Experience 84.C": {
+   "bel": "Слыхавы досвед 84.C"
+  },
+  "AWE": {
+   "bel": "АУР",
+   "alt": [
+    "Анамальнае ўзрушэнне рэальнасці",
+    "AWE"
+   ]
+  },
+  "AWE Case File - Vanguard": {
+   "bel": "Справа АУР — «Авангард»",
+   "note": "У ключы гульні ёсць паметка TBD — «будзе ўдакладнена»."
+  },
+  "AWE Loading Bay": {
+   "bel": "Пагрузачная пляцоўка АУР"
+  },
+  "AWE Transit Bay": {
+   "bel": "Транзітны адсек АУР"
+  },
+  "AWE Task Force": {
+   "bel": "аператыўная група па АУР"
+  },
+  "AWE West hangar": {
+   "bel": "Заходні ангар АУР"
+  },
+  "Balance Slays the Demon": {
+   "bel": "«Balance Slays the Demon»"
+  },
+  "Baltimore-Washington International Thurgood Marshall Airport": {
+   "bel": "Міжнародны аэрапорт Балтымор — Вашынгтон імя Тэргуда Маршала"
+  },
+  "Barbara": {
+   "bel": "Барбара"
+  },
+  "Barry": {
+   "bel": "Бэры"
+  },
+  "Barry Wheeler": {
+   "bel": "Бэры Уілер"
+  },
+  "Benicoff and Sons Electrics": {
+   "bel": "«Бэнікоф і сыны: электратэхніка»"
+  },
+  "Benicoff TV": {
+   "bel": "тэлевізар «Бэнікоф»"
+  },
+  "Bergen Peak": {
+   "bel": "пік Бергена"
+  },
+  "Bethany Harrington": {
+   "bel": "Бэтані Харынгтан",
+   "note": "Доктар, кіраўніца Аддзела парапсіхалогіі."
+  },
+  "Beth Harrington": {
+   "bel": "Бэт Харынгтан"
+  },
+  "Bethany Harrington, Parapsychologist": {
+   "bel": "Бэтані Харынгтан, парапсіхолаг"
+  },
+  "Bike Hard": {
+   "bel": "«Моцны ровар»"
+  },
+  "Bill Everett": {
+   "bel": "Біл Эверэт",
+   "note": "Прыбіральшчык."
+  },
+  "Carol Bishop": {
+   "bel": "Кэрал Бішап",
+   "note": "Прыбіральшчыца."
+  },
+  "Billy’s First Car": {
+   "bel": "«Першая машына Білі»"
+  },
+  "binding": {
+   "bel": "звязванне",
+   "note": "З прадметамі сілы."
+  },
+  "Black Pyramid": {
+   "bel": "Чорная піраміда"
+  },
+  "Black Rock": {
+   "bel": "Чорны камень"
+  },
+  "Black Rock Lab": {
+   "bel": "Лабараторыя Чорнага каменя"
+  },
+  "Black Rock Processing": {
+   "bel": "Апрацоўка Чорнага каменя"
+  },
+  "Black Rock Quarry": {
+   "bel": "Кар’ер Чорнага каменя"
+  },
+  "Quarry": {
+   "bel": "Кар’ер"
+  },
+  "Blessed": {
+   "bel": "Blessed",
+   "note": "Лацінкай."
+  },
+  "Blessed Pictures": {
+   "bel": "Blessed Pictures",
+   "note": "Лацінкай."
+  },
+  "Blessed Repair and Service": {
+   "bel": "Blessed Repair and Service (лацінкай)"
+  },
+  "Bloomington, Illinois": {
+   "bel": "Блумінгтан, Ілінойс"
+  },
+  "Board": {
+   "bel": "Праўленне"
+  },
+  "Board Countermeasures": {
+   "bel": "Контрмеры Праўлення"
+  },
+  "Countermeasure": {
+   "bel": "контрмера"
+  },
+  "Board Room": {
+   "bel": "Зала пасяджэнняў"
+  },
+  "Boardroom": {
+   "bel": "Зала пасяджэнняў"
+  },
+  "Board-appointed Director": {
+   "bel": "дырэктар, прызначаны Праўленнем"
+  },
+  "Bob Ricardo": {
+   "bel": "Боб Рыкарда"
+  },
+  "Bon-Co Entertainment": {
+   "bel": "Bon-Co Entertainment"
+  },
+  "Booker": {
+   "bel": "Букер"
+  },
+  "Boost": {
+   "bel": "узмацненне"
+  },
+  "Efficiency": {
+   "bel": "эфектыўнасць"
+  },
+  "Bozer": {
+   "bel": "Бозер"
+  },
+  "Rodriguez": {
+   "bel": "Радрыгес"
+  },
+  "D. Rodriguez": {
+   "bel": "Д. Радрыгес"
+  },
+  "Brain Cloud": {
+   "bel": "Галаўны туман"
+  },
+  "Astral Fugue": {
+   "bel": "Астральная фуга"
+  },
+  "Break Room": {
+   "bel": "Пакой адпачынку"
+  },
+  "Bremen Basket": {
+   "bel": "Брэменскі кошык"
+  },
+  "Brian Hennerman": {
+   "bel": "Браян Хэнэрман"
+  },
+  "Brian's Movie Den": {
+   "bel": "«Кінабярлога Браяна»"
+  },
+  "Bright Falls": {
+   "bel": "Брайт-Фолс"
+  },
+  "broadcast plates": {
+   "bel": "трансляцыйныя пласціны"
+  },
+  "Broderick Northmoor": {
+   "bel": "Бродэрык Нортмур"
+  },
+  "Building Shift": {
+   "bel": "зрух будынка"
+  },
+  "House Shift": {
+   "bel": "зрух Дома"
+  },
+  "Bureau": {
+   "bel": "Бюро"
+  },
+  "Bureau Alert": {
+   "bel": "Выклік Бюро"
+  },
+  "Bureau Book Bunch": {
+   "bel": "«Кніжная кампанія Бюро»"
+  },
+  "Bureau Code 91": {
+   "bel": "Кодэкс Бюро 91"
+  },
+  "Bureau Heads meeting": {
+   "bel": "нарада кіраўнікоў Бюро"
+  },
+  "Burrough Tractor": {
+   "bel": "Трактар Бароу"
+  },
+  "William Burrough": {
+   "bel": "Уільям Бароу"
+  },
+  "Burroughs": {
+   "bel": "Бероўз"
+  },
+  "Bowie": {
+   "bel": "Боўі"
+  },
+  "Butte": {
+   "bel": "Б’ют"
+  },
+  "Butte, Montana": {
+   "bel": "Б’ют, штат Мантана"
+  },
+  "Can't Take It With You": {
+   "bel": "З сабой не забярэш"
+  },
+  "Carl Jung": {
+   "bel": "Карл Юнг"
+  },
+  "Carla Vaughn": {
+   "bel": "Карла Вон"
+  },
+  "C. Vaughn": {
+   "bel": "К. Вон"
+  },
+  "Dr. Carla Vaughn": {
+   "bel": "доктар Карла Вон"
+  },
+  "CASE SUMMARY": {
+   "bel": "КАРОТКА ПРА СПРАВУ"
+  },
+  "AUTOPSY FINDINGS": {
+   "bel": "ВЫНІКІ ЎСКРЫЦЦЯ"
+  },
+  "CONCLUSION": {
+   "bel": "ВЫСНОВА"
+  },
+  "Casper Darling": {
+   "bel": "Каспер Дарлінг"
+  },
+  "Dr. Darling": {
+   "bel": "доктар Дарлінг"
+  },
+  "Cauldron Lake": {
+   "bel": "возера Колдран"
+  },
+  "causal tethers": {
+   "bel": "прычынныя прывязі"
+  },
+  "ritual tethers": {
+   "bel": "рытуальныя прывязі"
+  },
+  "Cave Bleed": {
+   "bel": "Пячорны прарыў"
+  },
+  "Central Executive": {
+   "bel": "Цэнтральнае кіраўніцтва"
+  },
+  "Central Maintenance": {
+   "bel": "Цэнтральны аддзел абслугоўвання"
+  },
+  "Central Research": {
+   "bel": "Цэнтральны даследчы аддзел"
+  },
+  "Challenge": {
+   "bel": "выпрабаванне",
+   "note": "Аркадны рэжым — «Выпрабаванне»."
+  },
+  "Charge": {
+   "bel": "Зарад"
+  },
+  "Chester Bless": {
+   "bel": "Чэстэр Блес"
+  },
+  "Chez Ambré": {
+   "bel": "«Chez Ambré»"
+  },
+  "Chief Investigator": {
+   "bel": "галоўны следчы"
+  },
+  "Chilly Pines Motel": {
+   "bel": "матэль «Чылі Пайнс»"
+  },
+  "Macon": {
+   "bel": "Мэйкан"
+  },
+  "Chuck": {
+   "bel": "Чак"
+  },
+  "City beyond the Quarry": {
+   "bel": "Горад за Кар’ерам"
+  },
+  "Claim Control Point": {
+   "bel": "Захапіць кропку кантролю"
+  },
+  "Cleanse Control Point": {
+   "bel": "Ачысціць кропку кантролю"
+  },
+  "Clay Steward": {
+   "bel": "Клэй Сцюард"
+  },
+  "The Alan Wake Files": {
+   "bel": "«Файлы Алана Уэйка»"
+  },
+  "Roundabout Press": {
+   "bel": "Roundabout Press"
+  },
+  "Cleanse": {
+   "bel": "ачысціць / ачышчэнне"
+  },
+  "Clearance Level": {
+   "bel": "узровень допуску"
+  },
+  "Clocks": {
+   "bel": "Гадзіннікі",
+   "note": "Запячатаны Разлом."
+  },
+  "Clog": {
+   "bel": "Затор"
+  },
+  "Coffee Bullet": {
+   "bel": "«Кававая куля»"
+  },
+  "cognitive recording chairs": {
+   "bel": "крэслы кагнітыўнага запісу"
+  },
+  "Coleman": {
+   "bel": "Коўлман"
+  },
+  "O’Neil": {
+   "bel": "О’Ніл"
+  },
+  "Collectibles": {
+   "bel": "Калекцыйныя прадметы",
+   "note": "Меню."
+  },
+  "Collective Unconscious": {
+   "bel": "калектыўнае несвядомае"
+  },
+  "Collins": {
+   "bel": "Колінз"
+  },
+  "Communications Department": {
+   "bel": "Аддзел сувязі"
+  },
+  "Comms": {
+   "bel": "Аддзел сувязі"
+  },
+  "Conceptual Material": {
+   "bel": "Канцэптуальны матэрыял"
+  },
+  "Consecutive Kills Boost": {
+   "bel": "Узмацненне за серыю забойстваў",
+   "note": "Эфект мода."
+  },
+  "Containment Sector": {
+   "bel": "Сектар утрымання"
+  },
+  "Contract Threshold Specialist": {
+   "bel": "спецыялістка па Разломах (па кантракце)"
+  },
+  "Control Point": {
+   "bel": "кропка кантролю"
+  },
+  "Correspondence": {
+   "bel": "Карэспандэнцыя"
+  },
+  "Research & Records": {
+   "bel": "Даследаванні і запісы"
+  },
+  "Case Files": {
+   "bel": "Справы"
+  },
+  "Multimedia": {
+   "bel": "Мультымедыя"
+  },
+  "Crossroads": {
+   "bel": "Скрыжаванне"
+  },
+  "Lower Crossroads": {
+   "bel": "Ніжняе Скрыжаванне"
+  },
+  "Crouch / Cover / Climb": {
+   "bel": "прысяданне / укрыццё / узлезці (пад’ём на ўступы)"
+  },
+  "Crystal": {
+   "bel": "крышталь",
+   "note": "Падмурак."
+  },
+  "Crystal growths": {
+   "bel": "крышталёвыя нарасты",
+   "note": "Падмурак."
+  },
+  "Crystal formations": {
+   "bel": "крышталёвыя нарасты",
+   "note": "Падмурак."
+  },
+  "D.F.": {
+   "bel": "Д.Ф.",
+   "note": "Ініцыялы."
+  },
+  "J.F.": {
+   "bel": "Дж.Ф.",
+   "note": "Ініцыялы."
+  },
+  "Damage": {
+   "bel": "шкода"
+  },
+  "Dark Place": {
+   "bel": "Цёмнае Месца"
+  },
+  "Darling’s HRA Lab": {
+   "bel": "лабараторыя РУГ Дарлінга"
+  },
+  "datachron": {
+   "bel": "Датахрон"
+  },
+  "Dave Gleeson": {
+   "bel": "Дэйв Глісан"
+  },
+  "David Gleeson, Special Investigator": {
+   "bel": "Дэвід Глісан, спецыяльны следчы"
+  },
+  "David Lindquist, Operations Assistant": {
+   "bel": "Дэвід Ліндквіст, памочнік Аператыўнага аддзела"
+  },
+  "Dead in its Tracks": {
+   "bel": "Замерлы на рэйках"
+  },
+  "Dead Letter Archives": {
+   "bel": "Архіў незапатрабаваных лістоў"
+  },
+  "Dead Letters": {
+   "bel": "Незапатрабаваныя лісты"
+  },
+  "Decatur": {
+   "bel": "Дэкейтэр"
+  },
+  "Deconstruct": {
+   "bel": "Разабраць"
+  },
+  "Equip": {
+   "bel": "Экіпіраваць"
+  },
+  "Unequip": {
+   "bel": "Зняць"
+  },
+  "Deerfest": {
+   "bel": "Аленевы фэст"
+  },
+  "Delgado": {
+   "bel": "Дэльгада"
+  },
+  "Delivery Disaster": {
+   "bel": "«Дастаўка-катастрофа»"
+  },
+  "Department of Public Knowledge and Diversions": {
+   "bel": "Аддзел грамадскай дасведчанасці і адцягнення ўвагі"
+  },
+  "Departure": {
+   "bel": "«Адыход»"
+  },
+  "Deployed Ranger": {
+   "bel": "Рэйнджар на пасту"
+  },
+  "Deputy Chief": {
+   "bel": "намеснік кіраўніка",
+   "note": "Пра Трэнча."
+  },
+  "Derek Shah": {
+   "bel": "Дэрэк Шах"
+  },
+  "Caroline Dempsey": {
+   "bel": "Кэралайн Дэмпсі"
+  },
+  "diamond blades": {
+   "bel": "алмазныя дыскі",
+   "note": "З суцэльнай рэжучай кромкай."
+  },
+  "Dimensional Research": {
+   "bel": "Аддзел даследавання вымярэнняў"
+  },
+  "Director": {
+   "bel": "дырэктар",
+   "note": "Пра Джэсі Фэйдэн — «дырэктарка». Пасада ўвогуле, Трэнч, Нортмур і Эш — «дырэктар».",
+   "alt": [
+    "дырэктарка"
+   ]
+  },
+  "Directorial Override": {
+   "bel": "Права дырэктара на ручное кіраванне"
+  },
+  "Displace": {
+   "bel": "Перамяшчэнне"
+  },
+  "Distorted Tourist": {
+   "bel": "Скажоны Турыст"
+  },
+  "dive": {
+   "bel": "апусканне",
+   "note": "Астральнае вымярэнне."
+  },
+  "Diver’s Isle": {
+   "bel": "востраў Дайверс-Айл"
+  },
+  "Dog Neil": {
+   "bel": "Ніл-Сабака",
+   "note": "EID-19930."
+  },
+  "Donkeys in Space": {
+   "bel": "«Аслы ў космасе»"
+  },
+  "Star Captain Hee Haw": {
+   "bel": "Зорны капітан Іа-Іа"
+  },
+  "Donna": {
+   "bel": "Дона"
+  },
+  "Dr. Abraham Lewis": {
+   "bel": "доктар Абрахам Льюіс"
+  },
+  "A. Lewis": {
+   "bel": "А. Льюіс"
+  },
+  "Dr. Darling presentation 11.15": {
+   "bel": "прэзентацыя доктара Дарлінга 11.15"
+  },
+  "Dr. Harrington": {
+   "bel": "доктар Харынгтан"
+  },
+  "Dr. Jerrod Gronson, Synchronicity Department Chief": {
+   "bel": "доктар Джэрад Гронсан, кіраўнік Аддзела сінхроннасці"
+  },
+  "Dr. Pierse": {
+   "bel": "доктар Пірс"
+  },
+  "Dr. Quincy Reagan": {
+   "bel": "доктар Квінсі Рэйган"
+  },
+  "Dr. Rosen": {
+   "bel": "доктар Розэн"
+  },
+  "Dr. Saba": {
+   "bel": "доктар Саба"
+  },
+  "Dr. Yoshimi Tokui": {
+   "bel": "доктар Ёсімі Токуі"
+  },
+  "Dr. Yoshimi Tokui's Guided Imagery Experience": {
+   "bel": "Сеанс кіраванай візуалізацыі доктара Ёсімі Токуі"
+  },
+  "Drifters": {
+   "bel": "дрэйфуючыя"
+  },
+  "Duluth": {
+   "bel": "Дулут"
+  },
+  "Sherman Ranch": {
+   "bel": "ранча Шэрман"
+  },
+  "Dump": {
+   "bel": "Сметнік",
+   "note": "Стадыя АУР Ордынэры."
+  },
+  "Dung Monkeys": {
+   "bel": "гнаявыя малпы"
+  },
+  "Dwayne Barr": {
+   "bel": "Дуэйн Бар"
+  },
+  "Dylan Faden": {
+   "bel": "Дылан Фэйдэн"
+  },
+  "Eagle Limited": {
+   "bel": "«Ігл Лімітэд»"
+  },
+  "Eagle Limited Train Car": {
+   "bel": "вагон «Ігл Лімітэд»"
+  },
+  "Edna Pierse": {
+   "bel": "Эдна Пірс",
+   "note": "Доктар, вядучая даследчыца Аддзела паракінезіялогіі."
+  },
+  "Embracing the Erratic": {
+   "bel": "Прыняцце непрадказальнага"
+  },
+  "An audio journey": {
+   "bel": "аўдыявандроўка"
+  },
+  "Emergency Call": {
+   "bel": "Экстраны званок",
+   "note": "АУР-18."
+  },
+  "Emil Hartman": {
+   "bel": "Эміль Хартман"
+  },
+  "Dr. Hartman": {
+   "bel": "доктар Хартман"
+  },
+  "Emily Pope": {
+   "bel": "Эмілі Поўп"
+  },
+  "Dr. Pope": {
+   "bel": "доктар Поўп"
+  },
+  "Employee Report": {
+   "bel": "Справаздача пра супрацоўніка"
+  },
+  "Review Committee": {
+   "bel": "Камісія па разглядзе"
+  },
+  "Endless Supply of Quarters": {
+   "bel": "Бясконцы запас чвэртакоў"
+  },
+  "Energy": {
+   "bel": "энергія"
+  },
+  "Energy Recovery": {
+   "bel": "аднаўленне энергіі"
+  },
+  "Energy Renewal": {
+   "bel": "узнаўленне энергіі"
+  },
+  "Entity A-001": {
+   "bel": "Сутнасць A-001"
+  },
+  "Entry Day": {
+   "bel": "Дзень уваходу"
+  },
+  "ESP": {
+   "bel": "экстрасэнсорнае ўспрыманне (ЭСУ)"
+  },
+  "esseJ": {
+   "bel": "ісэжД"
+  },
+  "Essence": {
+   "bel": "эсэнцыя"
+  },
+  "Estevez": {
+   "bel": "Эстэвес"
+  },
+  "etching": {
+   "bel": "гравюра"
+  },
+  "Eternal Fire": {
+   "bel": "Вечны агонь"
+  },
+  "Evade": {
+   "bel": "Ухіленне"
+  },
+  "Examination Hall": {
+   "bel": "Зала даследавання"
+  },
+  "EXECUTIVE FLOOR": {
+   "bel": "ПАВЕРХ КІРАВАННЯ"
+  },
+  "executive privilege": {
+   "bel": "прывілей выканаўчай улады"
+  },
+  "Executive Sector": {
+   "bel": "Сектар кіравання"
+  },
+  "Executive Staff": {
+   "bel": "кіраўнічы склад"
+  },
+  "Expedition": {
+   "bel": "экспедыцыя"
+  },
+  "Tier": {
+   "bel": "узровень"
+  },
+  "Expedition Debriefer": {
+   "bel": "Аналітык экспедыцый"
+  },
+  "Extradimensional": {
+   "bel": "пазавымярэнны"
+  },
+  "Extravehicular Mobility Unit": {
+   "bel": "скафандр для працы ў адкрытым космасе",
+   "note": "Абрэвіятура EMU — лацінкай."
+  },
+  "Ezra Cruz, Investigative Researcher": {
+   "bel": "Эзра Круз, даследчык-следчы"
+  },
+  "F": {
+   "bel": "F"
+  },
+  "Fast Travel": {
+   "bel": "хуткае перамяшчэнне"
+  },
+  "FBC Initiative #72-A": {
+   "bel": "Ініцыятыва ФБК № 72-A"
+  },
+  "FBC Interrogator": {
+   "bel": "Следчы ФБК"
+  },
+  "Federal Bureau of Control": {
+   "bel": "Федэральнае бюро кантролю"
+  },
+  "FBC": {
+   "bel": "ФБК"
+  },
+  "Felstrom’s Array": {
+   "bel": "Матрыца Фельстрома"
+  },
+  "Finnish Tango": {
+   "bel": "Фінскае танга"
+  },
+  "Fire Keeper": {
+   "bel": "Захавальнік агню"
+  },
+  "Firebreak": {
+   "bel": "Заслона"
+  },
+  "Sealed Firebreak": {
+   "bel": "Запячатаная Заслона"
+  },
+  "Flamingo": {
+   "bel": "Фламінга"
+  },
+  "Floppy Disk": {
+   "bel": "Дыскета"
+  },
+  "Fludd": {
+   "bel": "Фладд"
+  },
+  "Levi": {
+   "bel": "Леві"
+  },
+  "Krohl": {
+   "bel": "Крол"
+  },
+  "Foreign Investigator": {
+   "bel": "замежны следчы"
+  },
+  "Formation": {
+   "bel": "Утварэнне"
+  },
+  "Former": {
+   "bel": "Формер"
+  },
+  "Formula C.5": {
+   "bel": "Формула C.5"
+  },
+  "Formula I.9": {
+   "bel": "Формула I.9"
+  },
+  "Fortified Unit 716": {
+   "bel": "умацаваная камера 716",
+   "note": "Паноптыкум."
+  },
+  "Foundation": {
+   "bel": "Падмурак"
+  },
+  "Foundation Ranger": {
+   "bel": "Рэйнджар з Падмурка"
+  },
+  "Foundation Target": {
+   "bel": "Мэта ў Падмурку"
+  },
+  "Foundation Threat": {
+   "bel": "Пагроза ў Падмурку"
+  },
+  "Fra Mauro": {
+   "bel": "Фра Маўро"
+  },
+  "Fra": {
+   "bel": "Фра"
+  },
+  "Fra Mauro Formation": {
+   "bel": "фармацыя Фра Маўро"
+  },
+  "Fracture": {
+   "bel": "Пералом",
+   "note": "Здольнасць у Падмурку."
+  },
+  "Frank": {
+   "bel": "Фрэнк"
+  },
+  "Frank Breaker": {
+   "bel": "Фрэнк Брэйкер"
+  },
+  "Frank Elk": {
+   "bel": "Frank Elk"
+  },
+  "Frederick Langston": {
+   "bel": "Фрэдэрык Лэнгстан"
+  },
+  "Fridge Duty": {
+   "bel": "Вахта ля халадзільніка"
+  },
+  "Furnace": {
+   "bel": "Печ"
+  },
+  "Furnace Researcher": {
+   "bel": "Даследчык Печы"
+  },
+  "Game Hammer": {
+   "bel": "Атракцыённы молат"
+  },
+  "Garreth Clemens": {
+   "bel": "Гарэт Клеменс"
+  },
+  "Junior": {
+   "bel": "Малодшы",
+   "note": "Званне ў GCN."
+  },
+  "Senior": {
+   "bel": "Старшы",
+   "note": "Званне ў GCN."
+  },
+  "Deputy": {
+   "bel": "Намеснік",
+   "note": "Званне ў GCN."
+  },
+  "Agent": {
+   "bel": "агент"
+  },
+  "Officer": {
+   "bel": "афіцэр",
+   "note": "Званне ў GCN."
+  },
+  "Staff Officer": {
+   "bel": "штабны афіцэр",
+   "note": "Званне ў GCN."
+  },
+  "Supervisor": {
+   "bel": "наглядчык",
+   "note": "Званне ў GCN."
+  },
+  "Operative": {
+   "bel": "аператыўнік",
+   "note": "Званне ў GCN."
+  },
+  "Gerbil Took the Top Head": {
+   "bel": "Пясчанка ўзяла верхнюю галаву"
+  },
+  "Globe": {
+   "bel": "Глобус"
+  },
+  "Gold Enemies": {
+   "bel": "Залатыя ворагі"
+  },
+  "Golden Enemies": {
+   "bel": "Залатыя ворагі"
+  },
+  "Gold Boxes": {
+   "bel": "залатыя скрыні"
+  },
+  "Golden Copy": {
+   "bel": "Залатая Копія"
+  },
+  "NPC": {
+   "bel": "NPC"
+  },
+  "Variation": {
+   "bel": "Варыяцыя"
+  },
+  "Graham Potts": {
+   "bel": "Грэм Потс"
+  },
+  "Howard J. Murray": {
+   "bel": "Говард Дж. Мюрэй"
+  },
+  "Grand Central Hotel": {
+   "bel": "гатэль «Гранд Сэнтрал»"
+  },
+  "Grip": {
+   "bel": "Хват"
+  },
+  "Ground Slam": {
+   "bel": "Удар аб зямлю"
+  },
+  "Gruman": {
+   "bel": "Груман"
+  },
+  "Morales": {
+   "bel": "Маралес"
+  },
+  "Agent Keenum": {
+   "bel": "агент Кінам"
+  },
+  "Gunnars Psychological assessment": {
+   "bel": "псіхалагічны тэст Гунарса"
+  },
+  "Guru Surfboard": {
+   "bel": "Дошка для сёрфінгу «Гуру»"
+  },
+  "Gustav Wagner": {
+   "bel": "Густаў Вагнер",
+   "note": "Доктар."
+  },
+  "H. Tan": {
+   "bel": "Х. Тан"
+  },
+  "H. Wilder": {
+   "bel": "Г. Уайлдэр"
+  },
+  "M. Talbot": {
+   "bel": "М. Толбат",
+   "note": "Маркус."
+  },
+  "Hand Chair": {
+   "bel": "Крэсла-рука"
+  },
+  "harmonization devices": {
+   "bel": "прылады гарманізацыі"
+  },
+  "Havana, Cuba": {
+   "bel": "Гавана, Куба"
+  },
+  "Head of Operations": {
+   "bel": "кіраўнік Аператыўнага аддзела"
+  },
+  "Head of Bureau Operations": {
+   "bel": "кіраўнік Аператыўнага аддзела"
+  },
+  "Head of Communications": {
+   "bel": "кіраўнік Аддзела сувязі"
+  },
+  "Head of Research": {
+   "bel": "кіраўнік Сектара даследаванняў"
+  },
+  "Head of Security": {
+   "bel": "начальнік службы бяспекі"
+  },
+  "Chief of Security": {
+   "bel": "начальнік службы бяспекі"
+  },
+  "Security Chief": {
+   "bel": "начальнік службы бяспекі"
+  },
+  "Health": {
+   "bel": "здароўе"
+  },
+  "Health bar": {
+   "bel": "шкала здароўя"
+  },
+  "Health Bar": {
+   "bel": "шкала здароўя"
+  },
+  "Health Bars": {
+   "bel": "шкалы здароўя"
+  },
+  "Health Element": {
+   "bel": "элемент здароўя"
+  },
+  "Health Elements": {
+   "bel": "элементы здароўя"
+  },
+  "Hedron": {
+   "bel": "Гедрон"
+  },
+  "Hedron Chamber": {
+   "bel": "Камера Гедрона"
+  },
+  "Hedron Containment Chamber": {
+   "bel": "Камера ўтрымання Гедрона"
+  },
+  "Hedron Resonance": {
+   "bel": "рэзананс Гедрона"
+  },
+  "resonance siphons": {
+   "bel": "рэзанансныя сіфоны"
+  },
+  "acoustic pillars": {
+   "bel": "акустычныя слупы"
+  },
+  "Hedron Resonance Amplifier": {
+   "bel": "Рэзанансны ўзмацняльнік Гедрона"
+  },
+  "HRA": {
+   "bel": "РУГ"
+  },
+  "Helen Marshall": {
+   "bel": "Хелен Маршал"
+  },
+  "Hercules": {
+   "bel": "Геркулес"
+  },
+  "Adam": {
+   "bel": "Адам"
+  },
+  "Lillith": {
+   "bel": "Ліліт"
+  },
+  "Copernicus": {
+   "bel": "Капернік"
+  },
+  "Mabel": {
+   "bel": "Мэйбл"
+  },
+  "Hewitt": {
+   "bel": "Х’юіт"
+  },
+  "Hiss": {
+   "bel": "Хіс",
+   "note": "Сутнасць — «Хіс». Асобныя апанаваныя — «хісы».",
+   "alt": [
+    "хісы"
+   ]
+  },
+  "Hiss Agent": {
+   "bel": "Агент Хіс"
+  },
+  "Hiss Corrupted Agent": {
+   "bel": "агент, заражаны Хіс"
+  },
+  "Hiss Barrier": {
+   "bel": "бар’ер Хіс"
+  },
+  "Hiss Charged": {
+   "bel": "Зараджаны Хіс"
+  },
+  "Hiss Charged Agent": {
+   "bel": "зараджаны агент Хіс"
+  },
+  "Hiss Cluster": {
+   "bel": "Кластар Хіс"
+  },
+  "Hiss Corrupted Ranger": {
+   "bel": "рэйнджар, заражаны Хіс"
+  },
+  "Hiss Corrupted Trooper": {
+   "bel": "штурмавік, заражаны Хіс"
+  },
+  "Hiss Demolition Expert": {
+   "bel": "Падрыўнік Хіс (падрыўнік, заражаны Хіс)"
+  },
+  "Hiss dimension": {
+   "bel": "вымярэнне Хіс"
+  },
+  "Hiss Distorted Agent": {
+   "bel": "скажоны агент Хіс"
+  },
+  "Hiss Elevated": {
+   "bel": "Узнесены Хіс"
+  },
+  "Hiss Elevated Agent": {
+   "bel": "узнесены агент Хіс"
+  },
+  "Hiss Elevated Agents": {
+   "bel": "узнесеныя агенты Хіс"
+  },
+  "Hiss Guard": {
+   "bel": "Вартавы Хіс"
+  },
+  "Hiss Corrupted Security Guard": {
+   "bel": "ахоўнік, заражаны Хіс"
+  },
+  "Hiss node": {
+   "bel": "вузел Хіс"
+  },
+  "Hiss nodes": {
+   "bel": "вузлы Хіс"
+  },
+  "Hiss Presence": {
+   "bel": "Прысутнасць Хіс"
+  },
+  "Hiss Sharpened": {
+   "bel": "Завостраны Хіс"
+  },
+  "Hiss Sharpened Agent": {
+   "bel": "завостраны агент Хіс"
+  },
+  "Hiss Sniper": {
+   "bel": "Снайпер Хіс"
+  },
+  "Hiss Warped": {
+   "bel": "Скрыўлены Хіс"
+  },
+  "Hiss Warped Agent": {
+   "bel": "скрыўлены агент Хіс"
+  },
+  "Hiss-corrupted": {
+   "bel": "заражаны Хіс"
+  },
+  "Hoer Verde": {
+   "bel": "Хоэр-Вердэ"
+  },
+  "Holiday Memories Tree": {
+   "bel": "Ёлка «Святочныя ўспаміны»"
+  },
+  "Home Safe": {
+   "bel": "Хатні сейф",
+   "note": "OOP22-KE. Як назва прадмета — у двукоссі."
+  },
+  "Guardhouse": {
+   "bel": "«Guardhouse»",
+   "note": "Марка."
+  },
+  "Horowitz": {
+   "bel": "Горавіц"
+  },
+  "Hotline": {
+   "bel": "тэлефон прамой сувязі"
+  },
+  "Hotline Chamber": {
+   "bel": "Зала тэлефона прамой сувязі"
+  },
+  "House / Meadow / Temple / Hand (slides)": {
+   "bel": "«Дом» / «Луг» / «Храм» / «Рука»"
+  },
+  "HR": {
+   "bel": "аддзел кадраў"
+  },
+  "Hubert Tan": {
+   "bel": "Х’юберт Тан",
+   "note": "Доктар."
+  },
+  "Hubert Tan, Research Specialist": {
+   "bel": "Х’юберт Тан, навуковы спецыяліст"
+  },
+  "Human Hand Chair": {
+   "bel": "Крэсла ў форме чалавечай рукі"
+  },
+  "Hypnosis Lab": {
+   "bel": "Лабараторыя гіпнозу"
+  },
+  "Id": {
+   "bel": "Ід",
+   "note": "Множны лік — Іды."
+  },
+  "Identification Formulas": {
+   "bel": "Ідэнтыфікацыйныя формулы"
+  },
+  "incantation": {
+   "bel": "заклінанне",
+   "note": "Хіс."
+  },
+  "chant": {
+   "bel": "скандаванне",
+   "note": "Хіс."
+  },
+  "INITIATIVE PROPOSAL": {
+   "bel": "ПРАПАНОВА ІНІЦЫЯТЫВЫ"
+  },
+  "Inter-agency Information Exchange Agreement": {
+   "bel": "Міжведамасная дамова аб абмене інфармацыяй"
+  },
+  "Internal lockdown": {
+   "bel": "унутраная ізаляцыя"
+  },
+  "External lockdown": {
+   "bel": "знешняя ізаляцыя"
+  },
+  "Internal Investigations": {
+   "bel": "аддзел унутраных расследаванняў"
+  },
+  "Internal Lockdown": {
+   "bel": "унутраная ізаляцыя"
+  },
+  "Investigations Sector": {
+   "bel": "Сектар расследаванняў"
+  },
+  "Irving Janis": {
+   "bel": "Ірвінг Джаніс"
+  },
+  "Robert Baron": {
+   "bel": "Роберт Бэран"
+  },
+  "Solomon Asch": {
+   "bel": "Саламон Аш"
+  },
+  "Islamabad station": {
+   "bel": "станцыя ў Ісламабадзе"
+  },
+  "I’m a plaid suit in a pinstripe world": {
+   "bel": "Я — клятчасты касцюм у паласатым свеце"
+  },
+  "J. Pullman": {
+   "bel": "Дж. Пулман",
+   "note": "Шэф-кухар."
+  },
+  "The Golden Chow Catering Company": {
+   "bel": "кейтэрынгавая кампанія «Golden Chow»"
+  },
+  "James Bartholomew": {
+   "bel": "Джэймс Барталамью"
+  },
+  "John Adams": {
+   "bel": "Джон Адамс"
+  },
+  "Theodore Roosevelt": {
+   "bel": "Тэадор Рузвельт"
+  },
+  "Janitor": {
+   "bel": "прыбіральшчык"
+  },
+  "Janitor’s Assistant": {
+   "bel": "памочнік прыбіральшчыка",
+   "alt": [
+    "памочніца прыбіральшчыка"
+   ]
+  },
+  "Janitor’s Office": {
+   "bel": "кабінет прыбіральшчыка"
+  },
+  "Japanese Paper Lantern": {
+   "bel": "Японскі папяровы ліхтар"
+  },
+  "Jasper Post Box": {
+   "bel": "Паштовая скрынка з Джаспера"
+  },
+  "Jasper Crossing": {
+   "bel": "Джаспер-Красінг",
+   "note": "Арызона."
+  },
+  "Jeanne Gibbs": {
+   "bel": "Джын Гібс"
+  },
+  "Jerrod Gronson": {
+   "bel": "Джэрад Гронсан",
+   "note": "Доктар, кіраўнік Аддзела сінхроннасці."
+  },
+  "Jesse Faden": {
+   "bel": "Джэсі Фэйдэн"
+  },
+  "John": {
+   "bel": "Джон"
+  },
+  "Nicolay": {
+   "bel": "Мікалай"
+  },
+  "Sarah": {
+   "bel": "Сара"
+  },
+  "Doug": {
+   "bel": "Даг"
+  },
+  "John Lomaine": {
+   "bel": "Джон Ламэйн"
+  },
+  "Jonathon Conner": {
+   "bel": "Джонатан Конэр"
+  },
+  "Lindsey Malcolm": {
+   "bel": "Ліндсі Малкам"
+  },
+  "Charles Murray": {
+   "bel": "Чарльз Мюрэй"
+  },
+  "Jukebox": {
+   "bel": "Музычны аўтамат"
+  },
+  "Jukebox Token": {
+   "bel": "жэтон для музычнага аўтамата"
+  },
+  "Junior Agent": {
+   "bel": "малодшы агент"
+  },
+  "Junior Researcher": {
+   "bel": "малодшая даследчыца",
+   "note": "Пра Поўп."
+  },
+  "Karen": {
+   "bel": "Карэн"
+  },
+  "Karen Harris": {
+   "bel": "Карэн Харыс"
+  },
+  "Kate": {
+   "bel": "Кейт"
+  },
+  "Kate from Michigan": {
+   "bel": "Кейт з Мічыгана"
+  },
+  "Kevin Horowitz": {
+   "bel": "Кевін Горавіц"
+  },
+  "Rupert Wells": {
+   "bel": "Руперт Уэлс"
+  },
+  "Keystone": {
+   "bel": "Кістоўн"
+  },
+  "Kidnapping of Altered Individuals": {
+   "bel": "выкраданне змененых асоб"
+  },
+  "Obstruction of Bureau Investigation": {
+   "bel": "перашкаджанне расследаванню Бюро"
+  },
+  "Kirklund": {
+   "bel": "Кірклунд"
+  },
+  "Kyiv": {
+   "bel": "Кіеў"
+  },
+  "Lake House": {
+   "bel": "даследчая станцыя «Лэйк-Хаўс»"
+  },
+  "Lane": {
+   "bel": "Лэйн"
+  },
+  "Langston's Runaways": {
+   "bel": "Уцекачы Лэнгстана"
+  },
+  "Larry Humbert": {
+   "bel": "Лэры Хамберт"
+  },
+  "Launch": {
+   "bel": "Кідок"
+  },
+  "Law of Inverse Exchange": {
+   "bel": "закон адваротнага абмену"
+  },
+  "Law of Three": {
+   "bel": "закон трох"
+  },
+  "Letter": {
+   "bel": "Ліст"
+  },
+  "Levitate": {
+   "bel": "Левітацыя"
+  },
+  "Lewis McNairy": {
+   "bel": "Льюіс Макнэры"
+  },
+  "Leylines": {
+   "bel": "лей-лініі"
+  },
+  "light switch cord": {
+   "bel": "шнур выключальніка"
+  },
+  "Lin Salvador": {
+   "bel": "Лін Сальвадор"
+  },
+  "L. Salvador": {
+   "bel": "Л. Сальвадор"
+  },
+  "Linda": {
+   "bel": "Лінда"
+  },
+  "David": {
+   "bel": "Дэвід",
+   "note": "Ліст рабочага Кар’ера. Подпіс B — «Б»."
+  },
+  "Lindsey Malcom, Senior Investigator": {
+   "bel": "Ліндсі Малкам, старэйшы следчы"
+  },
+  "Lisa Keenum": {
+   "bel": "Ліза Кінам",
+   "note": "Агент."
+  },
+  "Lisa Keenum, External Investigator": {
+   "bel": "Ліза Кінам, знешняя следчая"
+  },
+  "Loadout": {
+   "bel": "экіпіроўка"
+  },
+  "Loadout Menu": {
+   "bel": "меню «Экіпіроўка»"
+  },
+  "Lodge": {
+   "bel": "Лецішча"
+  },
+  "Cauldron Lake Lodge": {
+   "bel": "Лецішча на возеры Колдран"
+  },
+  "Logistics": {
+   "bel": "Аддзел лагістыкі"
+  },
+  "Lopez": {
+   "bel": "Лопес"
+  },
+  "Lord of the Flies": {
+   "bel": "«Уладар мух»"
+  },
+  "Lorenzo Dunne": {
+   "bel": "Ларэнца Дан"
+  },
+  "Lorraine Fitzgerald": {
+   "bel": "Ларэйн Фіцджэральд"
+  },
+  "Society of Sciences": {
+   "bel": "Навуковае таварыства"
+  },
+  "Luck and Probability": {
+   "bel": "Аддзел удачы і імавернасці"
+  },
+  "Luck ’n Probability": {
+   "bel": "Аддзел удачы і імавернасці"
+  },
+  "Lucky Item Manifest": {
+   "bel": "Пералік прадметаў на ўдачу"
+  },
+  "macro-entanglement": {
+   "bel": "макразаблытанасць"
+  },
+  "Mail Room": {
+   "bel": "Паштовая зала"
+  },
+  "mail tubes": {
+   "bel": "трубы пнеўмапошты"
+  },
+  "Maintenance Sector": {
+   "bel": "Сектар абслугоўвання"
+  },
+  "Maintenance Worker": {
+   "bel": "Рабочы абслугоўвання"
+  },
+  "Malcolm Milosz, Threshold Safety Inspector": {
+   "bel": "Малкам Мілаш, інспектар па бяспецы Разломаў"
+  },
+  "Maneki-neko Statue": {
+   "bel": "Статуэтка манэкі-нэка"
+  },
+  "Mannequin": {
+   "bel": "Манекен"
+  },
+  "Mapping the Unknown": {
+   "bel": "Карта невядомага"
+  },
+  "Maria": {
+   "bel": "Марыя"
+  },
+  "Mark Gibson": {
+   "bel": "Марк Гібсан"
+  },
+  "Medical Wing": {
+   "bel": "Медыцынскае крыло"
+  },
+  "Meg": {
+   "bel": "Мэг"
+  },
+  "Melee": {
+   "bel": "Блізкі бой"
+  },
+  "Merry-Go-Round Horse": {
+   "bel": "Конік з каруселі"
+  },
+  "Meteor Hill": {
+   "bel": "Метэор-Хіл"
+  },
+  "Milestone reward": {
+   "bel": "узнагарода за этап"
+  },
+  "Mirror": {
+   "bel": "Люстэрка"
+  },
+  "Mirror Excursion": {
+   "bel": "вылазка ў Люстэрка"
+  },
+  "Misdemeanor": {
+   "bel": "правіна",
+   "note": "Справаздача."
+  },
+  "Mission Briefings": {
+   "bel": "Інструктажы па місіях"
+  },
+  "Mitchell": {
+   "bel": "Мітчэл"
+  },
+  "Mjolnir": {
+   "bel": "Мьёльнір"
+  },
+  "Excalibur": {
+   "bel": "Экскалібур"
+  },
+  "Varunastra": {
+   "bel": "Варунастра"
+  },
+  "Mod Slot": {
+   "bel": "слот мода"
+  },
+  "Empty slot": {
+   "bel": "пусты слот"
+  },
+  "Mold": {
+   "bel": "Цвіль"
+  },
+  "Mold Host": {
+   "bel": "носьбіт Цвілі"
+  },
+  "Mold Hosts": {
+   "bel": "носьбіты Цвілі"
+  },
+  "Mold Removal": {
+   "bel": "Вывядзенне Цвілі"
+  },
+  "Mold Threshold": {
+   "bel": "Разлом з Цвіллю"
+  },
+  "Mold-1": {
+   "bel": "Цвіль-1"
+  },
+  "Motel cord": {
+   "bel": "шнур Матэля"
+  },
+  "Mountain King": {
+   "bel": "Mountain King"
+  },
+  "Movie Knight": {
+   "bel": "«Movie Knight»"
+  },
+  "Moving Letters": {
+   "bel": "Блукаючыя лісты"
+  },
+  "Mr. Bones": {
+   "bel": "Містэр Боўнз"
+  },
+  "Mr. Dead Dog": {
+   "bel": "спадар Дохлы Сабака"
+  },
+  "Mr. Door": {
+   "bel": "Містэр Дор"
+  },
+  "Mr. Tommasi": {
+   "bel": "Спадар Тамасі"
+  },
+  "Mrs. Chester": {
+   "bel": "спадарыня Чэстэр"
+  },
+  "Mrs. McKinley": {
+   "bel": "спадарыня Макінлі"
+  },
+  "Multi-Launch": {
+   "bel": "Множны кідок"
+  },
+  "Muriel": {
+   "bel": "Мюрыэл"
+  },
+  "My Bleeding Clock": {
+   "bel": "My Bleeding Clock"
+  },
+  "My Brother’s Keeper": {
+   "bel": "Вартаўнік брату майму"
+  },
+  "Nadine": {
+   "bel": "Надзін"
+  },
+  "Francis Bertram": {
+   "bel": "Фрэнсіс Бертрам",
+   "note": "У звароце — «спадар»."
+  },
+  "Nail": {
+   "bel": "Цвік"
+  },
+  "Nail Field": {
+   "bel": "поле Цвіка"
+  },
+  "Named enemies": {
+   "bel": "іменныя ворагі"
+  },
+  "elite enemies": {
+   "bel": "элітныя ворагі"
+  },
+  "mini-bosses": {
+   "bel": "мінібосы"
+  },
+  "NASA/FBC Coordination Agreement": {
+   "bel": "Пагадненне аб каардынацыі паміж НАСА і ФБК"
+  },
+  "New York Tribune": {
+   "bel": "«Нью-Ёрк Трыб’юн»"
+  },
+  "Niagara Falls": {
+   "bel": "Ніягарскі вадаспад"
+  },
+  "Night Springs": {
+   "bel": "«Найт-Спрынгс»"
+  },
+  "non-Aristotelian battery": {
+   "bel": "неарыстоцелеўская батарэя"
+  },
+  "Northmoor": {
+   "bel": "Нортмур"
+  },
+  "Director Northmoor": {
+   "bel": "дырэктар Нортмур"
+  },
+  "Northmoor Sarcophagus Container": {
+   "bel": "Нортмураўскі саркафагавы кантэйнер"
+  },
+  "NSC": {
+   "bel": "НСК"
+  },
+  "Nosebleed Neil": {
+   "bel": "Ніл-Юшка"
+  },
+  "Neil": {
+   "bel": "Ніл"
+  },
+  "Nostalgia Department": {
+   "bel": "Аддзел настальгіі"
+  },
+  "Not-Mother": {
+   "bel": "Не-маці",
+   "note": "EID-19928."
+  },
+  "NSC Coolant Pumps": {
+   "bel": "помпы астуджэння НСК"
+  },
+  "NSC Energy Converters": {
+   "bel": "пераўтваральнікі энергіі НСК"
+  },
+  "NSC Power Plant": {
+   "bel": "Электрастанцыя НСК"
+  },
+  "Power Plant": {
+   "bel": "Электрастанцыя НСК"
+  },
+  "NSC-01": {
+   "bel": "НСК-01"
+  },
+  "NSC-02": {
+   "bel": "НСК-02"
+  },
+  "Number 2 Pencils": {
+   "bel": "алоўкі № 2"
+  },
+  "Object of Power": {
+   "bel": "прадмет сілы"
+  },
+  "Objects of Power": {
+   "bel": "прадметы сілы"
+  },
+  "Obscured": {
+   "bel": "Схаваны",
+   "note": "Мод."
+  },
+  "Obscured Personal Mod - X": {
+   "bel": "Схаваны асабісты мод — x"
+  },
+  "Oceanview Motel": {
+   "bel": "матэль «Оўшэнв’ю»"
+  },
+  "Oceanview Motel and Casino": {
+   "bel": "матэль і казіно «Оўшэнв’ю»"
+  },
+  "Ocelot’s Anchor": {
+   "bel": "Якар «Аселота»"
+  },
+  "White Ocelot": {
+   "bel": "«Белы Аселот»"
+  },
+  "Odin Anderson": {
+   "bel": "Одзін Андэрсан"
+  },
+  "Tor Anderson": {
+   "bel": "Тор Андэрсан"
+  },
+  "Freya Anderson": {
+   "bel": "Фрэя Андэрсан"
+  },
+  "Odin and Tor Anderson": {
+   "bel": "Одзін і Тор Андэрсаны"
+  },
+  "Oh Deer Diner Coffee Thermos": {
+   "bel": "Тэрмас для кавы з закусачнай «Oh Deer Diner»"
+  },
+  "Old Boys’ Club": {
+   "bel": "Клуб старых сяброў"
+  },
+  "Old Friends": {
+   "bel": "Старыя сябры"
+  },
+  "Old Gods of Asgard": {
+   "bel": "Old Gods of Asgard"
+  },
+  "Old Growth": {
+   "bel": "Старая парасль"
+  },
+  "Oldest House": {
+   "bel": "Найстарэйшы Дом"
+  },
+  "Ollie": {
+   "bel": "Олі"
+  },
+  "Olympia": {
+   "bel": "Алімпія"
+  },
+  "Operation Shallow Tide": {
+   "bel": "аперацыя «Плыткі прыліў»"
+  },
+  "operations oversight committee": {
+   "bel": "камісія па наглядзе за аперацыямі"
+  },
+  "Ordinary": {
+   "bel": "Ордынэры"
+  },
+  "Ordinary, Maine": {
+   "bel": "Ордынэры, штат Мэн"
+  },
+  "Ouija board": {
+   "bel": "дошка Уіджа"
+  },
+  "Outfit": {
+   "bel": "вопратка"
+  },
+  "Outfits": {
+   "bel": "вопратка"
+  },
+  "Over the Threshold, Darkly": {
+   "bel": "«Праз Разлом, цьмяна»"
+  },
+  "Panopticon": {
+   "bel": "Паноптыкум"
+  },
+  "Panopticon Supervisor": {
+   "bel": "наглядчык Паноптыкума"
+  },
+  "Para-Feelings Department": {
+   "bel": "Аддзел парапачуццяў"
+  },
+  "parabotanist": {
+   "bel": "парабатанік"
+  },
+  "paracriminal": {
+   "bel": "паразлачынца / паразлачынны"
+  },
+  "PARACRIMINAL PROFILE": {
+   "bel": "ПАРАЗЛАЧЫННЫ ПРОФІЛЬ"
+  },
+  "Paracriminal Rights Act": {
+   "bel": "Закон аб правах паразлачынцаў"
+  },
+  "Paradimensional Occurrence": {
+   "bel": "Паравымернае здарэнне"
+  },
+  "Parakinesiology": {
+   "bel": "Аддзел паракінезіялогіі"
+  },
+  "Parakinesiology Chief Lewis": {
+   "bel": "кіраўнік Аддзела паракінезіялогіі Льюіс"
+  },
+  "Processes Designer Gibbs": {
+   "bel": "праекціроўшчыца працэсаў Гібс"
+  },
+  "Paranatural": {
+   "bel": "паранатуральны"
+  },
+  "Parapsychology": {
+   "bel": "Аддзел парапсіхалогіі"
+  },
+  "parautilitarian": {
+   "bel": "парапрактык"
+  },
+  "parautilitarian abilities": {
+   "bel": "здольнасці парапрактыкаў"
+  },
+  "Patricia Lewis, Special Agent": {
+   "bel": "Патрыцыя Льюіс, спецыяльны агент"
+  },
+  "Paul Warren": {
+   "bel": "Пол Уорэн"
+  },
+  "Paula Bronte": {
+   "bel": "Паўла Бронтэ"
+  },
+  "Peggy": {
+   "bel": "Пегі",
+   "note": "З Білоксі."
+  },
+  "Penny Bartwell": {
+   "bel": "Пэні Бартуэл"
+  },
+  "P. Bartwell": {
+   "bel": "П. Бартуэл"
+  },
+  "person of interest": {
+   "bel": "асоба, што цікавіць Бюро"
+  },
+  "Phillip": {
+   "bel": "Філіп"
+  },
+  "Phillip P.": {
+   "bel": "Філіп П."
+  },
+  "L. Samson": {
+   "bel": "Л. Самсан"
+  },
+  "Cpt. Lopez": {
+   "bel": "кап. Лопес"
+  },
+  "Phillip Philson": {
+   "bel": "Філіп Філсан"
+  },
+  "Agent Philson": {
+   "bel": "агент Філсан"
+  },
+  "Photo Mode": {
+   "bel": "Фотарэжым"
+  },
+  "Pierce": {
+   "bel": "Прабой"
+  },
+  "pillar": {
+   "bel": "слуп"
+  },
+  "Pink Flamingo": {
+   "bel": "Ружовы фламінга"
+  },
+  "Pit": {
+   "bel": "Яма"
+  },
+  "Place of Power": {
+   "bel": "месца сілы"
+  },
+  "planar friction": {
+   "bel": "міжвымернае трэнне"
+  },
+  "Poets of the Fall – “My Dark Disquiet”": {
+   "bel": "Poets of the Fall – «My Dark Disquiet»"
+  },
+  "Polaris": {
+   "bel": "Палярыс"
+  },
+  "Possessed Object Gallery": {
+   "bel": "Галерэя апантаных прадметаў"
+  },
+  "Postal Service": {
+   "bel": "паштовая служба"
+  },
+  "Power Core": {
+   "bel": "сілавое ядро"
+  },
+  "precognitive powers": {
+   "bel": "здольнасці да прадбачання"
+  },
+  "Prime Candidate": {
+   "bel": "Ідэальны кандыдат"
+  },
+  "Prime Candidate Program": {
+   "bel": "праграма «Ідэальны кандыдат»"
+  },
+  "Prism": {
+   "bel": "Прызма"
+  },
+  "Black Rock Prism": {
+   "bel": "прызма Чорнага каменя"
+  },
+  "Prisoner": {
+   "bel": "Вязень"
+  },
+  "Processes and Protocols": {
+   "bel": "Працэсы і Пратаколы",
+   "note": "Кабінеты."
+  },
+  "Projectile": {
+   "bel": "снарад"
+  },
+  "spread": {
+   "bel": "разлёт"
+  },
+  "dispersion": {
+   "bel": "рассейванне"
+  },
+  "Pryce": {
+   "bel": "Прайс"
+  },
+  "Public School": {
+   "bel": "Дзяржаўная школа",
+   "note": "Стадыя АУР."
+  },
+  "Town Proper": {
+   "bel": "Горад",
+   "note": "Стадыя АУР."
+  },
+  "Put a Record On": {
+   "bel": "Пастаў пласцінку"
+  },
+  "Q": {
+   "bel": "К’ю"
+  },
+  "Quarry Site Beta": {
+   "bel": "Кар’ер Бета"
+  },
+  "Quarry Threshold": {
+   "bel": "Разлом Кар’ера"
+  },
+  "R4 reports": {
+   "bel": "справаздачы R4"
+  },
+  "form R4.e": {
+   "bel": "форма R4.e"
+  },
+  "Ramen Lantern": {
+   "bel": "Ліхтар «Рамэн»"
+  },
+  "Ramsay": {
+   "bel": "Рэмзі"
+  },
+  "Randall Polaski": {
+   "bel": "Рэндал Паласкі"
+  },
+  "Ranger Field Training Course": {
+   "bel": "Паласа палявой падрыхтоўкі рэйнджараў"
+  },
+  "ranger trainees": {
+   "bel": "курсанты-рэйнджары"
+  },
+  "Ranger": {
+   "bel": "рэйнджар"
+  },
+  "Rangers": {
+   "bel": "рэйнджары"
+  },
+  "Raya Underhill": {
+   "bel": "Рэя Андэрхіл"
+  },
+  "Dr. Underhill": {
+   "bel": "доктар Андэрхіл"
+  },
+  "re-informing": {
+   "bel": "пераінфармоўванне"
+  },
+  "RE-INFORMATION CAMPAIGN": {
+   "bel": "КАМПАНІЯ ПА ПЕРАІНФАРМОЎВАННІ"
+  },
+  "Recording Chair": {
+   "bel": "крэсла для запісу"
+  },
+  "Red Light": {
+   "bel": "Чырвонае святло"
+  },
+  "Red Zone": {
+   "bel": "Чырвоная зона"
+  },
+  "Refrigerator": {
+   "bel": "Халадзільнік"
+  },
+  "Fridge": {
+   "bel": "Халадзільнік"
+  },
+  "relationship clearance form": {
+   "bel": "форма дазволу на адносіны"
+  },
+  "Remy Denis": {
+   "bel": "Рэмі Дэніс"
+  },
+  "Render": {
+   "bel": "адмалёўка"
+  },
+  "Rendering": {
+   "bel": "адмалёўка"
+  },
+  "Research Department": {
+   "bel": "Даследчы аддзел",
+   "note": "Часы Эша."
+  },
+  "Research Lobby": {
+   "bel": "вестыбюль Сектара даследаванняў"
+  },
+  "Research Sector": {
+   "bel": "Сектар даследаванняў"
+  },
+  "Research Specialist": {
+   "bel": "спецыялістка-даследчыца"
+  },
+  "Research Specialists": {
+   "bel": "навуковыя спецыялісты",
+   "note": "Вон і Тан."
+  },
+  "Return (comeback tour)": {
+   "bel": "турнэ-вяртанне «Return»"
+  },
+  "Return to Sender": {
+   "bel": "Вярнуць адпраўніку"
+  },
+  "Richard Bowker": {
+   "bel": "Рычард Боўкер"
+  },
+  "American Psychiatric Council": {
+   "bel": "Амерыканская псіхіятрычная рада"
+  },
+  "Ritual Division": {
+   "bel": "Рытуальны аддзел"
+  },
+  "Ritual Office": {
+   "bel": "Кабінет рытуалаў"
+  },
+  "Robert Nightingale": {
+   "bel": "Роберт Найцінгейл",
+   "note": "Спецыяльны агент ФБР."
+  },
+  "Robert Ricardo": {
+   "bel": "Роберт Рыкарда"
+  },
+  "Roberts": {
+   "bel": "Робертс"
+  },
+  "Root of the Matter": {
+   "bel": "Корань праблемы"
+  },
+  "Roulette Ball": {
+   "bel": "Шарык для рулеткі"
+  },
+  "Rubber Duck": {
+   "bel": "Гумовая качка"
+  },
+  "Rupe": {
+   "bel": "Руп"
+  },
+  "Safe": {
+   "bel": "Сейф"
+  },
+  "Safe Room": {
+   "bel": "Прытулак"
+  },
+  "Sally": {
+   "bel": "Салі"
+  },
+  "Terrence": {
+   "bel": "Тэрэнс"
+  },
+  "Kyle": {
+   "bel": "Кайл"
+  },
+  "Greenstone": {
+   "bel": "Грынстоўн"
+  },
+  "Salvador": {
+   "bel": "Сальвадор"
+  },
+  "Samuel Turnbull, Supervisory Agent": {
+   "bel": "Сэмюэл Тэрнбул, агент-наглядчык"
+  },
+  "Schwarzman Building": {
+   "bel": "будынак Шварцмана"
+  },
+  "Scrapyard": {
+   "bel": "Звалка"
+  },
+  "Ruins": {
+   "bel": "Руіны"
+  },
+  "The Heights": {
+   "bel": "Вышыні"
+  },
+  "Incinerator": {
+   "bel": "Спальвальня"
+  },
+  "scratching hag": {
+   "bel": "драпучая вядзьмарка"
+  },
+  "Screen Space Reflections": {
+   "bel": "адлюстраванні ў экраннай прасторы"
+  },
+  "Screen Space Ambient Occlusion": {
+   "bel": "зацяненне навакольнага асвятлення ў экраннай прасторы"
+  },
+  "Sealed Threshold Atrium": {
+   "bel": "Атрыум Запячатанага Разлому"
+  },
+  "Sealed Threshold Corridor": {
+   "bel": "Калідор Запячатанага Разлому"
+  },
+  "Sealed Threshold Entrance": {
+   "bel": "Уваход Запячатанага Разлому"
+  },
+  "Secret Black Rock Experiments": {
+   "bel": "Сакрэтныя эксперыменты з Чорным каменем"
+  },
+  "Secret Cave": {
+   "bel": "Таемная пячора"
+  },
+  "Sector Elevator": {
+   "bel": "ліфт сектара"
+  },
+  "Security Booth": {
+   "bel": "будка аховы"
+  },
+  "Seize": {
+   "bel": "Захоп"
+  },
+  "Self-Reflection": {
+   "bel": "Самаадлюстраванне"
+  },
+  "sensory deprivation tanks": {
+   "bel": "бакі сэнсарнай дэпрывацыі (сэнсарныя бакі)"
+  },
+  "Service Weapon": {
+   "bel": "Службовая зброя"
+  },
+  "Shaded Hartman": {
+   "bel": "Заценены Хартман"
+  },
+  "Shaded Individuals": {
+   "bel": "зацененыя асобы"
+  },
+  "Shaded Objects": {
+   "bel": "зацененыя прадметы"
+  },
+  "Shape": {
+   "bel": "Фармаванне",
+   "note": "Здольнасць у Падмурку. Дзеяслоў — «фармаваць».",
+   "alt": [
+    "фармаваць"
+   ]
+  },
+  "Shatter": {
+   "bel": "Раскол"
+  },
+  "Shield": {
+   "bel": "Шчыт"
+  },
+  "Shield Barrage": {
+   "bel": "Шчытавы шквал"
+  },
+  "Shield Rush": {
+   "bel": "Рывок са шчытом"
+  },
+  "Shipping Manifest": {
+   "bel": "транспартная накладная"
+  },
+  "Shoot First, Die Last": {
+   "bel": "«Страляй першым, памірай апошнім»"
+  },
+  "SHÜM": {
+   "bel": "SHÜM"
+  },
+  "SHÜM 2: Culgar’s Revenge": {
+   "bel": "«SHÜM 2: Помста Калгара»"
+  },
+  "Simon Arish": {
+   "bel": "Сайман Эрыш"
+  },
+  "Simulacrum": {
+   "bel": "Сімулякр"
+  },
+  "Siphons": {
+   "bel": "Сіфоны"
+  },
+  "Sky Trumpet hoax": {
+   "bel": "падробкі пра «Нябесную трубу»"
+  },
+  "Seismic Hum": {
+   "bel": "«сейсмічны гул»"
+  },
+  "Sled Hill Cave": {
+   "bel": "пячора на Слэд-Хіле"
+  },
+  "Slide 36": {
+   "bel": "слайд 36"
+  },
+  "Slide Projector": {
+   "bel": "Дыяпраектар"
+  },
+  "Slidescape-36": {
+   "bel": "Дыяпрастора-36"
+  },
+  "Slow Fall": {
+   "bel": "павольны спуск"
+  },
+  "glide": {
+   "bel": "планаваць"
+  },
+  "Smiley Sisters Carnival": {
+   "bel": "вандроўны луна-парк «Сёстры Смайлі»"
+  },
+  "Smith": {
+   "bel": "Сміт"
+  },
+  "Smoking Pram": {
+   "bel": "Дымлівая каляска"
+  },
+  "Songmaster Jukebox": {
+   "bel": "Музычны аўтамат «Songmaster»"
+  },
+  "Songmaster Entertainment LTD": {
+   "bel": "Songmaster Entertainment LTD"
+  },
+  "Source": {
+   "bel": "Крыніца"
+  },
+  "Source Gain": {
+   "bel": "прырост Крыніцы"
+  },
+  "Source Bonus": {
+   "bel": "бонус Крыніцы"
+  },
+  "spatial anchors": {
+   "bel": "прасторавыя якары"
+  },
+  "Special Delivery": {
+   "bel": "Асаблівая дастаўка"
+  },
+  "specimen": {
+   "bel": "экзэмпляр (пра істоту) / узор (проба)"
+  },
+  "Spin": {
+   "bel": "Вір"
+  },
+  "Spooky Man": {
+   "bel": "Страшны Дзядзька"
+  },
+  "Sprint": {
+   "bel": "бег"
+  },
+  "St. Anne’s Hospital": {
+   "bel": "бальніца Святой Ганны"
+  },
+  "Stability levels Green / Yellow / Orange / Red": {
+   "bel": "Зялёны / Жоўты / Аранжавы / Чырвоны"
+  },
+  "Stephanie Miller": {
+   "bel": "Стэфані Мілер"
+  },
+  "Francis": {
+   "bel": "Фрэнсіс"
+  },
+  "Jeremy": {
+   "bel": "Джэрэмі"
+  },
+  "Sterling": {
+   "bel": "Стэрлінг"
+  },
+  "Sterling, Colorado": {
+   "bel": "Стэрлінг, штат Каларада"
+  },
+  "Steve": {
+   "bel": "Стыў"
+  },
+  "sticky note": {
+   "bel": "налепка для нататак"
+  },
+  "Strategic Target": {
+   "bel": "Стратэгічная мэта",
+   "note": "Назва контрмеры."
+  },
+  "Incursion": {
+   "bel": "Уварванне",
+   "note": "Назва контрмеры."
+  },
+  "Threat": {
+   "bel": "Пагроза",
+   "note": "Назва контрмеры."
+  },
+  "STRUCTURAL ANALYSIS": {
+   "bel": "СТРУКТУРНЫ АНАЛІЗ"
+  },
+  "Stu": {
+   "bel": "Сцю"
+  },
+  "Fischer": {
+   "bel": "Фішэр"
+  },
+  "Tom": {
+   "bel": "Том"
+  },
+  "Lisa": {
+   "bel": "Ліза"
+  },
+  "Dave": {
+   "bel": "Дэйв"
+  },
+  "Surge": {
+   "bel": "Імпульс"
+  },
+  "Susan": {
+   "bel": "Сьюзан"
+  },
+  "Susanna": {
+   "bel": "Сюзана"
+  },
+  "SuspiciCon": {
+   "bel": "«SuspiciCon»"
+  },
+  "Suvi Patton": {
+   "bel": "Суві Патан",
+   "note": "Доктар, судмедэксперт."
+  },
+  "Swan Boat": {
+   "bel": "Лодка-лебедзь"
+  },
+  "Sylvia": {
+   "bel": "Сільвія"
+  },
+  "Synchronicity Lab": {
+   "bel": "Лабараторыя сінхроннасці"
+  },
+  "Take Control": {
+   "bel": "Узяць кантроль",
+   "note": "Місія M10."
+  },
+  "Tan Relio": {
+   "bel": "Тан Рэліа"
+  },
+  "TANGIBLE EFFECT OF RITUALS": {
+   "bel": "РЭАЛЬНЫ ЎПЛЫЎ РЫТУАЛАЎ"
+  },
+  "Ted": {
+   "bel": "Тэд"
+  },
+  "Tee Time": {
+   "bel": "Час старту"
+  },
+  "Tennyson": {
+   "bel": "Тэнісан"
+  },
+  "Tennyson Report": {
+   "bel": "Даклад Тэнісана"
+  },
+  "Tex's Roadside Diner": {
+   "bel": "«Прыдарожная закусачная Тэкса»"
+  },
+  "The Anchor": {
+   "bel": "Якар"
+  },
+  "the City": {
+   "bel": "Горад",
+   "note": "За Кар’ерам."
+  },
+  "The Creator’s Dilemma": {
+   "bel": "«Дылема творцы»"
+  },
+  "the Darkness": {
+   "bel": "Цемра"
+  },
+  "The Enemy Within": {
+   "bel": "Вораг унутры"
+  },
+  "The Face of the Enemy": {
+   "bel": "Аблічча ворага"
+  },
+  "The Federal Bureau of Night Springs": {
+   "bel": "«Федэральнае бюро Найт-Спрынгс»"
+  },
+  "the Fix": {
+   "bel": "Папраўка"
+  },
+  "Fixers": {
+   "bel": "Папраўшчыкі"
+  },
+  "The Forest of Positive Interactions": {
+   "bel": "«Лес пазітыўных узаемадзеянняў»"
+  },
+  "The Oscillator": {
+   "bel": "«Асцылятар»"
+  },
+  "The Parasensitivity of Sequels": {
+   "bel": "«Параадчувальнасць сіквелаў»"
+  },
+  "the Shadow": {
+   "bel": "Цень",
+   "note": "A-010."
+  },
+  "The Sudden Stop": {
+   "bel": "«Раптоўны прыпынак»"
+  },
+  "The Third Thing": {
+   "bel": "Трэцяе Нешта"
+  },
+  "Theodore Ash": {
+   "bel": "Тэадор Эш"
+  },
+  "Dr. Theodore Ash": {
+   "bel": "доктар Тэадор Эш"
+  },
+  "Theodore Ash Senior": {
+   "bel": "Тэадор Эш-старэйшы"
+  },
+  "Thing-that-Had-Been-Hartman": {
+   "bel": "Штосьці, што калісьці было Хартманам"
+  },
+  "Third Act Villain": {
+   "bel": "Злыдзень трэцяга акта"
+  },
+  "Thomas Zane": {
+   "bel": "Томас Зэйн"
+  },
+  "Thresh-mold": {
+   "bel": "Цвільлом"
+  },
+  "Threshold": {
+   "bel": "Разлом"
+  },
+  "Threshold Kids": {
+   "bel": "«Дзеці Разлому»"
+  },
+  "THRESHOLD MANAGEMENT RETROSPECTIVE": {
+   "bel": "РЭТРАСПЕКТЫВА КІРАВАННЯ РАЗЛОМАМІ"
+  },
+  "Threshold 9-D": {
+   "bel": "Разлом 9-D"
+  },
+  "Tim Spalder": {
+   "bel": "Цім Спалдэр"
+  },
+  "Title Screen": {
+   "bel": "стартавы экран"
+  },
+  "Tommasi": {
+   "bel": "Тамасі"
+  },
+  "Topher": {
+   "bel": "Тоўфер"
+  },
+  "Toxic Geysers": {
+   "bel": "таксічныя гейзеры"
+  },
+  "Tractor": {
+   "bel": "Трактар"
+  },
+  "Traffic Light": {
+   "bel": "Святлафор"
+  },
+  "Train": {
+   "bel": "Цягнік",
+   "note": "Зменены прадмет."
+  },
+  "Training Grounds": {
+   "bel": "Трэніровачны палігон"
+  },
+  "transcorporeality": {
+   "bel": "транскарпаральнасць"
+  },
+  "Trial": {
+   "bel": "контрмера",
+   "note": "Праўленне."
+  },
+  "Trotman-style anchor": {
+   "bel": "якар сістэмы Тротмана"
+  },
+  "Turntable": {
+   "bel": "Паваротны круг"
+  },
+  "Twigpants": {
+   "bel": "Дубчаногі"
+  },
+  "Typewritten Page": {
+   "bel": "Машынапісная старонка"
+  },
+  "University of Woodrow": {
+   "bel": "Універсітэт Вудра"
+  },
+  "Unknown Caller": {
+   "bel": "Невядомы абанент",
+   "note": "Місія M02."
+  },
+  "Unmapped Area": {
+   "bel": "Не нанесеная на карту зона"
+  },
+  "Upper Panopticon": {
+   "bel": "Верхні Паноптыкум"
+  },
+  "Valhalla Nursing Home": {
+   "bel": "дом састарэлых «Вальгала»"
+  },
+  "Victorian Mirror": {
+   "bel": "Віктарыянскае люстэрка"
+  },
+  "Waist Mannequin": {
+   "bel": "Манекен-тулава"
+  },
+  "Warehouse": {
+   "bel": "Склад"
+  },
+  "Weapon Form": {
+   "bel": "форма зброі"
+  },
+  "Weapon Mod": {
+   "bel": "мод зброі"
+  },
+  "Personal Mod": {
+   "bel": "асабісты мод"
+  },
+  "Wells": {
+   "bel": "Уэлс"
+  },
+  "Wendy Desole": {
+   "bel": "Вэндзі Дэсоль"
+  },
+  "Thomas Emerson": {
+   "bel": "Томас Эмерсан"
+  },
+  "Rudolf Lane": {
+   "bel": "Рудольф Лэйн"
+  },
+  "werewolf": {
+   "bel": "ваўкалак"
+  },
+  "What a Mess": {
+   "bel": "Ну і гармідар"
+  },
+  "William Kirklund": {
+   "bel": "Уільям Кірклунд"
+  },
+  "Willow": {
+   "bel": "Уілаў",
+   "note": "АУР, Аляска."
+  },
+  "Willow AWE": {
+   "bel": "АУР Уілаў"
+  },
+  "Witmoore": {
+   "bel": "Уітмур"
+  },
+  "Trottier": {
+   "bel": "Трацье"
+  },
+  "Wolff Globe": {
+   "bel": "Глобус Вольфа"
+  },
+  "David Wolff": {
+   "bel": "Дэвід Вольф"
+  },
+  "Work Chat": {
+   "bel": "Перапіска на працы"
+  },
+  "X-Ray Lightbox": {
+   "bel": "Рэнтгенаўскі негатаскоп"
+  },
+  "Youth Science League": {
+   "bel": "Юнацкая навуковая ліга"
+  },
+  "Zachariah Trench": {
+   "bel": "Захарыя Трэнч"
+  },
+  "Director Trench": {
+   "bel": "дырэктар Трэнч"
+  },
+  "“Get Well” Balloon": {
+   "bel": "Шарык «Ачуньвай»"
+  },
+  "“Unless You” by J. D. Brooks": {
+   "bel": "«Калі не ты» Дж. Д. Брукса"
+  }
+ }
+}

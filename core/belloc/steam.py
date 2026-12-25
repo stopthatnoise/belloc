@@ -25,6 +25,7 @@ def steam_roots() -> list[str]:
         pass
     roots += [r"C:\Program Files (x86)\Steam", os.path.expanduser("~/.steam/steam"),
               os.path.expanduser("~/.local/share/Steam"),
+              os.path.expanduser("~/.var/app/com.valvesoftware.Steam/.local/share/Steam"),   # Flatpak
               os.path.expanduser("~/Library/Application Support/Steam")]
     libs = []
     for root in roots:
@@ -35,7 +36,7 @@ def steam_roots() -> list[str]:
         libs.append(root)
     seen, out = set(), []
     for p in libs:
-        n = os.path.normcase(os.path.abspath(p))
+        n = os.path.normcase(os.path.realpath(p))   # ~/.steam/steam — спасылка на той жа Steam
         if n not in seen and os.path.isdir(p):
             seen.add(n)
             out.append(p)

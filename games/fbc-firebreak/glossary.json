@@ -1,0 +1,229 @@
+{
+ "terms": {
+  "Altered Augment": {
+   "bel": "зменены аўгмент"
+  },
+  "Altered Item": {
+   "bel": "зменены прадмет"
+  },
+  "Altered World Event": {
+   "bel": "Анамальнае ўзрушэнне рэальнасці",
+   "alt": [
+    "АУР"
+   ]
+  },
+  "Ammo Station": {
+   "bel": "станцыя боепрыпасаў"
+  },
+  "AWE": {
+   "bel": "АУР",
+   "alt": [
+    "Анамальнае ўзрушэнне рэальнасці"
+   ]
+  },
+  "Black Rock Neutralizer": {
+   "bel": "нейтралізатар Чорнага каменя"
+  },
+  "Board": {
+   "bel": "Праўленне"
+  },
+  "BOOMbox": {
+   "bel": "БУМбокс"
+  },
+  "Bureau": {
+   "bel": "Бюро"
+  },
+  "Clearance": {
+   "bel": "допуск"
+  },
+  "Containment": {
+   "bel": "Стрыманне"
+  },
+  "Control Point": {
+   "bel": "кантрольная кропка"
+  },
+  "Corrupted": {
+   "bel": "заражоны"
+  },
+  "Corrupted Item": {
+   "bel": "заражаны прадмет"
+  },
+  "Crew": {
+   "bel": "каманда"
+  },
+  "Crewmate": {
+   "bel": "таварыш"
+  },
+  "Crisis": {
+   "bel": "крызіс"
+  },
+  "Crisis Kit": {
+   "bel": "крызісны набор"
+  },
+  "Dead Letters": {
+   "bel": "Незапатрабаваныя лісты"
+  },
+  "Director": {
+   "bel": "дырэктар",
+   "note": "Пра Джэсі — «дырэктарка».",
+   "alt": [
+    "дырэктарка"
+   ]
+  },
+  "Distortion": {
+   "bel": "Скажэнне"
+  },
+  "Ejector": {
+   "bel": "выкідальнік"
+  },
+  "Endless Shift": {
+   "bel": "Бясконцая змена"
+  },
+  "Enhancement": {
+   "bel": "узмацненне"
+  },
+  "FBC: Firebreak": {
+   "bel": "FBC: Firebreak"
+  },
+  "Federal Bureau of Control": {
+   "bel": "Федэральнае бюро кантролю (ФБК)"
+  },
+  "Firebreak": {
+   "bel": "Файрбрэйк",
+   "note": "Праграма і атрад — «Файрбрэйк». Аб’ект-бар’ер — «Заслона».",
+   "alt": [
+    "Заслона"
+   ]
+  },
+  "Firebreaker": {
+   "bel": "файрбрэйкер"
+  },
+  "Firebreakers": {
+   "bel": "файрбрэйкеры"
+  },
+  "Frost Anomaly": {
+   "bel": "марозная анамалія"
+  },
+  "Hiss": {
+   "bel": "Хіс",
+   "note": "Сутнасць — «Хіс». Асобныя заражаныя — «хіс», «хісы».",
+   "alt": [
+    "хісы"
+   ]
+  },
+  "Hiss Trooper": {
+   "bel": "Штурмавік Хіс"
+  },
+  "Hiss Ranger": {
+   "bel": "Рэйнджар Хіс"
+  },
+  "Hiss Distorted": {
+   "bel": "Скажоны Хіс"
+  },
+  "Hiss-corrupted": {
+   "bel": "заражоны Хіс"
+  },
+  "Humidifier": {
+   "bel": "увільгатняльнік"
+  },
+  "Impactor": {
+   "bel": "ударнік"
+  },
+  "Job": {
+   "bel": "заданне"
+  },
+  "Jobsite": {
+   "bel": "рабочы ўчастак"
+  },
+  "Lobby": {
+   "bel": "лобі"
+  },
+  "Lockdown": {
+   "bel": "ізаляцыя"
+  },
+  "Lost Asset": {
+   "bel": "згубленая каштоўнасць"
+  },
+  "Mod": {
+   "bel": "мод"
+  },
+  "Mold Walker": {
+   "bel": "цвільны бадзяга"
+  },
+  "Object of Power": {
+   "bel": "прадмет сілы"
+  },
+  "Oceanview Motel": {
+   "bel": "матэль «Оўшэнв'ю»"
+  },
+  "Oldest House": {
+   "bel": "Найстарэйшы Дом"
+  },
+  "Paranatural": {
+   "bel": "паранармальны"
+  },
+  "Parautilitarian": {
+   "bel": "парапрактык"
+  },
+  "Party": {
+   "bel": "атрад"
+  },
+  "Perk": {
+   "bel": "бонус"
+  },
+  "Pink": {
+   "bel": "Ружовае"
+  },
+  "Ranger": {
+   "bel": "рэйнджар"
+  },
+  "Rangers": {
+   "bel": "рэйнджары"
+  },
+  "Reputation Level": {
+   "bel": "узровень рэпутацыі"
+  },
+  "Requisitions": {
+   "bel": "Забеспячэнне"
+  },
+  "Research": {
+   "bel": "Даследаванне"
+  },
+  "Research Sample": {
+   "bel": "даследчы ўзор"
+  },
+  "Resonance": {
+   "bel": "рэзананс"
+  },
+  "Resonant": {
+   "bel": "рэзанант; рэзаніруючы (эфект)"
+  },
+  "Safe Room": {
+   "bel": "бяспечны пакой"
+  },
+  "Shift": {
+   "bel": "змена"
+  },
+  "Shuffler": {
+   "bel": "шафляр"
+  },
+  "Sticky Ricky": {
+   "bel": "Рыкі-сцікер"
+  },
+  "Swivel turret": {
+   "bel": "паваротная турэль"
+  },
+  "Threat": {
+   "bel": "Пагроза"
+  },
+  "Threshold": {
+   "bel": "Разлом"
+  },
+  "Threshold Entity": {
+   "bel": "Сутнасць Разлому"
+  },
+  "Wrench": {
+   "bel": "ключ"
+  }
+ }
+}

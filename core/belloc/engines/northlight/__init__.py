@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Northlight: тэкст і застаўкі раёнаў Control Resonant (COTR v3).
+"""Northlight: COTR v2/v3 і пары .bin/.rmdp.
 
 Секцыя northlight:
   dir               data_pack2/pc — шлях адносна каталога гульні
@@ -18,10 +18,20 @@ EULA_TEXT і keep_source_keys бяруцца з гульні пры ўсталё
 Target захоўвае арыгіналы як .orig і хэшы выніку як .bel.
 Паўторная ўсталёўка выкарыстоўвае сапраўдныя арыгіналы; Steam можа абнавіць іх.
 Звычайны збой запісу адкочваецца для ўсіх файлаў перакладу і іх метак.
+У профілях schema 6 і 7 файлы падмяняюцца цалкам, а пасля абрыву (адключэнне святла,
+зняты працэс) наступны запуск разбірае іх па журнале `.bel-journal` (writes.py).
 Застаўкі ставяцца пры супадзенні ui_sha256. Пакет з імі патрабуе payload schema 4.
-Рэжым out піша ў іншую папку і не мяняе гульню. Шрыфты не патчацца.
+Рэжым out піша ў іншую папку і не мяняе гульню.
 Залежнасці модуля — толькі стандартная бібліятэка Python.
-Іншыя гульні Northlight пакуль не падтрымліваюцца.
+Alan Wake II: `format: "aw2"`, англійскі слот, асобны blob для заставак.
+`ui_sha256` змяшчае адбіткі main, menu і computer. Пакет патрабуе schema 6.
+
+Профілі schema 7
+  firebreak  COTR v2, en → ru. `ui_sha256` уключае сем SVG у mission_titles/.
+             `keep_source_keys` бярэ выбраныя значэнні з табліцы EN гульні.
+  control    .bin v9 і .rmdp, en → ru, уключаючы ключы толькі з EN.
+  alan-wake  .bin v2 і .rmdp, англійскі слот, два растравыя шрыфты.
+             `en_sha256` — пара адбіткаў арыгінала ў парадку .bin, .rmdp.
 """
 from .adapter import NAME, SECTION, payload, check_path, extract, apply, restore, installed
 
