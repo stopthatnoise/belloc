@@ -12,6 +12,7 @@
   lint       pairs + лінтэр з гласарыем, белымі спісамі і слоўнікамі → build/lint_report.md
              (опцыі ідуць у лінтэр: --checks, --skip, --max-print …)
              --checks ui працуе і без extract па хэшах подпісаў
+             --compare-glossary — слоўнікавая праверка з асновамі гласарыя і без іх па ўсіх ключах
   glossary   праверыць glossary.json і сабраць build/glossary.md (--check)
   idioms     выразы «Антыкалькі» ў рускім слупку → build/idioms.md (для вычыткі; --only-idioms)
   fantasy-report  тэрміны «Дапаможніка для перакладчыкаў фэнтэзі» ў гульні → build/fantasy.md
@@ -76,11 +77,19 @@ def game_lint_args(args) -> list[str]:
     return out
 
 
-def run_lint(loc, pairs, report, extra, hint=None, *, locations=None):
+def run_lint(loc, pairs, report, extra, hint=None, *, locations=None, compare_glossary=False):
     """Лінтэр з гласарыем, белымі спісамі і слоўнікамі гэтай гульні."""
     from . import lint
-    argv = ["belloc.lint", "--report", report, *dicts.lint_args()]
-    if pairs is not None:
+    argv = ["--report", report, *dicts.lint_args()]
+    segments = None
+    if compare_glossary:
+        # Зводныя пары губляюць розныя пераклады аднолькавай рэплікі.
+        # Чытаем толькі наш слой, каб праверка працавала і без копіі гульні.
+        argv.append("--compare-glossary")
+        segments = [lint.Segment(table, r["key"], None, r["bel"])
+                    for table, rows in tables.load_repo(loc).items()
+                    for r in rows if r["bel"].strip()]
+    elif pairs is not None:
         argv += ["--pairs", pairs]
     if hint and os.path.exists(hint):
         argv += ["--hint", hint]
@@ -91,8 +100,8 @@ def run_lint(loc, pairs, report, extra, hint=None, *, locations=None):
     argv += game_lint_args(loc.raw.get("lint_args", [])) + extra
     if not dicts.lint_args():
         print("(слоўнікаў няма — spell/names/ruwords выключаныя; `python -m belloc dicts`)")
-    sys.argv = argv
-    return lint.main(locations=locations, ui_repo=loc if pairs is None else None)
+    ui_repo = loc if pairs is None and not compare_glossary else None
+    return lint.main(argv, locations=locations, ui_repo=ui_repo, segments=segments)
 
 
 def main(argv=None):
@@ -175,7 +184,9 @@ def main(argv=None):
     with_loc("stats", "прагрэс")
     p = with_loc("pairs", "пары для лінтэра")
     p.add_argument("--out")
-    with_loc("lint", "лінтэр")
+    p = with_loc("lint", "лінтэр")
+    p.add_argument("--compare-glossary", action="store_true",
+                   help="паказаць формы, схаваныя асновамі гласарыя, па ўсіх ключах CSV")
     p = with_loc("glossary", "гласарый")
     p.add_argument("--check", action="store_true")
     p = with_loc("idioms", "устойлівыя выразы ў RU → даклад")
@@ -274,6 +285,10 @@ def main(argv=None):
     elif args.cmd == "pairs":
         tables.pairs(loc, args.out or os.path.join(loc.build, "pairs.json"))
     elif args.cmd == "lint":
+        if args.compare_glossary:
+            os.makedirs(loc.build, exist_ok=True)
+            return run_lint(loc, None, os.path.join(loc.build, "lint_compare.md"), extra,
+                            compare_glossary=True)
         if not tables.has_source(loc):
             os.makedirs(loc.build, exist_ok=True)
             return run_lint(loc, None, os.path.join(loc.build, "lint-ui.md"), extra)

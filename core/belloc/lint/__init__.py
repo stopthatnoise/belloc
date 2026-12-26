@@ -82,7 +82,8 @@ from ..tables import src_hash
 
 CYR_VOWELS = "аеёіоуыэюя"
 CYR_VOWELS_ALL = CYR_VOWELS + CYR_VOWELS.upper()
-TAG_RE = re.compile(r"<[^<>]+>")
+DEFAULT_TAG_RE = re.compile(r"<[^<>]+>")
+TAG_RE = DEFAULT_TAG_RE
 # унутрырадковыя тэгі: стаяць **унутры** слова або фразы, мяжой слова не з'яўляюцца
 INLINE_RE = re.compile(r"<\s*/?\s*(?:shy|i|b|em|strong)\s*>", re.I)
 # мяккі перанос: яго расстаноўка залежыць ад мовы (у беларускай словы іншай
@@ -359,7 +360,8 @@ class Allowlist:
     def __init__(self):
         self.exact: set[str] = set()
         self.prefixes: set[str] = set()
-        self.glossary_stems: set[str] = set()
+        self.glossary_stems: dict[str, set[str]] = defaultdict(set)
+        self._max_stem = 0
 
     def load_file(self, path: str):
         with open(path, encoding="utf-8") as f:
@@ -372,21 +374,30 @@ class Allowlist:
                 else:
                     self.exact.add(w)
 
-    def add_glossary_stem(self, word: str):
+    def add_glossary_stem(self, word: str, term: str | None = None):
         stem = word.lower().replace("’", "'").rstrip(CYR_VOWELS + "ьй")
         if len(stem) >= 3:
-            self.glossary_stems.add(stem)
+            self.glossary_stems[stem].add(term or word)
+            self._max_stem = max(self._max_stem, len(stem))
+
+    def matching_stem(self, word: str) -> str | None:
+        """Найдаўжэйшая аснова гласарыя, якая хавае гэтую форму."""
+        w = word.lower().replace("’", "'")
+        for n in range(min(len(w), self._max_stem), 2, -1):
+            if w[:n] in self.glossary_stems:
+                return w[:n]
+        return None
 
     def allows(self, word: str, *, include_glossary: bool = True) -> bool:
         w = word.lower().replace("’", "'")
         if w in self.exact or any(w.startswith(p) for p in self.prefixes):
             return True
-        return include_glossary and any(w.startswith(p) for p in self.glossary_stems)
+        return include_glossary and self.matching_stem(w) is not None
 
 
 # ---------------------------------------------------------------- моўныя праверкі
 
-def check_spell_and_ruwords(segs, be_dict, ru_dict, allow, enabled, wordlist=()):
+def word_groups(segs, be_dict, ru_dict, allow, enabled, wordlist=(), *, include_glossary=True):
     """Адзін праход hunspell на ўнікальных словах для spell, names і ruwords."""
     word_locs: dict[str, list[Segment]] = defaultdict(list)
     parts: dict[str, set[str]] = defaultdict(set)  # частка дэфіснага слова → цэлыя словы
@@ -407,7 +418,7 @@ def check_spell_and_ruwords(segs, be_dict, ru_dict, allow, enabled, wordlist=())
         if w not in word_locs:
             unknown.discard(w)
             unknown.update(parts.get(w, ()))
-    unknown = {w for w in unknown if not allow.allows(w)}
+    unknown = {w for w in unknown if not allow.allows(w, include_glossary=include_glossary)}
     if wordlist:
         unknown = {w for w in unknown if not wordlist_knows(w, wordlist)}
 
@@ -416,7 +427,6 @@ def check_spell_and_ruwords(segs, be_dict, ru_dict, allow, enabled, wordlist=())
         known_ru = set(unknown) - hunspell_unknown(unknown, ru_dict)
         russian = {w for w in known_ru if not RU_LETTERS_RE.search(w)}
 
-    findings = []
     def emit(check, words):
         # зліваем варыянты рэгістру («АЛЕЕНАЎ»/«Алеенаў») у адзін запіс
         merged: dict[str, list[str]] = defaultdict(list)
@@ -430,12 +440,8 @@ def check_spell_and_ruwords(segs, be_dict, ru_dict, allow, enabled, wordlist=())
         def freq(lw):
             return sum(len(word_locs[v]) for v in merged[lw])
         for lw in sorted(merged, key=lambda x: (-freq(x), x)):
-            variants = sorted(merged[lw], key=lambda v: -len(word_locs[v]))
-            ex = word_locs[variants[0]][0]
-            context, source_excerpt = word_excerpts(ex, variants[0])
-            findings.append(Finding(
-                check, ex.file, ex.key,
-                f"«{'/'.join(variants)}» ×{freq(lw)} — {context}", source_excerpt))
+            variants = sorted(merged[lw], key=lambda v: (-len(word_locs[v]), v))
+            yield check, {v: word_locs[v] for v in variants}
 
     def looks_like_name(lw):
         """Слова з вялікай літары, якое ніводнага разу не бачылі з малой.
@@ -452,13 +458,24 @@ def check_spell_and_ruwords(segs, be_dict, ru_dict, allow, enabled, wordlist=())
         merged_variants[w.lower()].append(w)
 
     if "ruwords" in enabled:
-        emit("ruwords", russian)
+        yield from emit("ruwords", russian)
     rest = unknown - russian
     names = {w for w in rest if looks_like_name(w.lower())}
     if "spell" in enabled:
-        emit("spell", rest - names)
+        yield from emit("spell", rest - names)
     if "names" in enabled:
-        emit("names", names)
+        yield from emit("names", names)
+
+
+def check_spell_and_ruwords(segs, be_dict, ru_dict, allow, enabled, wordlist=()):
+    findings = []
+    for check, variants in word_groups(segs, be_dict, ru_dict, allow, enabled, wordlist):
+        word = next(iter(variants))
+        ex = variants[word][0]
+        context, source_excerpt = word_excerpts(ex, word)
+        freq = sum(map(len, variants.values()))
+        findings.append(Finding(check, ex.file, ex.key,
+                                f"«{'/'.join(variants)}» ×{freq} — {context}", source_excerpt))
     return findings
 
 
@@ -1024,7 +1041,7 @@ def check_glossary(seg, compiled):
 
 # ---------------------------------------------------------------- запуск
 
-def main(*, locations=None, ui_repo=None):
+def main(argv=None, *, locations=None, ui_repo=None, segments=None):
     ap = argparse.ArgumentParser(
         description="Лінтэр беларускіх перакладаў",
         formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
@@ -1047,6 +1064,9 @@ def main(*, locations=None, ui_repo=None):
                          "(адна на радок, можна .gz) — да hunspell-слоўніка")
     ap.add_argument("--glossary", action="append", default=[], metavar="FILE",
                     help="гласарый JSON (можна некалькі: ад агульнага да лакальнага)")
+    ap.add_argument("--compare-glossary", action="store_true",
+                    help="толькі spell, names і ruwords з асновамі гласарыя і без іх "
+                         "(--report ФАЙЛ.md запіша побач і JSON)")
     ap.add_argument("--allow", nargs="*", default=[], metavar="FILE",
                     help="белы спіс словаў (адзін на радок, * у канцы = прэфікс)")
     ap.add_argument("--ink-prefix", action="store_true",
@@ -1073,19 +1093,19 @@ def main(*, locations=None, ui_repo=None):
     ap.add_argument("--report", metavar="FILE", help="запісаць поўны markdown-даклад")
     ap.add_argument("--max-print", type=int, default=15,
                     help="колькі знаходак кожнай праверкі паказваць у кансолі")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     if ui_repo is not None:
         if args.checks != "ui":
-            sys.exit(f"{ui_repo.id}: спачатку extract. Без тэксту даступна толькі --checks ui")
+            sys.exit(f"{ui_repo.id}: спачатку extract. Без тэксту даступныя --checks ui і --compare-glossary")
         print("Без extract: толькі дакладныя хэшы подпісаў меню ў асноўных варыянтах рэгістра.")
-    elif not (args.pairs or args.mono or args.text or args.csv):
+    elif segments is None and not (args.pairs or args.mono or args.text or args.csv):
         ap.error("трэба хаця б адзін уваходны файл "
                  "(--pairs / --mono / --text / --csv)")
 
-    if args.tag_re:
-        global TAG_RE
-        TAG_RE = re.compile(args.tag_re)
+    global TAG_RE, PARADOX
+    TAG_RE = re.compile(args.tag_re) if args.tag_re else DEFAULT_TAG_RE
+    PARADOX = args.paradox
 
     global MARKS
     MARKS = args.marks
@@ -1099,6 +1119,17 @@ def main(*, locations=None, ui_repo=None):
         enabled -= {"glossary", "ui"}
     if not args.ink_prefix:
         enabled -= {"prefix"}
+    if args.compare_glossary:
+        if args.pairs:
+            ap.error("параўнанне патрабуе ключоў — выкарыстоўвайце CSV або belloc lint <гульня> --compare-glossary")
+        if not args.be_dict:
+            ap.error("патрэбны беларускі слоўнік — запусціце belloc dicts")
+        if not args.glossary:
+            ap.error("для параўнання патрэбны гласарый")
+        if not enabled & {"spell", "names", "ruwords"}:
+            ap.error("не ўключана ніводная слоўнікавая праверка")
+        if args.report and not args.report.lower().endswith(".md"):
+            ap.error("для параўнання пазначце --report з пашырэннем .md")
     if args.hint:
         try:
             with open(args.hint, encoding="utf-8") as f:
@@ -1110,7 +1141,7 @@ def main(*, locations=None, ui_repo=None):
     if not HINT:
         enabled -= {"gender"}
 
-    segs: list[Segment] = []
+    segs: list[Segment] = segments if segments is not None else []
     for p in args.pairs:
         segs += load_kv_json(p, mono=False)
     for p in args.mono:
@@ -1127,8 +1158,6 @@ def main(*, locations=None, ui_repo=None):
             if seg.src is not None:
                 seg.src_body = strip_service(seg.src)
     if args.paradox:
-        global PARADOX
-        PARADOX = True
         for seg in segs:
             seg.dst_body = pdx_body(seg.dst_body)
             if seg.src is not None:
@@ -1145,12 +1174,12 @@ def main(*, locations=None, ui_repo=None):
             t, b = load_glossary(path, menu=menu)
             by_en.update((term[0], term) for term in t)
             all_bel += b
-        if "glossary" in enabled:
+        if "glossary" in enabled and not args.compare_glossary:
             glossary = compile_glossary(list(by_en.values()))
         for bel in all_bel:
             # націск разрэзаў бы слова напалам, таму спачатку strip_stress
             for w in CYR_WORD_RE.findall(strip_stress(bel)):
-                allow.add_glossary_stem(w)
+                allow.add_glossary_stem(w, bel)
 
     if ui_repo is not None:
         segs.extend(ui_from_hashes(ui_repo, menu))
@@ -1168,6 +1197,13 @@ def main(*, locations=None, ui_repo=None):
 
     if enabled & {"spell", "names", "ruwords"}:
         wordlist = load_wordlist(args.wordlist) if args.wordlist else set()
+        if args.compare_glossary:
+            from .compare import report
+            if not segs:
+                ap.error("няма непустых радкоў для параўнання")
+            if not allow.glossary_stems:
+                ap.error("у гласарыі няма асноў для параўнання")
+            return report(segs, args, allow, enabled, wordlist)
         findings += check_spell_and_ruwords(
             segs, args.be_dict, args.ru_dict, allow, enabled, wordlist)
     if "latin" in enabled:

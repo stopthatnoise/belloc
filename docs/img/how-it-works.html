@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Зыходнік схемы «Як гэта працуе» з README. Пасля праўкі перазняць PNG:
-    msedge --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=960,540
+    msedge --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=960,642
            --screenshot=how-it-works.png file:///…/docs/img/how-it-works.html
 -->
 <html lang="be">
@@ -18,14 +18,14 @@
     --red: #b42318; --red-soft: #fdecea;
   }
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 960px; height: 540px; background: var(--bg); overflow: hidden; }
+  html, body { width: 960px; height: 642px; background: var(--bg); overflow: hidden; }
   body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); position: relative; }
 
   .card {
-    position: absolute; width: 260px; height: 172px; padding: 16px 18px 14px;
+    position: absolute; width: 272px; height: 154px; padding: 13px 15px;
     background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
     border-top: 5px solid var(--accent);
-    display: flex; flex-direction: column; gap: 7px;
+    display: flex; flex-direction: column; gap: 6px;
   }
   .head { display: flex; align-items: center; gap: 10px; }
   .num {
@@ -35,13 +35,13 @@
   }
   .title { font-weight: 700; font-size: 16.5px; line-height: 1.2; }
   .desc { color: var(--muted); font-size: 13.5px; line-height: 1.35; }
-  .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
   code {
     font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px;
-    background: var(--chip); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
+    background: var(--chip); border: 1px solid var(--line); border-radius: 6px; padding: 1px 4px;
   }
   .where {
-    font-size: 11.5px; font-weight: 600; border-radius: 99px; padding: 2px 9px;
+    font-size: 11.5px; font-weight: 600; border-radius: 99px; padding: 2px 7px;
     background: var(--w-soft); color: var(--w);
   }
   .local { --w: var(--red); --w-soft: var(--red-soft); }
@@ -60,70 +60,85 @@
 </head>
 <body>
 
-<!-- рад 1: y 70…242 · рад 2: y 330…502 · слупкі: x 30, 350, 670 -->
-<div class="card blue" style="left:30px; top:70px">
-  <div class="head"><div class="num">1</div><div class="title">Дастаём тэкст з&nbsp;гульні</div></div>
-  <div class="desc">З вашай купленай копіі: арыгінал і афіцыйны рускі пераклад.</div>
-  <div class="foot"><code>extract</code><code>sync</code><span class="where local">толькі ў вас</span></div>
+<!-- Этапы 0–8 паводле docs/new-game.md. -->
+<div class="card blue" style="left:24px; top:12px">
+  <div class="head"><div class="num">0</div><div class="title">Ацэньваем гульню</div></div>
+  <div class="desc">Вывучаем рухавік, аб’ём тэксту, шрыфты і спосаб усталёўкі перакладу.</div>
+  <div class="foot"><code>RESEARCH.md</code><span class="where git">у git</span></div>
 </div>
 
-<div class="card green" style="left:350px; top:70px">
-  <div class="head"><div class="num">2</div><div class="title">Дамаўляемся пра назвы і&nbsp;тон</div></div>
-  <div class="desc">Імёны, месцы, тэрміны. Ты ці вы, як гаворыць кожны персанаж.</div>
+<div class="card blue" style="left:344px; top:12px">
+  <div class="head"><div class="num">1</div><div class="title">Рыхтуем канфіг</div></div>
+  <div class="desc">Задаём мовы, фармат файлаў і налады рухавіка.</div>
+  <div class="foot"><code>game.json</code><span class="where git">у git</span></div>
+</div>
+
+<div class="card blue" style="left:664px; top:12px">
+  <div class="head"><div class="num">2</div><div class="title">Дастаём тэкст з&nbsp;гульні</div></div>
+  <div class="desc">З вашай копіі гульні бяром арыгінал і падказкі. Рыхтуем табліцы перакладу.</div>
+  <div class="foot"><code>extract</code><code>sync</code><span class="where local">арыгінал у вас</span></div>
+</div>
+
+<div class="card green" style="left:24px; top:224px">
+  <div class="head"><div class="num">3</div><div class="title">Узгадняем стыль</div></div>
+  <div class="desc">Дамаўляемся пра імёны, тэрміны, звароты і галасы персанажаў.</div>
   <div class="foot"><code>glossary.json</code><code>STYLE.md</code><span class="where git">у git</span></div>
 </div>
 
-<div class="card blue" style="left:670px; top:70px">
-  <div class="head"><div class="num">3</div><div class="title">Перакладаем</div></div>
-  <div class="desc">Некалькі агентаў адначасова, кожны — свой кавалак тэксту.</div>
+<div class="card blue" style="left:344px; top:224px">
+  <div class="head"><div class="num">4</div><div class="title">Перакладаем пачкамі</div></div>
+  <div class="desc">Агенты перакладаюць свае пачкі. Каардынатар збірае іх у агульныя табліцы.</div>
   <div class="foot"><code>batch export</code><code>batch apply</code><span class="where git">у git</span></div>
 </div>
 
-<div class="card blue" style="left:30px; top:330px">
-  <div class="head"><div class="num">4</div><div class="title">Правяраем</div></div>
-  <div class="desc">Лінтэр ловіць русізмы і згубленыя тэгі, потым чытае чалавек.</div>
-  <div class="foot"><code>lint</code><span class="where local">справаздача ў вас</span></div>
+<div class="card blue" style="left:664px; top:224px">
+  <div class="head"><div class="num">5</div><div class="title">Запускаем праверкі</div></div>
+  <div class="desc">Лінтэр шукае русізмы, разыходжанні ў назвах, згубленыя тэгі і падстаноўкі.</div>
+  <div class="foot"><code>lint</code><span class="where local">даклад у вас</span></div>
 </div>
 
-<div class="card blue" style="left:350px; top:330px">
-  <div class="head"><div class="num">5</div><div class="title">Глядзім у&nbsp;гульні</div></div>
-  <div class="desc">Ці ўлазяць словы ў кнопкі, ці ёсць беларускія літары ў шрыфце.</div>
+<div class="card green" style="left:24px; top:436px">
+  <div class="head"><div class="num">6</div><div class="title">Рэдагуем пераклад</div></div>
+  <div class="desc">Вяртаемся да першых пачак. Звяраем гласарый па тэмах, вычытваем цэлыя сцэны.</div>
+  <div class="foot"><code>lint --compare-glossary</code></div>
+</div>
+
+<div class="card blue" style="left:344px; top:436px">
+  <div class="head"><div class="num">7</div><div class="title">Правяраем у&nbsp;гульні</div></div>
+  <div class="desc">Ці змяшчаюцца словы на кнопках? Ці ёсць беларускія літары ў шрыфце?</div>
   <div class="foot"><code>patch</code><span class="where game">ваша гульня</span></div>
 </div>
 
-<div class="card amber" style="left:670px; top:330px">
-  <div class="head"><div class="num">6</div><div class="title">Аддаём гульцам</div></div>
-  <div class="desc">Усталёўшчык .exe у GitHub Releases і лаўнчар.</div>
-  <div class="foot"><code>package</code><span class="where out">усім</span></div>
+<div class="card amber" style="left:664px; top:436px">
+  <div class="head"><div class="num">8</div><div class="title">Рыхтуем рэліз</div></div>
+  <div class="desc">Правяраем усталёўшчык. Выкладаем пераклад у GitHub Releases і дадаём у лаўнчар.</div>
+  <div class="foot"><code>package</code><code>catalog</code><span class="where out">усім</span></div>
 </div>
 
-<svg width="960" height="540" viewBox="0 0 960 540">
+<svg width="960" height="642" viewBox="0 0 960 642">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--arrow)"/>
     </marker>
   </defs>
-  <g stroke="var(--arrow)" stroke-width="2" fill="none">
-    <!-- 1 → 2 → 3 -->
-    <path d="M292,156 L346,156" marker-end="url(#a)"/>
-    <path d="M612,156 L666,156" marker-end="url(#a)"/>
-    <!-- 3 → 4: уніз, налева, уніз -->
-    <path d="M800,244 L800,286 L160,286 L160,326" marker-end="url(#a)"/>
-    <!-- 4 → 5 → 6 -->
-    <path d="M292,416 L346,416" marker-end="url(#a)"/>
-    <path d="M612,416 L666,416" marker-end="url(#a)"/>
+  <g stroke="var(--arrow)" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M298,89 H340"/>
+    <path d="M618,89 H660"/>
+    <path d="M800,168 V181 H100 V220"/>
+    <path d="M298,301 H340"/>
+    <path d="M618,301 H660"/>
+    <path d="M800,380 V407 H160 V432"/>
+    <path d="M298,513 H340"/>
+    <path d="M618,513 H660"/>
   </g>
-  <g stroke="var(--arrow)" stroke-width="1.6" fill="none" stroke-dasharray="5 4">
-    <!-- 3 ⇢ 2: новая назва — у гласарый -->
-    <path d="M760,68 C760,22 520,22 520,64" marker-end="url(#a)"/>
-    <!-- 4 ⇢ 3 і 5 ⇢ 3: назад да перакладу (справа, па-за картамі) -->
-    <path d="M160,504 L160,524 L944,524 L944,156 L934,156" marker-end="url(#a)"/>
-    <path d="M480,504 L480,524"/>
+  <g stroke="var(--arrow)" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#a)">
+    <path d="M480,222 V204 H160 V220"/>
+    <path d="M480,592 V616 H160 V594"/>
   </g>
-  <rect class="lbl-bg" x="565" y="20" width="150" height="20" rx="4"/>
-  <text class="lbl" x="640" y="35" text-anchor="middle">новая назва → у гласарый</text>
-  <rect class="lbl-bg" x="510" y="514" width="310" height="20" rx="4"/>
-  <text class="lbl" x="665" y="529" text-anchor="middle">памылка ці не ўлазіць → назад да перакладу</text>
+  <rect class="lbl-bg" x="226" y="194" width="188" height="20" rx="4"/>
+  <text class="lbl" x="320" y="208" text-anchor="middle">новая назва → у гласарый</text>
+  <rect class="lbl-bg" x="192" y="606" width="256" height="20" rx="4"/>
+  <text class="lbl" x="320" y="620" text-anchor="middle">знайшлі хібу → назад да рэдактуры</text>
 </svg>
 
 </body>
