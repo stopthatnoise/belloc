@@ -1,0 +1,49 @@
+{
+  "name": "Zero Parades",
+  "engine": "unity-localization",
+  "steam_appid": 2863680,
+  "source_lang": "en",
+  "hint_lang": "ru",
+  "lint_args": [
+    "--tag-re",
+    "(?<!<)</?(?:shy|u|b|em|strong|color(?:=[^<>]*)?)>",
+    "--skip",
+    "endpunct"
+  ],
+  "credits": "Нейрапераклад: мадэль DeepSeek 4.1-Flash пад кіраўніцтвам Арцёма Кузняцова (чалавекам цалкам не вычытаны)",
+  "unity": {
+    "data_dir": "ZeroParades_Data",
+    "bundles": "ZeroParades_Data/StreamingAssets/aa/StandaloneWindows64",
+    "extract_langs": [
+      "en",
+      "ru"
+    ],
+    "preview_locale": "ru",
+    "monolithic_table": "ruLocalizationTable",
+    "table_bundle": "g5ibkj7vdwf2g67g_assets_all*.bundle",
+    "tables": {
+      "dialogue": "/dialog_lines",
+      "entities": "character_full_name|fullDescription|gearModifiers"
+    },
+    "rest_table": "system",
+    "crc_catalog_bin": "ZeroParades_Data/StreamingAssets/aa/catalog.bin",
+    "hash_file": "ZeroParades_Data/StreamingAssets/aa/catalog.hash",
+    "font_bundles": [
+      "75429db092795189989d1c242e57b595.bundle",
+      "997bd53a567ef5d457721758bc6bcd16.bundle"
+    ]
+  },
+  "from_original": "(?s).+",
+  "last_resort": "ru",
+  "release": {
+    "title": "Беларускі пераклад Zero Parades",
+    "version": "0.9.0",
+    "changes": "Першы выпуск. Дыялогі, прадметы, журнал, інтэрфейс і беларускія літары ў шрыфтах.",
+    "exe": "ZeroParades.exe",
+    "file": "ZeroParades_BE",
+    "replaces": "Русский",
+    "menu": "Налады → Мова тэксту",
+    "contents": "У перакладзе {strings} радкоў дыялогаў, апісанняў прадметаў, заданняў і інтэрфейсу.\nЧастка іншамоўных рэплік застаецца на мове арыгінала.\nКалі гульня ўжо па-беларуску, мяняць мову не трэба.",
+    "how": "Ён запісвае\nпераклад у табліцу рускай мовы, дадае ў шрыфты літары І/і і Ў/ў\nі абнаўляе catalog.bin ды catalog.hash. Арыгіналы захоўваюцца побач\nз пашырэннем .orig."
+  }
+}
