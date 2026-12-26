@@ -32,7 +32,7 @@ import traceback
 import zlib
 
 from PySide6.QtCore import QEvent, QObject, QSize, Qt, QThread, QTimer, QUrl, Signal, Slot
-from PySide6.QtGui import QDesktopServices, QIcon, QPainter, QPainterPath, QPixmap
+from PySide6.QtGui import QAction, QDesktopServices, QIcon, QPainter, QPainterPath, QPixmap
 from PySide6.QtWidgets import (QApplication, QBoxLayout, QButtonGroup, QDialog, QFileDialog, QFrame, QGridLayout,
                                QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QProgressBar,
                                QPushButton, QScrollArea, QSizePolicy, QSplitter, QTextBrowser, QVBoxLayout, QWidget)
@@ -319,7 +319,8 @@ class Header(QFrame):
         self.sort_btn.setIconSize(QSize(20, 20))
         self.sort_btn.setFixedSize(40, 37)
         self.sort_btn.setCursor(Qt.PointingHandCursor)
-        self.sort_btn.setMenu(QMenu(self.sort_btn))
+        self.sort_menu = QMenu(self.sort_btn)
+        self.sort_btn.setMenu(self.sort_menu)
         self.tools.addWidget(self.sort_btn)
         self.refresh = QPushButton()
         self.refresh.setIcon(icon("sync", "#f6f7fa"))
@@ -575,9 +576,17 @@ class Panel(QScrollArea):
         self.name = plain("", "detailName", wrap=True)
         self.version = plain("", "detailVersion", wrap=True)
         self.lay.addWidget(self.name)
-        self.lay.addWidget(self.version)
-        self.downloads = plain("", "sub", wrap=True)
-        self.lay.addWidget(self.downloads)
+        meta = QHBoxLayout()
+        meta.setSpacing(0)
+        meta.addWidget(self.version, 1)
+        self.download_icon = QLabel()
+        self.download_icon.setPixmap(icon("download").pixmap(16, 16))
+        self.download_icon.setContentsMargins(8, 0, 4, 0)
+        self.downloads = plain("", "detailVersion")
+        for label in (self.download_icon, self.downloads):
+            label.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Preferred)
+            meta.addWidget(label, 0, Qt.AlignVCenter)
+        self.lay.addLayout(meta)
         self.pill = plain("", "pill", wrap=True)
         self.lay.addWidget(self.pill)
         self.note = plain("", "note", wrap=True)
@@ -694,14 +703,20 @@ class Panel(QScrollArea):
 
     def show_downloads(self):
         total = self.item.get("downloads") if self.item else None
+        self.download_icon.setVisible(total is not None)
         self.downloads.setVisible(total is not None)
         if total is None:
             self.downloads.clear()
             return
-        self.downloads.setText(f"Усяго спампоўванняў — {total:,}".replace(",", "\u202f"))
+        count = f"{total:,}".replace(",", "\u202f")
+        self.downloads.setText(count)
+        title = f"Спампоўванняў за ўсе версіі — {count}"
+        self.downloads.setAccessibleName(title)
         date = catalog.show_date(self.window.stats.get("date"))
-        self.downloads.setToolTip(f"GitHub Releases · {date}\nПакеты і ўсталёўшчыкі з усіх выпускаў. "
-                                  "Улічваюцца абнаўленні і паўторныя спампоўванні.")
+        tip = (f"{title}\nGitHub Releases · {date}\nПакеты і ўсталёўшчыкі, "
+               "у тым ліку абнаўленні і паўторныя спампоўванні.")
+        self.download_icon.setToolTip(tip)
+        self.downloads.setToolTip(tip)
 
     def show_item(self, item: dict | None):
         if item is not self.item:
@@ -821,7 +836,9 @@ class Window(QMainWindow):
             self.chips[tab].setChecked(True)
         self.sort_actions = {}
         for mode, title in SORTS.items():
-            action = self.header.sort_btn.menu().addAction(title)
+            # Дзеянні належаць акну, каб PySide6 не губляў спасылкі на іх пры паказе меню.
+            action = QAction(title, self)
+            self.header.sort_menu.addAction(action)
             action.setCheckable(True)
             action.triggered.connect(lambda checked, key=mode: self.sort_by(key))
             self.sort_actions[mode] = action
