@@ -1,0 +1,23 @@
+{
+ "name": "7 Days to Die",
+ "engine": "seven-days-csv",
+ "steam_appid": 251570,
+ "source_lang": "en",
+ "hint_lang": "ru",
+ "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Аўтар перакладу — Дзед Агей (https://t.me/Dzed_Ahey).",
+ "seven_days_csv": {},
+ "lint_args": [
+  "--tag-re",
+  "\\[(?:[A-Fa-f0-9]{6}(?:[A-Fa-f0-9]{2})?|-|/?[uU]|/url|url=[^\\]\\r\\n]+|cc|command|target|R|A0|7DTD|discord_full|(?:LEFT|RIGHT|SHIFT) CLICK|sp=[^\\]\\r\\n]+|(?:button|action):[^\\]\\r\\n]+)\\]|\\\\n"
+ ],
+ "release": {
+  "title": "7 Days to Die — беларускі пераклад",
+  "version": "0.9",
+  "exe": "7DaysToDie.exe",
+  "file": "7-days-to-die-bel",
+  "replaces": "English",
+  "contents": "Тэкст гульні, інтэрфейс, заданні, дыялогі і апісанні прадметаў. Тэставая версія.",
+  "how": "Перад усталёўкай выдаліце асобны беларусізатар і закрыйце гульню. Выберыце English у Options → General → Language.",
+  "changes": "Першы выпуск для belloc на аснове асобнага перакладу 1.0.1."
+ }
+}
