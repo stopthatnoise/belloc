@@ -4,8 +4,8 @@
 выдаляе пераклады, як на Windows. Exe-файлаў для Linux няма — лаўнчар запускаецца з
 зыходнікаў: на NixOS праз flake, на іншых дыстрыбутывах — праз Python.
 
-Праверана на NixOS са Steam з nixpkgs (`programs.steam`), гульня — Frostpunk праз Proton.
-Іншыя гульні і дыстрыбутывы правяраюцца толькі тэстамі ў CI (`ubuntu-latest`).
+Са Steam і гульнёй праверана на NixOS (Steam з nixpkgs, Frostpunk праз Proton). Іншыя
+дыстрыбутывы правяраюцца аўтаматычна, у CI на кожную змену кода: гл. [Тэсты](#тэсты).
 
 ## NixOS
 
@@ -53,12 +53,17 @@ Probably Stolen, Pony Island, How to Fish і BATTLETECH — `UnityPy`. У пак
 
 ## Іншыя дыстрыбутывы
 
-Патрэбны Python 3.12 або навейшы, git і кампілятар C++ (для `pyooz`). На Ubuntu і Debian
-Qt патрабуе яшчэ некалькі сістэмных бібліятэк:
+Патрэбны Python 3.12 або навейшы, git і сістэмныя бібліятэкі Qt:
 
-```sh
-sudo apt install python3-venv g++ libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3 libglib2.0-0t64
-```
+| дыстрыбутыў | пакеты |
+|---|---|
+| Ubuntu 24.04+, Debian 13+ | `sudo apt install git python3-venv libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3 libglib2.0-0t64` |
+| Fedora | `sudo dnf install git python3 mesa-libEGL mesa-libGL libxkbcommon fontconfig dbus-libs glib2` |
+| Arch | `sudo pacman -S git python mesa libxkbcommon fontconfig dbus glib2` |
+| openSUSE Tumbleweed | `sudo zypper in git python3 Mesa-libEGL1 Mesa-libGL1 libxkbcommon0 fontconfig libdbus-1-3 libglib-2_0-0 libgthread-2_0-0` |
+
+На x86_64 усе Python-пакеты ставяцца гатовымі; на іншых архітэктурах (ARM) для `pyooz`
+можа спатрэбіцца кампілятар C++ (`g++` / `gcc-c++`).
 
 Лаўнчар з усімі рухавікамі:
 
@@ -67,6 +72,17 @@ git clone https://github.com/stopthatnoise/belloc.git
 cd belloc
 python3 -m venv .venv
 .venv/bin/pip install ".[launcher,unity,glacier,unreal,telltale]"
+.venv/bin/python launcher/app.py
+```
+
+**Старэйшыя дыстрыбутывы** (Debian 12, Ubuntu 22.04, openSUSE Leap 15.6) маюць Python
+ніжэй за 3.12. Тады Python 3.12 у хатнюю папку, без root, ставіць
+[uv](https://docs.astral.sh/uv/getting-started/installation/) (пакеты Qt — з табліцы вышэй;
+на Debian 12 і Ubuntu 22.04 замест `libglib2.0-0t64` — `libglib2.0-0`):
+
+```sh
+uv venv -p 3.12 .venv
+uv pip install -p .venv/bin/python ".[launcher,unity,glacier,unreal,telltale]"
 .venv/bin/python launcher/app.py
 ```
 
@@ -130,4 +146,16 @@ PYTHONPATH=core QT_QPA_PLATFORM=offscreen .venv/bin/python -X utf8 -m unittest d
 ```
 
 На Linux тэсты ідуць так жа, як на Windows; прапускаюцца толькі тыя, што правяраюць
-`tasklist.exe` і ярлыкі Windows. CI запускае іх на `windows-latest` і `ubuntu-latest`.
+`tasklist.exe` і ярлыкі Windows.
+
+Аўтаматычна, на кожную змену кода, CI правярае:
+
+- `windows-latest` і `ubuntu-latest` — тэсты (`ci.yml`);
+- **Fedora, Debian 13, Ubuntu 24.04, Arch і openSUSE Tumbleweed** — шлях з гэтага дакумента ў
+  чыстым кантэйнеры: пакеты дыстрыбутыва, venv і pip, імпарт PySide6, тэсты і
+  `--selftest` (`distros.yml`; таксама раз на тыдзень — новы Python у Arch і Fedora);
+- **NixOS** — зборка flake і `--selftest` (`nix.yml`).
+
+Steam і гульняў у CI няма: тэсты працуюць на выдуманых бібліятэках і гульнях. Сапраўдны Steam
+(дыстрыбутыва, Flatpak, Steam Deck) правяраецца ўручную перад рэлізам — па чэклісце з шаблона
+issue [«Праверка на Linux перад рэлізам»](../.github/ISSUE_TEMPLATE/linux-check.md).
