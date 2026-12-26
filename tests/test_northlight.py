@@ -37,6 +37,30 @@ def fixture(folder, lang, entries):
     (folder / f"base-{lang}-000.rmdblob").write_bytes(blob)
 
 
+class Abort(BaseException):
+    """Працэс спынены: ніякі except Exception яго не ловіць, прыбіраць няма каму."""
+
+
+def aborted(action, stop):
+    """Спыніць action перад аперацыяй з файламі нумар stop; False — ён паспеў скончыцца."""
+    left = [stop]
+
+    def step(real):
+        def call(*args, **kwargs):
+            if not left[0]:
+                raise Abort
+            left[0] -= 1
+            return real(*args, **kwargs)
+        return call
+
+    with patch.object(os, "replace", step(os.replace)), patch.object(os, "remove", step(os.remove)):
+        try:
+            action()
+        except Abort:
+            return True
+    return False
+
+
 class NorthlightTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -85,6 +109,36 @@ class NorthlightTests(unittest.TestCase):
         engine.restore(str(self.root), probe, log=lambda *_: None)
         self.assertFalse(engine.installed(str(self.root), probe))
         self.assertEqual({f.name: f.read_bytes() for f in self.pc.iterdir()}, self.initial)
+
+    def files(self):
+        return {f.name: f.read_bytes() for f in self.pc.iterdir()}
+
+    def test_interrupted_write_can_be_repeated(self):
+        """Абрыў у любым месцы, у тым ліку паміж файламі пары: паўтор і выдаленне працуюць."""
+        quiet = lambda *_: None  # noqa: E731
+        install = lambda: engine.apply(str(self.root), self.p, log=quiet)  # noqa: E731
+        remove = lambda: engine.restore(str(self.root), self.p, log=quiet)  # noqa: E731
+        for name, prepare, action in (("усталёўка", None, install), ("паўтор", install, install),
+                                      ("выдаленне", install, remove)):
+            for after in ("restore", "install"):
+                stop = 0
+                while True:
+                    for f in self.pc.iterdir():
+                        f.unlink()
+                    for f, data in self.initial.items():
+                        (self.pc / f).write_bytes(data)
+                    if prepare:
+                        prepare()
+                    if not aborted(action, stop):
+                        break
+                    with self.subTest(name, stop=stop, after=after):
+                        if after == "install":
+                            install()
+                            self.assertTrue(engine.installed(str(self.root), self.p))
+                        remove()
+                        self.assertEqual(self.files(), self.initial)
+                    stop += 1
+                self.assertGreater(stop, 2)
 
     def test_out_cannot_overwrite_game(self):
         with self.assertRaises(SystemExit):
@@ -161,15 +215,15 @@ class NorthlightTests(unittest.TestCase):
         self.assertFalse(dest.exists())
 
     def test_write_failure_rolls_back(self):
-        original = engine.shutil.copyfile
+        original = engine.os.replace
         failed = False
-        def copy(src, dst, *args, **kwargs):
+        def replace(src, dst):
             nonlocal failed
             if not failed and str(dst).endswith("base-ru-000.rmdblob"):
                 failed = True
                 raise OSError("штучны збой запісу")
-            return original(src, dst, *args, **kwargs)
-        with patch.object(engine.shutil, "copyfile", side_effect=copy):
+            return original(src, dst)
+        with patch.object(engine.os, "replace", side_effect=replace):
             with self.assertRaises(OSError):
                 engine.apply(str(self.root), self.p, log=lambda *_: None)
         self.assertEqual({f.name: f.read_bytes() for f in self.pc.iterdir()}, self.initial)

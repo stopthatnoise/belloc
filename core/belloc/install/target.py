@@ -4,7 +4,11 @@
           колькі заўгодна, а restore вяртае ўсё як было;
   .bel  — SHA-256 таго, што мы запісалі. Калі файл у гульні ўжо іншы (Steam абнавіў
           гульню або праверыў цэласнасць), .orig састарэў: за аснову бярэцца бягучы
-          файл, інакш патч адкаціў бы абнаўленне.
+          файл, інакш патч адкаціў бы абнаўленне. Выключэнне — файла няма, ён пусты або
+          з адных нулёў: гэта пашкоджанне, і арыгінал бярэцца з .orig.
+
+Новы файл збіраецца побач (.bel-tmp) і падмяняе стары адной аперацыяй, таму абрыў
+усталёўкі ці выдалення ў любым месцы не губляе арыгінал: іх можна проста паўтарыць.
 
 Рэжым праверкі (`out`): аснова чытаецца без пабочных эфектаў (source), вынік
 пішацца ў іншае месца, гульня не чапаецца.
@@ -15,10 +19,17 @@ AppendTarget — для вялікіх архіваў, у якія мы дапі
 """
 from __future__ import annotations
 
+import contextlib
+import filecmp
+import gc
 import hashlib
 import json
 import os
 import shutil
+import time
+
+RETRIES = 6
+TMP = ".bel-tmp"               # тое ж імя прыбірае журнал northlight/writes.py
 
 
 def sha256(path: str) -> str:
@@ -29,59 +40,145 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
+def _retry(action, *args):
+    """Замена або выдаленне файла, які хтосьці трымае адкрытым: антывірус або мы самі
+    (UnityPy трымае файл, пакуль жывы яго env, — таму gc)."""
+    for attempt in range(RETRIES):
+        try:
+            return action(*args)
+        except PermissionError:
+            if attempt == RETRIES - 1:
+                raise
+            gc.collect()
+            time.sleep(0.1 * attempt)
+
+
+def _replace(src: str, dst: str):
+    try:
+        _retry(os.replace, src, dst)
+    except OSError:
+        with contextlib.suppress(OSError):
+            os.remove(src)
+        raise
+
+
+def _copy(src: str, dst: str):
+    """Копія ў dst адной заменай: файл там заўсёды цэлы — або стары, або новы."""
+    tmp = dst + TMP
+    try:
+        shutil.copyfile(src, tmp)
+        _sync(tmp)
+    except OSError:
+        with contextlib.suppress(OSError):
+            os.remove(tmp)
+        raise
+    _replace(tmp, dst)
+
+
+def _sync(path: str):
+    with open(path, "r+b") as f:
+        os.fsync(f.fileno())
+
+
+def _remove(*paths: str):
+    for p in paths:
+        if os.path.exists(p):
+            _retry(os.remove, p)
+
+
+def _blank(path: str) -> bool:
+    """Файла няма, ён пусты або з адных нулёў (так псуецца запіс пры адключэнні святла)."""
+    if not os.path.exists(path):
+        return True
+    with open(path, "rb") as f:
+        return not any(chunk.strip(b"\0") for chunk in iter(lambda: f.read(1 << 20), b""))
+
+
 class Target:
     def __init__(self, path: str):
         self.path, self.orig, self.mark = path, path + ".orig", path + ".bel"
+        self.tmp = path + TMP
+
+    def _hashes(self) -> list[str]:
+        with open(self.mark) as f:
+            return f.read().split()
 
     def ours(self) -> bool:
         """Ці ляжыць у гульні менавіта наш вынік."""
         if not (os.path.exists(self.mark) and os.path.exists(self.path)):
             return False
-        with open(self.mark) as f:
-            return f.read().strip() == sha256(self.path)
+        return sha256(self.path) in self._hashes()
 
     def replaced(self) -> bool:
-        """Steam падмяніў наш файл (абнаўленне, праверка цэласнасці): .orig састарэў."""
+        """У гульні ўжо не наш файл (абнаўленне, праверка цэласнасці): .orig састарэў."""
         return os.path.exists(self.mark) and not self.ours()
 
     def installed(self) -> bool:
         return os.path.exists(self.orig) and not self.replaced()
 
+    def _keep(self) -> bool:
+        """Ці трэба браць .orig: ён сапраўдны або ад файла гульні нічога не засталося."""
+        return self.installed() or os.path.exists(self.orig) and _blank(self.path)
+
     def source(self) -> str:
         """Арыгінал для чытання, нічога не мяняючы: .orig, калі ён сапраўдны, інакш файл гульні."""
-        return self.orig if self.installed() else self.path
+        return self.orig if self._keep() else self.path
 
     def base(self) -> str:
         """Арыгінал для патча ў гульні: сапраўдны .orig або свежая копія бягучага файла."""
-        if self.installed():
+        if self._keep():
             return self.orig
         if os.path.exists(self.orig):
+            if filecmp.cmp(self.orig, self.path, shallow=False):
+                return self.orig         # абарваная ўсталёўка: копія ўжо роўная файлу гульні
             print("файл гульні абноўлены — стары .orig адкінуты:", os.path.basename(self.path))
-        # .orig з'яўляецца толькі цэлым: па ім вяртаемся, калі ўсталёўка абарвалася
-        tmp = self.orig + ".tmp"
-        try:
-            shutil.copyfile(self.path, tmp)
-            os.replace(tmp, self.orig)
-        finally:
-            if os.path.exists(tmp):
-                os.remove(tmp)
+        if not os.path.exists(self.mark):
+            # пустая метка: пакуль наш файл не на месцы, арыгінал — сам файл гульні
+            self._write_mark()
+        _copy(self.path, self.orig)
         return self.orig
 
+    def commit(self):
+        """Гатовы self.tmp → файл гульні. Хэш новага файла трапляе ў .bel да замены, побач
+        са старым: калі працэс абарвецца, і стары, і новы файл пазнаюцца як нашы, а
+        арыгінал — не, і .orig не згубіцца."""
+        _sync(self.tmp)
+        new = sha256(self.tmp)
+        old = sha256(self.path) if os.path.exists(self.mark) and os.path.exists(self.path) else None
+        self._write_mark(*([old] if old and old in self._hashes() else []), new)
+        _replace(self.tmp, self.path)
+        self._write_mark(new)
+
+    def _write_mark(self, *hashes: str):
+        tmp = self.mark + TMP
+        with open(tmp, "w") as f:
+            f.write("\n".join(hashes))
+            f.flush()
+            os.fsync(f.fileno())
+        _replace(tmp, self.mark)
+
     def written(self):
-        with open(self.mark, "w") as f:
-            f.write(sha256(self.path))
+        """Файл ужо запісаны на месцы (без put і commit)."""
+        self._write_mark(sha256(self.path))
 
     def restore(self) -> str:
         if self.installed():
-            shutil.copyfile(self.orig, self.path)
+            _copy(self.orig, self.path)
             state = "вернуты арыгінал"
-        elif os.path.exists(self.orig):
-            state = "у гульні ўжо арыгінал (Steam абнавіў файл)"
-        else:
+        elif not os.path.exists(self.orig):
             state = "пераклад не ўсталяваны"
-        for p in (self.orig, self.mark):
-            if os.path.exists(p):
-                os.remove(p)
+        elif _blank(self.path):
+            _copy(self.orig, self.path)
+            state = "файл быў пашкоджаны, вернуты арыгінал з копіі; праверце цэласнасць файлаў гульні ў краме"
+        elif filecmp.cmp(self.orig, self.path, shallow=False):
+            state = "у гульні ўжо арыгінал"
+        else:
+            # абнаўленне ад пашкоджання не адрозніць, а стары .orig адкаціў бы абнаўленне
+            state = ("файл змяніўся пасля ўсталёўкі (звычайна гэта абнаўленне гульні) і пакінуты як ёсць; "
+                     "калі гульня працуе з памылкамі, праверце цэласнасць файлаў у краме")
+        # .bel — апошнім: .orig без .bel лічыцца сапраўдным арыгіналам
+        # .orig.tmp — так капіяваў .orig belloc да версіі з .bel-tmp
+        _remove(self.tmp, self.orig + TMP, self.orig + ".tmp", self.mark + TMP, self.orig, self.mark)
         return state
 
 
@@ -267,6 +364,15 @@ def write_to(target: Target, out_dir: str | None, write, name: str | None = None
         dst = os.path.join(out_dir, name or os.path.basename(target.path))
         write(target.source(), dst)
         return dst
-    write(target.base(), target.path)
-    target.written()
+    kept = target._keep()
+    base = target.orig if kept else target.base()
+    try:
+        write(base, target.tmp)
+        target.commit()
+    except (Exception, SystemExit):              # SystemExit — так рухавікі кажуць пра чужы фармат
+        with contextlib.suppress(OSError):
+            _remove(target.tmp)
+            if not kept and not target.ours():       # файл гульні не крануты
+                _remove(target.orig, target.mark)
+        raise
     return target.path

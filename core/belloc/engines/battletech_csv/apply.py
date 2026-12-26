@@ -113,7 +113,7 @@ def _apply_fonts(game_dir: str, s: dict, fontmap: dict | None,
             dst_r = os.path.join(out, os.path.basename(resS_rel))
         else:
             ta.base(), tr.base()                     # .orig перад запісам
-            dst_a, dst_r = ta.path, tr.path
+            dst_a, dst_r = ta.tmp, tr.tmp
         with tempfile.TemporaryDirectory() as tmp:
             env.save(out_path=tmp)
             src = os.path.join(tmp, os.path.basename(assets_rel))
@@ -123,8 +123,7 @@ def _apply_fonts(game_dir: str, s: dict, fontmap: dict | None,
                     raise SystemExit(f"{os.path.basename(assets_rel)}: UnityPy не запісаў файл")
                 src = os.path.join(tmp, cand[0])
             shutil.copyfile(src, dst_a)
-        if out:
-            shutil.copyfile(base_r, dst_r)
+        shutil.copyfile(base_r, dst_r)
         with open(dst_r, "r+b") as f:
             for offset, blob, size in slices:
                 if len(blob) != size:
@@ -132,8 +131,9 @@ def _apply_fonts(game_dir: str, s: dict, fontmap: dict | None,
                 f.seek(offset)
                 f.write(blob)
         if not out:
-            ta.written()
-            tr.written()
+            del env                                  # UnityPy трымае файл гульні адкрытым
+            ta.commit()
+            tr.commit()
         changed += n
     return changed
 
@@ -157,8 +157,7 @@ def _source_tables(game_dir: str, s: dict) -> dict[str, dict[str, str]]:
 def apply(game_dir: str, payload: dict, out: str | None = None, log=print) -> dict:
     s = payload["battletech_csv"]
     target = Target(target_path(game_dir, s))
-    base = target.source() if out else target.base()
-    header, rows, bad = read_rows(base)
+    header, rows, bad = read_rows(target.source())
     if bad:
         log(f"  у табліцы гульні {bad} радкоў з непадыходнай колькасцю калонак — прапушчаны")
     sources = _source_tables(game_dir, s)
@@ -202,8 +201,9 @@ def apply(game_dir: str, payload: dict, out: str | None = None, log=print) -> di
         write_rows(dest, header, written)
         log(f"запісана {done} радкоў у {dest}")
     else:
-        write_rows(target.path, header, written)
-        target.written()
+        target.base()                                # .orig перад запісам
+        write_rows(target.tmp, header, written)
+        target.commit()
         log(f"запісана {done} радкоў у {target.path}")
     if stale:
         log(f"  арыгінал змяніўся ў {stale} — `extract` і `sync`, радкі пакінутыя як у гульні")

@@ -171,7 +171,7 @@ def publish(staged, files, journal, overlay=None):
     _forget(journal)
 
 
-def remove(files, journal, overlay=None):
+def remove(files, journal, overlay=None, pairs=1):
     """Вярнуць арыгіналы. Копіі і меткі сціраюцца толькі тады, калі ўсе файлы ўжо на месцы."""
     messages = []
     targets, plan = _plan(files, overlay)
@@ -182,16 +182,17 @@ def remove(files, journal, overlay=None):
                 messages.append("вернуты арыгінал")
             elif os.path.exists(target.orig):
                 messages.append("у гульні ўжо арыгінал (крама абнавіла файл)")
-    recover(files, journal, overlay)
+    recover(files, journal, overlay, pairs)
     return messages
 
 
-def recover(files, journal, overlay=None):
+def recover(files, journal, overlay=None, pairs=1):
     """Разабраць сляды абарванай усталёўкі або выдалення.
 
-    files — файлы гульні, якія мы замяняем: першыя два — тэкставая пара, апошні спасылаецца
-    на overlay. Пасля аднаўлення кожны або наш (з .orig і .bel), або файл гульні без нашых
-    слядоў. Спачатку ўсё правяраецца, потым мяняецца: пры сумневе файлы застаюцца як ёсць.
+    files — файлы гульні, якія мы замяняем: першыя 2 × pairs — пары, што мяняюцца толькі
+    разам (першая — тэкставая), апошні спасылаецца на overlay. Пасля аднаўлення кожны
+    або наш (з .orig і .bel), або файл гульні без нашых слядоў. Спачатку ўсё правяраецца,
+    потым мяняецца: пры сумневе файлы застаюцца як ёсць.
     """
     if not os.path.exists(journal):
         with suppress(OSError):
@@ -203,9 +204,10 @@ def recover(files, journal, overlay=None):
         with open(journal, encoding="utf-8") as f:
             plan = json.load(f)
         found = [(t, *_whose(t, plan)) for t in files]
-        pair = {whose for _, _, whose in found[:2]}
-        if None in pair and OURS in pair:
-            raise SystemExit("Northlight: крама абнавіла толькі частку моўных файлаў. " + VERIFY)
+        for i in range(0, 2 * pairs, 2):
+            pair = {whose for _, _, whose in found[i:i + 2]}
+            if None in pair and OURS in pair:
+                raise SystemExit("Northlight: крама абнавіла толькі частку файлаў пары. " + VERIFY)
         for target, _, whose in found:
             if whose == OURS and not (os.path.exists(target.orig)
                                       and sha256(target.orig) == plan[_name(target)]["orig"]):

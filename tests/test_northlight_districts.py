@@ -12,7 +12,7 @@ from belloc import catalog, payload, tables
 from belloc.engines.northlight import adapter, districts, generic
 from belloc.install import state
 
-from test_northlight import fixture
+from test_northlight import aborted, fixture
 
 ZONE = "zone_test"
 TARGET = "base-generic-007.rmdblob"
@@ -104,6 +104,26 @@ class DistrictsTest(unittest.TestCase):
         archive = generic.GenericArchive(self.pc.parent, folder / districts.TOC, {name: folder / TARGET})
         return archive.read_ui()[0]
 
+    def test_interrupted_install_of_both_pairs(self):
+        """Абрыў паміж любымі з чатырох файлаў: паўтор і выдаленне вяртаюць гульню як была."""
+        for after in ("restore", "install"):
+            stop = 0
+            while True:
+                for f in self.pc.iterdir():
+                    f.unlink()
+                for f, data in self.initial.items():
+                    (self.pc / f).write_bytes(data)
+                if not aborted(lambda: self.install(self.full), stop):
+                    break
+                with self.subTest(stop=stop, after=after):
+                    if after == "install":
+                        self.install(self.full)
+                        self.assertIn(REPLACEMENT, self.ui())
+                    adapter.restore(str(self.root), self.full, log=lambda *_: None)
+                    self.assertEqual(self.snapshot(), self.initial)
+                stop += 1
+            self.assertGreater(stop, 4)
+
     def test_upgrade_reinstall_and_remove(self):
         self.install(self.text)
         self.assertIn(ORIGINAL, self.ui())
@@ -182,17 +202,17 @@ class DistrictsTest(unittest.TestCase):
     def test_write_failure_restores_both_pairs(self):
         self.install(self.text)
         before = self.snapshot()
-        original_copy = adapter.shutil.copyfile
+        original_replace = adapter.os.replace
         failed = False
 
-        def copy_file(src, dst, *args, **kwargs):
+        def replace(src, dst):
             nonlocal failed
             if not failed and Path(dst) == self.pc / TARGET:
                 failed = True
                 raise OSError("штучны збой")
-            return original_copy(src, dst, *args, **kwargs)
+            return original_replace(src, dst)
 
-        with patch.object(adapter.shutil, "copyfile", side_effect=copy_file):
+        with patch.object(adapter.os, "replace", side_effect=replace):
             with self.assertRaisesRegex(OSError, "штучны збой"):
                 self.install(self.full)
         self.assertEqual(self.snapshot(), before)
@@ -201,17 +221,17 @@ class DistrictsTest(unittest.TestCase):
     def test_restore_failure_leaves_both_pairs_installed(self):
         self.install(self.full)
         before = self.snapshot()
-        original_copy = adapter.shutil.copyfile
+        original_replace = adapter.os.replace
         failed = False
 
-        def copy_file(src, dst, *args, **kwargs):
+        def replace(src, dst):
             nonlocal failed
             if not failed and Path(dst) == self.pc / TARGET:
                 failed = True
                 raise OSError("штучны збой адкату")
-            return original_copy(src, dst, *args, **kwargs)
+            return original_replace(src, dst)
 
-        with patch.object(adapter.shutil, "copyfile", side_effect=copy_file):
+        with patch.object(adapter.os, "replace", side_effect=replace):
             with self.assertRaisesRegex(OSError, "штучны збой адкату"):
                 adapter.restore(str(self.root), self.full)
         self.assertEqual(self.snapshot(), before)

@@ -13,7 +13,7 @@ from ...install import paths, state
 from ...install.target import Target
 from . import aw2, districts, rmd, steam
 from .generic import FormatError
-from .writes import file_state as _file_state, transaction as _transaction
+from .writes import file_state as _file_state, journal_path, publish, recover, remove, unfinished
 
 NAME, SECTION = "northlight", "northlight"
 TABLE = "strings"
@@ -101,7 +101,8 @@ def installed(game_dir, p):
     profile = _profile(p)
     if profile:
         return profile.installed(game_dir, p)
-    if not all(_installed(Target(f)) for f in _files(game_dir, p, "ru")):
+    text = [Target(f) for f in _files(game_dir, p, "ru")]
+    if unfinished(text) or not all(_installed(t) for t in text):
         return False
     settings = districts.config(_config(p))
     if not settings:
@@ -120,6 +121,11 @@ def _installed(target):
 
 def _tracked(targets):
     return any(os.path.exists(f) for t in targets for f in (t.orig, t.mark))
+
+
+def _recover(targets):
+    """Сляды абарванай усталёўкі або выдалення — па журнале, адзін на ўсе пары."""
+    recover(targets, journal_path(targets), pairs=len(targets) // 2)
 
 
 def _check_pair(targets):
@@ -146,6 +152,8 @@ def apply(game_dir, p, out=None, log=print):
         source_paths = {Path(t.path).resolve() for t in targets}
         if any(Path(f).resolve() in source_paths for f in destinations):
             raise SystemExit("Northlight: --out не можа перапісваць зыходныя файлы гульні")
+    else:
+        _recover(targets)
     _check_pair(text_targets)
     if graphics:
         _check_pair(graphics)
@@ -188,12 +196,7 @@ def apply(game_dir, p, out=None, log=print):
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
                 shutil.copyfile(src, dest)
         else:
-            with _transaction(targets):
-                for t in targets:
-                    t.base()
-                for src, t in zip(staged, targets, strict=True):
-                    shutil.copyfile(src, t.path)
-                    t.written()
+            publish(staged, targets, journal_path(targets))
     log(f"Northlight: перакладзена {done}; прапушчана праз зменены або невядомы арыгінал: {stale}")
     result = {"strings": done, "stale": stale}
     if settings:
@@ -210,18 +213,18 @@ def restore(game_dir, p, log=print):
     settings = districts.config(_config(p))
     if settings:
         groups.append(districts.targets(game_dir, settings))
+    _recover([t for pair in groups for t in pair])
     targets = []
     for pair in groups:
         if not _tracked(pair):
             continue
         replaced = _check_pair(pair)
-        if not all(replaced) and not all(t.installed() for t in pair):
+        # файл без .orig і .bel — ужо арыгінал: так бывае пасля абарванай усталёўкі
+        if not all(replaced) and not all(t.installed() for t in pair if _tracked([t])):
             raise SystemExit("Northlight: няма поўнай пары рэзервовых копій для выдалення")
         targets.extend(pair)
     if not targets:
         log("Northlight: пераклад ужо выдалены")
         return
-    with _transaction(targets):
-        messages = [t.restore() for t in targets]
-    for message in messages:
+    for message in remove(targets, journal_path(groups[0]), pairs=len(targets) // 2):
         log(message)
