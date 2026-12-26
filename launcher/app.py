@@ -14,7 +14,7 @@
 сканаванне — у асобным патоку, усталёўка і выдаленне — у асобным працэсе (start_process).
 Вокладкі — з лакальнага кэша Steam (steam.cover); калі гульні там няма — па адрасе cover з
 каталога (CDN крамы Steam) у фоне, з уласным кэшам (catalog.fetch_cover). Іначай у сетку
-лаўнчар ходзіць толькі па каталог, пакеты перакладаў і свае абнаўленні.
+лаўнчар ходзіць толькі па каталог, статыстыку спампоўванняў, пакеты перакладаў і свае абнаўленні.
 
     python launcher/app.py [--catalog <url|файл>]
 """
@@ -37,7 +37,7 @@ from PySide6.QtWidgets import (QApplication, QBoxLayout, QButtonGroup, QDialog, 
                                QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox, QProgressBar,
                                QPushButton, QScrollArea, QSizePolicy, QSplitter, QTextBrowser, QVBoxLayout, QWidget)
 
-from belloc import catalog, steam
+from belloc import catalog, downloads, steam
 
 from appearance import STYLE, icon, switch_icon
 import games
@@ -51,7 +51,8 @@ VERSION = games.VERSION                 # версія лаўнчара (у за
 GRID_MARGIN = 19                        # да рамкі карткі; да вокладкі яшчэ 4 px
 GAP = 8
 SORTS = {"default": "Спачатку абнаўленні і свае гульні", "name": "Паводле назвы",
-         "date": "Паводле даты абнаўлення ↓", "added": "Паводле даты дадання ↓"}
+         "date": "Паводле даты абнаўлення ↓", "added": "Паводле даты дадання ↓",
+         "popular": "Паводле папулярнасці"}
 ICON = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "icon.ico")
 
 ACTION_LABEL = {"install": "Усталяваць", "update": "Абнавіць да {v}", "reinstall": "Паставіць нанова"}
@@ -575,6 +576,8 @@ class Panel(QScrollArea):
         self.version = plain("", "detailVersion", wrap=True)
         self.lay.addWidget(self.name)
         self.lay.addWidget(self.version)
+        self.downloads = plain("", "sub", wrap=True)
+        self.lay.addWidget(self.downloads)
         self.pill = plain("", "pill", wrap=True)
         self.lay.addWidget(self.pill)
         self.note = plain("", "note", wrap=True)
@@ -689,10 +692,22 @@ class Panel(QScrollArea):
         if self.item:
             self.update_cover()
 
+    def show_downloads(self):
+        total = self.item.get("downloads") if self.item else None
+        self.downloads.setVisible(total is not None)
+        if total is None:
+            self.downloads.clear()
+            return
+        self.downloads.setText(f"Усяго спампоўванняў — {total:,}".replace(",", "\u202f"))
+        date = catalog.show_date(self.window.stats.get("date"))
+        self.downloads.setToolTip(f"GitHub Releases · {date}\nПакеты і ўсталёўшчыкі з усіх выпускаў. "
+                                  "Улічваюцца абнаўленні і паўторныя спампоўванні.")
+
     def show_item(self, item: dict | None):
         if item is not self.item:
             self.verticalScrollBar().setValue(0)
         self.item = item
+        self.show_downloads()
         self.setVisible(item is not None)
         if item is None:
             return
@@ -783,6 +798,10 @@ class Window(QMainWindow):
         self.root = root                # раскладка з запускальнікам (update.root_of) або None
         self.preparing = False          # спампоўваецца новы лаўнчар
         self.covers_loading = False     # спампоўваюцца вокладкі з каталога
+        self.stats = games.cached_stats() if self.catalog_src == catalog.CATALOG_URL else {}
+        self.stats_loading = False
+        self.stats_timer = QTimer(self)
+        self.stats_timer.timeout.connect(self.load_stats)
         self.closing = False            # акно зачыняецца: фонавыя справы не бяруцца за наступнае
         self.launcher_ready: str | None = None
         self.launcher_tried: set[str] = set()   # версіі, якія ўжо спрабавалі спампаваць у гэтым сеансе
@@ -808,6 +827,7 @@ class Window(QMainWindow):
             self.sort_actions[mode] = action
         mode = view.get("sort")
         self.sort_by(mode if isinstance(mode, str) and mode in SORTS else "default")
+        self.sort_actions["popular"].setEnabled(False)
         self.search = self.header.search
         self.refresh_btn = self.header.refresh
         self.filter_group.idClicked.connect(self.change_tab)
@@ -1354,6 +1374,7 @@ class Window(QMainWindow):
         by_id = {r["id"]: r for r in rows}
         self.items = [{"id": gid, "entry": e, "row": by_id.get(gid), "appid": e.get("stores", {}).get("steam")}
                       for gid, e in cat.get("games", {}).items()]
+        self.attach_stats()
         games.sort_items(self.items, self.sort_mode)
         self.tiles = [Tile(i, self) for i in self.items]
         self.news.set_items(games.news(self.items))
@@ -1370,10 +1391,41 @@ class Window(QMainWindow):
         self.relayout(force=True)
         self.status.setText("")
         self.load_covers()
+        self.load_stats()
         # Толькі пры яўнай згодзе, у тым ліку для перакладаў, якія зляцелі пасля абнаўлення гульні.
         auto = [(i["id"], "install") for i in self.items if needs_update(i)]
         if auto and self.auto_update.isChecked() and not self.busy:
             self.run_queue(auto, auto=True)
+
+    def attach_stats(self):
+        counts = self.stats.get("games", {})
+        for item in self.items:
+            versions = counts.get(item["id"])
+            item["downloads"] = sum(versions.values()) if versions else None
+        self.sort_actions["popular"].setEnabled(any(i["downloads"] is not None for i in self.items))
+
+    def load_stats(self):
+        """Адзін фонавы запыт для ўсіх гульняў. На памылцы застаюцца ранейшыя лічбы."""
+        if self.catalog_src != catalog.CATALOG_URL or self.apps is not None or self.closing or self.stats_loading:
+            return
+        if not self.stats_timer.isActive():
+            self.stats_timer.start(3_600_000)
+        if self.stats.get("date") == downloads.today():
+            return
+        self.stats_loading = True
+
+        def done(stats):
+            self.stats_loading = False
+            if self.closing or not stats:
+                return
+            self.stats = stats
+            self.attach_stats()
+            self.panel.show_downloads()
+            if self.sort_mode == "popular":
+                self.sort_by("popular")
+
+        previous_date = self.stats.get("date", "")
+        self.start(lambda log: games.fetch_stats(previous_date), done, lambda text, busy: done(None))
 
     def load_covers(self):
         """Вокладкі, якіх няма ў кэшы Steam і ў сваім кэшы, — з каталога ў фоне; па адной,

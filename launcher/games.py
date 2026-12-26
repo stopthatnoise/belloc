@@ -12,7 +12,7 @@ import re
 import sys
 import tempfile
 
-from belloc import catalog, engines, steam
+from belloc import catalog, downloads, engines, steam
 from belloc.install import paths, state
 from belloc.install.process import game_running
 
@@ -75,6 +75,34 @@ def save_settings(s: dict):
     save_json(settings_path(), s)
 
 
+# ---------------------------------------------------------------- спампоўванні
+
+STATS_URL = "https://raw.githubusercontent.com/stopthatnoise/belloc/download-stats/downloads.json"
+STATS_LIMIT = 1 << 20
+
+
+def stats_path() -> str:
+    return os.path.join(os.path.dirname(catalog.cache_dir()), "downloads.json")
+
+
+def cached_stats() -> dict:
+    try:
+        return downloads.parse(catalog._get(stats_path(), 5, STATS_LIMIT))
+    except (OSError, ValueError, RecursionError):
+        return {}
+
+
+def fetch_stats(previous_date: str) -> dict | None:
+    data = downloads.parse(catalog._get(STATS_URL, 5, STATS_LIMIT))
+    if data["date"] <= previous_date:
+        return None
+    try:
+        save_json(stats_path(), data)
+    except OSError:
+        pass                        # без кэша лічбы даступныя да канца сеанса
+    return data
+
+
 # Даты першай публікацыі ў catalog.json да з'яўлення поля added. Толькі для сартавання.
 FIRST_ADDED = {
     "007-first-light": "2026-11-02", "pony-island": "2026-11-02", "silver-pines": "2026-11-02",
@@ -87,7 +115,9 @@ FIRST_ADDED = {
 def sort_items(items: list[dict], mode: str):
     """Аднолькавыя даты — паводле назвы, невядомыя — у канцы."""
     items.sort(key=lambda i: (i["entry"].get("name", i["id"]).casefold(), i["id"]))
-    if mode == "added":
+    if mode == "popular":
+        items.sort(key=lambda i: i["downloads"] if i.get("downloads") is not None else -1, reverse=True)
+    elif mode == "added":
         items.sort(key=lambda i: catalog.iso_date(i["entry"].get("added")) or FIRST_ADDED.get(i["id"], ""),
                    reverse=True)
     elif mode == "date":

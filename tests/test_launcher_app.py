@@ -4,6 +4,7 @@
 """
 import datetime
 import io
+import json
 import os
 import sys
 import time
@@ -151,6 +152,59 @@ class AppTest(Fixture):
         self.assertIn("Версія 0.9", text)
         self.assertIn("<b>дэталі</b>", text)
         dialog.close()
+
+    def test_popularity_and_cache(self):
+        w = self.w
+        self.assertTrue(w.panel.downloads.isHidden())
+        self.assertFalse(w.sort_actions["popular"].isEnabled())
+        cat = {"games": {key: {**self.entry(), "name": key, "stores": {}}
+                         for key in ("demo", "a", "missing", "z", "b")}}
+        w.show_games((cat, [], True))
+        w.select("demo")
+        games = self.app.games
+        data = {"schema": 1, "date": self.app.downloads.today(),
+                "games": {"demo": {"0.9": 10, "1.0": 2}, "a": {"1.0": 4},
+                          "b": {"0.9": 4}, "z": {"1.0": 0}}}
+        w.catalog_src, w.apps = catalog.CATALOG_URL, None
+        with patch.object(catalog, "_get", return_value=json.dumps(data).encode()) as get:
+            w.load_stats()
+            self.assertTrue(w.wait_threads(5))
+            w.load_stats()
+            get.assert_called_once_with(games.STATS_URL, 5, games.STATS_LIMIT)
+        self.assertEqual(games.cached_stats(), data)
+        self.assertEqual(w.panel.downloads.text(), "Усяго спампоўванняў — 12")
+        self.assertNotIn("downloads", w.cat["games"]["demo"])
+        w.sort_actions["popular"].trigger()
+        self.assertEqual([t.gid for t in w.tiles], ["demo", "a", "b", "z", "missing"])
+        self.assertEqual(w.selected, "demo")
+        w.select("b")
+        self.assertEqual(w.panel.downloads.text(), "Усяго спампоўванняў — 4")
+        w.select("missing")
+        self.assertTrue(w.panel.downloads.isHidden())
+        w.select("z")
+        self.assertEqual(w.panel.downloads.text(), "Усяго спампоўванняў — 0")
+        w.close()
+        w2 = self.app.Window()
+        self.addCleanup(w2.close)
+        self.assertEqual(w2.sort_mode, "popular")
+        self.assertEqual(w2.stats, data)
+
+    def test_stats_failure_does_not_replace_cache(self):
+        w = self.w
+        games = self.app.games
+        old = {"schema": 1, "date": "2025-01-02", "games": {"demo": {"1.0": 10}}}
+        games.save_json(games.stats_path(), old)
+        w.stats = games.cached_stats()
+        w.show_games((w.cat, [], True))
+        w.catalog_src, w.apps = catalog.CATALOG_URL, None
+        for result in (OSError("сетка"), b"{}", json.dumps({**old, "date": "2025-01-01"}).encode()):
+            with patch.object(catalog, "_get", side_effect=[result]):
+                w.load_stats()
+                self.assertTrue(w.wait_threads(5))
+            self.assertFalse(w.stats_loading)
+            self.assertEqual(games.cached_stats(), old)
+            self.assertEqual(w.panel.downloads.text(), "Усяго спампоўванняў — 10")
+            self.assertEqual(self.answers, [])
 
     def test_journal_and_retry(self):
         import journal

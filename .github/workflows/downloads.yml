@@ -1,0 +1,59 @@
+# Адзін здымак за суткі, гісторыя — у асобнай галінцы download-stats.
+name: Спампоўванні перакладаў
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: download-stats
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'stopthatnoise/belloc' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Атрымаць лічыльнікі GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp 'repos/stopthatnoise/belloc/releases?per_page=100' > "$RUNNER_TEMP/releases.json"
+          gh api repos/stopthatnoise/silver-pines-bel-translation/releases/tags/v1.0 > "$RUNNER_TEMP/legacy.json"
+      - name: Сабраць і праверыць статыстыку
+        env:
+          PYTHONPATH: core
+        run: |
+          python -X utf8 -m belloc.downloads "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/legacy.json" "$RUNNER_TEMP/downloads.json"
+      - name: Запісаць толькі downloads.json у асобную галінку
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git init -b download-stats "$RUNNER_TEMP/stats"
+          cd "$RUNNER_TEMP/stats"
+          git remote add origin https://github.com/stopthatnoise/belloc.git
+          branch=$(git ls-remote --heads origin refs/heads/download-stats)
+          if [ -n "$branch" ]; then
+            git fetch --depth=1 origin refs/heads/download-stats
+            git update-ref HEAD FETCH_HEAD
+            git read-tree HEAD
+          fi
+          cp "$RUNNER_TEMP/downloads.json" downloads.json
+          git add -- downloads.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='' commit -m "Спампоўванні перакладаў за ўвесь час на $(date -u +%F)"
+          git push origin HEAD:refs/heads/download-stats
