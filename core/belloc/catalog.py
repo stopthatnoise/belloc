@@ -31,12 +31,14 @@
   без сапраўднага подпісу ключом PUBLIC_KEY каталог лічыцца адсутным, таму падмена
   файла на серверы ці ў дарозе нічога не дае. Сакрэтны ключ — толькі ў мейнтейнера
   (key_path(), па-за git);
-- сетка — толькі https на хасты HOSTS (і пасля перанакіраванняў), памеры абмежаваныя;
-  спасылкі, якія адкрывае сістэма (page), — тое ж (safe_url), steam — толькі лік;
+- сетка — толькі https на хасты HOSTS (для знешніх модаў — external_url),
+  у тым ліку пасля перанакіраванняў, памеры абмежаваныя;
+  спасылкі, якія адкрывае сістэма (page), — тое ж, steam — толькі лік;
 - вокладка (cover) — толькі https на CDN Steam або Epic (cover_url), толькі JPEG/PNG да
   MAX_COVER байтаў; яе бярэ publish з Steam appdetails, лаўнчар — калі вокладкі няма ў
   лакальным кэшы Steam (гульні на камп'ютары няма), і трымае ў cover_dir();
-- пакет — па sha256 з каталога да распакоўкі, у zip — толькі payload.json і assets/,
+- пакет — па sha256 з каталога да распакоўкі, у zip — толькі payload.json і assets/
+  або для external-pak бярэм адзін .pak з замацаваным хэшам,
   id гульні — толькі [a-z0-9._-] (ідзе ў шляхі), шляхі payload — толькі ўнутры папкі
   гульні (install/paths.py).
 
@@ -67,8 +69,8 @@ import urllib.request
 import zipfile
 
 from . import engines, epic, payload as payload_mod
-from .config import ROOT, Loc, local_root
-from .install import paths
+from .config import FIRST_NEURAL_VERSION, ROOT, Loc, local_root, neural
+from .install import external, paths
 
 CATALOG_URL = "https://raw.githubusercontent.com/stopthatnoise/belloc/main/catalog/catalog.json"
 RELEASES = "https://github.com/stopthatnoise/belloc/releases"
@@ -194,6 +196,15 @@ def safe_url(u) -> str | None:
     return u if p and p.hostname in HOSTS else None
 
 
+def external_url(u) -> str | None:
+    """Асобны спіс для гатовых модаў і старонак аўтараў. Не пашырае крыніцы абнаўлення лаўнчара."""
+    p = _https(u)
+    if p and p.hostname in {"gitlab.com", "github.com", "release-assets.githubusercontent.com",
+                            "objects.githubusercontent.com"}:
+        return u
+    return None
+
+
 def link_url(u) -> str | None:
     """Спасылка з тэксту каталога (аўтары, «Што новага»), якую можна адкрыць у браўзеры; інакш None."""
     p = _https(u)
@@ -222,18 +233,22 @@ def _redirects(check):
 
 _opener = _redirects(safe_url)
 _cover_opener = _redirects(cover_url)
+_external_opener = _redirects(external_url)
 
 
-def _get(src: str, timeout: float, limit: int, cover: bool = False, progress=None) -> bytes:
+def _get(src: str, timeout: float, limit: int, cover: bool = False, progress=None, *, mod: bool = False) -> bytes:
     """Змесціва па https або лакальнага файла (тэсты, свой каталог); больш за limit — памылка.
-    cover — вокладка: толькі па cover_url (і пасля перанакіраванняў)."""
+    cover — вокладка па cover_url, mod — знешні пераклад па external_url (і пасля перанакіраванняў)."""
+    check, opener = (cover_url, _cover_opener) if cover else (safe_url, _opener)
+    if mod:
+        check, opener = external_url, _external_opener
     if "://" not in src and not cover:
         stream = open(src, "rb")
-    elif not (cover_url if cover else safe_url)(src):
+    elif not check(src):
         raise ValueError(f"нельга спампаваць: {src}")
     else:
         req = urllib.request.Request(src, headers={"User-Agent": "belloc"})
-        stream = (_cover_opener if cover else _opener).open(req, timeout=timeout)
+        stream = opener.open(req, timeout=timeout)
     with stream:
         if progress is None:
             data = stream.read(limit + 1)
@@ -270,9 +285,14 @@ def _entry_ok(e, local: bool) -> bool:
     if "epic" in e.get("stores", {}):
         e["stores"]["epic"] = epic.ids(e["stores"]["epic"])
     url = e["package"].get("url") if isinstance(e.get("package"), dict) else None
-    if not (safe_url(url) or (local and isinstance(url, str) and "://" not in url)):
+    check = safe_url
+    if e.get("engine") == external.NAME:
+        if not external.valid(e, MAX_PACKAGE) or not VERSION_RE.fullmatch(e["version"]):
+            return False
+        check = external_url
+    if not (check(url) or (local and isinstance(url, str) and "://" not in url)):
         return False
-    e["page"] = safe_url(e.get("page"))
+    e["page"] = check(e.get("page"))
     e["cover"] = cover_url(e.get("cover"))
     e["added"] = iso_date(e.get("added"))
     return True
@@ -321,6 +341,8 @@ def fetch(src: str = CATALOG_URL, timeout: float = 5) -> dict | None:
 
 def supported(entry: dict) -> bool:
     """Ці можа гэты код паставіць пераклад: фармат payload і рухавік вядомыя."""
+    if entry.get("engine") == external.NAME:
+        return entry.get("payload_schema", 1) == 1
     return entry.get("payload_schema", 1) <= payload_mod.SCHEMA and entry.get("engine") in engines.ENGINES
 
 
@@ -342,14 +364,18 @@ def download(entry: dict, cache: str, timeout: float = 60, progress=None) -> str
     if not name.lower().endswith(".zip"):
         raise SystemExit(f"Пакет перакладу — не .zip: {name}")
     os.makedirs(cache, exist_ok=True)
-    dst = os.path.join(cache, name)
-    if os.path.exists(dst) and sha256(dst) == want:
+    mod = entry.get("engine") == external.NAME
+    if mod and not external.valid(entry, MAX_PACKAGE):
+        raise SystemExit("Няправільнае апісанне знешняга перакладу.")
+    limit = pkg["size"] if mod else MAX_PACKAGE
+    dst = paths.inside(cache, f"external-{want}.zip" if mod else name)
+    if os.path.exists(dst) and (not mod or os.path.getsize(dst) == limit) and sha256(dst) == want:
         return dst
     try:
-        data = _get(pkg["url"], timeout, MAX_PACKAGE, progress=progress)
-    except ValueError as e:
+        data = _get(pkg["url"], timeout, limit, mod=mod, progress=progress)
+    except (ValueError, urllib.error.URLError) as e:
         raise SystemExit(f"Пакет перакладу не спампаваны: {e}")
-    if hashlib.sha256(data).hexdigest() != want:
+    if (mod and len(data) != limit) or hashlib.sha256(data).hexdigest() != want:
         raise SystemExit("Пакет перакладу пашкоджаны (sha256 не супадае) — паспрабуйце пазней.")
     with open(dst + ".part", "wb") as f:
         f.write(data)
@@ -459,16 +485,19 @@ def publish(loc: Loc, catalog_path: str | None = None) -> tuple[str, dict]:
     engine = engines.get(loc.engine)
     p = release.release_payload(loc, engine)
     version = p["release"]["version"]
-    out_dir = os.path.join(loc.build, "release")
-    os.makedirs(out_dir, exist_ok=True)
-    name = f"{loc.id}-{version}.zip"
-    pkg = os.path.join(out_dir, name)
-    build_package(p, pkg)
     catalog_path = catalog_path or CATALOG_FILE
     cat = {"schema": SCHEMA, "launcher": None, "games": {}}
     if os.path.exists(catalog_path):
         with open(catalog_path, encoding="utf-8") as f:
             cat = json.load(f)
+    old = cat["games"].get(loc.id)
+    if old is None and neural(p["release"]["credits"]) and version != FIRST_NEURAL_VERSION:
+        raise SystemExit(f"{loc.id}: для першага нейраперакладу ў каталогу задайце release.version {FIRST_NEURAL_VERSION}")
+    out_dir = os.path.join(loc.build, "release")
+    os.makedirs(out_dir, exist_ok=True)
+    name = f"{loc.id}-{version}.zip"
+    pkg = os.path.join(out_dir, name)
+    build_package(p, pkg)
     # вокладка — свая з game.json (гульні няма ў Steam) або свежая са Steam; не адказаў — застаецца ранейшая
     own = loc.section("release").get("cover")
     if own and not cover_url(own):
@@ -477,7 +506,6 @@ def publish(loc: Loc, catalog_path: str | None = None) -> tuple[str, dict]:
     if not cover and loc.steam_appid:
         print("вокладка: Steam не адказаў — у каталогу яе не будзе (python -m belloc catalog-covers)")
     e = entry(loc, p, pkg, f"{RELEASES}/download/{loc.id}-v{version}/{name}", cover)
-    old = cat["games"].get(loc.id)
     added = p["release"]["date"] if old is None else old.get("added")   # новая версія навінкай не робіцца
     if added:
         e["added"] = added

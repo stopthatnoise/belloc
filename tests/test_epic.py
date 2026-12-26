@@ -217,6 +217,7 @@ class EpicInLauncher(Fixture):
 
     def test_catalog_and_payload_carry_ids(self):
         self.loc.raw["epic"] = IDS
+        self.loc.raw["release"]["version"] = "0.9.0"
         path = os.path.join(self.tmp, "new.json")
         with redirect_stdout(io.StringIO()), patch.object(catalog, "steam_header", return_value=None), \
                 patch.object(catalog, "key_path", return_value=os.path.join(self.tmp, "няма")):

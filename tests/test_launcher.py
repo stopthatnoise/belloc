@@ -195,12 +195,12 @@ class LauncherTest(Fixture):
         path = os.path.join(self.tmp, "history.json")
         with redirect_stdout(io.StringIO()), patch.object(catalog, "steam_header", return_value=None), \
                 patch.object(catalog, "key_path", return_value=KEY):
-            for v in ("1.0", "1.1", "1.1", "1.10"):
+            for v in ("0.9.0", "1.0", "1.1", "1.1", "1.10"):
                 self.loc.raw["release"].update(version=v, changes="Абнаўленне " + v)
                 catalog.publish(self.loc, path)
         entry = catalog.fetch(path)["games"]["demo"]
         items = launcher_games.change_history("demo", entry)
-        self.assertEqual([v for v, _, _ in items], ["1.10", "1.1", "1.0"])
+        self.assertEqual([v for v, _, _ in items], ["1.10", "1.1", "1.0", "0.9.0"])
         self.assertEqual(items[1][2], "Абнаўленне 1.1")
         with self.assertRaises(SystemExit):
             launcher_games.change_history("../demo", entry)
@@ -357,8 +357,26 @@ class LauncherTest(Fixture):
         _, out = self.run_launcher("list")
         self.assertNotIn("новы лаўнчар", out)
 
+    def test_first_neural_version(self):
+        path = os.path.join(self.tmp, "new.json")
+        with self.assertRaisesRegex(SystemExit, "0.9.0"):
+            catalog.publish(self.loc, path)
+        self.assertFalse(os.path.exists(path))
+        game = os.path.join(self.loc.dir, "game.json")
+        del self.loc.raw["release"]["version"]
+        with open(game, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(self.loc.raw, f)
+        loc = config.load(self.loc.dir)
+        self.assertEqual(release.release_payload(loc, paradox)["version"], "0.9.0")
+        with redirect_stdout(io.StringIO()), patch.object(catalog, "steam_header", return_value=None), \
+                patch.object(catalog, "key_path", return_value=KEY):
+            self.assertEqual(catalog.publish(loc, path)[1]["version"], "0.9.0")
+            loc.raw["release"]["version"] = "0.9.1"
+            self.assertEqual(catalog.publish(loc, path)[1]["version"], "0.9.1")
+
     def test_added_date(self):
         """added: дата з'яўлення гульні ў каталогу; новая версія яе не мяняе, чужое смецце адкідаецца."""
+        self.loc.raw["release"]["version"] = "0.9.0"
         path = os.path.join(self.tmp, "new.json")
         with redirect_stdout(io.StringIO()), patch.object(catalog, "steam_header", return_value=None), \
                 patch.object(catalog, "key_path", return_value=KEY):
@@ -378,6 +396,7 @@ class LauncherTest(Fixture):
 
     def test_own_cover(self):
         """release.cover — для гульні, якой няма ў Steam; чужы адрас спыняе выпуск."""
+        self.loc.raw["release"]["version"] = "0.9.0"
         path = os.path.join(self.tmp, "new.json")
         good = "https://cdn2.unrealengine.com/demo.jpg?w=920"
         with redirect_stdout(io.StringIO()), patch.object(catalog, "key_path", return_value=KEY), \

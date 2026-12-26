@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (QApplication, QBoxLayout, QButtonGroup, QDialog, 
                                QPushButton, QScrollArea, QSizePolicy, QSplitter, QTextBrowser, QVBoxLayout, QWidget)
 
 from belloc import catalog, downloads, steam
+from belloc.install import external
 
 from appearance import STYLE, icon, switch_icon
 import games
@@ -171,6 +172,8 @@ def item_state(item: dict) -> tuple[str, str]:
         return "absent", "Гульня не знойдзена"
     if not row["supported"]:
         return "old", "Патрэбны новы лаўнчар"
+    if row["state"] == "conflict":
+        return "old", "Канфлікт файлаў"
     if row["state"] == "none" and games.windows_only(row):
         return "old", "Толькі для Windows"
     if games.update_available(row):
@@ -745,6 +748,8 @@ class Panel(QScrollArea):
         installed = games.installed_version(row) if row is not None else None
         local_newer = installed and catalog.newer(installed, e["version"])
         version = f"Версія {installed if local_newer else e['version']}"
+        if e.get("engine") == external.NAME:
+            version = "Пераклад супольнасці\n" + version
         if e.get("date") and not local_newer:
             version += f"    ·    {catalog.show_date(e['date'])}"
         if row is not None and games.update_available(row):
@@ -784,6 +789,8 @@ class Panel(QScrollArea):
         self.remove.setVisible(row is not None and row["state"] in ("installed", "unknown", "wiped"))
         self.folder.setVisible(row is None)
         self.folder_q.setVisible(row is None)
+        community = item["entry"].get("engine") == external.NAME
+        self.page.setText("Праект аўтара" if community else "Старонка перакладу")
         self.page.setVisible(bool(item["entry"].get("page")))
         lang = item["entry"].get("language_name")
         self.hint.setText(f"У гульні выберыце мову «{lang}»." if installed and lang else "")

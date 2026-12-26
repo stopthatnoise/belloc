@@ -13,12 +13,12 @@ import sys
 import tempfile
 
 from belloc import catalog, downloads, engines, epic, steam
-from belloc.install import paths, state
+from belloc.install import external, paths, state
 from belloc.install.process import game_running
 
 VERSION = "0.9.0"               # версія лаўнчара; каталог: "launcher" — навейшы лаўнчар
 LABELS = {"none": "не ўсталяваны", "installed": "усталяваны", "unknown": "усталяваны (версія невядомая)",
-          "wiped": "зляцеў пасля абнаўлення гульні"}
+          "wiped": "зляцеў пасля абнаўлення гульні", "conflict": "канфлікт файлаў"}
 
 
 NEW_DAYS = 7                    # дзень з'яўлення ў каталогу і наступныя шэсць дзён
@@ -224,6 +224,8 @@ def fits(e: dict, folder: str) -> bool:
     (check_path), і exe гульні."""
     if not catalog.supported(e):
         return False
+    if e["engine"] == external.NAME:
+        return external.fits(folder, e)
     if not os.path.exists(os.path.join(folder, engines.get(e["engine"]).check_path(e["probe"]))):
         return False
     return not e.get("exe") or has_exe(folder, e["exe"])
@@ -301,7 +303,9 @@ def store_page(e: dict) -> tuple[str, str] | None:
 def refresh(row: dict) -> dict:
     """Стан перакладу ў гульні — нанова (пасля ўсталёўкі або выдалення)."""
     e = row["entry"]
-    if row["supported"]:
+    if row["supported"] and e["engine"] == external.NAME:
+        row["state"], row["mark"] = external.status(row["dir"], row["id"], e)
+    elif row["supported"]:
         row["state"], row["mark"] = state.status(row["dir"], engines.get(e["engine"]), e["probe"])
     else:
         row["state"], row["mark"] = "none", state.read(row["dir"])
@@ -314,7 +318,7 @@ def installed_version(row: dict) -> str | None:
 
 def windows_only(row: dict) -> bool:
     """Рухавік збірае пераклад праграмай для Windows, а мы на іншай сістэме."""
-    return (sys.platform != "win32" and row["supported"]
+    return (sys.platform != "win32" and row["supported"] and row["entry"]["engine"] != external.NAME
             and getattr(engines.get(row["entry"]["engine"]), "WINDOWS_ONLY", False))
 
 
@@ -326,7 +330,7 @@ def update_available(row: dict) -> bool:
 def action(row: dict) -> str | None:
     """Што прапанаваць: "install", "update", "reinstall" (зляцеў) або None (усё стаіць
     або паставіць тут нельга)."""
-    if not row["supported"] or windows_only(row):
+    if not row["supported"] or windows_only(row) or row["state"] == "conflict":
         return None
     if row["state"] == "installed":
         return "update" if update_available(row) else None
@@ -340,6 +344,8 @@ def notes(row: dict) -> list[str]:
         out.append("патрэбна новая версія лаўнчара")
     elif windows_only(row):
         out.append("гэты пераклад пакуль ставіцца толькі на Windows")
+    elif row["state"] == "conflict":
+        out.append(external.CONFLICT)
     # Зборка пры ўсталёўцы можа быць навейшая за тую, з якой бралі тэкст.
     mark = row.get("mark") if row.get("state") == "installed" else None
     expected = (mark or {}).get("translation_buildid") or e.get("steam_buildid")
@@ -364,7 +370,7 @@ def describe(row: dict) -> str:
         s += f" — {installed_version(row)}"
         if update_available(row):
             s += f"; ёсць новая версія {e['version']}"
-    elif not windows_only(row):
+    elif not windows_only(row) and row["state"] != "conflict":
         s += f"; можна паставіць {e['version']}"
     return s + "".join(f" ({n})" for n in notes(row))
 
@@ -378,7 +384,12 @@ def install(row: dict, log=print, progress=None):
         raise SystemExit("Гэты пераклад пакуль ставіцца толькі на Windows.")
     if game_running(e["exe"], row["dir"], row["appid"]):
         raise Busy(f"Зачыніце {e['name']} і паспрабуйце нанова.")
-    log("Атрымліваю пакет перакладу…")
+    if e["engine"] == external.NAME:
+        if refresh(row)["state"] == "conflict":
+            raise SystemExit(external.CONFLICT)
+        log(f"Спампоўваю пераклад з рэлізу аўтара. {e['credits']}")
+    else:
+        log("Атрымліваю пакет перакладу…")
     size = e["package"].get("size")
     last_percent = None
 
@@ -393,17 +404,24 @@ def install(row: dict, log=print, progress=None):
     if progress:
         progress("Спампоўванне", None)
     pkg = catalog.download(e, catalog.cache_dir(), progress=received if progress else None)
-    if progress:
-        progress("Распакоўванне", None)
-    p = catalog.open_package(pkg, catalog.unpack_dir(row["id"]))
-    if p.get("game_id") != row["id"] or p.get("engine") != e["engine"]:
-        raise SystemExit("Пакет перакладу не для гэтай гульні — усталёўка спынена.")
-    if progress:
-        progress("Усталёўка", None)
-    engines.get(p["engine"]).apply(row["dir"], p, None, log)
+    if e["engine"] == external.NAME:
+        if game_running(e["exe"], row["dir"], row["appid"]):
+            raise Busy(f"Зачыніце {e['name']} і паспрабуйце нанова.")
+        if progress:
+            progress("Усталёўка", None)
+        external.install(row["dir"], row["id"], e, pkg, catalog.MAX_PACKAGE, catalog.MAX_FILES)
+    else:
+        if progress:
+            progress("Распакоўванне", None)
+        p = catalog.open_package(pkg, catalog.unpack_dir(row["id"]))
+        if p.get("game_id") != row["id"] or p.get("engine") != e["engine"]:
+            raise SystemExit("Пакет перакладу не для гэтай гульні — усталёўка спынена.")
+        if progress:
+            progress("Усталёўка", None)
+        engines.get(p["engine"]).apply(row["dir"], p, None, log)
+        state.write(row["dir"], p, "launcher")
     if progress:
         progress("Праверка", None)
-    state.write(row["dir"], p, "launcher")
     refresh(row)
     if row["state"] != "installed":
         raise SystemExit("Пасля ўсталёўкі не ўдалося пацвердзіць наяўнасць перакладу. Праверце файлы гульні.")
@@ -416,8 +434,13 @@ def remove(row: dict, log=print, progress=None):
         raise Busy(f"Зачыніце {e['name']} і паспрабуйце нанова.")
     if progress:
         progress("Аднаўленне файлаў", None)
-    engines.get(e["engine"]).restore(row["dir"], e["probe"], log)
-    state.remove(row["dir"])
+    if e["engine"] == external.NAME:
+        if not row["supported"]:
+            raise SystemExit("Гэты пераклад патрабуе навейшага лаўнчара.")
+        external.remove(row["dir"], row["id"], e)
+    else:
+        engines.get(e["engine"]).restore(row["dir"], e["probe"], log)
+        state.remove(row["dir"])
     refresh(row)
     if row["state"] != "none":
         raise SystemExit("Пасля выдалення засталіся файлы перакладу.")

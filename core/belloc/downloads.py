@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 
-from .install import paths
+from .install import external, paths
 
 VERSION = re.compile(r"[0-9]+(?:\.[0-9]+){0,3}")
 
@@ -79,7 +79,9 @@ def main(releases: str, legacy: str, output: str):
     def read(path):
         return json.loads(Path(path).read_bytes())
 
-    games = read("catalog/catalog.json")["games"]
+    # Знешнія моды спампоўваюцца з рэлізаў аўтараў, у belloc для іх няма game.json.
+    games = {gid: entry for gid, entry in read("catalog/catalog.json")["games"].items()
+             if entry.get("engine") != external.NAME}
     installers = {gid: read(paths.inside("games", paths.game_id(gid), "game.json"))["release"]["file"]
                   for gid in games}
     stats = collect(read(releases), read(legacy), games, installers)
