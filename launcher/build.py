@@ -30,6 +30,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -79,6 +80,9 @@ def build() -> str:
     for d in ("dist", "stub"):
         shutil.rmtree(os.path.join(work, d), ignore_errors=True)
     os.makedirs(work, exist_ok=True)
+    history = []
+    for path in sorted(Path(ROOT, "games").glob("*/CHANGELOG.md")):
+        history.extend(["--add-data", str(path) + os.pathsep + "games/" + path.parent.name])
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--onedir", "--windowed",
            "--name", NAME, "--distpath", os.path.join(work, "dist"),
            "--workpath", os.path.join(work, "pyi"), "--specpath", work,
@@ -87,7 +91,7 @@ def build() -> str:
            "--icon", os.path.join(HERE, "icon.ico"),            # exe ў Правадніку і на панэлі задач
            "--add-data", os.path.join(HERE, "icon.ico") + os.pathsep + ".",   # акно (app.ICON)
            "--exclude-module", "tkinter",
-           *tools, *engine_args(), os.path.join(HERE, "app.py")]
+           *history, *tools, *engine_args(), os.path.join(HERE, "app.py")]
     print("PyInstaller: лаўнчар…")
     subprocess.run(cmd, check=True, cwd=work, stdout=subprocess.DEVNULL)
     print("PyInstaller: запускальнік…")

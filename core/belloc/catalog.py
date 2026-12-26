@@ -8,7 +8,7 @@
                 "page": "https://…/releases/tag/launcher-v0.3",
                 "package": {"url": "…/belloc-launcher_0.3.zip", "sha256": "…", "size": 123}},
    "games": {"pony-island": {
-       "name": "Pony Island", "stores": {"steam": 405640},   — пакуль толькі steam
+       "name": "Pony Island", "stores": {"steam": 405640},   — і/або "epic": {"namespace": "…", "slug": "…"}
        "engine": "unity-textasset-csv", "payload_schema": 1,
        "version": "1.0", "date": "2026-10-31", "changes": "…",
        "added": "2026-10-31",                                — калі пераклад з'явіўся ў каталогу (для «Новыя пераклады»)
@@ -57,6 +57,7 @@ import base64
 import binascii
 import datetime
 import hashlib
+import io
 import json
 import os
 import re
@@ -67,7 +68,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-from . import engines, payload as payload_mod
+from . import engines, epic, payload as payload_mod
 from .config import FIRST_NEURAL_VERSION, ROOT, Loc, local_root, neural
 from .install import external, paths
 
@@ -80,7 +81,7 @@ PUBLIC_KEY = "1d33b5d384a5588a3d497f6f9724ee3f587d6990b261128db38b1424e647d5ac" 
 SIG = ".sig"                                                        # catalog.json + SIG — подпіс
 HOSTS = {"github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com",
          "raw.githubusercontent.com", "store.steampowered.com"}
-LINK_HOSTS = HOSTS | {"t.me"}            # куды могуць весці спасылкі ў тэкстах каталога (адкрывае браўзер)
+LINK_HOSTS = HOSTS | {"t.me", "belarusian.games"}  # спасылкі ў тэкстах каталога (адкрывае браўзер)
 SCHEMA = 1
 MAX_CATALOG = 8 << 20               # catalog.json, байтаў
 MAX_SIG = 1024
@@ -235,21 +236,31 @@ _cover_opener = _redirects(cover_url)
 _external_opener = _redirects(external_url)
 
 
-def _get(src: str, timeout: float, limit: int, cover: bool = False, *, mod: bool = False) -> bytes:
+def _get(src: str, timeout: float, limit: int, cover: bool = False, progress=None, *, mod: bool = False) -> bytes:
     """Змесціва па https або лакальнага файла (тэсты, свой каталог); больш за limit — памылка.
     cover — вокладка па cover_url, mod — знешні пераклад па external_url (і пасля перанакіраванняў)."""
     check, opener = (cover_url, _cover_opener) if cover else (safe_url, _opener)
     if mod:
         check, opener = external_url, _external_opener
     if "://" not in src and not cover:
-        with open(src, "rb") as f:
-            data = f.read(limit + 1)
+        stream = open(src, "rb")
     elif not check(src):
         raise ValueError(f"нельга спампаваць: {src}")
     else:
         req = urllib.request.Request(src, headers={"User-Agent": "belloc"})
-        with opener.open(req, timeout=timeout) as r:
-            data = r.read(limit + 1)
+        stream = opener.open(req, timeout=timeout)
+    with stream:
+        if progress is None:
+            data = stream.read(limit + 1)
+        else:
+            buf = io.BytesIO()
+            while buf.tell() <= limit:
+                part = stream.read(min(128 << 10, limit + 1 - buf.tell()))
+                if not part:
+                    break
+                buf.write(part)
+                progress(buf.tell())
+            data = buf.getvalue()
     if len(data) > limit:
         raise ValueError(f"больш за {limit} байтаў: {src}")
     return data
@@ -271,6 +282,8 @@ def _entry_ok(e, local: bool) -> bool:
     steam = e.get("stores", {}).get("steam")
     if steam is not None and (type(steam) is not int or steam <= 0):
         return False
+    if "epic" in e.get("stores", {}):
+        e["stores"]["epic"] = epic.ids(e["stores"]["epic"])
     url = e["package"].get("url") if isinstance(e.get("package"), dict) else None
     check = safe_url
     if e.get("engine") == external.NAME:
@@ -341,7 +354,7 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
-def download(entry: dict, cache: str, timeout: float = 60) -> str:
+def download(entry: dict, cache: str, timeout: float = 60, progress=None) -> str:
     """Пакет перакладу ў cache (калі ўжо ёсць з тым жа sha256 — не спампоўваецца)."""
     pkg = entry["package"]
     want = str(pkg.get("sha256", "")).lower()
@@ -359,7 +372,7 @@ def download(entry: dict, cache: str, timeout: float = 60) -> str:
     if os.path.exists(dst) and (not mod or os.path.getsize(dst) == limit) and sha256(dst) == want:
         return dst
     try:
-        data = _get(pkg["url"], timeout, limit, mod=mod)
+        data = _get(pkg["url"], timeout, limit, mod=mod, progress=progress)
     except (ValueError, urllib.error.URLError) as e:
         raise SystemExit(f"Пакет перакладу не спампаваны: {e}")
     if (mod and len(data) != limit) or hashlib.sha256(data).hexdigest() != want:
@@ -422,6 +435,8 @@ def entry(loc: Loc, p: dict, pkg_path: str, url: str, cover: str | None = None) 
     rel = loc.section("release")
     probe = probe_of(payload_mod.dump(p))
     stores = {"steam": loc.steam_appid} if loc.steam_appid else {}
+    if loc.epic:
+        stores["epic"] = loc.epic
     return {"name": loc.name, "stores": stores, "engine": loc.engine, "payload_schema": p["schema"],
             "version": rel["version"], "date": p["release"]["date"], "changes": rel.get("changes", ""),
             "contents": " ".join(rel.get("contents", "").format(
@@ -494,6 +509,10 @@ def publish(loc: Loc, catalog_path: str | None = None) -> tuple[str, dict]:
     added = p["release"]["date"] if old is None else old.get("added")   # новая версія навінкай не робіцца
     if added:
         e["added"] = added
+    # Для лаўнчара, які выйшаў раней за гэтыя версіі перакладу.
+    if old:
+        past = [{k: old.get(k) for k in ("version", "date", "changes")}, *old.get("history", [])]
+        e["history"] = [r for r in past if r.get("version") != version][:50]
     cat["games"][loc.id] = e
     cat["games"] = dict(sorted(cat["games"].items()))
     signed = _write_signed(cat, catalog_path)

@@ -17,26 +17,28 @@
 
 **[Спампаваць лаўнчар → Releases](https://github.com/stopthatnoise/belloc/releases/latest)**
 
-Прасцей за ўсё — лаўнчар: ён сам знойдзе гульні Steam з перакладам, паставіць і
-абновіць яго. Або асобны ўсталёўшчык гульні — па спасылцы ў табліцы.
+Лаўнчар знаходзіць гульні ў Steam, а на Windows таксама ў Epic Games Store,
+і прапануе ўсталяваць пераклады. З версіі 0.9.0
+пераклады абнаўляюцца ўручную, пакуль вы не ўключыце «Аўтаабнаўленне перакладаў»
+на ўкладцы «Абнаўленні». Асобныя ўсталёўшчыкі гульняў — па спасылках у табліцы.
 
 | гульня | пераклад |
 |---|---|
-| Silver Pines | **[1.2](https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.2)** |
+| Silver Pines | **[1.3](https://github.com/stopthatnoise/belloc/releases/tag/silver-pines-v1.3)** |
 | Pony Island | **[1.0](https://github.com/stopthatnoise/belloc/releases/tag/pony-island-v1.0)** |
-| 007 First Light | **[1.3](https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.3)** |
+| 007 First Light | **[1.4](https://github.com/stopthatnoise/belloc/releases/tag/007-first-light-v1.4)** |
 | Indiana Jones and the Great Circle | **[0.9.2](https://github.com/stopthatnoise/belloc/releases/tag/indiana-jones-great-circle-v0.9.2)** — праверка ў гульні працягваецца |
-| Probably Stolen | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9)** — праверка ў гульні працягваецца |
+| Probably Stolen | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/probably-stolen-v0.9.1)** — праверка ў гульні працягваецца |
 | BATTLETECH | **[0.9.2](https://github.com/stopthatnoise/belloc/releases/tag/battletech-v0.9.2)** — пераклаў DeepSeek 4.1 (не топавая мадэль), у гульні правераны выбарачна; лаўнчар з 0.5.1 |
 | Clair Obscur: Expedition 33 | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/expedition-33-v0.9.1)** — праверка ў гульні працягваецца; лаўнчар з 0.5.1 |
 | Control Resonant | **[0.9.2](https://github.com/stopthatnoise/belloc/releases/tag/control-resonant-v0.9.2)** — тэкст і застаўкі раёнаў, праверка ў гульні працягваецца. Лаўнчар з 0.6.2 |
 | Frostpunk | **[0.9.3](https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9.3)** — праверка ў гульні працягваецца; лаўнчар з 0.5.2 |
 | How to Fish | **[0.1](https://github.com/stopthatnoise/belloc/releases/tag/how-to-fish-v0.1)** — тэставая версія для Windows. Лаўнчар з 0.7.1 або асобны ўсталёўшчык. |
 | Alan Wake | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/alan-wake-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
-| Alan Wake II | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/alan-wake-2-v0.9)** — тэставая версія для Epic Games Store, папку гульні трэба пазначыць уручную. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
+| Alan Wake II | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/alan-wake-2-v0.9)** — тэставая версія для Epic Games Store. Лаўнчар з 0.8.2 сам знаходзіць гульню на Windows. У версіях 0.8.0 і 0.8.1 і ў асобным усталёўшчыку пазначце папку ўручную |
 | Control | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/control-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
 | FBC: Firebreak | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/fbc-firebreak-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
-| Drunken Goddess Reflux | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9)** — тэставая версія, толькі Windows. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
+| Drunken Goddess Reflux | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9.1)** — тэставая версія, толькі Windows. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
 
 Усе выпускі — у [Releases](https://github.com/stopthatnoise/belloc/releases). Windows можа
 папярэдзіць пра невядомага выдаўца (exe не падпісаны): «Падрабязней» → «Усё роўна
@@ -50,7 +52,7 @@ Linux (і NixOS) — лаўнчар з зыходнікаў: [docs/linux.md](doc
 core/belloc/     ядро: CSV перакладу, лінтэр, гласарый, пачкі, слоўнікі, рухавікі гульняў
 games/<гульня>/  пераклад, гласарый, стыль і канфіг кожнай гульні
 installer/       усталёўшчык для гульцоў
-launcher/        лаўнчар: знаходзіць гульні Steam з перакладам, ставіць і абнаўляе (акно і кансоль)
+launcher/        лаўнчар: знаходзіць гульні Steam і Epic, ставіць і абнаўляе пераклады (акно і кансоль)
 docs/            як перакласці новую гульню, заданне агенту, рухавікі
 dicts/           агульныя подпісы інтэрфейсу і слоўнік рэальных назваў з Вікіпедыі
 local/           (не ў git) тэксты і файлы вашай копіі гульні, рабочыя файлы, слоўнікі

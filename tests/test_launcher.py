@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
 from unittest.mock import patch
 
 HERE = os.path.dirname(__file__)
@@ -22,6 +23,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "launcher"))
 
 from belloc import catalog, config, payload, release, tables  # noqa: E402
 from belloc.engines import paradox  # noqa: E402
+from belloc.engines.glacier import rpkg  # noqa: E402
 from belloc.install import state  # noqa: E402
 import games as launcher_games  # noqa: E402
 import main as launcher  # noqa: E402
@@ -46,6 +48,47 @@ def write_catalog_file(path: str, cat: dict, sign: bool = True):
         json.dump(cat, f, ensure_ascii=False)
     if sign:
         catalog.sign_file(path, KEY)
+
+
+class GlacierStatusTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        rt = Path(tmp.name) / "Runtime"
+        rt.mkdir()
+        self.definition = rt / "packagedefinition.txt"
+        self.patch = rt / "chunk1patch1.rpkg"
+        for path in (self.definition, rt / "chunk0patch1.rpkg", self.patch):
+            path.write_bytes(b"demo")
+            rpkg.mark_ours(str(path))
+        probe = {"glacier": {"runtime": "Runtime"}, "engine": "glacier", "version": "1.0"}
+        state.write(tmp.name, probe, "launcher")
+        self.row = {"dir": tmp.name, "supported": True,
+                    "entry": {"engine": "glacier", "version": "1.0", "probe": probe}}
+
+    def test_reset_patchlevel(self):
+        self.assertIsNone(launcher_games.action(launcher_games.refresh(self.row)))
+        self.definition.write_bytes(b"updated")
+        self.assertEqual(launcher_games.action(launcher_games.refresh(self.row)), "reinstall")
+
+    def test_missing_patch(self):
+        self.patch.unlink()
+        self.assertEqual(launcher_games.action(launcher_games.refresh(self.row)), "reinstall")
+
+    def test_build_warning_uses_installed_translation(self):
+        self.row["buildid"] = "20"
+        self.row["entry"]["steam_buildid"] = "10"
+        # Старая метка без зборкі перакладу — параўноўваем з каталогам.
+        self.assertTrue(launcher_games.notes(launcher_games.refresh(self.row)))
+        probe = self.row["entry"]["probe"]
+        state.write(self.row["dir"], dict(probe, steam_buildid="20"), "belloc patch")
+        self.assertEqual(launcher_games.notes(launcher_games.refresh(self.row)), [])
+        self.row["buildid"] = "30"
+        self.assertTrue(launcher_games.notes(self.row))
+        # Калі патч зляцеў, метка больш не апісвае даступны пераклад.
+        self.row["buildid"] = "20"
+        self.definition.unlink()
+        self.assertTrue(launcher_games.notes(launcher_games.refresh(self.row)))
 
 
 class VersionTest(unittest.TestCase):
@@ -120,6 +163,52 @@ class Fixture(unittest.TestCase):
 
 
 class LauncherTest(Fixture):
+    def test_sort_games(self):
+        games = [{"id": gid, "entry": {"name": name, "date": date, "added": added}, "row": None}
+                 for gid, name, date, added in (("x", "Z", "2026-03-01", "2026-12-01"),
+                                                 ("y", "A", "2026-03-01", None),
+                                                 ("silver-pines", "b", "2026-04-01", None))]
+        for mode, ids in (("name", ["y", "silver-pines", "x"]), ("date", ["silver-pines", "y", "x"]),
+                          ("added", ["x", "silver-pines", "y"])):
+            launcher_games.sort_items(games, mode)
+            self.assertEqual([i["id"] for i in games], ids)
+
+    def test_download_progress_and_limits(self):
+        path = os.path.join(self.tmp, "bytes")
+        data = bytes(450000)
+        Path(path).write_bytes(data)
+        seen = []
+        self.assertEqual(catalog._get(path, 1, len(data), progress=seen.append), data)
+        self.assertGreater(len(seen), 1)
+        self.assertEqual(seen, sorted(seen))
+        self.assertEqual(seen[-1], len(data))
+        with self.assertRaises(ValueError):
+            catalog._get(path, 1, len(data) - 1, progress=seen.append)
+        row, = launcher_games.scan(catalog.fetch(self.cat), self.apps)
+        stages = []
+        launcher_games.install(row, log=lambda _: None, progress=lambda s, pct: stages.append((s, pct)))
+        self.assertIn(("Спампоўванне", 100), stages)
+        self.assertEqual([s for s, p in stages if p is None],
+                         ["Спампоўванне", "Распакоўванне", "Усталёўка", "Праверка"])
+
+    def test_history(self):
+        path = os.path.join(self.tmp, "history.json")
+        with redirect_stdout(io.StringIO()), patch.object(catalog, "steam_header", return_value=None), \
+                patch.object(catalog, "key_path", return_value=KEY):
+            for v in ("0.9.0", "1.0", "1.1", "1.1", "1.10"):
+                self.loc.raw["release"].update(version=v, changes="Абнаўленне " + v)
+                catalog.publish(self.loc, path)
+        entry = catalog.fetch(path)["games"]["demo"]
+        items = launcher_games.change_history("demo", entry)
+        self.assertEqual([v for v, _, _ in items], ["1.10", "1.1", "1.0", "0.9.0"])
+        self.assertEqual(items[1][2], "Абнаўленне 1.1")
+        with self.assertRaises(SystemExit):
+            launcher_games.change_history("../demo", entry)
+        with patch.object(sys, "_MEIPASS", self.tmp, create=True):
+            Path(self.tmp, "games", "demo", "CHANGELOG.md").write_text(
+                "## 2.0\n\n- Яшчэ няма\n\n## 1.1 — 2026-01-03\n\n- Больш\n  звестак", encoding="utf-8")
+            self.assertEqual(launcher_games.change_history("demo", entry)[1], ("1.1", "03.01.2026", "• Больш звестак"))
+
     def test_probe_without_row_data(self):
         """Запіс каталога не нясе тэксту і даных па радках — толькі тое, што трэба да спампоўкі."""
         probe = self.entry()["probe"]
@@ -320,7 +409,8 @@ class LauncherTest(Fixture):
 
     def test_news(self):
         day = datetime.date(2026, 12, 25)
-        for added, new in (("2026-12-25", True), ("2026-12-26", True), ("2026-11-26", True), ("2026-11-25", False),
+        for added, new in (("2026-12-25", True), ("2026-12-26", True), ("2026-12-19", True), ("2026-12-18", False),
+                           ("2026-11-26", False),
                            (None, False), ("учора", False)):
             with self.subTest(added=added):
                 self.assertEqual(launcher_games.is_new({"added": added}, day), new)

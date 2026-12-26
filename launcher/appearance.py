@@ -88,9 +88,51 @@ QScrollBar:vertical { background: transparent; width: 10px; margin: 0; }
 QScrollBar::handle:vertical { background: #363a44; border-radius: 5px; min-height: 30px; }
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
 #log { background: #0b0c0e; color: #c7cdd4; font-family: Consolas, monospace; font-size: 12px; border: none; }
+QMenu, QDialog, #journal, #events { background: #191b21; }
+QPushButton#autoUpdate { padding: 4px 6px; background: transparent; color: #d3e2f5; }
+QPushButton#autoUpdate:focus, QPushButton#autoUpdate:hover { background: #30425c; }
+QPushButton#autoUpdate:disabled { color: #96a4b7; }
+QMenu { border: 1px solid #363a44; padding: 5px; }
+QMenu::item { padding: 7px 22px; border-radius: 5px; }
+QMenu::item:selected, #journalAction:hover, #dismiss:hover { background: #353947; }
+QPushButton#icon::menu-indicator { image: none; width: 0; }
+QTextBrowser { background: #121419; color: #e4e6eb; padding: 10px; font-size: 14px; border: none; }
+QSplitter::handle { background: #343844; }
+QSplitter::handle:hover { background: #71798a; }
+QPushButton#journalTab { background: transparent; padding: 6px 0; font-weight: 600; border-radius: 0;
+                          border-bottom: 3px solid transparent; color: #afb6c4; }
+QPushButton#journalTab:checked { color: #ffffff; border-bottom-color: #ec2749; }
+QPushButton#event { background: #191b21; border-top: 1px solid #30333d; border-radius: 0; padding: 0; }
+QPushButton#event:hover, QPushButton#event:focus { background: #22252e; }
+#eventName { color: #f6f7fa; font-size: 15px; font-weight: 600; padding-right: 7px; }
+#warn, QPushButton#ghost[unread=true] { color: #f2cf7a; }
+#done { color: #6ad6a4; }
+#active { color: #8cbaff; }
+QLabel[circle=true] { background: #292d35; border-radius: 11px; font-size: 15px; font-weight: 700; }
+#warn[circle=true] { background: #403522; }
+#done[circle=true] { background: #21362e; }
+QPushButton#retry, QPushButton#journalAction { padding: 6px 12px; font-weight: 600; border-radius: 7px; }
+QPushButton#retry:enabled { color: #ffffff; background: #db163b; }
+QPushButton#retry:hover { background: #ee2047; }
+QPushButton#dismiss { background: transparent; padding: 0; font-size: 19px; }
 QMessageBox { background: #1c1f25; }
 QMessageBox QLabel { color: #d6d9de; }
 """
+
+
+@lru_cache
+def switch_icon(enabled: bool) -> QIcon:
+    pix = QPixmap(64, 36)
+    pix.setDevicePixelRatio(2)
+    pix.fill(Qt.transparent)
+    with QPainter(pix) as p:
+        p.setRenderHint(QPainter.Antialiasing)
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor("#2573d4" if enabled else "#606b7c"))
+        p.drawRoundedRect(QRectF(0, 0, 32, 18), 9, 9)
+        p.setBrush(QColor("#ffffff"))
+        p.drawEllipse(QRectF(16 if enabled else 2, 2, 14, 14))
+    return QIcon(pix)
 
 
 @lru_cache
@@ -105,6 +147,9 @@ def icon(name: str, color: str = "#a1a7b3") -> QIcon:
         if name == "search":
             p.drawEllipse(QRectF(2.5, 2.5, 11, 11))
             p.drawLine(12, 12, 17, 17)
+        elif name == "sort":
+            for y, right in ((5, 17), (10, 13), (15, 9)):
+                p.drawLine(3, y, right, y)
         elif name == "sync":
             p.drawArc(QRectF(3, 3, 14, 14), 32 * 16, 292 * 16)
             p.drawPolyline(QPolygonF([QPointF(11, 7), QPointF(16.5, 7), QPointF(16.5, 2)]))

@@ -4,6 +4,7 @@
 """
 import datetime
 import io
+import json
 import os
 import sys
 import time
@@ -16,7 +17,9 @@ HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, "..", "launcher"))
 
 try:
-    from PySide6.QtWidgets import QApplication, QMessageBox
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication, QDialog, QMessageBox, QPushButton, QTextBrowser
 except ImportError:                      # PySide6 — толькі для лаўнчара (extra "launcher")
     QApplication = None
 
@@ -104,6 +107,174 @@ class AppTest(Fixture):
         self.assertIsNone(state.read(self.gamedir))
         self.assertEqual(p.primary.text(), "Усталяваць")
         self.assertEqual(w.tiles[0].pill.text(), "Пераклад даступны")
+        self.assertEqual([e.action for e in w.journal.groups()[0]], ["remove", "install"])
+        self.assertTrue(all(e.result == "ok" for e in w.journal.events))
+
+    def test_remember_view(self):
+        w = self.w
+        self.app.games.save_settings({"folders": {"demo": self.gamedir}, "news_seen": ["a"]})
+        cat = {"schema": 1, "games": {"demo": self.entry(),
+               "other": {**self.entry(), "name": "A", "stores": {}, "date": "2000-01-01"}}}
+        write_catalog_file(self.cat, cat)
+        w.load()
+        self.assertTrue(wait(w.refresh_btn.isEnabled))
+        w.sort_actions["name"].trigger()
+        self.assertEqual(w.tiles[0].gid, "other")
+        w.select("other", clicked=True)
+        w.sort_actions["date"].trigger()
+        self.assertEqual(w.tiles[0].gid, "demo")
+        self.assertEqual(w.selected, "other")
+        w.resize(675, 505)
+        w.close()
+        saved = self.app.games.load_settings()
+        self.assertEqual(saved["news_seen"], ["a"])
+        self.assertEqual(saved["folders"], {"demo": self.gamedir})
+        w2 = self.app.Window(self.cat, self.apps)
+        self.addCleanup(w2.close)
+        w2.load()
+        self.assertTrue(wait(w2.refresh_btn.isEnabled))
+        self.assertEqual(w2.selected, "other")
+        self.assertEqual(w2.sort_mode, "date")
+        self.assertEqual(w2.size(), w.size())
+        w2.chips[1].click()
+        w2.close()
+        w3 = self.window(self.apps)
+        self.addCleanup(w3.close)
+        self.assertEqual(w3.filter_group.checkedId(), 1)
+        self.assertEqual(w3.selected, "demo")
+
+    def test_history_dialog(self):
+        self.w.panel.item["entry"]["history"] = [{"version": "0.9", "changes": "<b>дэталі</b>"}]
+        self.w.panel.history.click()
+        dialog = self.w.panel.findChild(QDialog)
+        text = dialog.findChild(QTextBrowser).toPlainText()
+        self.assertIn("Версія 1.0", text)
+        self.assertIn("Версія 0.9", text)
+        self.assertIn("<b>дэталі</b>", text)
+        dialog.close()
+
+    def test_popularity_and_cache(self):
+        w = self.w
+        self.assertTrue(w.panel.downloads.isHidden())
+        self.assertFalse(w.sort_actions["popular"].isEnabled())
+        cat = {"games": {key: {**self.entry(), "name": key, "stores": {}}
+                         for key in ("demo", "a", "missing", "z", "b")}}
+        w.show_games((cat, [], True))
+        w.select("demo")
+        games = self.app.games
+        data = {"schema": 1, "date": self.app.downloads.today(),
+                "games": {"demo": {"0.9": 10, "1.0": 2}, "a": {"1.0": 4},
+                          "b": {"0.9": 4}, "z": {"1.0": 0}}}
+        w.catalog_src, w.apps = catalog.CATALOG_URL, None
+        with patch.object(catalog, "_get", return_value=json.dumps(data).encode()) as get:
+            w.load_stats()
+            self.assertTrue(w.wait_threads(5))
+            w.load_stats()
+            get.assert_called_once_with(games.STATS_URL, 5, games.STATS_LIMIT)
+        self.assertEqual(games.cached_stats(), data)
+        self.assertEqual(w.panel.downloads.text(), "12")
+        self.assertFalse(w.panel.download_icon.pixmap().isNull())
+        self.assertIn("за ўсе версіі", w.panel.downloads.accessibleName())
+        self.assertEqual(w.panel.download_icon.toolTip(), w.panel.downloads.toolTip())
+        self.assertIn("за ўсе версіі", w.panel.download_icon.toolTip())
+        w.resize(640, 480)
+        w.show()
+        QApplication.processEvents()
+        self.assertLess(w.panel.version.geometry().right(), w.panel.download_icon.x())
+        self.assertAlmostEqual(w.panel.version.geometry().center().y(), w.panel.downloads.geometry().center().y(), delta=1)
+        self.assertNotIn("downloads", w.cat["games"]["demo"])
+        w.sort_actions["popular"].trigger()
+        self.assertEqual([t.gid for t in w.tiles], ["demo", "a", "b", "z", "missing"])
+        self.assertEqual(w.selected, "demo")
+        w.select("b")
+        self.assertEqual(w.panel.downloads.text(), "4")
+        w.select("missing")
+        self.assertTrue(w.panel.downloads.isHidden())
+        self.assertTrue(w.panel.download_icon.isHidden())
+        w.select("z")
+        self.assertEqual(w.panel.downloads.text(), "0")
+        w.close()
+        w2 = self.app.Window()
+        self.addCleanup(w2.close)
+        self.assertEqual(w2.sort_mode, "popular")
+        self.assertEqual(w2.stats, data)
+
+    def test_stats_failure_does_not_replace_cache(self):
+        w = self.w
+        games = self.app.games
+        old = {"schema": 1, "date": "2025-01-02", "games": {"demo": {"1.0": 10}}}
+        games.save_json(games.stats_path(), old)
+        w.stats = games.cached_stats()
+        w.show_games((w.cat, [], True))
+        w.catalog_src, w.apps = catalog.CATALOG_URL, None
+        for result in (OSError("сетка"), b"{}", json.dumps({**old, "date": "2025-01-01"}).encode()):
+            with patch.object(catalog, "_get", side_effect=[result]):
+                w.load_stats()
+                self.assertTrue(w.wait_threads(5))
+            self.assertFalse(w.stats_loading)
+            self.assertEqual(games.cached_stats(), old)
+            self.assertEqual(w.panel.downloads.text(), "10")
+            self.assertEqual(self.answers, [])
+
+    def test_journal_and_retry(self):
+        import journal
+        w = self.w
+        w.show()
+        w.resize(640, 480)
+        def fake(what, row, done, failed, progress):
+            progress("Спампоўванне", 43)
+            self.assertEqual(w.tiles[0].progress.value(), 43)
+            self.assertIn("43%", w.panel.pill.text())
+            progress("Усталёўка", None)
+            self.assertEqual(w.tiles[0].progress.maximum(), 0)
+            failed("Прыватны шлях " + self.gamedir, True)
+
+        with patch.object(w, "start_process", fake):
+            w.run_queue([("demo", "install")], auto=True)
+        self.assertTrue(w.summary_bar.isVisible())
+        self.assertIn("0 з 1", w.summary_label.text())
+        self.assertEqual(w.journal.unread(), 1)
+        self.assertTrue(journal.read_events()[0].unread)
+        with open(journal.journal_path(), encoding="utf-8") as f:
+            self.assertNotIn("Прыватны", f.read())
+        w.summary_btn.click()
+        self.assertEqual(w.journal.unread(), 0)
+        self.assertFalse(journal.read_events()[0].unread)
+        self.assertFalse(w.summary_bar.isVisible())
+        j = w.journal
+        j.problems.click()
+        self.qapp.processEvents()
+        self.assertEqual(len(j.visible_groups()), 1)
+        self.assertEqual(w.width(), 640)
+        self.assertGreater(j.height(), 150)
+        j.copy_btn.click()
+        report = self.qapp.clipboard().text()
+        self.assertIn("Гульня запушчана", report)
+        self.assertNotIn("Прыватны", report)
+        self.assertNotIn(self.gamedir, report)
+        j.tech.click()
+        self.assertTrue(w.log_view.isVisible())
+        self.assertIn("Прыватны", w.log_view.toPlainText())
+        j.tech.click()
+        with redirect_stdout(io.StringIO()):
+            j.findChild(QPushButton, "retry").click()
+            self.assertTrue(self.idle())
+        self.assertEqual(j.visible_groups(), [])
+        j.all_btn.click()
+        self.assertEqual(len(j.visible_groups()), 1)
+        self.assertEqual([e.result for e in j.events], ["ok", "busy"])
+        self.assertEqual([e.result for e in journal.read_events()], ["ok", "busy"])
+        w.log_btn.click()
+        self.assertTrue(j.isHidden())
+
+    def test_journal_retention(self):
+        import journal
+        old = (datetime.datetime.now() - datetime.timedelta(days=31)).isoformat()
+        self.app.games.save_json(journal.journal_path(), [
+            {"gid": "past", "name": "A", "action": "install", "stamp": old, "result": "ok"},
+            {"gid": "demo", "name": "A", "action": "remove", "result": "error"},
+            None, {"gid": "demo", "action": "error"}, {"action": []}])
+        self.assertEqual([e.gid for e in journal.read_events()], ["demo"])
 
     def test_community_translation(self):
         from test_external import PAGE, prepare, release
@@ -201,6 +372,17 @@ class AppTest(Fixture):
         self.assertEqual(exits, [3])
         self.assertFalse(w.threads)
 
+    def test_panel_newer_local_translation(self):
+        p = self.w.panel
+        item = p.item
+        item["row"].update(state="installed", buildid="20",
+                           mark={"version": "1.1", "translation_buildid": "20"})
+        item["entry"].update(version="1.0", date="2026-01-01", steam_buildid="10")
+        p.show_item(item)
+        self.assertEqual(p.version.text(), "Версія 1.1")
+        self.assertFalse(p.note.isVisibleTo(p))
+        self.assertEqual(p.primary.text(), "Запусціць гульню")
+
     def test_panel_fields(self):
         p = self.w.panel
         self.assertEqual(p.name.text(), "Demo")
@@ -209,6 +391,28 @@ class AppTest(Fixture):
         self.assertEqual(value.text(), "Нейрапераклад.")
         self.assertFalse(p.fields["changes"][0].isVisibleTo(p))   # «што новага» — толькі для абнаўлення
         self.assertFalse(p.folder.isVisibleTo(p))                  # гульня знойдзена — папка не патрэбна
+
+    def test_epic_game(self):
+        """Гульня з Epic: запуск праз лаўнчар Epic, старонка — у краме Epic."""
+        ids = {"namespace": "ns1", "slug": "demo-game"}
+        found = {"ns1": [{"namespace": "ns1", "item": "item1", "app": "DemoApp", "dir": self.gamedir}]}
+        self.write_catalog({**self.entry(), "stores": {"epic": ids}})
+        w = self.window({})
+        self.addCleanup(w.close)
+        self.assertEqual(w.panel.store.text(), "Старонка ў Epic")
+        self.assertFalse(w.panel.store.isHidden())
+        w.panel.open_store()
+        self.assertEqual(self.opened, ["https://store.epicgames.com/p/demo-game"])
+        item = w.items[0]
+        item["row"], = self.app.games.scan(w.cat, {}, found)
+        self.app.games.install(item["row"], log=lambda *_: None)
+        w.panel.show_item(item)
+        self.assertEqual(w.panel.primary.text(), "Запусціць гульню")
+        w.panel.on_primary()
+        self.assertTrue(self.opened[-1].startswith("com.epicgames.launcher://apps/ns1%3Aitem1%3ADemoApp?"))
+        item["row"]["epic"] = None                  # папка, пазначаная ўручную: запускаць няма чым
+        w.panel.update_buttons()
+        self.assertTrue(w.panel.primary.isHidden())
 
     def test_new_translations(self):
         self.assertTrue(self.w.news.isHidden())                     # без added навінак няма
@@ -234,31 +438,88 @@ class AppTest(Fixture):
         self.assertFalse(w.tile("demo").new.isVisible())
         shown[1].click()
         self.assertEqual(w.panel.name.text(), "Demo 1")
+        self.assertTrue(w.tile("demo1").new.isHidden())
         w.search.setText("Demo 2")                                  # у пошуку паласа не замінае
         self.assertFalse(w.news.isVisible())
+        self.assertEqual(w.selected, "demo2")
+        tile = w.tile("demo2")
+        self.assertFalse(tile.new.isHidden())                       # аўтавыбар пры пошуку
+        QTest.mouseClick(tile.cover, Qt.RightButton)
+        self.assertFalse(tile.new.isHidden())
+        QTest.mouseClick(tile.cover, Qt.LeftButton)                 # ужо выбраная гульня
+        self.assertTrue(tile.new.isHidden())
         w.search.setText("")
         self.assertTrue(w.news.isVisible())
+        self.assertFalse(w.tile("demo3").new.isHidden())
         w.news.hide_btn.click()
         self.assertFalse(w.news.isVisible())
         w2 = self.window(self.apps)
         self.addCleanup(w2.close)
         self.assertEqual(w2.news.cards, [])                         # схаваныя застаюцца схаванымі
+        self.assertTrue(w2.tile("demo1").new.isHidden())
+        self.assertTrue(w2.tile("demo2").new.isHidden())
         self.assertFalse(w2.tile("demo3").new.isHidden())
+
+    def test_badge_on_start_and_reload(self):
+        entry = {**self.entry(), "added": datetime.date.today().isoformat()}
+        write_catalog_file(self.cat, {"schema": 1, "games": {"demo": entry}})
+        w = self.window(self.apps)
+        self.addCleanup(w.close)
+        self.assertEqual(w.selected, "demo")
+        self.assertFalse(w.tile("demo").new.isHidden())
+        with patch.object(self.app.games, "save_settings", side_effect=OSError("test")):
+            w.news.cards[0].click()
+        self.assertTrue(w.tile("demo").new.isHidden())
+        self.assertIn("Не ўдалося захаваць прагляд", w.log_view.toPlainText())
+        w.load()
+        self.assertTrue(wait(w.refresh_btn.isEnabled))
+        self.assertTrue(w.tile("demo").new.isHidden())
+
+    def test_week_of_news(self):
+        today = datetime.date.today()
+        entry = {**self.entry(), "added": (today - datetime.timedelta(days=6)).isoformat()}
+        self.write_catalog(entry)
+        w = self.window(self.apps)
+        self.addCleanup(w.close)
+        self.assertFalse(w.tile("demo").new.isHidden())
+        self.assertEqual(len(w.news.cards), 1)
+        w.news_day = (today - datetime.timedelta(days=1)).timetuple()[:3]
+        w.items[0]["entry"]["added"] = (today - datetime.timedelta(days=7)).isoformat()
+        with patch.object(w, "load") as load:
+            w.check_news_day()
+            load.assert_not_called()
+        self.assertTrue(w.tile("demo").new.isHidden())
+        self.assertTrue(w.news.isHidden())
+        self.assertEqual(w.selected, "demo")
 
     def test_links_in_text(self):
         self.assertIsNone(self.app.linkify("Нейрапераклад <b>."))
         url = "https://t.me/Dzed_Ahey"
         rich = self.app.linkify(f"A & <b>\nКіраўнік ({url}).")
         self.assertEqual(rich, f'A &amp; &lt;b&gt;<br>Кіраўнік (<a href="{url}" style="color:#8cbaff">{url}</a>).')
-        for bad in ("http://t.me/x", "https://example.com/x", "https://t.me@example.com/", "file:///C:/x"):
+        for bad in ("http://t.me/x", "https://example.com/x", "https://t.me@example.com/", "file:///C:/x",
+                    "http://belarusian.games/x", "https://belarusian.games.example.com/x"):
             with self.subTest(bad=bad):
                 self.assertIsNone(self.app.linkify(f"гл. {bad}"))
                 self.app.open_link(bad)
         self.assertEqual(self.opened, [])
         _, value = self.w.panel.fields["credits"]
-        self.app.show_text(value, f"Пераклаў {url}")
-        value.linkActivated.emit(url)
-        self.assertEqual(self.opened, [url])
+        profile = "https://belarusian.games/creator/137/mdof"
+        self.assertIsNone(self.app.catalog.safe_url(profile))
+        item = self.w.panel.item
+        item["entry"]["credits"] = f"Нейрапераклад.\nДзед Агей ({url}) — аўтар.\nmdof ({profile}) — суаўтар."
+        self.w.panel.show_item(item)
+        self.assertEqual(value.text().count("<br>"), 2)
+        for author, link in (("Дзед Агей", url), ("mdof", profile)):
+            self.assertIn(f'href="{link}"', value.text())
+            self.assertIn(f"<b>{author} ↗</b></a> — ", value.text())
+            self.assertEqual(value.text().count(link), 1)
+            value.linkActivated.emit(link)
+        self.assertEqual(self.opened, [url, profile])
+        self.assertIsNone(self.app.linkify("Аўтар (https://example.com/x)", credits=True))
+        old = self.app.linkify(f"Кіраўнік праекта: Дзед Агей ({url}).", credits=True)
+        self.assertIn("Кіраўнік праекта: <a ", old)
+        self.assertTrue(old.endswith("<b>Дзед Агей ↗</b></a>."))
         self.app.show_text(value, "без <спасылак>")
         self.assertEqual((value.text(), value.textFormat()), ("без <спасылак>", self.app.Qt.PlainText))
 
@@ -268,7 +529,10 @@ class AppTest(Fixture):
         self.assertTrue(w.chips[2].count.isHidden())
         w.chips[2].click()                                          # абнаўленняў няма
         self.assertFalse(w.tiles[0].isVisibleTo(w))
-        self.assertEqual(w.message.text(), "Нічога не знойдзена")
+        self.assertEqual(w.message.text(), "Абнаўленняў няма")
+        self.assertTrue(w.auto_update.isVisibleTo(w))
+        self.assertFalse(w.auto_update.isChecked())
+        self.assertTrue(w.update_all_btn.isHidden())
         self.assertIsNone(w.selected)
         self.assertTrue(w.panel.isHidden())
         w.chips[1].click()
@@ -333,6 +597,10 @@ class AppTest(Fixture):
 
     def test_auto_update(self):
         w, p = self.w, self.w.panel
+        w.chips[2].click()
+        w.auto_update.click()
+        w.chips[0].click()
+        self.assertTrue(self.app.games.load_settings()["auto_update_translations"])
         with redirect_stdout(io.StringIO()):
             p.primary.click()
             self.assertTrue(self.idle())
@@ -348,6 +616,88 @@ class AppTest(Fixture):
         self.assertEqual(w.tiles[0].pill.text(), "Пераклад усталяваны")
         self.assertEqual(w.tiles[0].version.text(), "1.1")
         self.assertIn("Аўтаабнаўленне перакладаў: 1", w.log_view.toPlainText())
+        self.assertTrue(w.summary_bar.isVisibleTo(w))
+        self.assertIn("1 з 1", w.summary_label.text())
+        self.assertEqual(w.journal.events[0].versions, "1.0 → 1.1")
+
+    def test_auto_update_requires_consent(self):
+        w = self.w
+        with redirect_stdout(io.StringIO()):
+            w.panel.primary.click()
+            self.assertTrue(self.idle())
+        self.new_version()
+        settings = {"news_seen": ["a"]}
+        self.app.games.save_settings(settings)
+        with patch.object(self.app.Window, "run_queue") as run:
+            w2 = self.window(self.apps)                          # старыя налады без пераключальніка
+            self.addCleanup(w2.close)
+            self.assertFalse(w2.auto_update.isChecked())
+            self.assertTrue(w2.auto_update.isVisibleTo(w2))
+            self.assertTrue(w2.update_all_btn.isVisibleTo(w2))
+            run.assert_not_called()
+            w2.auto_update.click()
+            run.assert_not_called()                             # толькі пры наступнай праверцы
+            w3 = self.window(self.apps)
+            self.addCleanup(w3.close)
+            self.assertTrue(w3.auto_update.isChecked())
+            run.assert_called_once_with([("demo", "install")], auto=True)
+            w3.auto_update.click()
+            run.reset_mock()
+            w3.load()
+            self.assertTrue(wait(w3.refresh_btn.isEnabled))
+            run.assert_not_called()
+            w3.update_all_btn.click()
+            run.assert_called_once_with([("demo", "install")])
+            self.assertEqual(self.app.games.load_settings()["news_seen"], ["a"])
+            for value in (1, "true", None, False):
+                settings["auto_update_translations"] = value
+                self.app.games.save_settings(settings)
+                run.reset_mock()
+                w4 = self.window(self.apps)
+                self.assertFalse(w4.auto_update.isChecked())
+                run.assert_not_called()
+                w4.close()
+
+    def test_auto_update_wiped_and_missing(self):
+        w = self.w
+        row = dict(w.tiles[0].item["row"], state="wiped", mark={"version": "1.0"})
+        with patch.object(w, "run_queue") as run:
+            w.show_games((w.cat, [row], True))
+            run.assert_not_called()
+            w.auto_update.click()
+            w.show_games((w.cat, [row], True))
+            run.assert_called_once_with([("demo", "install")], auto=True)
+            run.reset_mock()
+            w.show_games((w.cat, [dict(row, state="none", mark=None)], True))
+            run.assert_not_called()
+            w.show_games((w.cat, [], True))
+            run.assert_not_called()
+
+    def test_auto_summary_mixed_results(self):
+        w = self.w
+        w.auto_update.click()
+        entries = {gid: {**self.entry(), "name": gid} for gid in ("a", "b", "c")}
+        rows = [dict(w.tiles[0].item["row"], id=gid, entry=e, state="installed", mark={"version": "0.9"})
+                for gid, e in entries.items()]
+
+        def fake(what, row, done, failed, progress):
+            if row["id"] == "a":
+                failed("Гульня запушчана", True)
+            else:
+                row["mark"]["version"] = "1.0"
+                done(row)
+
+        with patch.object(w, "start_process", fake):
+            w.show_games(({"games": entries}, rows, True))
+        self.assertIn("2 з 3", w.summary_label.text())
+        self.assertEqual(w.journal.unread(), 1)
+        self.assertTrue(w.update_bar.isHidden())
+        w.summary_btn.click()
+        self.assertTrue(w.update_bar.isVisibleTo(w))
+        self.assertEqual(w.journal.visible_groups()[0][0].gid, "a")
+        self.assertEqual(w.journal.expanded, "a")
+        self.assertEqual(w.journal.unread(), 0)
+        self.assertEqual(self.answers, [])
 
     def test_windows_only_translation(self):
         row = dict(self.w.tiles[0].item["row"], state="none")
