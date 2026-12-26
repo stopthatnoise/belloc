@@ -55,6 +55,7 @@ import base64
 import binascii
 import datetime
 import hashlib
+import io
 import json
 import os
 import re
@@ -223,18 +224,28 @@ _opener = _redirects(safe_url)
 _cover_opener = _redirects(cover_url)
 
 
-def _get(src: str, timeout: float, limit: int, cover: bool = False) -> bytes:
+def _get(src: str, timeout: float, limit: int, cover: bool = False, progress=None) -> bytes:
     """Змесціва па https або лакальнага файла (тэсты, свой каталог); больш за limit — памылка.
     cover — вокладка: толькі па cover_url (і пасля перанакіраванняў)."""
     if "://" not in src and not cover:
-        with open(src, "rb") as f:
-            data = f.read(limit + 1)
+        stream = open(src, "rb")
     elif not (cover_url if cover else safe_url)(src):
         raise ValueError(f"нельга спампаваць: {src}")
     else:
         req = urllib.request.Request(src, headers={"User-Agent": "belloc"})
-        with (_cover_opener if cover else _opener).open(req, timeout=timeout) as r:
-            data = r.read(limit + 1)
+        stream = (_cover_opener if cover else _opener).open(req, timeout=timeout)
+    with stream:
+        if progress is None:
+            data = stream.read(limit + 1)
+        else:
+            buf = io.BytesIO()
+            while buf.tell() <= limit:
+                part = stream.read(min(128 << 10, limit + 1 - buf.tell()))
+                if not part:
+                    break
+                buf.write(part)
+                progress(buf.tell())
+            data = buf.getvalue()
     if len(data) > limit:
         raise ValueError(f"больш за {limit} байтаў: {src}")
     return data
@@ -321,7 +332,7 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
-def download(entry: dict, cache: str, timeout: float = 60) -> str:
+def download(entry: dict, cache: str, timeout: float = 60, progress=None) -> str:
     """Пакет перакладу ў cache (калі ўжо ёсць з тым жа sha256 — не спампоўваецца)."""
     pkg = entry["package"]
     want = str(pkg.get("sha256", "")).lower()
@@ -335,7 +346,7 @@ def download(entry: dict, cache: str, timeout: float = 60) -> str:
     if os.path.exists(dst) and sha256(dst) == want:
         return dst
     try:
-        data = _get(pkg["url"], timeout, MAX_PACKAGE)
+        data = _get(pkg["url"], timeout, MAX_PACKAGE, progress=progress)
     except ValueError as e:
         raise SystemExit(f"Пакет перакладу не спампаваны: {e}")
     if hashlib.sha256(data).hexdigest() != want:
@@ -470,6 +481,10 @@ def publish(loc: Loc, catalog_path: str | None = None) -> tuple[str, dict]:
     added = p["release"]["date"] if old is None else old.get("added")   # новая версія навінкай не робіцца
     if added:
         e["added"] = added
+    # Для лаўнчара, які выйшаў раней за гэтыя версіі перакладу.
+    if old:
+        past = [{k: old.get(k) for k in ("version", "date", "changes")}, *old.get("history", [])]
+        e["history"] = [r for r in past if r.get("version") != version][:50]
     cat["games"][loc.id] = e
     cat["games"] = dict(sorted(cat["games"].items()))
     signed = _write_signed(cat, catalog_path)
