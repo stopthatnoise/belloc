@@ -1,14 +1,14 @@
 {
  "schema": 1,
  "launcher": {
-  "version": "0.8.1",
-  "date": "2026-12-25",
-  "changes": "Лаўнчар заўважае, калі Steam адключыў пераклад 007 First Light, і прапануе пераўсталяваць яго. Выпраўлены паказ версіі і праверка сумяшчальнасці лакальных перакладаў.",
-  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.8.1",
+  "version": "0.8.2",
+  "date": "2026-12-26",
+  "changes": "На Windows лаўнчар знаходзіць Alan Wake II у Epic Games Store і дазваляе запусціць гульню праз Epic. У раздзеле «Хто пераклаў» націсніце на імя са стрэлкай, каб адкрыць профіль аўтара.",
+  "page": "https://github.com/stopthatnoise/belloc/releases/tag/launcher-v0.8.2",
   "package": {
-   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.8.1/belloc-launcher_0.8.1.zip",
-   "sha256": "ed7a76a114d42d5df5a1193bef92f6e7b3e9d3a7bef1fd8a8295947971d01075",
-   "size": 110925584
+   "url": "https://github.com/stopthatnoise/belloc/releases/download/launcher-v0.8.2/belloc-launcher_0.8.2.zip",
+   "sha256": "31df06cf4678ca1b53f4b06ffc9d1c3f8203423184e73985da7a7ccb30945dbb",
+   "size": 110937337
   }
  },
  "games": {
@@ -102,7 +102,12 @@
   },
   "alan-wake-2": {
    "name": "Alan Wake II",
-   "stores": {},
+   "stores": {
+    "epic": {
+     "namespace": "c4763f236d08423eb47b4c3008779c84",
+     "slug": "alan-wake-2"
+    }
+   },
    "engine": "northlight",
    "payload_schema": 6,
    "version": "0.9",
@@ -707,21 +712,21 @@
    },
    "engine": "unreal-iostore",
    "payload_schema": 1,
-   "version": "0.9",
-   "date": "2026-12-25",
-   "changes": "Першы выпуск перакладу для belloc на аснове асобнай зборкі 0.9.0.",
+   "version": "0.9.1",
+   "date": "2026-12-26",
+   "changes": "Пасля тэставання ўдакладнілі назву налады FOV, назву напою «Пекіла» і апісанне дасягнення. Абнавілі пераклад для Steam-версіі гульні 1.0.2.",
    "contents": "Інтэрфейс, навучанне, назвы і апісанні прадметаў, субтытры і шрыфт з беларускімі літарамі. Тэставая версія.",
-   "steam_buildid": null,
+   "steam_buildid": "27430232",
    "exe": "PUKEY_GODDESS_SHOT_TRICK.exe",
    "language_name": "Беларуская",
    "replaces": "English",
-   "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Кіраўнік праекта — Дзед Агей (https://t.me/Dzed_Ahey).",
-   "page": "https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9",
+   "credits": "Нейрапераклад, цалкам чалавекам не вычытаны.\nДзед Агей (https://t.me/Dzed_Ahey) — аўтар перакладу і тэхнічны кіраўнік праекта.\nmdof (https://belarusian.games/creator/137/mdof) — суаўтар перакладу і тэсціроўшчык.",
+   "page": "https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9.1",
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1797536596",
    "package": {
-    "url": "https://github.com/stopthatnoise/belloc/releases/download/drunken-goddess-reflux-v0.9/drunken-goddess-reflux-0.9.zip",
-    "sha256": "7d4100c4ad6716eecac2817b8052bf6645df7c9ca49f5099e23123b19d00306f",
-    "size": 381708
+    "url": "https://github.com/stopthatnoise/belloc/releases/download/drunken-goddess-reflux-v0.9.1/drunken-goddess-reflux-0.9.1.zip",
+    "sha256": "0f0b6934325471322f91482f4788fcc30c6f37cbe6a38fe95fa9a51592c0001b",
+    "size": 381766
    },
    "probe": {
     "schema": 1,
@@ -729,8 +734,8 @@
     "game_id": "drunken-goddess-reflux",
     "game": "Drunken Goddess Reflux",
     "steam_appid": 4150720,
-    "steam_buildid": null,
-    "version": "0.9",
+    "steam_buildid": "27430232",
+    "version": "0.9.1",
     "unreal_iostore": {
      "tables": {
       "BarTalk": "3ecb230f48b5dc2300000001",
@@ -1267,5 +1272,5 @@
    }
   }
  },
- "updated": "2026-12-25"
+ "updated": "2026-12-26"
 }

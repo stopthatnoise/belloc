@@ -14,6 +14,7 @@
   engine        імя рухавіка ("engine" з game.json)
   game_id, game імя папкі ў games/ і назва гульні
   steam_appid, steam_buildid
+  epic          {"namespace", "slug"} — гульня ў краме Epic (epic.py); няма — не прадаецца або не праверана
                 па чым шукаць гульню і пад якую яе версію сабраны пераклад
   version       версія перакладу (release.version у game.json; без яе — None)
   strings       {табліца: {ключ: bel}} — толькі перакладзенае
@@ -49,6 +50,8 @@ def build_payload(loc: Loc, engine) -> dict:
          "steam_appid": loc.steam_appid, "steam_buildid": meta.get("steam_buildid"),
          "version": loc.raw.get("release", {}).get("version"),
          "strings": {t: rows for t, rows in tables.translation_by_key(loc).items() if rows}}
+    if loc.epic:
+        p["epic"] = loc.epic
     if loc.raw.get("from_original"):
         if not getattr(engine, "FROM_ORIGINAL", False):
             raise SystemExit(f"{engine.NAME}: from_original рухавік не падтрымлівае")

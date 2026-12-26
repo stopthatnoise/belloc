@@ -40,7 +40,7 @@ import os
 from dataclasses import dataclass, field
 from functools import cached_property
 
-from . import steam
+from . import epic, steam
 from .install.paths import inside
 
 PKG = os.path.dirname(os.path.abspath(__file__))
@@ -130,9 +130,22 @@ class Loc:
             found, _ = steam.find_game(self.steam_appid)
             if found:
                 return found
+        if self.epic:
+            found = epic.find_game(self.epic["namespace"])
+            if found:
+                return found
         raise SystemExit(
-            f"{self.id}: гульня не знойдзена ў Steam — пакладзіце шлях у "
+            f"{self.id}: гульня не знойдзена ў Steam і Epic — пакладзіце шлях у "
             f"{self.local_path('local.json')}: {{\"game_dir\": \"…\"}}")
+
+    @property
+    def epic(self) -> dict | None:
+        """Гульня ў краме Epic: {"namespace", "slug"} з game.json (гл. epic.py)."""
+        x = self.raw.get("epic")
+        found = epic.ids(x)
+        if x and not (found and found["slug"]):
+            raise SystemExit(f"{self.id}: у game.json няправільны epic — патрэбныя namespace і slug")
+        return found
 
     def game(self, *parts: str) -> str:
         return os.path.join(self.game_dir, *parts)

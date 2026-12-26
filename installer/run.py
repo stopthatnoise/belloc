@@ -23,7 +23,7 @@ import argparse
 import os
 import sys
 
-from belloc import catalog, engines, payload as payload_mod, steam
+from belloc import catalog, engines, epic, payload as payload_mod, steam
 from belloc.install import state
 from belloc.install.process import game_running
 
@@ -84,10 +84,12 @@ def main(argv=None, payload_path: str | None = None, catalog_src: str = catalog.
     remind(payload, catalog_src)
 
     game, buildid = (args.game, None) if args.game else steam.find_game(payload["steam_appid"])
+    if not game:
+        game = epic.find_game((epic.ids(payload.get("epic")) or {}).get("namespace"))
     while not game or not os.path.exists(os.path.join(game, engine.check_path(payload))):
         if auto:
             raise SystemExit("Гульня не знойдзена. Пакажыце каталог: --game \"…\"")
-        game = input(f"Не знайшоў {payload['game']} у Steam. Устаўце шлях да каталога гульні\n"
+        game = input(f"Не знайшоў {payload['game']}. Устаўце шлях да каталога гульні\n"
                      f"(там, дзе {rel['exe']}): ").strip().strip('"')
     print(f"Гульня: {game}")
     if buildid and payload.get("steam_buildid") and buildid != payload["steam_buildid"]:

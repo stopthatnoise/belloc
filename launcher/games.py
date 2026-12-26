@@ -12,7 +12,7 @@ import re
 import sys
 import tempfile
 
-from belloc import catalog, downloads, engines, steam
+from belloc import catalog, downloads, engines, epic, steam
 from belloc.install import paths, state
 from belloc.install.process import game_running
 
@@ -194,9 +194,19 @@ def hide_news(items: list[dict]):
 
 # ---------------------------------------------------------------- пошук гульняў
 
-def steam_found() -> bool:
-    """Ці ёсць на камп'ютары Steam (хоць адна бібліятэка)."""
-    return any(os.path.isdir(os.path.join(r, "steamapps")) for r in steam.steam_roots())
+def store_found() -> bool:
+    """Ці ёсць на камп'ютары Steam (хоць адна бібліятэка) або лаўнчар Epic."""
+    return any(os.path.isdir(os.path.join(r, "steamapps")) for r in steam.steam_roots()) or epic.installed()
+
+
+def epic_game(e: dict, installed: dict[str, list[dict]]) -> dict | None:
+    """Гэтая гульня сярод усталяваных з Epic. Папка з тым жа namespace, але без файлаў
+    гульні (іншая праграма выдання), не падыходзіць."""
+    ids = epic.ids(e.get("stores", {}).get("epic"))
+    found = installed.get(ids["namespace"], []) if ids else []
+    if not catalog.supported(e):
+        return found[0] if found else None
+    return next((g for g in found if fits(e, g["dir"])), None)
 
 
 def has_exe(folder: str, exe: str, depth: int = 2) -> bool:
@@ -230,22 +240,28 @@ def remember(gid: str, folder: str):
     save_settings(s)
 
 
-def scan(cat: dict, apps: dict | None = None) -> list[dict]:
-    """Гульні з каталога, якія ёсць на камп'ютары: Steam і папкі, пазначаныя ўручную."""
+def scan(cat: dict, apps: dict | None = None, epic_apps: dict | None = None) -> list[dict]:
+    """Гульні з каталога, якія ёсць на камп'ютары: Steam, потым Epic, потым папкі, пазначаныя
+    ўручную. Гульня стаіць у дзвюх крамах — паказваем тую, што ў Steam."""
+    if epic_apps is None:
+        epic_apps = epic.installed_apps() if apps is None else {}       # падстаўны спіс (тэсты) — без Epic
     apps = steam.installed_apps() if apps is None else apps
     manual = load_settings().get("folders", {})
     found = []
     for gid, e in sorted(cat.get("games", {}).items(), key=lambda x: x[1].get("name", x[0])):
         appid = e.get("stores", {}).get("steam")
+        in_epic = None
         if appid in apps:
             folder, buildid = apps[appid]["dir"], apps[appid]["buildid"]
+        elif in_epic := epic_game(e, epic_apps):
+            folder, buildid = in_epic["dir"], None
         elif gid in manual and os.path.isdir(manual[gid]) and fits(e, manual[gid]):
             folder, buildid = manual[gid], steam.buildid(manual[gid], appid)
         else:
             continue
         try:
             found.append(refresh({"id": gid, "entry": e, "appid": appid, "dir": folder,
-                                  "buildid": buildid, "supported": catalog.supported(e)}))
+                                  "buildid": buildid, "supported": catalog.supported(e), "epic": in_epic}))
         except (SystemExit, KeyError, TypeError, AttributeError):
             continue                        # бітая запіс каталога не ламае астатнія гульні
     return found
@@ -262,6 +278,24 @@ def others(cat: dict, rows: list[dict]) -> list[dict]:
 def store_url(appid) -> str | None:
     """Старонка гульні ў Steam; appid — толькі лік (каталог правярае тое ж)."""
     return f"https://store.steampowered.com/app/{appid}/" if type(appid) is int and appid > 0 else None
+
+
+def launch_url(row: dict) -> str | None:
+    """Адрас, па якім крама запускае гульню; для папкі, пазначанай уручную, — Steam, калі гульня там ёсць."""
+    if row.get("epic"):
+        return epic.launch_url(row["epic"])
+    appid = row["appid"]
+    return f"steam://rungameid/{appid}" if type(appid) is int and appid > 0 else None
+
+
+def store_page(e: dict) -> tuple[str, str] | None:
+    """(назва крамы, старонка гульні): Steam, а калі гульні там няма — Epic."""
+    stores = e.get("stores", {})
+    url = store_url(stores.get("steam"))
+    if url:
+        return "Steam", url
+    url = epic.page_url((epic.ids(stores.get("epic")) or {}).get("slug"))
+    return ("Epic", url) if url else None
 
 
 def refresh(row: dict) -> dict:

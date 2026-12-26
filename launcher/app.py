@@ -124,9 +124,10 @@ def repolish(w: QWidget, prop: str, value):
 
 
 LINK = re.compile(r"https://[^\s<>()\"«»]+")
+AUTHOR = re.compile(r"(?:^|: | — )(\w[\w .’'-]{0,79}) \(\Z", re.MULTILINE)
 
 
-def linkify(text: str) -> str | None:
+def linkify(text: str, *, credits: bool = False) -> str | None:
     """Тэкст з каталога як HTML з клікабельнымі спасылкамі або None, калі спасылак няма.
     Усё астатняе экрануецца; адрас не з LINK_HOSTS застаецца звычайным тэкстам."""
     out, pos = [], 0
@@ -135,15 +136,23 @@ def linkify(text: str) -> str | None:
         if not catalog.link_url(url):
             continue
         safe = html.escape(url)
-        out += [html.escape(text[pos:m.start()]), f'<a href="{safe}" style="color:#8cbaff">{safe}</a>']
+        before = text[pos:m.start()]
         pos = m.start() + len(url)
+        # У подпісах «Імя (адрас)» спасылкай робім само імя.
+        if credits and text.startswith(")", pos) and (author := AUTHOR.search(before)):
+            before = before[:author.start(1)]
+            label = f"<b>{html.escape(author[1])} ↗</b>"
+            pos += 1
+        else:
+            label = safe
+        out += [html.escape(before), f'<a href="{safe}" style="color:#8cbaff">{label}</a>']
     if not out:
         return None
     return "".join([*out, html.escape(text[pos:])]).replace("\n", "<br>")
 
 
-def show_text(label: QLabel, text: str):
-    rich = linkify(text)
+def show_text(label: QLabel, text: str, *, credits: bool = False):
+    rich = linkify(text, credits=credits)
     label.setTextFormat(Qt.RichText if rich else Qt.PlainText)
     label.setText(rich or text)
 
@@ -597,7 +606,7 @@ class Panel(QScrollArea):
         self.primary.setFixedHeight(46)
         self.primary.setIconSize(QSize(20, 20))
         self.primary.clicked.connect(self.on_primary)
-        self.store = QPushButton(icon("out"), "Старонка ў Steam")
+        self.store = QPushButton(icon("out"), "Старонка ў краме")
         self.store.setFixedHeight(42)
         self.store.clicked.connect(self.open_store)
         self.lay.addWidget(self.primary)
@@ -747,7 +756,7 @@ class Panel(QScrollArea):
         if state == "installed" and e.get("language_name") == e.get("replaces"):
             values["replaces"] = ""
         for key, (box, value) in self.fields.items():
-            show_text(value, str(values.get(key) or ""))
+            show_text(value, str(values.get(key) or ""), credits=key == "credits")
             box.setVisible(bool(values.get(key)))
         notes = games.notes(row) if row is not None else []
         self.note.setText("\n".join(n[:1].upper() + n[1:] for n in notes))
@@ -764,11 +773,14 @@ class Panel(QScrollArea):
         if act:
             self.primary.setIcon(icon("download", "#ffffff"))
             self.primary.setText(ACTION_LABEL[act].format(v=item["entry"]["version"]))
-        elif installed and games.store_url(item["appid"]):
+        elif installed and games.launch_url(row):
             self.primary.setIcon(icon("play", "#ffffff"))
             self.primary.setText("Запусціць гульню")
-        self.primary.setVisible(bool(act) or (installed and bool(games.store_url(item["appid"]))))
-        self.store.setVisible(row is None and bool(games.store_url(item["appid"])))
+        self.primary.setVisible(bool(act) or (installed and bool(games.launch_url(row))))
+        page = games.store_page(item["entry"])
+        self.store.setVisible(row is None and page is not None)
+        if page:
+            self.store.setText(f"Старонка ў {page[0]}")
         self.remove.setVisible(row is not None and row["state"] in ("installed", "unknown", "wiped"))
         self.folder.setVisible(row is None)
         self.folder_q.setVisible(row is None)
@@ -786,12 +798,12 @@ class Panel(QScrollArea):
         if games.action(item["row"]):
             self.window.run_action(item["id"], "install")
         else:
-            QDesktopServices.openUrl(QUrl(f"steam://rungameid/{int(item['appid'])}"))
+            QDesktopServices.openUrl(QUrl(games.launch_url(item["row"])))
 
     def open_store(self):
-        url = games.store_url(self.item["appid"]) if self.item else None
-        if url:
-            QDesktopServices.openUrl(QUrl(url))
+        page = games.store_page(self.item["entry"]) if self.item else None
+        if page:
+            QDesktopServices.openUrl(QUrl(page[1]))
 
 
 class Window(QMainWindow):
@@ -1265,17 +1277,17 @@ class Window(QMainWindow):
     def load(self):
         self.refresh_btn.setEnabled(False)
         self.summary_bar.hide()
-        self.status.setText("Загружаю каталог перакладаў і шукаю гульні Steam…")
+        self.status.setText("Загружаю каталог перакладаў і шукаю гульні…")
 
         def work(log):
             cat = catalog.fetch(self.catalog_src)
             if cat is None:
                 raise SystemExit("Не атрымалася загрузіць каталог перакладаў — праверце інтэрнэт.")
-            # з падстаўленым спісам гульняў (тэсты) Steam не правяраем
-            steam_ok = True if self.apps is not None else games.steam_found()
+            # з падстаўленым спісам гульняў (тэсты) крамы не правяраем
+            store_ok = True if self.apps is not None else games.store_found()
             if not self.preparing:
                 update.cleanup(self.root, VERSION)      # старыя app-<версія>/
-            return cat, games.scan(cat, self.apps), steam_ok
+            return cat, games.scan(cat, self.apps), store_ok
 
         def failed(text, busy):
             self.refresh_btn.setEnabled(True)
@@ -1377,7 +1389,7 @@ class Window(QMainWindow):
 
     # ------------------------------------------------------------ спіс
     def show_games(self, result):
-        cat, rows, steam_ok = result
+        cat, rows, store_ok = result
         self.cat = cat
         if any(group[0].action == "catalog" and group[0].result == "error" for group in self.journal.groups()):
             event = Event("belloc.catalog", "Каталог перакладаў", "catalog")
@@ -1399,9 +1411,9 @@ class Window(QMainWindow):
         if not self.items:
             self.show_message("Каталог перакладаў пакуль пусты",
                               "Пераклады з'явяцца тут, як толькі выйдуць. Каб праверыць зноў — кнопка ⟳ уверсе.")
-        self.info.setVisible(bool(self.items) and (not steam_ok or not rows))
-        self.info.setText("Steam не знойдзены. Калі гульня ўсталявана іначай — выберыце яе і пазначце папку."
-                          if not steam_ok else
+        self.info.setVisible(bool(self.items) and (not store_ok or not rows))
+        self.info.setText("Ні Steam, ні Epic не знойдзены. Калі гульня ўсталявана іначай — выберыце яе і пазначце папку."
+                          if not store_ok else
                           "Ніводнай гульні з каталога няма на гэтым камп'ютары — гэта ўсе пераклады, якія ёсць.")
         self.folder_link.setVisible(bool(self.items))
         self.update_counts()

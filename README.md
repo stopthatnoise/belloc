@@ -17,7 +17,8 @@
 
 **[Спампаваць лаўнчар → Releases](https://github.com/stopthatnoise/belloc/releases/latest)**
 
-Лаўнчар знаходзіць гульні Steam і прапануе ўсталяваць пераклады. З версіі 0.9.0
+Лаўнчар знаходзіць гульні ў Steam, а на Windows таксама ў Epic Games Store,
+і прапануе ўсталяваць пераклады. З версіі 0.9.0
 пераклады абнаўляюцца ўручную, пакуль вы не ўключыце «Аўтаабнаўленне перакладаў»
 на ўкладцы «Абнаўленні». Асобныя ўсталёўшчыкі гульняў — па спасылках у табліцы.
 
@@ -34,10 +35,10 @@
 | Frostpunk | **[0.9.3](https://github.com/stopthatnoise/belloc/releases/tag/frostpunk-v0.9.3)** — праверка ў гульні працягваецца; лаўнчар з 0.5.2 |
 | How to Fish | **[0.1](https://github.com/stopthatnoise/belloc/releases/tag/how-to-fish-v0.1)** — тэставая версія для Windows. Лаўнчар з 0.7.1 або асобны ўсталёўшчык. |
 | Alan Wake | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/alan-wake-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
-| Alan Wake II | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/alan-wake-2-v0.9)** — тэставая версія для Epic Games Store, папку гульні трэба пазначыць уручную. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
+| Alan Wake II | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/alan-wake-2-v0.9)** — тэставая версія для Epic Games Store. Лаўнчар з 0.8.2 сам знаходзіць гульню на Windows. У версіях 0.8.0 і 0.8.1 і ў асобным усталёўшчыку пазначце папку ўручную |
 | Control | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/control-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
 | FBC: Firebreak | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/fbc-firebreak-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
-| Drunken Goddess Reflux | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9)** — тэставая версія, толькі Windows. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
+| Drunken Goddess Reflux | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9.1)** — тэставая версія, толькі Windows. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
 
 Усе выпускі — у [Releases](https://github.com/stopthatnoise/belloc/releases). Windows можа
 папярэдзіць пра невядомага выдаўца (exe не падпісаны): «Падрабязней» → «Усё роўна
@@ -51,7 +52,7 @@ Linux (і NixOS) — лаўнчар з зыходнікаў: [docs/linux.md](doc
 core/belloc/     ядро: CSV перакладу, лінтэр, гласарый, пачкі, слоўнікі, рухавікі гульняў
 games/<гульня>/  пераклад, гласарый, стыль і канфіг кожнай гульні
 installer/       усталёўшчык для гульцоў
-launcher/        лаўнчар: знаходзіць гульні Steam з перакладам, ставіць і абнаўляе (акно і кансоль)
+launcher/        лаўнчар: знаходзіць гульні Steam і Epic, ставіць і абнаўляе пераклады (акно і кансоль)
 docs/            як перакласці новую гульню, заданне агенту, рухавікі
 dicts/           агульныя подпісы інтэрфейсу і слоўнік рэальных назваў з Вікіпедыі
 local/           (не ў git) тэксты і файлы вашай копіі гульні, рабочыя файлы, слоўнікі

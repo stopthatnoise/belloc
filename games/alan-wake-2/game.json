@@ -2,6 +2,10 @@
  "name": "Alan Wake II",
  "engine": "northlight",
  "source_lang": "en",
+ "epic": {
+  "namespace": "c4763f236d08423eb47b4c3008779c84",
+  "slug": "alan-wake-2"
+ },
  "credits": "Нейрапераклад з некалькімі кругамі рэдактуры, цалкам чалавекам не вычытаны. Кіраўнік праекта: Дзед Агей (https://t.me/Dzed_Ahey).",
  "lint_args": [
   "--tag-re",
