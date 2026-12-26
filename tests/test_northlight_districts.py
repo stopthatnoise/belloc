@@ -12,7 +12,7 @@ from belloc import catalog, payload, tables
 from belloc.engines.northlight import adapter, districts, generic
 from belloc.install import state
 
-from test_northlight import fixture
+from test_northlight import aborted, fixture
 
 ZONE = "zone_test"
 TARGET = "base-generic-007.rmdblob"
@@ -103,6 +103,26 @@ class DistrictsTest(unittest.TestCase):
         name = f"../pc/{TARGET}"
         archive = generic.GenericArchive(self.pc.parent, folder / districts.TOC, {name: folder / TARGET})
         return archive.read_ui()[0]
+
+    def test_interrupted_install_of_both_pairs(self):
+        """Абрыў паміж любымі з чатырох файлаў: паўтор і выдаленне вяртаюць гульню як была."""
+        for after in ("restore", "install"):
+            stop = 0
+            while True:
+                for f in self.pc.iterdir():
+                    f.unlink()
+                for f, data in self.initial.items():
+                    (self.pc / f).write_bytes(data)
+                if not aborted(lambda: self.install(self.full), stop):
+                    break
+                with self.subTest(stop=stop, after=after):
+                    if after == "install":
+                        self.install(self.full)
+                        self.assertIn(REPLACEMENT, self.ui())
+                    adapter.restore(str(self.root), self.full, log=lambda *_: None)
+                    self.assertEqual(self.snapshot(), self.initial)
+                stop += 1
+            self.assertGreater(stop, 4)
 
     def test_upgrade_reinstall_and_remove(self):
         self.install(self.text)

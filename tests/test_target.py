@@ -2,6 +2,8 @@
 
     python -X utf8 -m unittest discover -s tests
 """
+import contextlib
+import io
 import itertools
 import os
 import shutil
@@ -62,6 +64,22 @@ class TargetTest(unittest.TestCase):
         put(self.path, b"original")                   # «праверка цэласнасці» вярнула арыгінал
         self.assertEqual(self.t.restore(), "у гульні ўжо арыгінал")
         self.assertEqual(get(self.path), b"original")
+
+    def test_restore_keeps_foreign_tmp(self):
+        """<файл>.tmp побач — не наш: restore яго не чапае, нават без перакладу."""
+        put(self.path + ".tmp", b"foreign")
+        self.t.restore()
+        write_to(self.t, None, upper)
+        self.t.restore()
+        self.assertEqual(get(self.path + ".tmp"), b"foreign")
+
+    def test_retry_after_abort_is_not_update(self):
+        self.t.base()                                 # абрыў адразу пасля копіі арыгінала
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            write_to(self.t, None, upper)
+        self.assertEqual(out.getvalue(), "")
+        self.assertEqual(get(self.path), b"ORIGINAL")
 
     def test_out_does_not_touch_game(self):
         out = os.path.join(self.tmp, "out")

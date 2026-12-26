@@ -64,7 +64,7 @@ def _replace(src: str, dst: str):
 
 def _copy(src: str, dst: str):
     """Копія ў dst адной заменай: файл там заўсёды цэлы — або стары, або новы."""
-    tmp = dst + ".tmp"
+    tmp = dst + TMP
     try:
         shutil.copyfile(src, tmp)
         _sync(tmp)
@@ -99,12 +99,15 @@ class Target:
         self.path, self.orig, self.mark = path, path + ".orig", path + ".bel"
         self.tmp = path + TMP
 
+    def _hashes(self) -> list[str]:
+        with open(self.mark) as f:
+            return f.read().split()
+
     def ours(self) -> bool:
         """Ці ляжыць у гульні менавіта наш вынік."""
         if not (os.path.exists(self.mark) and os.path.exists(self.path)):
             return False
-        with open(self.mark) as f:
-            return sha256(self.path) in f.read().split()
+        return sha256(self.path) in self._hashes()
 
     def replaced(self) -> bool:
         """У гульні ўжо не наш файл (абнаўленне, праверка цэласнасці): .orig састарэў."""
@@ -126,6 +129,8 @@ class Target:
         if self._keep():
             return self.orig
         if os.path.exists(self.orig):
+            if filecmp.cmp(self.orig, self.path, shallow=False):
+                return self.orig         # абарваная ўсталёўка: копія ўжо роўная файлу гульні
             print("файл гульні абноўлены — стары .orig адкінуты:", os.path.basename(self.path))
         if not os.path.exists(self.mark):
             # пустая метка: пакуль наш файл не на месцы, арыгінал — сам файл гульні
@@ -133,18 +138,14 @@ class Target:
         _copy(self.path, self.orig)
         return self.orig
 
-    def put(self, src: str):
-        """Паставіць гатовы файл src у гульню (пасля base()). src застаецца."""
-        shutil.copyfile(src, self.tmp)
-        self.commit()
-
     def commit(self):
         """Гатовы self.tmp → файл гульні. Хэш новага файла трапляе ў .bel да замены, побач
         са старым: калі працэс абарвецца, і стары, і новы файл пазнаюцца як нашы, а
         арыгінал — не, і .orig не згубіцца."""
         _sync(self.tmp)
         new = sha256(self.tmp)
-        self._write_mark(*([sha256(self.path)] if self.ours() else []), new)
+        old = sha256(self.path) if os.path.exists(self.mark) and os.path.exists(self.path) else None
+        self._write_mark(*([old] if old and old in self._hashes() else []), new)
         _replace(self.tmp, self.path)
         self._write_mark(new)
 
@@ -176,7 +177,8 @@ class Target:
             state = ("файл змяніўся пасля ўсталёўкі (звычайна гэта абнаўленне гульні) і пакінуты як ёсць; "
                      "калі гульня працуе з памылкамі, праверце цэласнасць файлаў у краме")
         # .bel — апошнім: .orig без .bel лічыцца сапраўдным арыгіналам
-        _remove(self.tmp, self.path + ".tmp", self.orig + ".tmp", self.mark + TMP, self.orig, self.mark)
+        # .orig.tmp — так капіяваў .orig belloc да версіі з .bel-tmp
+        _remove(self.tmp, self.orig + TMP, self.orig + ".tmp", self.mark + TMP, self.orig, self.mark)
         return state
 
 
@@ -362,8 +364,8 @@ def write_to(target: Target, out_dir: str | None, write, name: str | None = None
         dst = os.path.join(out_dir, name or os.path.basename(target.path))
         write(target.source(), dst)
         return dst
-    kept = target.source() == target.orig
-    base = target.base()
+    kept = target._keep()
+    base = target.orig if kept else target.base()
     try:
         write(base, target.tmp)
         target.commit()
