@@ -161,15 +161,15 @@ class NorthlightTests(unittest.TestCase):
         self.assertFalse(dest.exists())
 
     def test_write_failure_rolls_back(self):
-        original = engine.shutil.copyfile
+        original = engine.os.replace
         failed = False
-        def copy(src, dst, *args, **kwargs):
+        def replace(src, dst):
             nonlocal failed
             if not failed and str(dst).endswith("base-ru-000.rmdblob"):
                 failed = True
                 raise OSError("штучны збой запісу")
-            return original(src, dst, *args, **kwargs)
-        with patch.object(engine.shutil, "copyfile", side_effect=copy):
+            return original(src, dst)
+        with patch.object(engine.os, "replace", side_effect=replace):
             with self.assertRaises(OSError):
                 engine.apply(str(self.root), self.p, log=lambda *_: None)
         self.assertEqual({f.name: f.read_bytes() for f in self.pc.iterdir()}, self.initial)

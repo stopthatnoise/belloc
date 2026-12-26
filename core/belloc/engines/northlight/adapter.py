@@ -192,8 +192,7 @@ def apply(game_dir, p, out=None, log=print):
                 for t in targets:
                     t.base()
                 for src, t in zip(staged, targets, strict=True):
-                    shutil.copyfile(src, t.path)
-                    t.written()
+                    t.put(src)
     log(f"Northlight: перакладзена {done}; прапушчана праз зменены або невядомы арыгінал: {stale}")
     result = {"strings": done, "stale": stale}
     if settings:

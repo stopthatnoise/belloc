@@ -182,17 +182,17 @@ class DistrictsTest(unittest.TestCase):
     def test_write_failure_restores_both_pairs(self):
         self.install(self.text)
         before = self.snapshot()
-        original_copy = adapter.shutil.copyfile
+        original_replace = adapter.os.replace
         failed = False
 
-        def copy_file(src, dst, *args, **kwargs):
+        def replace(src, dst):
             nonlocal failed
             if not failed and Path(dst) == self.pc / TARGET:
                 failed = True
                 raise OSError("штучны збой")
-            return original_copy(src, dst, *args, **kwargs)
+            return original_replace(src, dst)
 
-        with patch.object(adapter.shutil, "copyfile", side_effect=copy_file):
+        with patch.object(adapter.os, "replace", side_effect=replace):
             with self.assertRaisesRegex(OSError, "штучны збой"):
                 self.install(self.full)
         self.assertEqual(self.snapshot(), before)
@@ -201,17 +201,17 @@ class DistrictsTest(unittest.TestCase):
     def test_restore_failure_leaves_both_pairs_installed(self):
         self.install(self.full)
         before = self.snapshot()
-        original_copy = adapter.shutil.copyfile
+        original_replace = adapter.os.replace
         failed = False
 
-        def copy_file(src, dst, *args, **kwargs):
+        def replace(src, dst):
             nonlocal failed
             if not failed and Path(dst) == self.pc / TARGET:
                 failed = True
                 raise OSError("штучны збой адкату")
-            return original_copy(src, dst, *args, **kwargs)
+            return original_replace(src, dst)
 
-        with patch.object(adapter.shutil, "copyfile", side_effect=copy_file):
+        with patch.object(adapter.os, "replace", side_effect=replace):
             with self.assertRaisesRegex(OSError, "штучны збой адкату"):
                 adapter.restore(str(self.root), self.full)
         self.assertEqual(self.snapshot(), before)

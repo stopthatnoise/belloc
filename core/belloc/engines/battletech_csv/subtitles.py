@@ -136,10 +136,10 @@ def apply(game_dir: str, payload: dict, out: str | None, log) -> dict:
             stale += 1
             continue
         base = target.source() if out else target.base()
-        dest = os.path.join(out, file_name) if out else target.path
+        dest = os.path.join(out, file_name) if out else target.tmp
         render(dest, cues, texts)
         if not out:
-            target.written()
+            target.commit()
         done += 1
     if done:
         log(f"  субтытры: запісана {done} файлаў" + (f" у {out}" if out else ""))
