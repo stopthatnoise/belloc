@@ -1,0 +1,153 @@
+{
+ "names": {
+  "Blood Moon": {
+   "bel": "Крывавы месяц"
+  },
+  "Forge Ahead": {
+   "bel": "Наперад да кузні"
+  },
+  "Joe": {
+   "bel": "Джо"
+  },
+  "Lucky Looter": {
+   "bel": "Шчаслівы здабытчык"
+  },
+  "Pain Tolerance": {
+   "bel": "Устойлівасць да болю"
+  },
+  "Trader Bob": {
+   "bel": "Гандляр Боб"
+  },
+  "Trader Hugh": {
+   "bel": "Гандляр Х’ю"
+  },
+  "Trader Jen": {
+   "bel": "Гандлярка Джэн"
+  },
+  "Trader Joel": {
+   "bel": "Гандляр Джоўэл"
+  },
+  "Trader Rekt": {
+   "bel": "Гандляр Рэкт"
+  }
+ },
+ "terms": {
+  "backpack": {
+   "bel": "заплечнік"
+  },
+  "bicycle": {
+   "bel": "веласіпед"
+  },
+  "bone knife": {
+   "bel": "касцяны нож"
+  },
+  "campfire": {
+   "bel": "вогнішча"
+  },
+  "claw hammer": {
+   "bel": "малаток-абцугі"
+  },
+  "clay soil": {
+   "bel": "гліністая глеба"
+  },
+  "cooking pot": {
+   "bel": "рондаль"
+  },
+  "dew collector": {
+   "bel": "збіральнік расы"
+  },
+  "duct tape": {
+   "bel": "арміраваная клейкая стужка"
+  },
+  "electrical parts": {
+   "bel": "электрычныя дэталі"
+  },
+  "first aid kit": {
+   "bel": "аптэчка"
+  },
+  "forge": {
+   "bel": "кузня"
+  },
+  "game stage": {
+   "bel": "этап гульні"
+  },
+  "health": {
+   "bel": "здароўе"
+  },
+  "hunting knife": {
+   "bel": "паляўнічы нож"
+  },
+  "iron": {
+   "bel": "жалеза"
+  },
+  "iron pickaxe": {
+   "bel": "жалезная кірка"
+  },
+  "land claim block": {
+   "bel": "блок замацавання тэрыторыі"
+  },
+  "lockpick": {
+   "bel": "адмычка"
+  },
+  "loot stage": {
+   "bel": "этап здабычы"
+  },
+  "mechanical parts": {
+   "bel": "механічныя дэталі"
+  },
+  "minibike": {
+   "bel": "мініматацыкл"
+  },
+  "nailgun": {
+   "bel": "цвіказабівальнік"
+  },
+  "perk": {
+   "bel": "уменне"
+  },
+  "repair kit": {
+   "bel": "рамонтны набор"
+  },
+  "skill points": {
+   "bel": "балы навыкаў"
+  },
+  "stamina": {
+   "bel": "вынослівасць"
+  },
+  "steel": {
+   "bel": "сталь"
+  },
+  "stone": {
+   "bel": "камень"
+  },
+  "stone axe": {
+   "bel": "каменная сякера"
+  },
+  "trader": {
+   "bel": "гандляр"
+  },
+  "vehicle": {
+   "bel": "транспарт"
+  },
+  "wood": {
+   "bel": "драўніна"
+  },
+  "wooden bow": {
+   "bel": "драўляны лук"
+  },
+  "workbench": {
+   "bel": "варштат"
+  },
+  "wrench": {
+   "bel": "гаечны ключ"
+  },
+  "zombie": {
+   "bel": "зомбі"
+  },
+  "left stick": {
+   "bel": "левы сцік"
+  },
+  "right stick": {
+   "bel": "правы сцік"
+  }
+ }
+}
