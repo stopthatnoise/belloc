@@ -29,9 +29,9 @@
   "file": "EsotericEbb_BE",
   "language_name": "Беларуская",
   "menu": "Settings → Language",
-  "contents": "Пераклад працуе толькі на галінцы localization у Steam.\nЗачыніце гульню. У бібліятэцы Steam націсніце правай кнопкай мышы на Esoteric Ebb.\nВыберыце Properties → Game Versions & Betas → localization (Localization Branch).\nДачакайцеся абнаўлення гульні і ўсталюйце пераклад.\nУ гульні выберыце Settings → Language → Беларуская.\n\nПеракладзены дыялогі, заданні і інтэрфейс — усяго {strings} радкоў.",
+  "contents": "Пераклад працуе толькі на галінцы localization у Steam.\nЗачыніце гульню. У бібліятэцы Steam націсніце правай кнопкай мышы на Esoteric Ebb.\nВыберыце Properties → Game Versions & Betas → localization (Localization Branch).\nДачакайцеся абнаўлення гульні і ўсталюйце пераклад.\nУ гульні выберыце Settings → Language → Беларуская.\n\nПеракладзены дыялогі, заданні і інтэрфейс — усяго {strings} радкоў. Пераклад прайшоў рэдактуру.",
   "how": "Ён стварае папку беларускай мовы ў каталогу гульні.\nEsoteric Ebb_Data/StreamingAssets/Localization/Belarusian\nАрыгінальныя файлы і іншыя мовы застаюцца без змен.",
   "readme": "release/readme.txt",
-  "changes": "Тэставая версія толькі для галінкі localization у Steam. У Esoteric Ebb 1.3 беларуская мова дадаецца асобна. Перакладзены ўсе 81 846 непустых радкоў."
+  "changes": "Толькі для галінкі localization у Steam. Беларуская мова дадаецца асобна. Перакладзены ўсе 81 846 непустых радкоў. Пераклад прайшоў рэдактуру."
  }
 }
