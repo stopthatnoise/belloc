@@ -116,9 +116,17 @@ class Target:
     def installed(self) -> bool:
         return os.path.exists(self.orig) and not self.replaced()
 
+    def damaged(self) -> bool:
+        """Файла няма, ён пусты або запоўнены нулямі."""
+        return _blank(self.path)
+
+    def has_backup(self) -> bool:
+        """Копія існуе і не пустая. Калі ёсць журнал, адбітак звяраецца асобна."""
+        return not _blank(self.orig)
+
     def _keep(self) -> bool:
         """Ці трэба браць .orig: ён сапраўдны або ад файла гульні нічога не засталося."""
-        return self.installed() or os.path.exists(self.orig) and _blank(self.path)
+        return self.installed() or os.path.exists(self.orig) and self.damaged()
 
     def source(self) -> str:
         """Арыгінал для чытання, нічога не мяняючы: .orig, калі ён сапраўдны, інакш файл гульні."""
@@ -167,7 +175,7 @@ class Target:
             state = "вернуты арыгінал"
         elif not os.path.exists(self.orig):
             state = "пераклад не ўсталяваны"
-        elif _blank(self.path):
+        elif self.damaged():
             _copy(self.orig, self.path)
             state = "файл быў пашкоджаны, вернуты арыгінал з копіі; праверце цэласнасць файлаў гульні ў краме"
         elif filecmp.cmp(self.orig, self.path, shallow=False):

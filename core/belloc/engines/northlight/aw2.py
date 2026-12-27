@@ -14,7 +14,7 @@ from ...install.paths import inside
 from ...install.target import Target
 from . import aw2_archive as archive, rmd
 from .generic import FormatError
-from .writes import file_state, journal_path, publish, recover, remove, unfinished
+from .writes import check_pair, file_state, journal_path, publish, recover, remove, unfinished
 
 SCHEMA = 6
 DIR = "data_pack2/pc"
@@ -60,11 +60,6 @@ def installed(game_dir, p):
     return not unfinished(files) and all(_complete(t) for t in files) and overlay.ours()
 
 
-def _verify_text_pair(pair):
-    if not all(Path(t.path).is_file() for t in pair) or pair[0].replaced() != pair[1].replaced():
-        raise SystemExit(VERIFY)
-
-
 def _verify_ownership(files, overlay):
     for t in files:
         if Path(t.mark).exists() and not Path(t.orig).exists():
@@ -82,7 +77,7 @@ def _read_entries(files):
 
 def extract(loc, p, out):
     a, b, generic, _ = _files(loc.game_dir)
-    _verify_text_pair((a, b))
+    check_pair((a, b), VERIFY)
     if Path(generic.path).is_file():
         try:
             toc = archive.Archive(Path(generic.source()).read_bytes())
@@ -110,7 +105,7 @@ def apply(game_dir, p, out, log):
     if not out:
         recover((a, b, generic), journal_path((a, b)), overlay)
     _verify_ownership((a, b, generic), overlay)
-    _verify_text_pair((a, b))
+    check_pair((a, b), VERIFY)
     if not Path(generic.path).is_file():
         raise SystemExit(VERIFY)
     if out:
@@ -171,7 +166,6 @@ def restore(game_dir, p, log):
         log("Northlight: пераклад ужо выдалены")
         return
     _verify_ownership((a, b, generic), overlay)
-    _verify_text_pair((a, b))
     if not Path(generic.path).is_file():
         raise SystemExit(VERIFY)
     if Path(overlay.mark).exists() and not _complete(generic):
@@ -183,6 +177,6 @@ def restore(game_dir, p, log):
             raise SystemExit(VERIFY) from exc
         if archive.OVERLAY_PATH in toc.blobs:
             raise SystemExit(VERIFY)
-    for message in remove((a, b, generic), journal_path((a, b)), overlay):
+    for message in remove((a, b, generic), journal_path((a, b)), overlay, message=VERIFY):
         log(message)
     log("Northlight: застаўкі Alan Wake II выдаленыя")

@@ -13,7 +13,7 @@ from ...install import paths, state
 from ...install.target import Target
 from . import aw2, districts, rmd, steam
 from .generic import FormatError
-from .writes import file_state as _file_state, journal_path, publish, recover, remove, unfinished
+from .writes import check_pair, file_state as _file_state, journal_path, publish, recover, remove, unfinished
 
 NAME, SECTION = "northlight", "northlight"
 TABLE = "strings"
@@ -128,15 +128,6 @@ def _recover(targets):
     recover(targets, journal_path(targets), pairs=len(targets) // 2)
 
 
-def _check_pair(targets):
-    if not all(os.path.exists(t.path) for t in targets):
-        raise SystemExit("Northlight: няма поўнай пары файлаў. Праверце цэласнасць гульні ў Steam.")
-    replaced = [t.replaced() for t in targets]
-    if any(replaced) and not all(replaced):
-        raise SystemExit(STEAM_CHANGED)
-    return replaced
-
-
 def apply(game_dir, p, out=None, log=print):
     profile = _profile(p)
     if profile:
@@ -154,9 +145,9 @@ def apply(game_dir, p, out=None, log=print):
             raise SystemExit("Northlight: --out не можа перапісваць зыходныя файлы гульні")
     else:
         _recover(targets)
-    _check_pair(text_targets)
+    check_pair(text_targets, STEAM_CHANGED)
     if graphics:
-        _check_pair(graphics)
+        check_pair(graphics, STEAM_CHANGED)
     inputs = targets + [Target(f) for f in _files(game_dir, p, "en")]
     original_state = _file_state(inputs)
     en = dict(_read(game_dir, p, "en"))
@@ -218,13 +209,9 @@ def restore(game_dir, p, log=print):
     for pair in groups:
         if not _tracked(pair):
             continue
-        replaced = _check_pair(pair)
-        # файл без .orig і .bel — ужо арыгінал: так бывае пасля абарванай усталёўкі
-        if not all(replaced) and not all(t.installed() for t in pair if _tracked([t])):
-            raise SystemExit("Northlight: няма поўнай пары рэзервовых копій для выдалення")
         targets.extend(pair)
     if not targets:
         log("Northlight: пераклад ужо выдалены")
         return
-    for message in remove(targets, journal_path(groups[0]), pairs=len(targets) // 2):
+    for message in remove(targets, journal_path(groups[0]), pairs=len(targets) // 2, message=STEAM_CHANGED):
         log(message)

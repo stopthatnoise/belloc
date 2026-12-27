@@ -124,6 +124,30 @@ class DistrictsTest(unittest.TestCase):
                 stop += 1
             self.assertGreater(stop, 4)
 
+    def test_interrupted_text_only_removal_with_new_catalog(self):
+        def remove():
+            adapter.restore(str(self.root), self.full, log=lambda *_: None)
+
+        for reinstall in (False, True):
+            with self.subTest(reinstall=reinstall):
+                self.install(self.text)
+                self.assertTrue(aborted(remove, 2))  # журнал і першы файл ужо запісаны
+                self.assertTrue(list(self.pc.glob("*.bel-journal")))
+                if reinstall:
+                    self.install(self.full)
+                    self.assertIn(REPLACEMENT, self.ui())
+                remove()
+                self.assertEqual(self.snapshot(), self.initial)
+
+    def test_bad_graphics_backup_stops_entire_removal(self):
+        self.install(self.full)
+        (self.pc / TARGET).write_bytes(b"")
+        (self.pc / (TARGET + ".orig")).write_bytes(bytes(1024))
+        before = self.snapshot()
+        with self.assertRaises(SystemExit):
+            adapter.restore(str(self.root), self.full, log=lambda *_: None)
+        self.assertEqual(self.snapshot(), before)
+
     def test_upgrade_reinstall_and_remove(self):
         self.install(self.text)
         self.assertIn(ORIGINAL, self.ui())

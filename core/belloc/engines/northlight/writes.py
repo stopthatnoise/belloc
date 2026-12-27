@@ -11,6 +11,7 @@ from contextlib import contextmanager, suppress
 import filecmp
 import json
 import os
+import re
 import shutil
 import tempfile
 
@@ -19,7 +20,21 @@ from ...install.target import sha256
 TMP = ".bel-tmp"
 JOURNAL = ".bel-journal"
 VERIFY = "Праверце цэласнасць файлаў гульні ў краме і паўтарыце."
-GAME, OURS = "game", "ours"
+GAME, OURS, DAMAGED, CHANGED = "game", "ours", "damaged", "changed"
+
+
+def check_pair(pair, message=VERIFY):
+    """Пашкоджанне можна выправіць з копіі, але нельга змешваць яе з абнаўленнем крамы."""
+    changed = []
+    for t in pair:
+        if os.path.exists(t.path) and not os.path.isfile(t.path):
+            raise SystemExit(message)
+        damaged = t.damaged()
+        if (damaged or os.path.exists(t.mark)) and not t.has_backup():
+            raise SystemExit(message)
+        changed.append(not damaged and t.replaced())
+    if any(changed) and not all(changed):
+        raise SystemExit(message)
 
 
 def file_state(targets):
@@ -150,8 +165,14 @@ def _plan(files, overlay, staged=()):
     new = [sha256(src) for src in staged] or [None] * len(targets)
     plan = {}
     for target, digest in zip(targets, new, strict=True):
+        original = None
+        if target is not overlay:
+            source = target.source()
+            if source == target.orig and not target.has_backup() or source == target.path and target.damaged():
+                raise SystemExit("Northlight: няма спраўнай копіі арыгінала. " + VERIFY)
+            original = sha256(source)
         plan[_name(target)] = {
-            "orig": None if target is overlay else sha256(target.source()),
+            "orig": original,
             "old": sha256(target.path) if target.ours() else None,
             "new": digest,
         }
@@ -171,19 +192,52 @@ def publish(staged, files, journal, overlay=None):
     _forget(journal)
 
 
-def remove(files, journal, overlay=None, pairs=1):
+def _restore_original(target, plan):
+    _put(target.orig, target.path)
+    if sha256(target.path) != plan[_name(target)]["orig"]:
+        raise OSError("Northlight: адноўлены файл не супадае з копіяй")
+
+
+def remove(files, journal, overlay=None, pairs=1, message=VERIFY):
     """Вярнуць арыгіналы. Копіі і меткі сціраюцца толькі тады, калі ўсе файлы ўжо на месцы."""
     messages = []
+    for i in range(0, 2 * pairs, 2):
+        check_pair(files[i:i + 2], message)
     targets, plan = _plan(files, overlay)
     with transaction(targets, journal, plan):
         for target in files:
-            if target.installed():
-                _put(target.orig, target.path)
+            if target.damaged() or target.installed():
+                _restore_original(target, plan)
                 messages.append("вернуты арыгінал")
             elif os.path.exists(target.orig):
-                messages.append("у гульні ўжо арыгінал (крама абнавіла файл)")
+                messages.append("файл змяніўся пасля ўсталёўкі і пакінуты як ёсць")
     recover(files, journal, overlay, pairs)
     return messages
+
+
+def _participants(files, overlay, pairs, plan):
+    """Стары журнал можа ахопліваць толькі частку цяперашніх груп.
+    Шляхі бяром выключна з адаптара. Асобны індэкс і overlay таксама непадзельныя.
+    """
+    groups = [files[i:i + 2] for i in range(0, 2 * pairs, 2)]
+    extra = [*files[2 * pairs:], *([overlay] if overlay else [])]
+    allowed = {_name(t) for t in [*files, *([overlay] if overlay else [])]}
+    if not isinstance(plan, dict) or not plan or not plan.keys() <= allowed:
+        raise SystemExit("Northlight: невядомы склад журнала. " + VERIFY)
+    for group in [*groups, extra]:
+        present = [_name(t) in plan for t in group]
+        if any(present) and not all(present):
+            raise SystemExit("Northlight: няпоўная група файлаў у журнале. " + VERIFY)
+    for name, row in plan.items():
+        if not isinstance(row, dict) or row.keys() != {"orig", "old", "new"}:
+            raise SystemExit("Northlight: пашкоджаны запіс журнала. " + VERIFY)
+        if (row["orig"] is None) != bool(overlay and name == _name(overlay)) or any(
+                h is not None and (not isinstance(h, str) or not re.fullmatch("[0-9a-f]{64}", h))
+                for h in row.values()):
+            raise SystemExit("Northlight: няправільны адбітак у журнале. " + VERIFY)
+    count = sum(_name(group[0]) in plan for group in groups)
+    return ([t for t in files if _name(t) in plan],
+            overlay if overlay and _name(overlay) in plan else None, count)
 
 
 def recover(files, journal, overlay=None, pairs=1):
@@ -198,20 +252,24 @@ def recover(files, journal, overlay=None, pairs=1):
         with suppress(OSError):
             _remove(journal + TMP)      # абрыў да першай змены: у гульні ўсё як было
         return
-    if not all(os.path.exists(t.path) for t in files):
-        return          # файл гульні знік: спачатку праверка цэласнасці, журнал пачакае
     try:
         with open(journal, encoding="utf-8") as f:
             plan = json.load(f)
+        files, overlay, pairs = _participants(files, overlay, pairs, plan)
         found = [(t, *_whose(t, plan)) for t in files]
         for i in range(0, 2 * pairs, 2):
             pair = {whose for _, _, whose in found[i:i + 2]}
-            if None in pair and OURS in pair:
+            if CHANGED in pair and len(pair) > 1:
                 raise SystemExit("Northlight: крама абнавіла толькі частку файлаў пары. " + VERIFY)
         for target, _, whose in found:
-            if whose == OURS and not (os.path.exists(target.orig)
-                                      and sha256(target.orig) == plan[_name(target)]["orig"]):
+            if whose in (OURS, DAMAGED) and not (target.has_backup()
+                                                 and sha256(target.orig) == plan[_name(target)]["orig"]):
                 raise SystemExit("Northlight: няма копіі арыгінала. " + VERIFY)
+        # Спачатку вярнуць і праверыць усе пашкоджаныя файлы. Пры абрыве журнал
+        # і копіі застануцца, а вернутыя файлы наступны раз пазнаюцца як GAME.
+        for target, _, whose in found:
+            if whose == DAMAGED:
+                _restore_original(target, plan)
         for target, digest, whose in found:
             if whose == OURS:
                 _put_text(digest, target.mark)
@@ -228,11 +286,13 @@ def recover(files, journal, overlay=None, pairs=1):
 
 
 def _whose(target, plan):
-    """(хэш файла, чый ён): арыгінал гульні, наш вынік або None — такога мы не бачылі."""
+    """Змест файла адносна аперацыі, запісанай у журнале."""
+    if target.damaged():
+        return None, DAMAGED
     digest, known = sha256(target.path), plan[_name(target)]
     if digest == known["orig"]:
         return digest, GAME
-    return digest, OURS if digest in (known["old"], known["new"]) else None
+    return digest, OURS if digest in (known["old"], known["new"]) else CHANGED
 
 
 def _recover_overlay(overlay, plan, wanted):

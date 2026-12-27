@@ -309,11 +309,62 @@ class InterruptedWrites(unittest.TestCase):
     def test_foreign_overlay_is_left_alone(self):
         root = self.fresh()
         files, overlay = self.files(root)
-        Path(writes.journal_path(files)).write_text(json.dumps(
-            {name: {"orig": None, "old": None, "new": "0" * 64} for name in (*NAMES, OVERLAY)}), encoding="utf-8")
+        _, plan = writes._plan(files, overlay)
+        plan[OVERLAY]["new"] = "0" * 64
+        Path(writes.journal_path(files)).write_text(json.dumps(plan), encoding="utf-8")
         Path(overlay.path).write_bytes(b"foreign")
         self.recover(root)
         self.assertEqual(Path(overlay.path).read_bytes(), b"foreign")
+
+    def damaged_pair(self):
+        root = self.installed_old()
+        files, overlay = self.files(root)
+        _, plan = writes._plan(files, overlay)
+        Path(writes.journal_path(files)).write_text(json.dumps(plan), encoding="utf-8")
+        Path(files[0].path).unlink()
+        Path(files[1].path).write_bytes(bytes(1024))
+        return root
+
+    def test_interrupted_repair_of_damaged_pair(self):
+        steps = 0
+        for step, root in every_step(self.damaged_pair, self.recover):
+            with self.subTest(step=step):
+                steps += 1
+                self.recover(root)
+                self.check_recovered(root, 1)
+                self.remove(root)
+                self.check_clean(root, 1)
+        self.assertGreater(steps, 4)
+
+    def test_recovery_checks_all_backups_before_repair(self):
+        root = self.damaged_pair()
+        files, _ = self.files(root)
+        Path(files[1].orig).write_bytes(b"wrong backup")
+        before = snapshot(root)
+        with self.assertRaisesRegex(SystemExit, "Праверце цэласнасць"):
+            self.recover(root)
+        self.assertEqual(snapshot(root), before)
+
+    def test_incomplete_or_unknown_journal_preserves_files(self):
+        for invalid in ("unknown", "half", "overlay", "hash"):
+            with self.subTest(invalid=invalid):
+                root = self.damaged_pair()
+                files, _ = self.files(root)
+                journal = Path(writes.journal_path(files))
+                plan = json.loads(journal.read_bytes())
+                if invalid == "unknown":
+                    plan["unknown"] = plan[NAMES[0]]
+                elif invalid == "half":
+                    del plan[NAMES[1]]
+                elif invalid == "overlay":
+                    del plan[OVERLAY]
+                else:
+                    plan[NAMES[1]]["orig"] = "bad"
+                journal.write_text(json.dumps(plan), encoding="utf-8")
+                before = snapshot(root)
+                with self.assertRaisesRegex(SystemExit, "Праверце цэласнасць"):
+                    self.recover(root)
+                self.assertEqual(snapshot(root), before)
 
     def test_missing_game_file_waits_for_verification(self):
         root = self.installed_old()
@@ -321,7 +372,8 @@ class InterruptedWrites(unittest.TestCase):
         journal = Path(writes.journal_path(files))
         journal.write_text("{}", encoding="utf-8")
         Path(files[1].path).unlink()
-        self.recover(root)
+        with self.assertRaisesRegex(SystemExit, "Праверце цэласнасць"):
+            self.recover(root)
         self.assertTrue(journal.exists() and os.path.exists(files[1].orig))
 
 

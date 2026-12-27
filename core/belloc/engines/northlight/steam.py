@@ -15,7 +15,7 @@ from ...install.paths import inside
 from ...install.target import Target, sha256
 from . import alan_font, aw2_archive as cotr, firebreak, legacy, rmd
 from .aw2_archive import require
-from .writes import file_state, journal_path, publish, recover, remove, unfinished
+from .writes import check_pair, file_state, journal_path, publish, recover, remove, unfinished
 
 SCHEMA = 7
 TABLE = "strings"
@@ -95,16 +95,8 @@ def check_path(p):
     return text_pair("", kind, target_language(kind))[0].path
 
 
-def check_pair(pair):
-    for target in pair:
-        if not Path(target.path).is_file() or (Path(target.mark).is_file() and not Path(target.orig).is_file()):
-            raise SystemExit(VERIFY)
-    if pair[0].replaced() != pair[1].replaced():
-        raise SystemExit(VERIFY)
-
-
 def read_pair(pair, p, lang):
-    check_pair(pair)
+    check_pair(pair, VERIFY)
     files = [t.source() for t in pair]
     kind = mode(p)
     if kind == FIREBREAK:
@@ -316,8 +308,6 @@ def restore(game_dir, p, log):
     recover([*target, *graphics[:1]], journal_path(target), *graphics[1:])
     text_tracked = any(Path(x).exists() for t in target for x in (t.mark, t.orig))
     graphics_tracked = any(Path(x).exists() for t in graphics for x in (t.mark, t.orig))
-    if text_tracked:
-        check_pair(target)
     if graphics_tracked:
         generic, overlay = graphics
         check_graphics(generic, overlay)
@@ -331,7 +321,5 @@ def restore(game_dir, p, log):
         log("Northlight: пераклад ужо выдалены")
         return
     files = [*target, *graphics[:1]]
-    if not all(Path(t.path).is_file() for t in files):
-        raise SystemExit(VERIFY)
-    for message in remove(files, journal_path(target), *graphics[1:]):
+    for message in remove(files, journal_path(target), *graphics[1:], message=VERIFY):
         log(message)

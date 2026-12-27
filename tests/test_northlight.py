@@ -113,6 +113,32 @@ class NorthlightTests(unittest.TestCase):
     def files(self):
         return {f.name: f.read_bytes() for f in self.pc.iterdir()}
 
+    def test_restore_damaged_pair(self):
+        root = str(self.root)
+        a, b = map(Path, engine._files(root, self.p, "ru"))
+        for damage in ("empty", "zero", "missing", "one"):
+            with self.subTest(damage=damage):
+                engine.apply(root, self.p, log=lambda *_: None)
+                for f in ([a] if damage == "one" else [a, b]):
+                    if damage == "missing":
+                        f.unlink()
+                    else:
+                        f.write_bytes(b"" if damage == "empty" else bytes(f.stat().st_size))
+                engine.restore(root, self.p, log=lambda *_: None)
+                self.assertEqual(self.files(), self.initial)
+
+    def test_damage_and_store_update_preserve_both_backups(self):
+        root = str(self.root)
+        engine.apply(root, self.p, log=lambda *_: None)
+        a, b = map(Path, engine._files(root, self.p, "ru"))
+        a.write_bytes(b"")
+        b.write_bytes(b"store update")
+        before = self.files()
+        for action in (engine.apply, engine.restore):
+            with self.assertRaisesRegex(SystemExit, "праверце цэласнасць"):
+                action(root, self.p, log=lambda *_: None)
+            self.assertEqual(self.files(), before)
+
     def test_interrupted_write_can_be_repeated(self):
         """Абрыў у любым месцы, у тым ліку паміж файламі пары: паўтор і выдаленне працуюць."""
         quiet = lambda *_: None  # noqa: E731
