@@ -1,0 +1,37 @@
+{
+ "name": "Esoteric Ebb",
+ "engine": "csv-folder",
+ "steam_appid": 2057760,
+ "source_lang": "en",
+ "hint_lang": null,
+ "credits": "Нейрапераклад: мадэль Claude (Anthropic). Кіраўнік праекта: Віталь Аляхновіч. Чалавек яшчэ не вычытаў увесь пераклад.",
+ "_from_original": "Заглушка [] адпавядае фрагменту ў Official. Захоўваем пазіцыю сярод фраз, разметку і пунктуацыю. Гл. STYLE.md.",
+ "from_original": "\\A[^\\w\\[\\]]+\\Z|\\[\\]|(?<=\"</i>)[\\s\\S]+|[âêąę]\\b|(?<![</=\\w])(?:\\w(?:[^\\[\\]<>\"«»!?()'.âêąę-]|[âêąę](?=\\w)|(?<=\\w)['-](?=\\w))*[^\\Wâêąę]|\\w)",
+ "csv_folder": {
+  "dir": "Esoteric Ebb_Data/StreamingAssets/Localization",
+  "official": "Official",
+  "template": "Template",
+  "target": "Belarusian",
+  "code": "BE",
+  "langs": {
+   "en": "EN"
+  },
+  "fixed": {
+   "LanguageDropdown": "Беларуская",
+   "FallbackLanguage": "EN"
+  },
+  "skip": "^Glossary_(GlobalMatchRule|AdditionalMatchRule_[0-9]+)$"
+ },
+ "release": {
+  "title": "Беларускі пераклад Esoteric Ebb для галінкі Steam localization",
+  "version": "0.9.0",
+  "exe": "Esoteric Ebb.exe",
+  "file": "EsotericEbb_BE",
+  "language_name": "Беларуская",
+  "menu": "Settings → Language",
+  "contents": "Перакладзены дыялогі, заданні, прадметы, заклёны, гульнявы слоўнік і інтэрфейс.\nУсяго ў перакладзе {strings} радкоў.",
+  "how": "Ён стварае папку беларускай мовы ў каталогу гульні.\nEsoteric Ebb_Data/StreamingAssets/Localization/Belarusian\nАрыгінальныя файлы і іншыя мовы застаюцца без змен.",
+  "readme": "release/readme.txt",
+  "changes": "Тэставая версія толькі для галінкі localization у Steam. У Esoteric Ebb 1.3 беларуская мова дадаецца асобна. Перакладзены ўсе 81 846 непустых радкоў."
+ }
+}

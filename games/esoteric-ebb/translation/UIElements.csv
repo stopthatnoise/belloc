@@ -1,0 +1,418 @@
+key,src_hash,bel,note
+Credit_CreatedBy,374cd9d220fbeb7a,Аўтар гульні,
+Credit_IllustrationsBy,518c859e9bab92b5,Ілюстрацыі:,
+Credit_MusicBy,90aa99cf41a80105,Музыка:,
+Credit_Musicians,adde6c618ec26de0,Музыкі,
+Credit_ArtworkBy,57f0ebb705889edb,Афармленне,
+Credit_ProgrammingBy,0f67c2e2288e86c3,Праграмаванне:,
+Credit_SoundDesignBy,9cbcd007c3427cdc,Гукавы дызайн,
+Credit_EditingBy,80247def22bcc5c8,Мантаж выкананы,
+Credit_ProductionAssistant,631cb69702362ab7,Памочнік прадзюсара,
+Credit_DesignNSupport,7e03665614710685,Дызайн і падтрымка,
+Credit_AdditionalCollaborators,b80c4e668c4011ec,Таксама ўдзельнічалі,
+Credit_SoundtrackMasteredBy,2827e107bfb302fd,"Мастэрынг Esoteric Ebb OST, Vol. I і ""Vol. II"":",
+Credit_ReleasedOnVinylAndStreaming,78698f51d9b31193,Выпушчана на вініле і ў стрымінгу праз,
+Credit_PublishedBy,d225216a3a710dbd,Выдавец,
+Credit_Production,13a7c655a7d4213c,Вытворчасць,
+Credit_Marketing,f5904cf7a1231a7a,Маркетынг,
+Credit_Community,bb501d7877eb7ddb,Супольнасць,
+Credit_Sales,8de4e0ea7370e4e6,Продажы,
+Credit_CompanyManagement,87cd14b20c6a5d52,Кіраўніцтва кампаніі,
+Credit_Finance,b696d75511dc16f2,Фінансы,
+Credit_VoiceOvers,3e23b6999e912434,Агучванне,
+Credit_SpecialThanks,cb4a5bf0e6d6fa89,Асаблівая падзяка,
+Credit_ClosingMessage,c3d9e4630d143aee,"	ВЯЛІЗНЫ і ШЧЫРЫ дзякуй кожнаму, хто купіў гэтую маю дурнаватую гульню і пагуляў у яе (законна ці не). Апошнія два гады я меў гонар працаваць са столькімі цудоўнымі людзьмі. І ўсё ж шлях да Esoteric Ebb я прайшоў у адзіноце. Часам знясілены, часам шчаслівы, але адзін. Восем гадоў я спрабаваў і памыляўся, спускаў свае зберажэнні, прапускаў міма вушэй добрыя парады і ў адчаі малаціў пальцамі па клавішах, пакуль нарэшце нешта не атрымалася. А ўсё гэта стала магчымым толькі дзякуючы падтрымцы тых, каго не было са мной у тым цёмным пакоі. Маіх сяброў і гульцоў, маёй сям’і і калег. Усіх, хто ў інтэрнэце і ў жыцці верыў у гульню, калі ў яе варта было верыць, а асабліва тады, калі ўжо не варта было. Дзякуй, што дапамаглі мне крок за крокам дайсці да чагосьці сапраўды важнага. Спадзяюся, наступная гульня будзе яшчэ лепшая.",
+Credit_toTheDevelopersOf,7122294fd0917a15,распрацоўшчыкам гульні,
+Credit_Featuring,380c54c172f14966,З удзелам,
+Credit_WritingProgrammingDesignBy,3850b8bdd10406c3,"Тэкст, праграмаванне і дызайн:",
+Credit_SoundDesignAndAudioProducer,b098ae7937ae7bb1,Гукавы дызайнер і аўдыяпрадзюсар,
+Credit_GeneralManager,ce8b7dc6dc1fea1c,Генеральны дырэктар,
+Credit_HeadOfBusinessDevelopment,6632bc2417b91a4d,Кіраўнік аддзела развіцця бізнесу,
+Credit_BusinessDevelopmentManager,f47d9f0ebfb20e55,Менеджар па развіцці бізнесу,
+Credit_DirectorOfQualityAssurance,089890a251b699d2,Дырэктар па кантролі якасці,
+Credit_QAOperationsManager,81b13ba774281037,Менеджар аперацый QA,
+Credit_LeadQAProjectManager,2cf496a3321751fb,Вядучы менеджар праектаў QA,
+Credit_QAProjectManager,8dad3f0c45b90872,Менеджар праектаў QA,
+Credit_SeniorCQAAndLnDManager,16d91a970b2a8bae,"Старэйшы менеджар па CQA, навучанні і развіцці",
+Credit_QALabManagers,5c75e7dc09835ecf,Менеджары лабараторыі QA,
+Credit_LearningAndDevelopmentCoordinator,4e0327fc3a35fbb6,Каардынатар навучання і развіцця,
+Credit_LearningAndDevelopmentSpecialists,249940a22fa74331,Спецыялісты па навучанні і развіцці,
+Credit_FQATeamLeader,ab1d6d4533d154c1,Кіраўнік каманды FQA,
+Credit_QATesters,e9661180b4402915,Тэсціроўшчыкі,
+Credit_ITDirector,5a9e50cb1c2b4e6d,ІТ-дырэктар,
+Intro_Skip,28d03596d24eeb4e,Прапусціць,
+Credit_AGameBy,b2db0b14676c7d74,Аўтар гульні,
+Setting_Language_Title,a4fe65264ef7dbb3,Мова,
+Setting_Language_Info,97263b12156777a6,"Гульню ад пачатку задумвалі і пісалі па-англійску. Тут можна выбраць пераклад. Май на ўвазе, што ў кожным перакладзе гэтую гісторыю расказваюць крыху па-свойму, каб яна натуральна гучала на іншай мове. Мова мяняецца толькі ў інтэрфейсе і дыялогах. Вялікі дзякуй усім, хто працаваў над перакладамі!
+
+<i>Англійскі тэкст напісаў Крыстофер Бодэгорд.</i>",
+Settings_TwitchIntegration_Title,488725c3a5ddc38d,Інтэграцыя з Twitch,
+Settings_TwitchIntegration_Info,cd22a3c824bb1498,"Уключы гэтую наладу і падлучы свой уліковы запіс Twitch. І вось табе цуд! Гледачы змогуць галасаваць за твой наступны адказ у дыялогу. А адказваць так, як яны вырашылі, цябе ніхто не прымусіць. Ці ж не цудоўная рэч дэмакратыя?",
+Settings_VoiceOverMode_Title,d8618cc9f370ccf3,Рэжым агучвання,
+Settings_VoiceOverMode_Info,4d8f7bf1613aa4ba,"Поўнае агучванне — усе рэплікі чытаюць акцёры.
+Толькі ўступы — чуваць пачатак кожнага дыялогу.
+Толькі персанажы — Перазвоны маўчаць.
+Толькі Перазвоны — персанажы маўчаць.
+Гукі (класіка) — на пачатку дыялогу персанажы выдаюць гук. Як у добрыя старыя часы.
+Без агучвання — салодкая цішыня.",
+Settings_DmWantsToKillMe_Title,c6fabb5836146fd5,Майстар хоча мяне забіць,
+Settings_DmWantsToKillMe_Info,2508e2613e63a3c5,"Калі ўключыць гэты рэжым, адбудуцца наступныя змены:
+- Майстар будзе падкручваць вынікі ўсіх кідкоў на шкоду ў большы бок.
+- Калі ты атрымаеш шкоду, большую за твае бягучыя АЗ + максімальныя АЗ, ты імгненна памрэш.
+- Майстар будзе падкручваць усе твае кідкі, каб яны выходзілі крыху горшымі.
+- Зеллі, што павышаюць характарыстыкі, будуць дзейнічаць толькі да наступнага доўгага адпачынку.
+- Заблакаваныя праверкі зноў стануць даступнымі толькі пасля доўгага адпачынку. Кароткага ўжо не хопіць.
+- Складанасць усіх кідкоў павялічыцца на велічыню твайго бонуса спрактыкаванасці. Гэта недзе 2 ці 3.
+- З усіх грошай, што ты атрымліваеш, будзе спаганяцца эзатэрычны падатак у 50%.
+- Ты будзеш атрымліваць на 25% менш досведу.
+- У цябе будзе злавеснае адчуванне, што Майстар, магчыма, — <i>патэнцыйна</i> — злосная сволач. Калі ты гэта пройдзеш, то відавочна заслужыш шмат <color=red>павагі</color>.",
+Settings_NoSavescumming_Title,3d8f2ce5089c415c,Фіксаваныя кідкі,
+Settings_NoSavescumming_Info,4dbf0e85bb1991ed,"Калі ўключыць гэты рэжым, вынікі ўсіх кідкоў будуць вызначаныя загадзя. Загрузіш захаванне — выпадзе тое самае. Новы вынік можна атрымаць, толькі калі праваліш кідок. Вядома, гэты рэжым можна выключыць калі заўгодна. А можна проста не загружаць захаванне пасля кожнай няўдачы. Я ж нічога супраць не маю. Гуляй як хочаш! Я зусім не пасіўна-агрэсіўны! Перастань так на мяне глядзець!",
+Settings_BalancedDice_Title,ca1f2ef14ed718b1,Збалансаваныя косці,
+Settings_BalancedDice_Info,ca2ece4e7ab1857b,"У гэтым рэжыме менш верагодна, што чыстыя 1 ці чыстыя 20 выпадуць некалькі разоў запар.",
+Settings_NoStressMode_Title,bb7b25c9faeb7f09,Без стрэсу,
+Settings_NoStressMode_Info,32f127870db02b99,"У Esoteric Ebb часу хопіць, каб зрабіць усё неабходнае да дня выбараў. Але ёсць квэсты, якія можна выканаць толькі ў пэўныя дні і гадзіны. Тое ж і з некаторымі падзеямі. У гэтым рэжыме час ідзе крыху павольней. Раптам ты з тых, каго нервуе гадзіннік.",
+Settings_NoAnimations_Title,118a472a7aca1b0c,Імгненны тэкст,
+Settings_NoAnimations_Info,16e36802b7e4933b,Прыбірае ўсе анімацыі і аўтаматычную пракрутку з інтэрфейсу дыялогаў.,
+Settings_Limit_Unlimited,11dde17d6c3e2098,Без абмежавання,
+Settings_QuickSaveLimit_Title,ce01e9b2d17dba88,Ліміт хуткіх захаванняў,
+Settings_QuickSaveLimit_Info,708d70b697059e62,"Выберы, колькі хуткіх захаванняў пакідаць. Націсні F5, каб хутка захаваць гульню, або F9, каб яе загрузіць.",
+Settings_AutoSaveLimit_Title,81d28b540a4c2e45,Ліміт аўтазахаванняў,
+Settings_AutoSaveLimit_Info,40555ba1b2389066,"Выберы, колькі аўтазахаванняў пакідаць. Гульня захоўваецца сама, калі ты выходзіш з дыялогу або трапляеш у новую мясцовасць.
+",
+Settings_Lightmode_Title,97d934a96fdd5617,Светлы рэжым,
+Settings_Lightmode_Info,06a0909dba80dc4e,"Уключы, каб змяніць колер інтэрфейсу дыялогаў, калі табе больш падабаецца светлы фон і цёмны тэкст.",
+Settings_UISize_Title,167f10c4e746e155,Памер інтэрфейсу,
+Settings_UISize_Info,3da99eb3670161b1,"Выберы «Вялікі» або «Велізарны», калі дробны тэкст у інтэрфейсе цяжка чытаць.",
+Settings_ColorblindMode_Title,87a64784a7ba0a41,Рэжым для дальтонікаў,
+Settings_ColorblindMode_Info,51caf3b5f6a15965,"Побач з тэкстам, які звычайна вылучаецца толькі колерам, з’явяцца назвы характарыстык. ",
+Settings_Quality_Title,1b2c08a8733d7ff1,Якасць,
+Settings_Quality_Info,1a040cb3a57cc355,"Нізкая: цені нізкай якасці.
+Высокая: цені высокай якасці.",
+Settings_DisplayMode_Title,8ce318babb98d405,Рэжым экрана,
+Settings_DisplayMode_Info,71f46fa46d240a99,"Выберы рэжым экрана «Аконны», «Поўны экран» або «Без рамкі».",
+Settings_Resolutions_Title,d4055fafa3794fa8,Раздзяляльнасць,
+Settings_Resolutions_Info,d14d161c79e36530,"Выберы раздзяляльнасць, якая падыходзіць твайму манітору.",
+Settings_RefreshRate_Title,9be2cdd888b26cdd,Частата абнаўлення,
+Settings_RefreshRate_Info,26e94906d309d659,Выберы частату абнаўлення.,
+Settings_AudioInBackground_Title,8de55b61fe253632,Гук у фонавым рэжыме,
+Settings_AudioInBackground_Info,8ad84168c3582f8f,"Калі пераключышся на іншае акно і ўсё такое, пакінуць гук гульні ці выключыць і ўсё такое?",
+Settings_MasterVolumeSlider_Title,682377ad30b77f57,Агульная гучнасць,
+Settings_MasterVolumeSlider_Info,41a3981f00cdfc0e,Гучнасць усіх гукаў у гульні.,
+Settings_MusicVolumeSlider_Title,b3f848c2a09aa9ed,Музыка,
+Settings_MusicVolumeSlider_Info,2a213732846ec109,Гучнасць усёй музыкі ў гульні.,
+Settings_AmbientVolumeSlider_Title,37dbcad4e441e42b,Фонавыя гукі,
+Settings_AmbientVolumeSlider_Info,1626bc0e9e1d881a,Гучнасць агульных фонавых гукаў.,
+Settings_EnvironmentVolumeSlider_Title,5a0ac7f0960b1d7d,Гукі мясцовасці,
+Settings_EnvironmentVolumeSlider_Info,46085b05b99577e0,Гучнасць гукаў канкрэтнай мясцовасці.,
+Settings_VoiceVolumeSlider_Title,e209a191983bc94d,Галасы,
+Settings_VoiceVolumeSlider_Info,f9aaff6a2fc6f8dd,Гучнасць галасоў у гульні.,
+Settings_UIVolumeSlider_Title,aba6328486cf362d,Інтэрфейс,
+Settings_UIVolumeSlider_Info,2ee933f2d7480011,"Гучнасць гукаў кнопак, інвентару і іншых элементаў інтэрфейсу.",
+Keybind_ConfirmDelete,32bc05d70d83d083,Скасаваць прызначэнне клавішы?,
+Keybind_DuplicateWarning,2f587b19b728419d,Ужо прызначана для іншага дзеяння.,
+Settings_Keybinding_Title,f6c42866b27f3113,Клавішы,
+Settings_Keybinding_Action,64cff1319d2fd2cb,Дзеянне,
+Settings_Keybinding_Primary,efe10c80ec8a9f38,Асноўная,
+Settings_Keybinding_Alternate,1b99710fd13e12ca,Дадатковая,
+Settings_Keybinding_Controller,31df66dc9f060166,Геймпад,
+Settings_ResetKeybindings_Title,768f2c1f8e4a1697,Скінуць прывязкі,
+KeybindInfo_Primary,8569a4bb440d917b,Націсні асноўную клавішу.,
+KeybindInfo_Alternate,822d69a01a80f534,Націсні дадатковую клавішу.,
+KeybindInfo_Controller,b6e5f7d0f2373d7b,Націсні кнопку геймпада.,
+Keybind_Move,49ba63e89af69e4d,Перамяшчэнне,
+Keybind_Move_Up,1359626e7b696434,Рух уверх,
+Keybind_Move_Down,b58330ac25057a44,Рух уніз,
+Keybind_Move_Left,4f165b969549d5ec,Рух улева,
+Keybind_Move_Right,338f0879bcb2333e,Рух управа,
+Keybind_Choose,c7f937836f5d82d5,Выбраць,
+Keybind_Menu,99af6606ff9d6cd5,Меню,
+Keybind_Reject,ab604a360777735f,Адхіліць,
+Keybind_Utility,9450d833fa7707c7,Дадатковае дзеянне,
+Keybind_Running,f4ccae29e1bb0c20,Бег,
+Keybind_Highlight,07ccd15df32aa7e2,Падсветка,
+Keybind_Start,e4bb9f1ece9af926,Пачатак,
+Keybind_Select,54bf0ebbfb3e0e37,Лісток,
+Keybind_LeftShoulder,748684c97d90fa33,Левы бампер,
+Keybind_LeftTrigger,3ba65231b54a4646,Левы трыгер,
+Keybind_RightShoulder,b9107dbe5c366834,Правы бампер,
+Keybind_RightTrigger,eb5168025c8149ba,Правы трыгер,
+Keybind_CycleLanguageRight,42889731971930d4,Наступная мова,
+Keybind_CycleLanguageLeft,6023337085fee72f,Папярэдняя мова,
+Keybind_CycleFontRight,9ad19cff3fd0c9ec,Наступны шрыфт,
+Keybind_CycleFontLeft,be3f96eb06f6c075,Папярэдні шрыфт,
+Keybind_ToggleInventory,0fd19b4c4a54984a,Інвентар,
+Keybind_ToggleJournal,6187e8d7cd89500c,Журнал,
+Keybind_ToggleIdea,bf4e9099f203f65c,Ідэі,
+Keybind_ToggleSpellbook,8ff7f03bb94eb402,Кніга заклёнаў,
+Keybind_ToggleSheet,5fa850a219f648df,Лісток персанажа,
+Keybind_QuickSave,bc28553f4fa14df8,Хуткае захаванне,
+Keybind_QuickLoad,6f82b1e2bb13d6c7,Хуткая загрузка,
+Keybind_Enter,dc8659db6d416dc3,Увайсці,
+Keybind_Continue,31fbef162594de01,Далей,
+Keybind_DialogChoice1,0bb41c247c08fb6d,Варыянт адказу 1,
+Keybind_DialogChoice2,6d91cde6984ad3d3,Варыянт адказу 2,
+Keybind_DialogChoice3,ba1a16afda032b7a,Варыянт адказу 3,
+Keybind_DialogChoice4,c716a76159e20501,Варыянт адказу 4,
+Keybind_DialogChoice5,90442b79c0e7267e,Варыянт адказу 5,
+Keybind_DialogChoice6,dd2092e9f58704f9,Варыянт адказу 6,
+Keybind_DialogChoice7,3191ad61f76979d8,Варыянт адказу 7,
+Keybind_DialogChoice8,ab0ebe946a6d7173,Варыянт адказу 8,
+Keybind_DialogChoice9,5c160978e01969d9,Варыянт адказу 9,
+Keybind_DialogChoice10,1f5d6eccda166b3f,Варыянт адказу 10,
+Settings_ResetSettings_Title,c17307e2f5ac4d40,Скінуць налады,
+Settings_ResetSettings_Info,bea3f506610c9a6c,Аднавіць пачатковыя налады.,
+Settings_Category_Game,5c412a262086b970,Гульня,
+Settings_Category_Text,71988c4d8e0803ba,Тэкст,
+Settings_Category_Visuals,3d609a27c833f7b3,Графіка,
+Settings_Category_Audio,bc1b88907d3b748a,Гук,
+Settings_Category_Other,f97e9da0e3b879f0,Іншае,
+Settings_DialogTextSize_Title,edf3bf165c492e5a,Памер тэксту дыялогаў,
+Settings_DialogFonts_Title,157e9db08a96d1d5,Шрыфт дыялогаў,
+Settings_ResetKeybindingsPopup_Header,8a040e48d7561985,"Скінуць прывязкі?
+",
+Settings_ResetPopup_Header,05b7853bf154f2a5,Скінуць налады?,
+Settings_Examples_TinyText,b3208c09d4062313,Як наогул можна прачытаць такі ДРОБНЫ тэкст?,
+Settings_Examples_OstDialog,2e914312e43243fe,"Варушачы маленькімі кіпцюрастымі лапкамі, кобальд сочыць за кожным тваім рухам халоднымі, неміргучымі жоўтымі вачыма.",
+Settings_Examples_RecommendedTextSize,98d73cab91417297,"""Калі я гуляю ў Ebb, у мяне памер тэксту 24. Але раю выбраць той, які зручны менавіта табе.""",
+Settings_Examples_RecFont_Question,7472a0d1aaa615dc,"""Які шрыфт мне выбраць?""",
+Settings_Examples_RecFont_Info,97203a585361563f,"""Раю <i>Averia Serif</i>. Каб змяніць шрыфт падчас гульні, націсні <b>N або M</b> на клавіятуры ці <b>левы або правы стык</b> на геймпадзе.""",
+Settings_Examples_RecFont_Choice1,fbac37a56d2bc64a,"""Не ўказвай мне, што рабіць.""",
+Settings_Examples_RecFont_Choice2,3a6bc4c9e5d20d5b,"""Пастаўлю памер шрыфту 36 і сяду за тры цалі ад экрана.""",
+Settings_Examples_RecFont_Choice3,6d53579f91c795dc,"""Averia падыходзіць, мабыць.""",
+Settings_Examples_RecFont_Choice4,fd020de2e1c50a59,"""Добра."" (Сысці.)",
+Settings_RefreshRate_Unlimited,5b43530641e795d7,БЕЗ АБМЕЖАВАННЯ,
+Settings_RefreshRate_VSync,7eb4e8d92f68e5ca,[],
+Settings_VoiceOverMode_Option1,4dcb5c5c9c3f28fc,Поўнае агучванне,
+Settings_VoiceOverMode_Option2,fc2b3c1b3d255a18,Толькі ўступы,
+Settings_VoiceOverMode_Option3,7a6c77ea30147b32,Толькі персанажы,
+Settings_VoiceOverMode_Option4,506519b076786a0d,Толькі Перазвоны,
+Settings_VoiceOverMode_Option5,d594e19f0d32ce7b,Гукі (класіка),
+Settings_VoiceOverMode_Option6,c02a6718dfc947b5,Без агучвання,
+Settings_FontSize_Option1,a7248eeb45eb1ce2,Звычайны,
+Settings_FontSize_Option2,ab80540d98d27456,Вялікі,
+Settings_FontSize_Option3,f171571d7344d135,Велізарны,
+Settings_ColorblindMode_Option1,ca7981b46ecf2c17,Выкл.,
+Settings_ColorblindMode_Option2,7399be6206f417cb,Назвы характарыстык,
+Settings_Quality_Option1,c4ebc6d4a5832cd9,Высокая,
+Settings_Quality_Option2,f793de205ead5ac3,Нізкая,
+Settings_DisplayMode_Option1,c461dbb2bab7d8bc,Поўны экран,
+Settings_DisplayMode_Option2,b136109a5c485c1b,Без рамкі,
+Settings_DisplayMode_Option3,3f26603a2748fed3,Аконны,
+Menu_Button_NewGame,28f9044138a54b95,Новая гульня,
+Menu_Button_Load,8a6bdb6b18da586f,Загрузіць,
+Menu_Button_Save,1509f561f2416598,Захаваць,
+Menu_Button_Options,d0db8b5e364b6989,Налады,
+Menu_Button_Credits,2a6b24ad28722034,Аўтары,
+Menu_Button_Exit,d17d84a604994b72,Выйсці,
+Menu_Button_PressAnyButton,a6b0c64c4c6a353b,Націсні любую кнопку,
+Menu_Button_Resume,d640c7421da06661,Да гульні,
+Menu_Button_QuitToMenu,6a0a08550167e91a,Выйсці ў меню,
+Menu_Header_SessionNotes,e34f2651a1b43435,Нататкі сесіі,
+Menu_Button_Continue,31fbef162594de01,Далей,
+Menu_Button_Finish,a6c7a84baa6750fc,Гатова,
+Sheet_BackgroundFocus,e9b7b338a3be4bcb,Галоўнае ў мінулым,
+Sheet_PreBuilt,1dba121d9986ed43,Гатовыя варыянты,
+Menu_Button_Return,6b0143d03864993f,Назад,
+Sheet_Proficiencies,eb9590fc8c00de50,Спрактыкаванасць,
+Menu_Button_Randomize,1f7483c8a10473d3,Выпадкова,
+Menu_DeepStorage,86bc88d7f395aee4,Сховішча,
+Menu_SpellSlot_First,e01ddf6594a4387b,1-ы,
+Menu_SpellSlot_Second,c21365c7ea5b3c9d,2-і,
+Menu_SpellSlot_Third,c0d751710cfbad24,3-і,
+Menu_PreparingSpells_Title,a1f9723d00a1055e,Падрыхтоўка заклёнаў,
+Menu_PreparingSpells_Finish,a6c7a84baa6750fc,Гатова,
+Menu_PreparingSpells_Prepared,5587487c2fb78c43,Падрыхтаваныя заклёны,
+Menu_PreparingSpells_Difficulty,67b0b38839755cdd,Складанасць заклёну,
+Menu_PreparingSpells_Collected,8e5a6f6366c2f0d2,Вядомыя заклёны,
+Menu_PreparingSpells_ToPrepare,d3d50f800212d4b8,Заклёнаў для падрыхтоўкі: {0},
+Menu_PcInfo_Level_Short,ab6378f0885bfb60,Узр.,
+Menu_PcInfo_Stats_Title,b4a7365740ef880b,Характарыстыкі,
+Menu_PCInfo_Feats_Title,9194ccf56b9cace0,Адметы,
+Menu_PCInfo_Cleric_Title,f591f98d9b4b6e66,К<size=90%>лірык,
+Menu_QuestTree_ChooseFeat,83f8aede889332fc,Выбраць адмету,
+Menu_QuestTree_ForgoFeat,1ebe162f517d3f15,Адмовіцца ад адметы,
+Menu_QuestTree_QP_Show,0f3266c44aa29c95,- Паказаць галіну квэста -,
+Menu_QuestTree_QP_Hide,a628c6145a120698,- Паказаць адкрытую адмету -,
+Menu_QuestTree_TakeRoot,762cf50935d79210,Укараніць,
+Menu_QuestTree_Completed,c48179f5246e3cc7,ЗАВЕРШАНА,
+Menu_CharacterCreation_Lore,12593033bc5d791a,Лор,
+Menu_CharacterCreation_Uses,9e6151acb057025d,Ужытак,
+Menu_CharacterCreation_Role,14736a2eb9f4159f,Роля,
+Menu_LevelUpButton,61881a7c883c55ed,Павышэнне ўзроўню,
+Menu_Autosaving,afa493a83351b649,Аўтазахаванне...,
+Menu_LoadFile,52598cfd1ecb671b,- Загрузіць файл -,
+Menu_LoadConfirmation,ceb968b74bd96fd1,Загрузіць файл?,
+Menu_SaveFile,acec141e2297e3b1,- Захаваць файл -,
+Menu_NewSaveFile,271e3a08ac409005,Стварыць новы файл захавання...,
+Menu_SaveConfirmation_AltText,204e9847423e522a,Імя файла захавання,
+Menu_SaveFile_Completed,ea989088b8d06612,Захаванне завершана,
+Menu_OverwriteConfirmation,4ed0690185847ea7,Перазапісаць файл?,
+Menu_DeleteConfirmation,623089963bceec02,Выдаліць файл захавання?,
+Journal_Empty,dc255353dbbb37eb,[Гэты журнал пусты.],
+Loading_AnyKey,440aec3a57a1cd69,"Націсні любую клавішу, каб працягнуць",
+Loading_Title_DiceChecks,5d341763f5c12b25,Праверкі з кідком,
+Loading_Desc_DiceChecks,844975f2e0136e5c,"Кінь к20. Калі вынік роўны складанасці праверкі (Скл.) або вышэйшы за яе, ты прайшоў праверку.
+
+Няўдача часта бывае цікавейшая за поспех. Не бойся косці.",
+Loading_Title_LockedChecks,62a6d5c0e5a05ec3,Заблакаваныя праверкі,
+Loading_Desc_LockedChecks,19ccc9edf50ac5e3,"Некаторыя праверкі з кідком можна паўтараць. Пасля кожнай спробы трэба адпачыць. Падыдзе і кароткі, і доўгі адпачынак.
+
+А можна адразу разблакаваць праверку з дапамогай Аскепка Ёра.",
+Loading_Title_AbilityScore,221bd7df63551b31,Характарыстыкі,
+Loading_Desc_AbilityScore,9e66083936c674c3,"Характарыстыкі паказваюць, на што ты здольны.
+
+Сярэдняе значэнне — 10.
+
+Усё, што вышэй за 15, — ужо выключны вынік. За 20 — узровень паўбагоў.
+
+Калі значэнне ніжэйшае за 5, табе не пад сілу нават найпрасцейшыя задачы. Калі хоць адна характарыстыка ўпадзе да 0, ты імгненна памрэш.
+
+Мадыфікатары рыштунку тут не ўлічваюцца. Што з гэтага вынікае — здагадвайся сам.",
+Loading_Title_Chimes,23374d45fbc34100,Перазвоны,
+Loading_Desc_Chimes,a7b7195b317b3154,"У дыялогах з табой гавораць твае характарыстыкі. Іх рэплікі называюцца Перазвонамі.
+
+Калі для Перазвону пазначана складанасць (Скл.), ты пачуеш яго толькі тады, калі значэнне характарыстыкі не ніжэйшае за гэты парог.
+
+Калі стаіць пазнака FC, значэнне мусіць быць ніжэйшае за парог.",
+Loading_Title_AbilityScoreMod,ff48b74ef132fd90,Мадыфікатары характарыстык,
+Loading_Desc_AbilityScoreMod,017ad98befa18a9c,Да выніку кідка заўсёды дадаецца мадыфікатар адпаведнай характарыстыкі.,
+Loading_Title_DifficultyClass,95553d45f3fc12bd,Складанасць праверак,
+Loading_Desc_DifficultyClass,7756e86a1ad58738,Тыповыя ступені складанасці,
+Loading_Title_DialogChoices,0cb236ab293f6d44,Варыянты адказу,
+Loading_Desc_DialogChoices,6b84271599fa7720,"У дыялогу ёсць тры тыпы адказаў.
+<color=#DA5B2A>
+1. «Рэплікі ўголас».
+
+2. Думкі.
+
+3. (Дзеянні.)
+</color>
+Часам адзін варыянт адказу спалучае два ці нават усе тры тыпы.",
+Loading_Title_HiddenDialogChoices,4970cd05d9cc9f8d,Схаваныя варыянты адказу,
+Loading_Desc_HiddenDialogChoices,a7449854f3ebc3ff,"Калі пэўныя ўмовы не выкананы, некаторых варыянтаў адказу ты не ўбачыш. Але не хвалюйся. У EBB за адзін раз усіх шляхоў і не пройдзеш.",
+Loading_Title_SpellCasting,0ce3a662d1128335,Чарадзейства,
+Loading_Desc_SpellCasting,3ae8e87817e52509,"Праз цябе праходзіць боская сіла, таму ты можаш накладаць заклёны клірыка.
+
+З іх дапамогай можна лячыць, абараняцца, выконваць квэсты і адкрываць унікальныя галіны дыялогаў.
+
+Некаторыя заклёны могуць мець наступствы. Часам даводзіцца праходзіць праверку з кідком. Каб даць рады свайму заданню, без заклёнаў не абысціся.",
+Loading_Title_SituationalSpells,06555a02e814b2e4,Сітуацыйныя заклёны,
+Loading_Desc_SituationalSpells,3093928bd027a268,"Некаторыя заклёны можна накласці толькі ў пэўных сітуацыях. Затое калі выпадзе нагода, у цябе з’явіцца іншае выйсце. Дзейснае, хоць часам і рызыкоўнае.",
+Loading_Title_SpellConcentration,30a22c3923dd43aa,Засяроджанне на заклёне,
+Loading_Desc_SpellConcentration,0199c2af2c735810,"Некаторыя заклёны патрабуюць засяроджання. Адначасова можна засяродзіцца толькі на адным заклёне.
+
+Калі ты атрымаеш дастаткова шкоды, звычайна давядзецца прайсці праверку Целаскладу, каб захаваць засяроджанне. Для цябе гэта, здаецца, не праблема.
+
+Заклён перастане дзейнічаць, калі скончыцца час яго дзеяння або ты страціш засяроджанне.",
+Loading_Title_SpellScrolls,7988620eb3879239,Скруткі з чарамі,
+Loading_Desc_SpellScrolls,27e9dd0bd4d2cbc6,"Звычайна заклінальнікі трацяць цэлы скрутак, каб адзін раз накласці заклён.
+
+А ты са скруткаў запамінаеш любую магію. За лічаныя секунды. Вось які ты круты.",
+Loading_Title_PreparingSpells,a1f9723d00a1055e,Падрыхтоўка заклёнаў,
+Loading_Desc_PreparingSpells,a18bf7469f386a49,"Каб накласці заклён, спачатку трэба яго падрыхтаваць.
+
+Ты клірык-тайназнаўца, таму рыхтаваць заклёны мусіш каля СВЯТЫНІ.
+
+<i>Колькі заклёнаў можна падрыхтаваць?</i>
+<b>2 + твой узровень + мадыфікатар Інтэлекту.</b>",
+Loading_Title_SpellLevels,2a226179c98c3672,Узроўні заклёнаў,
+Loading_Desc_SpellLevels,0ae872ad5a192353,"Узровень заклёну паказвае яго моц. Цяпер заклёны вышэй за 3-і ўзровень сустракаюцца ўсё радзей.
+
+З гісторыі вядома, што смяротныя маглі накладаць заклёны аж да 9-га ўзроўню.",
+Loading_Title_SpellSlots,d3f5ff54b62bb6b3,Ячэйкі заклёнаў,
+Loading_Desc_SpellSlots,44dbbd12475b6be5,"Ад твайго ўзроўню клірыка залежыць, колькі разоў ты зможаш накласці заклён.
+
+Кожны раз ты выдаткоўваеш адну ячэйку заклёнаў.
+
+Аднавіць выдаткаваныя ячэйкі можна падчас доўгага адпачынку або з дапамогай пэўных рэчываў.",
+Loading_Desc_Cantrips,25152ff48b4adaa5,"Загаворы — гэта малыя заклёны, якія не расходуюць ячэйкі заклёнаў. Таму іх можна свабодна ўжываць у любы час.
+
+Многія карыстаюцца загаворамі ў паўсядзённым жыцці, нават тыя, каго звычайна не лічаць заклінальнікамі.",
+Loading_Title_DeathSaving,447caf4d80114b50,Ратавальныя кідкі ад смерці,
+Loading_Desc_DeathSaving,7823fdb4757045b1,"Калі ў цябе застаецца 0 АЗ, пачынай рабіць ратавальныя кідкі ад смерці.
+
+Выпала 10 або больш — поспех. Менш за 10 — няўдача.
+
+Тры поспехі — і ты вяртаешся да жыцця з 1 АЗ і адным дадатковым узроўнем знясілення.
+
+Тры няўдачы — і ты паміраеш.
+",
+Loading_Title_LevelUp,46cc8f367eea8e88,Павышэнне ўзроўню,
+Loading_Desc_LevelUp_Above,3ec394b5a06b477a,"Калі набярэш дастаткова досведу, зможаш павысіць узровень. Вось што тады зменіцца:",
+Loading_Desc_LevelUp_Below,660c9e88cfa159f6,На кожным другім узроўні ты атрымліваеш яшчэ 1 зарад боскага канала.,
+Loading_Desc_LevelUp_Gain_1,cb0f8498421d919d,Адна характарыстыка павышаецца на 1,
+Loading_Desc_LevelUp_Gain_2,1f9bb561df917d4e,Колькасць АЗ павялічваецца ў залежнасці ад мадыфікатара Целаскладу,
+Loading_Desc_LevelUp_Gain_3,5a09f37d7b019c20,Ячэек заклёнаў становіцца больш,
+Loading_Desc_LevelUp_Gain_4,0c3c082cfa3debdd,Бонус спрактыкаванасці расце,
+Loading_Desc_LevelUp_Gain_5,eeccce80fdf04cb4,Дадаецца адна косць здароўя,
+Loading_Desc_Experience,ff5160861e3ca5dc,"Ты набіраешся досведу, калі выконваеш квэсты, уступаеш у сутыкненні, абчышчаеш кішэні і проста размаўляеш з жыхарамі горада.",
+Loading_Title_ClericSubclass,3ea6f1e03176b3fd,Падклас Клірыка,
+Loading_Desc_ClericSubclass,7d5dd8783f5d7622,"Ты гуляеш за клірыка-тайназнаўцу. Можаш вывучаць заклёны любой школы і любога тыпу, нават тыя, што звычайна даступныя толькі магам, друідам і ім падобным.
+
+Калі б не гэты талент, ад цябе б ужо ўсе адвярнуліся.",
+Loading_Title_Proficiency,fb907481c9eb524a,Спрактыкаванасць,
+Loading_Desc_Proficiency,4951308b5be2ed86,"Ты спрактыкаваны ў дзвюх характарыстыках. Пры кожнай праверцы гэтых характарыстык да выніку кідка дадаецца бонус спрактыкаванасці.
+
+Бонус спрактыкаванасці роўны твайму ўзроўню клірыка.",
+Loading_Title_Accessories,b08648dbd62b71bd,Аксесуары,
+Loading_Desc_Accessories,726cabae5320c079,"У якасці аксесуараў можаш надзець тры цацанкі. Часам яны магічныя, часам не.
+
+Яны могуць павышаць або паніжаць твае характарыстыкі. Часам дзякуючы ім у размове з’яўляюцца асаблівыя варыянты адказу і адкрываюцца іншыя шляхі.",
+Loading_Title_Weapons,aafc7b0e9b9e48bd,Зброя,
+Loading_Desc_Weapons,e9e8d41f69fe3372,"Ты можаш выбраць адну зброю. У сутыкненнях ты ёю не карыстаешся, але яна можа надаць табе ўпэўненасці, змяніць твае характарыстыкі і дадаць табе стылю.",
+Loading_Title_Spellbooks,75d6649799d71997,Кнігі заклёнаў,
+Loading_Desc_Spellbooks,126077623adfce44,"Ты можаш выбраць адну кнігу заклёнаў. А ты ж заўзяты чытач, дык за кнігу заклёнаў у цябе сыдзе і часопіс, і раман, і любая іншая кніжка.
+
+Чытаць жа весела, праўда?",
+Loading_Title_Helmets,244284e3263e10eb,Шлемы,
+Loading_Desc_Helmets,c7d5e5dc181d8925,Ты не можаш зняць свой шлем. Аднак можаш памяняць яго на іншы модны і магутны галаўны ўбор.,
+Loading_Title_DivineIntervention,48d71ea975fa43cc,Боскае ўмяшанне,
+Loading_Desc_DivineIntervention,4ff841a97997f626,"Як клірык, ты добра ведаеш легенды пра Боскае ўмяшанне. Кажуць, калі ў клірыка досыць моцная сувязь са сваім богам, у цяжкую хвіліну ён можа паклікаць яго на дапамогу.
+
+Табе, вядома, з тваімі сіламі пра такое і марыць не выпадае.",
+Loading_Title_EsotericEvents,9f0fa01ab6009e0d,Эзатэрычныя з’явы,
+Loading_Desc_EsotericEvents,17ed5515dd1caed1,"У Струнах Ёра няма ладу. Часам яны расплятаюцца самым дзіўным чынам. Чым далей углыб мацерыка, тым часцей можна на свае вочы пабачыць эзатэрычныя з’явы, калі сама рэальнасць распадаецца. Часцей трапляюцца і эзатэрычныя кішэні — цэлыя абшары, дзе нанова напісаныя законы быцця.
+
+Ля Узбярэжжа эзатэрычныя з’явы рэдкія, але норвікскіх клірыкаў усё адно вучаць даваць ім рады.",
+Loading_Title_QuestingTree,b4fce9937fffc791,Дрэва квэстаў,
+Loading_Desc_QuestingTree,881b65bee51d13c4,"Дрэва квэстаў паказвае, як звязаны між сабой квэсты, якія можна выканаць падчас прыгоды.
+
+Завяршыўшы буйны квэст, можаш паспрачацца з самім сабой, каб адкрыць унікальную адмету. Але май на ўвазе, што ад тваіх рашэнняў і падчас квэста, і ў гэтай спрэчцы залежыць, якую адмету ты атрымаеш.",
+Loading_Title_Feats,9194ccf56b9cace0,Адметы,
+Loading_Desc_Feats,229a531806258dfc,"Калі завершыш буйны квэст, адкрыецца адмета. Якая менавіта — залежыць ад тваіх рашэнняў падчас квэста.
+
+Адначасова могуць дзейнічаць 4 адметы. Мяняць іх можна ў любы час.",
+Loading_Title_Journal,43b7c75d56f02a88,Журнал,
+Loading_Desc_Journal,118e01a880638308,"У журнале ёсць мапа, якую накідаў Клірык.
+
+Там жа ты знойдзеш спіс артыкулаў гласарыя, якія сабраў за час падарожжа, пераходзячы па спасылках у дыялогах.",
+Loading_Title_Exhaustion,c52628035ebf5f7e,Знясіленне,
+Loading_Desc_Exhaustion,d32971a3a0785b4e,"Калі ты выжыў дзякуючы серыі ратавальных кідкоў ад смерці, ты атрымліваеш адзін узровень знясілення.
+
+Кожны ўзровень знясілення дае −1 да ўсіх праверак з кідком. На 10-м узроўні знясілення ты паміраеш.
+
+Калі паспяхова завершыш доўгі адпачынак, знясіленне міне. Калі да світання так і не возьмеш доўгага адпачынку, атрымаеш 6 узроўняў знясілення.",
+Loading_Title_Pickpocket,f3ac5fe953d58a49,Кішэнны крадзеж,
+Loading_Desc_Pickpocket,71af0cc8cbbea7e9,"За некаторымі рэчамі сочаць. Каб іх сцягнуць, трэба прайсці праверку характарыстыкі.
+
+Пры няўдачы цябе могуць злавіць. Тады рыхтуйся тлумачыцца. Прыемнага будзе мала.",
+Loading_AbilityScore_Mod,a4d1abed0b2be4c4,МАД,
+Loading_AbilityScore_Short,de148153b07d4292,ХАР,
+Intro_Message_1,e94f24bb0bc4a13f,Пяць дзён да першых у гісторыі выбараў.,
+Intro_Message_2,2126892483a011f4,"Выбух скаланае сэрца горада.
+Ніхто не хоча з гэтым разбірацца. Таму пасылаюць <i>цябе</i>.",
+Intro_Message_Comment_1,9125e59c301884bf,НАЙДУРНЕЙШЫ клірык з усіх магчымых. ,
+Intro_Message_Comment_2,f658e9e73cd16a5c,"Адны мускулы — якраз тое, што трэба гэтаму гораду.",
+Intro_Message_3,e50381c789f3bd45,Выконвай свае квэсты ў любым парадку.,
+Intro_Message_3.1,abb6e855c69f293e,Не бойся выбіраць нешта цікавае.,
+Intro_Message_3.2,c01178a8e46156d4,І не забывай слухаць <color=#8C5D28>свой жывот.</color>,
+Intro_Message_4,2428949b9b2dfdc4,За кампанію ты вырасцеш з 1-га ўзроўню да 6-га. Згуляем прыкладна 5–8 сесій.,
+Intro_Message_5,e51cadc964742c78,"Доўгі ж шлях мне давялося прайсці, каб усё гэта сабраць.
+Спадзяюся, ты добра правядзеш час.
+<i>-[]</i>",
+Intro_Message_Comment_Finish,8911bf6a5fa89aaa,(І не забывай часта захоўвацца. У цябе літаральна НЯМА здароўя.),
+SpellTutorial,5b1711a629776c24,"<b>Падрыхтоўка заклёнаў</b>. Справа ты бачыш усе даступныя табе заклёны. Перш чым накладаць заклёны, іх трэба падрыхтаваць каля адной са святынь у горадзе. Для кожнага заклёну, які хочаш падрыхтаваць, запоўні пустую ячэйку справа. Падрыхтаваць заклён можна, толькі калі ў цябе ёсць вольная ячэйка заклёнаў адпаведнага ўзроўню.
+
+<b>Ячэйкі заклёнаў</b>. Унізе злева відаць твае ячэйкі заклёнаў. Кожны кружок абазначае адну ячэйку, якую можна выдаткаваць, каб накласці заклён. Накладаць заклёны можна толькі тады, калі для іх ёсць нагода. Калі падчас размовы можна накласці пэўны заклён, яго кнопка засвеціцца. Кнопкі заклёнаў з’явяцца побач з ячэйкамі, калі скончыш падрыхтоўку.",
+DicePart_vs,f130559f0e7ff9f8,супраць,
