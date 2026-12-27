@@ -75,9 +75,9 @@ Settings_NoStressMode_Info,32f127870db02b99,"У Esoteric Ebb часу хопіц
 Settings_NoAnimations_Title,118a472a7aca1b0c,Імгненны тэкст,
 Settings_NoAnimations_Info,16e36802b7e4933b,Прыбірае ўсе анімацыі і аўтаматычную пракрутку з інтэрфейсу дыялогаў.,
 Settings_Limit_Unlimited,11dde17d6c3e2098,Без абмежавання,
-Settings_QuickSaveLimit_Title,ce01e9b2d17dba88,Ліміт хуткіх захаванняў,
+Settings_QuickSaveLimit_Title,ce01e9b2d17dba88,Хуткія захаванні,
 Settings_QuickSaveLimit_Info,708d70b697059e62,"Выберы, колькі хуткіх захаванняў пакідаць. Націсні F5, каб хутка захаваць гульню, або F9, каб яе загрузіць.",
-Settings_AutoSaveLimit_Title,81d28b540a4c2e45,Ліміт аўтазахаванняў,
+Settings_AutoSaveLimit_Title,81d28b540a4c2e45,Аўтазахаванні,
 Settings_AutoSaveLimit_Info,40555ba1b2389066,"Выберы, колькі аўтазахаванняў пакідаць. Гульня захоўваецца сама, калі ты выходзіш з дыялогу або трапляеш у новую мясцовасць.
 ",
 Settings_Lightmode_Title,97d934a96fdd5617,Светлы рэжым,
