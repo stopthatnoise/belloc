@@ -38,6 +38,7 @@
 | FBC: Firebreak | **[0.9](https://github.com/stopthatnoise/belloc/releases/tag/fbc-firebreak-v0.9)** — тэставая версія. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
 | Drunken Goddess Reflux | **[0.9.1](https://github.com/stopthatnoise/belloc/releases/tag/drunken-goddess-reflux-v0.9.1)** — тэставая версія, толькі Windows. Лаўнчар з 0.8.0 або асобны ўсталёўшчык |
 | Zero Parades | **[0.9.0](https://github.com/stopthatnoise/belloc/releases/tag/zero-parades-v0.9.0)** — Нейрапераклад: мадэль DeepSeek 4.1-Flash пад кіраўніцтвам Арцёма Кузняцова (чалавекам цалкам не вычытаны). У гульні правераны выбарачна |
+| Esoteric Ebb | **[0.9.0](https://github.com/stopthatnoise/belloc/releases/tag/esoteric-ebb-v0.9.0)** — толькі для галінкі [`localization` у Steam](games/esoteric-ebb/README.md#як-падрыхтаваць-гульню). Лаўнчар 0.8.2 або навейшы ці асобны ўсталёўшчык |
 
 Усе выпускі — у [Releases](https://github.com/stopthatnoise/belloc/releases). Windows можа
 папярэдзіць пра невядомага выдаўца (exe не падпісаны): «Падрабязней» → «Усё роўна
