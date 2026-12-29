@@ -5,7 +5,7 @@ import json
 import os
 
 from ...config import Loc
-from ...install.paths import inside
+from ...install.paths import inside, name
 from ...install.target import Target
 from .common import SECTION
 
@@ -57,7 +57,7 @@ def extract(loc: Loc, out: str | None = None):
     def h(d):
         return {t: {hashes[t][k]: v for k, v in kv.items()} for t, kv in d.items()}
     for l in langs:
-        _write_json(os.path.join(out, f"{l}.json"), h(by_lang[l]))
+        _write_json(inside(out, f"{name(l)}.json"), h(by_lang[l]))
     _write_json(os.path.join(out, "context.json"), h(ctx))
     _write_json(os.path.join(out, "rows.json"), h(pos))
     meta = {"unity": unity_version(data_dir), "steam_buildid": loc.steam_buildid(), "rows": len(rows),

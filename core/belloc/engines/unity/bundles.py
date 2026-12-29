@@ -29,6 +29,8 @@ def save(env, path: str):
 def unity_version(game_data_dir: str) -> str | None:
     p = os.path.join(game_data_dir, "globalgamemanagers")
     if not os.path.exists(p):
+        p = os.path.join(game_data_dir, "mainData")  # старыя версіі Unity
+    if not os.path.exists(p):
         return None
     env = UnityPy.load(p)
     return next(iter(env.files.values())).unity_version

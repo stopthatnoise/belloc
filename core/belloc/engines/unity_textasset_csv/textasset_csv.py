@@ -73,10 +73,8 @@ def norm(s: str) -> str:
 
 def find_textasset(env, name: str):
     for o in env.objects:
-        if o.type.name == "TextAsset":
-            d = o.read()
-            if d.m_Name == name:
-                return o, d
+        if o.type.name == "TextAsset" and o.peek_name() == name:
+            return o, o.read()
     raise SystemExit(f"TextAsset «{name}» не знойдзены")
 
 
@@ -90,6 +88,9 @@ def layout(s: dict, src: str, text: str):
     """Радкі CSV з тэкстам → [(нумар, табліца, ключ, {слупок: тэкст}, заўвага)].
 
     s — секцыя textasset_csv, src — мова арыгінала (ключ — яе тэкст)."""
+    if s.get("format") == "xml":
+        from . import xml_table
+        return xml_table.layout(s, src, text)
     recs = [[unescape(v) for v in SPLIT.split(r)] for r, _ in records(text)]
     hdr = recs[s.get("header_row", 1)]
     col = {c: i for i, c in enumerate(hdr)}
@@ -173,6 +174,9 @@ def patched_text(s: dict, src: str, text: str, tr: dict[str, dict[str, str]],
 
     tr — {табліца: {ключ: bel}}; keyf(ключ CSV) → ключ у tr (усталёўшчык: key_hash)."""
     keyf = keyf or (lambda k: k)
+    if s.get("format") == "xml":
+        from . import xml_table
+        return xml_table.patched_text(s, src, text, tr, keyf)
     recs = records(text)
     hdr = [unescape(v) for v in SPLIT.split(recs[s.get("header_row", 1)][0])]
     i_t = hdr.index(s["langs"][s["target"]])
@@ -247,6 +251,7 @@ def patch_file(s: dict, src: str, rel: str, base: str, dest: str, tr: dict,
     fonts_wanted, ui_text = set(p.get("fonts", [])), p.get("ui_text", {})
     env = UnityPy.load(base)
     log = []
+    found_table = False
     scene_tr = tr.get(scene_text.TABLE, {})
     # кожны TextMesh правяраецца па 19-scenes; keyf ва ўсталёўшчыку запамінае
     # «бачаныя» ключы ўсіх табліц, таму шукаем «чыстым» хэшам (keyf — толькі
@@ -264,9 +269,10 @@ def patch_file(s: dict, src: str, rel: str, base: str, dest: str, tr: dict,
     for o in env.objects:
         kind = o.type.name
         if kind == "TextAsset" and rel == s["assets"]:
-            d = o.read()
-            if d.m_Name != s["textasset"]:
+            if o.peek_name() != s["textasset"]:
                 continue
+            found_table = True
+            d = o.read()
             new, n = patched_text(s, src, d.m_Script, tr, keyf)
             got = {(t, k): v[s["target"]] for _, t, k, v, _ in layout(s, src, new)}
             bad = [k for k, v in got.items() if tr.get(k[0], {}).get(keyf(k[1])) not in (None, v)]
@@ -308,6 +314,8 @@ def patch_file(s: dict, src: str, rel: str, base: str, dest: str, tr: dict,
             if total:
                 o.set_raw_data(raw)
                 log.append(f"надпіс: {total} (path_id {o.path_id})")
+    if rel == s["assets"] and not found_table:
+        raise SystemExit(f"TextAsset «{s['textasset']}» не знойдзены")
     if scene or scene is None and scene_tr:
         n = scene_text.patch_textmeshes(env, scene_bel)
         if n:

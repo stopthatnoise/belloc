@@ -48,10 +48,11 @@ def apply(game_dir: str, payload: dict, out: str | None = None, log=print) -> di
     # спачатку ўсе арыгіналы (свежыя .orig, калі Steam падмяніў файлы): надпісы
     # сцэн шукаюцца па арыгіналах усіх файлаў адразу
     bases = {rel: (t.source() if out else t.base()) for rel, t in targets.items()}
-    log("Тэкст, шрыфты (І і Ў), назва мовы, надпісы ў сцэнах…")
+    log("Табліца XML…" if s.get("format") == "xml" else
+        "Тэкст, шрыфты (І і Ў), назва мовы, надпісы ў сцэнах…")
     for rel, target in targets.items():
         base = bases[rel]
-        dest = os.path.join(out, rel) if out else target.tmp
+        dest = inside(out, rel) if out else target.tmp
         lines = patch_file(s, payload["source_lang"], rel, base, dest, tr, keyf)
         if not out:
             if not lines:                   # у гэтай версіі гульні мяняць няма чаго

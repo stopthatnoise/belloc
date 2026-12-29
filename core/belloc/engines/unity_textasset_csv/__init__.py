@@ -1,4 +1,9 @@
-"""CSV-табліца ў TextAsset класічных .assets Unity (Pony Island) — фармат у textasset_csv.py.
+"""Табліца ў TextAsset класічных .assets Unity (CSV у Pony Island, XML у INSIDE).
+
+Для XML у секцыі textasset_csv задаць format: "xml", data_dir, assets, textasset,
+langs (напрыклад, {"en": "en_us", "ru": "ru_ru"}) і target. У адзінай табліцы
+strings ключ — хэш атрыбута value з улікам рэгістра. Мовы — даччыныя элементы
+Root/string. Адсутны элемент мэтавай мовы дадаецца пры запісе перакладу.
 
 Секцыя "textasset_csv" у game.json:
   data_dir     "PonyIsland_Data"
