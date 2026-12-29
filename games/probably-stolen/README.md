@@ -47,6 +47,8 @@ PerkTable 113, PhoneDialogue 82, NewGame 78, Hint 34, Tutorial 26, Interactable 
 
 ## Праца з перакладам
 
+[Стан рэдактуры і праверкі ў гульні](EDITING.md).
+
 ```bash
 python -X utf8 -m belloc extract probably-stolen
 python -X utf8 -m belloc sync probably-stolen

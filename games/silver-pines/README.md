@@ -20,6 +20,8 @@
 
 ## Праца з перакладам
 
+[Стан рэдактуры і чарга праверак](EDITING.md)
+
 ```bash
 python -X utf8 -m belloc extract silver-pines   # бандлы гульні → local/silver-pines/source/
 python -X utf8 -m belloc sync silver-pines      # і stats / lint / glossary / fonts / patch
