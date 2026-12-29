@@ -1,0 +1,92 @@
+key,src_hash,bel,note
+IS_ATTRACTED_TO_TRIGGER,49afb5c48c6b5798,Вабяць [TARGET_CHARACTER.GetWomenMen],
+NOT_IS_ATTRACTED_TO_TRIGGER,d2902e920030b80d,#bold Не#! вабяць [TARGET_CHARACTER.GetWomenMen],
+IS_AT_WAR_WITH_TRIGGER,ee3dc7dc06249f22,"Вядзе [Concept('war', 'вайну')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+NOT_IS_AT_WAR_WITH_TRIGGER,bb4ad4b03b0ec493,"#bold Не#! вядзе [Concept('war', 'вайну')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+I_AM_AT_WAR_WITH_TRIGGER,f8e66db25949c75e,"Вы ведзяце [Concept('war', 'вайну')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+NOT_I_AM_AT_WAR_WITH_TRIGGER,2494f9927afecb15,"Вы #bold не#! ведзяце [Concept('war', 'вайну')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+THEY_ARE_AT_WAR_WITH_TRIGGER,5e4e5adfb2acb30f,"[CHARACTER.GetShortUIName|VU] [Select_CString(CHARACTER.IsLocalPlayer, 'ведзяце', 'вядзе')] [Concept('war', 'вайну')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+NOT_THEY_ARE_AT_WAR_WITH_TRIGGER,8a555240d903aaa1,"[CHARACTER.GetShortUIName|VU] #bold не#! [Select_CString(CHARACTER.IsLocalPlayer, 'ведзяце', 'вядзе')] [Concept('war', 'вайну')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+NONE_ARE_AT_WAR_WITH_TRIGGER,3781b4a90d8c20eb,"Вядзе [Concept('war', 'вайну')|E] з вамі",
+NOT_NONE_ARE_AT_WAR_WITH_TRIGGER,8764b3cc1857cbec,"#bold Не#! вядзе [Concept('war', 'вайну')|E] з вамі",
+IS_ALLIED_TO_TRIGGER,d92bbbfc72786ada,[allied|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V],
+NOT_IS_ALLIED_TO_TRIGGER,fb77bcc6e81a2289,"#bold Не#! [Concept('allied', 'ў саюзе')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+I_AM_ALLIED_TO_TRIGGER,1ac3cd77c485fdbe,"Вы [Concept('allied', 'ў саюзе')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+NOT_I_AM_ALLIED_TO_TRIGGER,073c9227094c1d68,"Вы #bold не#! [Concept('allied', 'ў саюзе')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V]",
+THEY_ARE_ALLIED_TO_TRIGGER,a6c8870cbf33d4e2,[CHARACTER.GetShortUIName|VU] у саюзе з персанажам [TARGET_CHARACTER.GetShortUIName|V],
+NOT_THEY_ARE_ALLIED_TO_TRIGGER,0e4aa1a86e018ea5,[CHARACTER.GetShortUIName|VU] #bold не#! ў саюзе з персанажам [TARGET_CHARACTER.GetShortUIName|V],
+IS_ALLIED_IN_WAR_GLOBAL,2520fb14f3fd84d1,"[allied|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V] на [Concept('war', 'вайне')|E]",
+NOT_IS_ALLIED_IN_WAR_GLOBAL,d42b981a2bf79bd2,"#bold Не#! [Concept('allied', 'ў саюзе')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V] на [Concept('war', 'вайне')|E]",
+IS_ALLIED_IN_WAR_FIRST,fa70297ccf8ca38b,"Вы і [TARGET_CHARACTER.GetShortUIName|V] — [Concept('allied', 'саюзнікі')|E] на [Concept('war', 'вайне')|E]",
+NOT_IS_ALLIED_IN_WAR_FIRST,cdfb261c41408e6f,"Вы #bold не#! [Concept('allied', 'ў саюзе')|E] з персанажам [TARGET_CHARACTER.GetShortUIName|V] на [Concept('war', 'вайне')|E]",
+IS_ALLIED_IN_WAR_THIRD,5c4e2dd90323be16,"[CHARACTER.GetShortUIName|VU] у саюзе з персанажам [TARGET_CHARACTER.GetShortUIName|V] на [Concept('war', 'вайне')|E]",
+NOT_IS_ALLIED_IN_WAR_THIRD,44a06e680cccbca6,"[CHARACTER.GetShortUIName|VU] #bold не#! ў саюзе з персанажам [TARGET_CHARACTER.GetShortUIName|V] на [Concept('war', 'вайне')|E]",
+THEY_ARE_SAME_CHARACTER_OR_ABOVE,014ef7e86be347c2,"[TARGET_CHARACTER.GetShortUIName|VU] — [CHARACTER.GetShortUIName|V], [liege|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] або вышэйшы сюзерэн",lint: [CharAreIs(…)] выкінуты — англ. макрас
+NOT_THEY_ARE_SAME_CHARACTER_OR_ABOVE,0168bda776d33c07,"[TARGET_CHARACTER.GetShortUIName|VU] — #bold не#! [CHARACTER.GetShortUIName|V], не [liege|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] і не вышэйшы сюзерэн",lint: [CharAreIs(…)] выкінуты — англ. макрас
+THEY_ARE_MYSELF_OR_ABOVE,c73f8ebf5aa6d926,"[TARGET_CHARACTER.GetShortUIName|VU] — гэта вы, ваш [liege|El] або вышэйшы сюзерэн",
+NOT_THEY_ARE__MYSELF_OR_ABOVE,447d369213f3ce8a,"[TARGET_CHARACTER.GetShortUIName|VU] — #bold не#! вы, не ваш [liege|El] і не вышэйшы сюзерэн",
+THEY_ARE_THEMSELVES_OR_ABOVE,d5a64dc55dc1062b,"[TARGET_CHARACTER.GetShortUIName|VU] — [CHARACTER.GetShortUIName|V], [liege|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] або вышэйшы сюзерэн",lint: [CharAreIs(…)] выкінуты — англ. макрас
+NOT_THEY_ARE_THEMSELVES_OR_ABOVE,2fe3f8c11ddf1cc0,"[TARGET_CHARACTER.GetShortUIName|VU] — #bold не#! [CHARACTER.GetShortUIName|V], не [liege|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] і не вышэйшы сюзерэн",lint: [CharAreIs(…)] выкінуты — англ. макрас
+THEY_ARE_LIEGE_OR_ABOVE,a817ec201929b4a3,"[TARGET_CHARACTER.GetShortUIName|VU] — [liege|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] або вышэйшы сюзерэн",lint: [CharAreIs(…)] выкінуты — англ. макрас
+NOT_THEY_ARE_LIEGE_OR_ABOVE,8a1ecefb216c36cb,"[TARGET_CHARACTER.GetShortUIName|VU] — #bold не#! [liege|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] і не вышэйшы сюзерэн",lint: [CharAreIs(…)] выкінуты — англ. макрас
+THEY_ARE_MY_LIEGE_OR_ABOVE,887d2836b783061f,[TARGET_CHARACTER.GetShortUIName|VU] — ваш [liege|El] або вышэйшы сюзерэн,
+NOT_THEY_ARE_MY_LIEGE_OR_ABOVE,ca9eac3732afec45,[TARGET_CHARACTER.GetShortUIName|VU] — #bold не#! ваш [liege|El] і не вышэйшы сюзерэн,
+THEY_ARE_THEIR_LIEGE_OR_ABOVE,ae17d592ae3dfe89,"[TARGET_CHARACTER.GetShortUIName|VU] — [liege|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] або вышэйшы сюзерэн",lint: [CharAreIs(…)] выкінуты — англ. макрас
+NOT_THEY_ARE_THEIR_LIEGE_OR_ABOVE,22d0cdf46c404a1b,"[TARGET_CHARACTER.GetShortUIName|VU] — #bold не#! [liege|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] і не вышэйшы сюзерэн",lint: [CharAreIs(…)] выкінуты — англ. макрас
+THEY_ARE_TRIBUTARY_OF_SUZERAIN_OR_ABOVE,77d8a16fbdc534a2,[TARGET_CHARACTER.GetShortUIName|VU] — [GetSuzerainRelationship(GetPlayer)|l] або вышэй,lint: [CharAreIs(…)] выкінуты — англ. макрас
+NOT_THEY_ARE_TRIBUTARY_OF_SUZERAIN_OR_ABOVE,42000c6fb40222a3,[TARGET_CHARACTER.GetShortUIName|VU] — #bold не#! [GetSuzerainRelationship(GetPlayer)|l] і не вышэй,lint: [CharAreIs(…)] выкінуты — англ. макрас
+THEY_ARE_MY_TRIBUTARY_OF_SUZERAIN_OR_ABOVE,5aa0ebbc346b0029,[TARGET_CHARACTER.GetShortUIName|VU] для вас — [GetSuzerainRelationship(GetPlayer)|l] або вышэй,
+NOT_THEY_ARE_MY_TRIBUTARY_OF_SUZERAIN_OR_ABOVE,154f4051d30f1663,[TARGET_CHARACTER.GetShortUIName|VU] для вас — #bold не#! [GetSuzerainRelationship(GetPlayer)|l] і не вышэй,
+THEY_ARE_THEIR_TRIBUTARY_OF_SUZERAIN_OR_ABOVE,8de573f532e43145,"[TARGET_CHARACTER.GetShortUIName|VU] для [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] — [GetSuzerainRelationship(GetPlayer)|l] або вышэй",lint: [CharAreIs(…)] выкінуты — англ. макрас
+NOT_THEY_ARE_THEIR_TRIBUTARY_OF_SUZERAIN_OR_ABOVE,a3f9abb10d1033b5,"[TARGET_CHARACTER.GetShortUIName|VU] для [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')] — #bold не#! [GetSuzerainRelationship(GetPlayer)|l] і не вышэй",lint: [CharAreIs(…)] выкінуты — англ. макрас
+THEY_ARE_VASSAL_OR_BELOW,03f3d5f14c282c10,"[TARGET_CHARACTER.GetShortUIName|VU] — [vassal|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+NOT_THEY_ARE_VASSAL_OR_BELOW,347ae986dc95a92e,"[TARGET_CHARACTER.GetShortUIName|VU] — #bold не#! [vassal|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+IS_ATTRACTED_TO_WOMEN_TRIGGER,dc6ccb34f75c88f3,"[Concept('attracted', 'Вабяць')|E] жанчыны",
+NOT_IS_ATTRACTED_TO_WOMEN_TRIGGER,8717a5ee153b631a,"#bold Не#! [Concept('attracted', 'вабяць')|E] жанчыны",
+IS_ATTRACTED_TO_MEN_TRIGGER,f963c1d51b52b00e,"[Concept('attracted', 'Вабяць')|E] мужчыны",
+NOT_IS_ATTRACTED_TO_MEN_TRIGGER,7b81a819c313f97c,"#bold Не#! [Concept('attracted', 'вабяць')|E] мужчыны",
+HAS_SEXUALITY_TRIGGER,726fc041810fa35e,Сексуальная арыентацыя: $SEXUALITY|V$,
+IS_ATTRACTED_TO,e76da8ab789323c2,"[Concept('attracted', 'Вабіць')|E] персанаж [TARGET_CHARACTER.GetShortUIName]",
+HAS_RELATION_CRUSH_ON_TARGET,8e245f0263e60611,"Адчувае [Concept('crush', 'сімпатыю')|E] да персанажа [TARGET_CHARACTER.GetShortUIName]",
+HAS_RELATION_BULLY_BY_TARGET,188962c2cda8e38b,"[TARGET_CHARACTER.GetShortUIName|U] — [bully|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+num_of_relation_bully_trigger,917f28a3b3243364,"Колькасць [Concept('bullies', 'крыўдзіцеляў')|E] $COMPARATOR$ $NUM|V0$",
+NUM_OF_RELATION_VICTIM_TRIGGER,89d6d631cd751711,"Колькасць [Concept('victim', 'ахвяр')|E] [Concept('bully', 'крыўдзіцеля')|E] $COMPARATOR$ $NUM|V0$",
+HAS_RELATION_VICTIM_BY_TARGET,8da868aa4d387761,"[TARGET_CHARACTER.GetShortUIName|U] — [victim|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+NUM_OF_RELATION_LOVER_TRIGGER,0aaa7f650f8e48a9,"Колькасць [Concept('lovers', 'палюбоўнікаў')|E] $COMPARATOR$ $NUM|V0$",
+HAS_RELATION_RIVAL_WITH_TARGET,44bf614ecb14ea09,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — [rivals|El],
+NOT_HAS_RELATION_RIVAL_WITH_TARGET,5dcde122a81e2678,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — не [rivals|El],
+NUM_OF_RELATION_RIVAL_TRIGGER,b5d85c495627e0d5,"Колькасць [Concept('rivalries', 'выпадкаў саперніцтва')|E] $COMPARATOR$ $NUM|V0$",
+NOT_NUM_OF_RELATION_RIVAL_TRIGGER,973ff042edef0778,"Вам трэба больш [Concept('rivals', 'сапернікаў')|E]",
+NUM_OF_RELATION_NEMESIS_TRIGGER,80c211b9e4142046,"Колькасць [Concept('nemeses', 'заклятых ворагаў')|E] $COMPARATOR$ $NUM|V0$",
+HAS_RELATION_FRIEND_WITH_TARGET,d05ab8d4dadc872c,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — [friends|El],
+NOT_HAS_RELATION_FRIEND_WITH_TARGET,83999d197a3a5631,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — не [friends|El],
+NUM_OF_RELATION_FRIEND_TRIGGER,be009f854bf6109a,"Колькасць [Concept('friends', 'сяброў')|E] $COMPARATOR$ $NUM|V0$",
+HAS_RELATION_LOVER_WITH_TARGET,e1dfcbc82776cddf,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — [lovers|El],
+HAS_RELATION_BEST_FRIEND_WITH_TARGET,96253e53d1684948,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — [best_friends|El],
+NUM_OF_RELATION_GUARDIAN_TRIGGER,391d0b22ecea65bc,"Колькасць [Concept('guardians', 'выхавальнікаў')|E] $COMPARATOR$ $NUM|V0$",
+NUM_OF_RELATION_WARD_TRIGGER,6e5349f6fe229922,"Колькасць [Concept('wards', 'выхаванцаў')|E] $COMPARATOR$ $NUM|V0$",
+NOT_NUM_OF_RELATION_WARD_TRIGGER,1d16eb40f4396b01,"Колькасць [Concept('wards', 'выхаванцаў')|E] #bold не#! $COMPARATOR$ $NUM|V0$",
+NUM_OF_RELATION_BEST_FRIEND_TRIGGER,442fbcb690f01728,"Колькасць [Concept('best_friend', 'найлепшых сяброў')|E] $COMPARATOR$ $NUM|V0$",
+NUM_OF_RELATION_CRUSH_TRIGGER,cc65ac8e94625919,"Колькасць [Concept('crushes', 'сімпатый')|E] $COMPARATOR$ $NUM|V0$",
+NUM_OF_RELATION_SOULMATE_TRIGGER,d0fff86fe98a4d6e,"Колькасць [Concept('soulmates', 'родных душ')|E] $COMPARATOR$ $NUM|V0$",
+HAS_RELATION_POSSIBLE_PARENT_OF_TARGET,2b2b1e2b354780c9,Можа быць адным з бацькоў персанажа [TARGET_CHARACTER.GetShortUIName],
+HAS_RELATION_BLOOD_BROTHER_WITH_TARGET,67401dc274e8f49a,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — пабрацімы,
+HAS_RELATION_NEMESIS_WITH_TARGET,61eb7c78ac105fa1,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — [nemeses|El],
+NOT_HAS_RELATION_NEMESIS_WITH_TARGET,4539fcc9b4755479,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — не [nemeses|El],
+HAS_RELATION_SOULMATE_WITH_TARGET,f40b6643fd50f0c8,[CHARACTER.GetShortUIName|U] і [TARGET_CHARACTER.GetShortUIName] — [soulmates|El],
+HAS_RELATION_MENTOR_WITH_TARGET,095204ca6761a3b3,"[TARGET_CHARACTER.GetShortUIName|U] — [mentor|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+HAS_RELATION_ELDER_WITH_TARGET,951d2be73d2a36a1,"[TARGET_CHARACTER.GetShortUIName|U] — [elder|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+HAS_RELATION_DISCIPLE_WITH_TARGET,2984b52bff134a33,"[TARGET_CHARACTER.GetShortUIName|U] — [disciple|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+HAS_RELATION_CREDITOR_WITH_TARGET,58d249cb5e0b23ce,"[TARGET_CHARACTER.GetShortUIName|U] — [creditor|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+HAS_RELATION_DEBTOR_WITH_TARGET,f2323050d424c260,"[TARGET_CHARACTER.GetShortUIName|U] — [debtor|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+HAS_RELATION_GUARDIAN_OF_TARGET,45548e2383148bc4," [TARGET_CHARACTER.GetShortUIName|U] — [guardian|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+HAS_RELATION_WARD_OF_TARGET,7a64f31618f4a57b,"[TARGET_CHARACTER.GetShortUIName|U] — [ward|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]",lint: [CharAreIs(…)] выкінуты — англ. макрас
+HAS_ANY_RELATION_WITH_TARGET,bfa85a5d9778c70b,Мае нейкія сувязі з персанажам [TARGET_CHARACTER.GetShortUIName],
+HAS_MOTHER_TRIGGER,05ebb5bd3c198992,Ёсць маці,
+HAS_FATHER_TRIGGER,a1ffe6041e430ba1,Ёсць бацька,
+HAS_ARTIFACT_TRIGGER,2d75cec72c3336f1,Мае артэфакты,
+NOT_HAS_ARTIFACT_TRIGGER,789f4825797820aa,Не мае артэфактаў,
+has_relation_external_clerical_puppet_global,32a57b5392c3e366,"З’яўляецца вашай [Concept('external_clerical_puppet', 'духоўнай марыянеткай')|E]",
+has_relation_external_clerical_puppet_global_not,32a57b5392c3e366,"З’яўляецца вашай [Concept('external_clerical_puppet', 'духоўнай марыянеткай')|E]",
+has_relation_external_ruler_puppet_global,cb32f3b176e160b4,"З’яўляецца вашай [Concept('external_ruler_puppet', 'свецкай марыянеткай')|E]",
+has_relation_external_ruler_puppet_global_not,cb32f3b176e160b4,"З’яўляецца вашай [Concept('external_ruler_puppet', 'свецкай марыянеткай')|E]",

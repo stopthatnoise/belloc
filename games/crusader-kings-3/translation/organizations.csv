@@ -1,0 +1,4 @@
+key,src_hash,bel,note
+FAITH_ORGANIZATION_NAME,f92775b80a07bacb,[FAITH.GetNameNoTooltip]ае духавенства,
+FAITH_ORGANIZATION_DESCRIPTION,141a68d10e8520e5,"Гэта [Concept('clergy', 'духавенства')|E] #L [FAITH.GetName|l]ай#! [Concept('faith', 'веры')|E].",
+ORGANIZATION_TOOLTIP,f2043cdf67b1d717,"#T [Organization.GetName]#!\n\n[Organization.GetDescription]\n\n#I Націсніце, каб убачыць усіх членаў арганізацыі#!",

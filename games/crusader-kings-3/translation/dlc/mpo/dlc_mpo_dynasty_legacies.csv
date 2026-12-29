@@ -1,0 +1,12 @@
+key,src_hash,bel,note
+mpo_nomad_legacy_track_name,5d5fcf91279f61e5,Качэўнікі,
+mpo_nomad_legacy_track_desc,ad68c5fbb8fb5605,"Бо ўвесь свет чакае, пакуль мы яго здабудзем",
+mpo_nomad_legacy_1_name,e316264a8199341b,Уладары стэпу,
+mpo_nomad_legacy_2_name,0de7fdfddfced7ff,Выпаленая зямля,
+mpo_nomad_legacy_2_effect_raid_intent_global,095cc967af3bf8ca,Адкрывае [raid_intent|El] #EMP «$raze_intent$»#!,
+mpo_nomad_legacy_3_name,1eef0d578366007b,Патаемная гісторыя,
+mpo_nomad_legacy_3_effect_peace_acceptance_global,8be5b3a0f572beb0,Згода на [peace|El]: #positive_value 10#!,
+mpo_nomad_legacy_4_name,028c911442b66ba0,Кара Божая,
+mpo_nomad_legacy_4_effect_kheshig_maa_global,356019bb9687c36d,Становяцца даступнымі [men_at_arms|El] «[GetMaA('kheshig').GetName]»,
+mpo_nomad_legacy_5_name,c623abaa98b7daf1,Мір вялікага хана,
+mpo_nomad_legacy_5_effect_pax_mongolica_global,bfe758fb1d7d975a,Адкрывае [decision|El] «[GetDecisionWithKey('mpo_pax_mongolica_decision').GetName]»,

@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+steal_back_artifact_outcome.1001.t,cec51ebf85a5db58,$steal_back_artifact_event_title$ поспех!,
+steal_back_artifact_outcome.1001.desc,bb100151775f595b,"Мне прыносяць артэфакт, які я [Select_CString(ROOT.Char.IsFemale, 'хацела', 'хацеў')] вярнуць, і я адчуваю вялікі гонар і не магу стрымаць усмешкі. [artifact.GetName] вяртаецца да [Select_CString(ROOT.Char.IsFemale, 'законнай уладальніцы', 'законнага ўладальніка')]!\n\nНяхай пасля выратавання мой скарб крыху падрапаны і брудны, я ўсё роўна вяду пальцамі па раскошнай паверхні... [artifact.GetName] — слаўная здабыча!",
+steal_back_artifact_outcome.1001.a,22e17eedb9436813,"Скарб вяртаецца на сваё законнае месца, у належныя рукі.",
+steal_back_artifact_outcome.1002.t,d75c904b5be35a01,$steal_back_artifact_event_title$ артэфакт украдзены!,
+steal_back_artifact_outcome.1002.desc,d69cc8bb7d7b1a72,"Сёння мне захацелася палюбавацца сваім скарбам — гэта [artifact_to_steal.GetName]... але, на свой жах, я бачу, што яго няма! #EMP Няма!#!\n\nПасля ліхаманкавых росшукаў слуга прызнаецца, што за нахабным крадзяжом стаіць [owner.GetName]! І праўда, кажуць, [owner.GetSheHe] часта [Select_CString(owner.IsFemale, 'разважала', 'разважаў')] пра тое, наколькі лепш мой скарб глядзеўся б у [owner.GetHerHis] руках...",
+steal_back_artifact_outcome.1002.a,3079d4bc2b618065,"Будзь [Select_CString(owner.IsFemale, 'праклятая гэтая ганебная зладзейка', 'пракляты гэты ганебны злодзей')]!",
+steal_back_artifact_outcome.2001.t,e927224f3fc2cbab,$steal_back_artifact_event_title$ няўдача,
+steal_back_artifact_outcome.2001,d63db3652037a7d7,"Мой хітры план пранікнення ўдаўся як трэба, але дзе ж [artifact.GetName]? Артэфакта нідзе няма!\n\nЯго перанеслі? Схавалі? Або маю ахвяру выратавала дурное шчасце... або маіх няздатных памагатых хтосьці спрытна абвёў вакол пальца. Гэты поўны правал так іх напалохаў, што больш яны мне не дапамогуць. Мая здабыча застаецца ў свайго ўладальніка...",
+steal_back_artifact_outcome.2001.a,51caa4e8e83bd89d,Не магу паверыць! #EMP Недапушчальна!#!,

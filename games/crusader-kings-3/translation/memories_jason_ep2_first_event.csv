@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+trampled_during_race_rescue_desc,c02cc8c280250601,Мяне стукнуў капытом спалоханы конь падчас непрадуманай спробы ўратаваць жыццё двум наезнікам,
+trampled_during_race_rescue_desc_second_perspective,c9b76b41c1f86013,Вас стукнуў капытом спалоханы конь падчас непрадуманай спробы ўратаваць жыццё двум наезнікам,
+trampled_during_race_rescue_desc_third_perspective,80b7fbb3693d75f5,[owner.GetName] атрымлівае капытом ад спалоханага каня падчас непрадуманай спробы ўратаваць жыццё двум наезнікам,
+successful_race_rescue_desc,f2810b75eff4a16b,"На вачах у вялікага натоўпу я [Select_CString(owner.IsFemale, 'кінулася', 'кінуўся')] наперад і [Select_CString(owner.IsFemale, 'выратавала', 'выратаваў')] двух наезнікаў ад іх спалоханых параненых коней",
+successful_race_rescue_desc_second_perspective,2367718f2e22dfc5,На вачах у вялікага натоўпу вы кінуліся наперад і выратавалі двух наезнікаў ад іх спалоханых параненых коней,
+successful_race_rescue_desc_third_perspective,aedad6244fc1e8ff,"На вачах у вялікага натоўпу [owner.GetName] [Select_CString(owner.IsFemale, 'кінулася', 'кінуўся')] наперад і [Select_CString(owner.IsFemale, 'выратавала', 'выратаваў')] двух наезнікаў ад іх спалоханых параненых коней",
+trampled_during_race_rescue,3c502f96c291c402,раненне падчас няўдалай спробы ўратаваць жыццё двум наезнікам,
+successful_race_rescue,5aa4b5df466de850,адважнае выратаванне двух наезнікаў,

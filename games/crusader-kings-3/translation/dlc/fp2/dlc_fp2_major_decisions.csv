@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+secure_mediterranean_decision,4c398101bdf2aecf,Здабыць Міжземнае мора,
+secure_mediterranean_decision_confirm,ac235f46f8ab899e,Mare Nostrum!,
+secure_mediterranean_decision.a,3f97a0b0970f53c6,"Адкрывае [casus_belli|El] «#italic Міжземнаморскае заваяванне#!»: пакуль дзейнічае мадыфікатар [Concept('house', 'роду')|E], а вы валодаеце тытулам [mediterranean_title.GetName], вы можаце заваёўваць любое графства на берагах Міжземнага мора",
+secure_mediterranean_decision.involved_notif,db4cfe03115a01de,[mediterranean_conqueror.GetPrimaryTitle.GetBaseName] — гаспадар Міжземнага мора,
+secure_mediterranean_decision.involved_notif_desc,6ac2fc34db9f461c,"[mediterranean_house.GetName] — род, які аб’яднаў астравы [mallorca.GetNameNoTier], [sardinas.GetNameNoTier] і [sicily.GetNameNoTier]. Ён абвяшчае Міжземнае мора сваім і мае права на [casus_belli|El] супраць вашых міжземнаморскіх прыбярэжных графстваў.",

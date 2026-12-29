@@ -1,0 +1,14 @@
+key,src_hash,bel,note
+feast_default_alex.100.t,6dfc6f7e515af757,Агульныя ўспаміны,
+feast_default_alex.100.desc,1b73af771f9118e7,"[Select_CString(guest.IsFemale, 'Мая', 'Мой')] [root_scope.Custom2('RelationToMeShort', SCOPE.sC('guest'))], [guest.GetTitledFirstName], [guest.Custom('quirk_pos_present')] і падсоўваецца да мяне.\n\n«[Select_CString(root_scope.IsFemale, 'Мая', 'Мой')] [root_scope.Custom('ComplimentAdjective')][Select_CString(root_scope.IsFemale, 'ая', 'ы')] [ROOT.Char.GetFirstNameNoTooltip]! Якія часы мы разам перажылі! Якія ўспаміны! — смяецца [guest.GetSheHe]. — Як заўсёды, дзень, калі мне дадзена пабыць з вамі, — радасны дзень».\n\n«Так-так! — палка ўмешваецца [other_guest.GetTitledFirstName], што сядзіць непадалёк. — Раскажыце нам пра той раз, калі [guest_memory.GetThirdPerspectiveDescription]!»",
+feast_default_alex.100.aa,e53e93b5b6fd18e2,«Не прыгадваю нічога значнага».,
+feast_default_alex.100.a,6cd8e3c81bd6da5d,"«Няхай у нас будзе яшчэ шмат добрых успамінаў, [guest.GetFirstNameNoTooltip]».",
+feast_default_alex.100.b,9d1ee942c8e95ab4,"«Ах, гэта быў і праўда #EMP цудоўны#! дзень!»",
+feast_default_alex.200.t,f1a039cfb2c5aeb3,Пошасць чутак,
+feast_default_alex.200.desc,a5dabe947ce8288e,"«[Select_CString(root_scope.IsFemale, 'Мая', 'Мой')] [guest.Custom2('RelationToMeShort', SCOPE.sC('root_scope'))], да мяне дайшлі чуткі пра пошасць, і завецца яна — [epidemic.GetName]...» — занепакоена кажа [guest.GetTitledFirstName].\n\n«Кажуць, яна лютуе ў дзяржаве [afflicted_top_liege.GetPrimaryTitle.GetBaseName], а ахвяр [sick_peasant.Custom('disease_desc_short')]... Нават [root_scope.Custom('GetExpensiveMeal')] не можа адцягнуць мяне ад гэтых думак».","?: disease_desc_short яшчэ не перакладзены — сказ пабудаваны пад выказнік «ахвяр [пакрываюць чорныя бубоны]», як у рускай"
+feast_default_alex.200.a,572a48943e9e13b0,"Гм, трэба падрыхтаваць уладанне [root_scope.GetCapitalLocation.GetTitle.GetNameNoTierNoTooltip]...",
+feast_default_alex.200.b,5e81281e094431b4,"Хадзіце сюды, супакойцеся.",
+feast_default_alex.200.c,596878da6f29126e,Памолімся за дзяржаву [afflicted_top_liege.GetPrimaryTitle.GetBaseNameNoTierNoTooltip].,
+feast_default_alex.200.d,5f3a3fb8d2155d05,"Не хвалюйцеся, сюды яна ніколі не дойдзе!",
+plague_preparations_modifier,15d2fcb95b0d3c64,Падрыхтоўка да пошасці,
+plague_preparations_modifier_desc,56d48676937438b2,Гэтыя мясціны добра падрыхтаваныя да любой пошасці.,

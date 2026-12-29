@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+charming_crush_on_me_opinion,715213d002b30846,Мае да мяне сімпатыю,
+bothersome_crush_on_me_opinion,715213d002b30846,Мае да мяне сімпатыю,
+guardian_of_heir_opinion,33dcdce6b9fa6f36,Выхавальнік вашага спадчынніка,
+guardian_of_relative_opinion,4c687474e925a09e,Выхавальнік вашага сваяка,
+guardian_of_heir_parochial_opinion,811d4238e441cc31,[GetVassalStance( 'parochial' ).GetTextIcon][GetVassalStance( 'parochial' ).GetName]: выхавальнік вашага спадчынніка,
+guardian_of_relative_parochial_opinion,c3618333a9df87fc,[GetVassalStance( 'parochial' ).GetTextIcon][GetVassalStance( 'parochial' ).GetName]: выхавальнік вашага сваяка,

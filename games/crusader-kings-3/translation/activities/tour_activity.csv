@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+activity_tour_special_type_title,d7f104d57c1e1813,[ActivityWindow.GetActivity.GetSpecialOption.GetOption.GetName]: поспех,
+activity_tour_special_type_desc,9d4313a224203b54,[ActivityWindow.GetActivity.GetSpecialOption.GetOption.GetDescription],
+activity_tour_special_type_bar_segment_0_tt,8bfafd2a8f403c35,Сегмент шкалы 1,
+activity_tour_special_type_bar_segment_1_tt,3526073d5e5b0523,Сегмент шкалы 2,
+activity_tour_special_type_bar_segment_2_tt,1916057e7f2e79e7,Сегмент шкалы 3,
+activity_tour_special_type_bar_segment_3_tt,42599e5a4883e998,Сегмент шкалы 4,

@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+TARGET_IS_NOT_OF_MY_HOUSE,5f1f654f3a62f7a8,"[TARGET_CHARACTER.GetShortUIName|U] — не [bastard|El] вашага [Concept('house', 'роду')|E]",
+HOUSE_HEAD_DOES_NOT_APPROVE,d23e2b942b9771e2,"Ваш [house_head|El], [CHARACTER.GetShortUIName], не ўхваляе гэтага ўзаконення",
+MOTHER_IS_MARRIED,7e061b350ec9d0aa,[TARGET_CHARACTER.GetShortUIName|U] у шлюбе і ніколі не прызнаецца ў нявернасці,
+WOULD_NOT_CHEAT_ON_A_PARTNER,44bc84c4ed0d4cd4,"[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'маеце', 'мае')] прынамсі аднаго партнёра, якому ніколі не [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'здрадзіце', 'здрадзіць')]",

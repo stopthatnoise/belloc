@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+travel_events.5100.t,cd64185e75ccaa3f,[ROOT.Char.GetCurrentLocation.Custom('GetProvinceTricksterSpirit')|U] пад мостам,
+travel_events.5100.desc,1b1cb87e60f8b878,"«[Select_CString(ROOT.Char.IsFemale, 'Мая пані', 'Мой пане')]! Пра гэты мост ходзіць благая слава. Пад ім жыве [ROOT.Char.GetCurrentLocation.Custom('GetProvinceTricksterSpirit')]! — крычыць [Select_CString(superstitious_traveler.IsFemale, 'мая', 'мой')] [ROOT.Char.Custom2('RelationToMe', superstitious_traveler)] [superstitious_traveler.GetTitledFirstName]. — Гэты дух дакладна накінецца на нас або праклене здалёк, калі мы будзем ехаць міма!»\n\nМае спадарожнікі пачынаюць перашэптвацца. Нехта просіць абароны ў [ROOT.Char.GetFaith.HighGodNamePossessive]. Як на тое, гэты мост — адзіная бяспечная пераправа на шмат міль вакол.",
+travel_events.5100.a,3205e25ef521409f,«Мне не страшны ніякі дэман — нават [ROOT.Char.GetCurrentLocation.Custom('GetProvinceTricksterSpirit')]!»,
+travel_events.5100.b,a6265e7cffb710b7,"«Нічога такога не існуе, [superstitious_traveler.GetTitledFirstNameNoTooltip]».",
+travel_events.5100.c,2b1c3221da850807,"«Трэба памаліцца, каб прагнаць гэтага духа».",
+travel_events.5100.d,290b3be33f0b4c80,«Які жах! Давайце пашукаем іншую дарогу».,
+custom.every_brave_or_impatient_entourage_member,8f69335b117616bd,Кожны член світы з рысай «[GetTrait('brave').GetName( GetNullCharacter )]» або «[GetTrait('impatient').GetName( GetNullCharacter )]»,
+custom.every_cynical_or_impatient_entourage_member,4df3f453d9dc34d7,Кожны член світы з рысай «[GetTrait('cynical').GetName( GetNullCharacter )]» або «[GetTrait('impatient').GetName( GetNullCharacter )]»,
+custom.every_eccentric_or_zealous_entourage_member,c329df7075c9e5a5,Кожны член світы з рысай «[GetTrait('eccentric').GetName( GetNullCharacter )]» або «[GetTrait('zealous').GetName( GetNullCharacter )]»,
+custom.every_craven_or_impatient_entourage_member,3065f822df9508d9,Кожны член світы з рысай «[GetTrait('craven').GetName( GetNullCharacter )]» або «[GetTrait('impatient').GetName( GetNullCharacter )]»,

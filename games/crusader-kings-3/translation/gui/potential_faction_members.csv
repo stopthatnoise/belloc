@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+POTENTIAL_FACTION_MEMBERS_HEADER,27a204efcfacab07,Магчымыя члены,
+NO_POTENTIAL_FACTION_MEMBERS,cf952712dda12156,#weak Магчымых членаў няма#!,
+CHARACTER_SORT_CAN_FORCE_TO_FACTION,d95aa1dc66b0aeb9,Можна прымусіць уступіць у фракцыю,
+POTENTIAL_FACTION_MEMBER_AVAILABLE,17321a8987525156,#P Можна прымусіць далучыцца#!,
+POTENTIAL_FACTION_MEMBER_POTENTIAL,82a94a9de9b8252a,"#Z Магчыма, можна прымусіць#!",
+POTENTIAL_FACTION_MEMBER_NOT_AVAILABLE,f742c62fa5ade8a1,#N Нельга прымусіць далучыцца#!,
+POTENTIAL_FACTION_MEMBER_MILITARY_STRENGTH_TT_HEADER,d8918790b7895313,#T Ваенная моц#!,
+POTENTIAL_FACTION_MEMBER_TT,227c3a362ec41205,#T $force_join_faction_interaction$#!,
+CHARACTER_SORT_OPINION_OF_LIEGE,1eed75a551f1283b,Стаўленне да сюзерэна,
+POTENTIAL_FACTION_MEMBERS_OPINION_OF_LIEGE,06849f4b40c903a4,Стаўленне да сюзерэна: [CharacterListItem.GetInt( 'opinion_of_liege' )|+],

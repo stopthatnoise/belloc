@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+pilgrimage_piousness,c49e9e5e03369d73,Дасягнута пабожнасць,
+pilgrimage_worldliness,1fc79ec9424afa49,Дасягнута свецкасць,
+pilgrimage_piousness_desc,ef8ccb8a24444900,"\n\nНаколькі пабожным пакуль выдалася ваша [pilgrimage|El].\n\nЧым вышэйшая ваша пабожнасць, тым лепшыя ўзнагароды за [activity|El] вы можаце атрымаць.",
+pilgrimage_worldliness_desc,c1b237f0a562f2e7,"\n\nНаколькі свецкім пакуль выдалася ваша [pilgrimage|El].\n\nЧым вышэйшая ваша свецкасць, тым лепшыя ўзнагароды за [activity|El] вы можаце атрымаць.",
+fallback_liturgical_province_language,0b4c66f7e914e52e,Старажытна[ROOT.Province.GetCulture.GetLanguage.GetName|l],
+fallback_liturgical_character_language,b554028259904dd6,Старажытна[ROOT.Char.GetCulture.GetLanguage.GetName|l],

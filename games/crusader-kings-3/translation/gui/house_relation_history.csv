@@ -1,0 +1,3 @@
+key,src_hash,bel,note
+HOUSE_RELATION_HISTORY_WINDOW_HEADING,fd0a563d7dce1753,[HouseRelation.GetName]: гісторыя,
+HOUSE_RELATION_HISTORY_WINDOW_ENTRY_COUNT_DEBUG,61af1578d220532d,Колькасць змен: [GetDataModelSize( HouseRelation.GetHistory )],

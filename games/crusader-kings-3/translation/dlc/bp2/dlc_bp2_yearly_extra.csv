@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+bp2_yearly_extra.0001.t,eead8b9fe172624c,Любімы дарадца,
+bp2_yearly_extra.0001.desc,90104dc1d1928dbb,"Як цікава і захапляльна! Я назіраю за працай рады, і асабліва мяне [Select_CString(target_councilor.IsFemale, 'зацікавіла адна дарадчыца', 'зацікавіў адзін дарадца')] — [ROOT.Char.Custom2( 'RelationToMe', target_councilor )], [target_councilor.GetTitledFirstName].\n\nВідавочна, што ў нас аднолькавыя захапленні. Я ўсё часцей бываю на пасяджэннях рады.",
+bp2_yearly_extra.0001.a,682b56cf758fea2a,Я хачу дапамагаць!,
+bp2_yearly_extra.0001.a.tt,93009308102b6196,"Дапамагаць ці нарабіць бязладдзя? Каб навучыцца, трэба запэцкаць рукі. ",
+bp2_yearly_extra.0001.b,ec284895c984f6b6,"Мне проста падабаецца глядзець, як яны працуюць.",
+bp2_yearly_extra.0001.b.tt,f042552e983df24e,Заўсёды бяспечней стаяць убаку і нешта сабе занатоўваць.,

@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+TEMP_GUI_INTERACTION,d4df99939c8fdfb5,$EFFECT_LIST_BULLET$ Кідае ў вязніцу #high герцага Гірта#! \n$EFFECT_LIST_BULLET$ #N Гэта #E тыранія#!: вашы падданыя страчваюць #Z 40#! #E стаўлення#! да вас#!,
+TEMP_GUI_INTERACTION_2,9ca18141954569f8,$EFFECT_LIST_BULLET$ Уся сям’я #high герцага Гірта#! страціць #Z 15#! #E стаўлення#! да мяне.\n$EFFECT_LIST_BULLET$ Страчвае #Z 30#! #E стаўлення#! да мяне #low (у вязніцы)#!,
+TEMP_GUI_INTERACTION_TITLE,0b5da8e0497da7d2,Наступствы для #high герцага Гірта Годвінсана#! з Усходняй Англіі,
+TEMP_GUI_HOOK,7b415c631e03c542,Ужыць #E кручок#!,

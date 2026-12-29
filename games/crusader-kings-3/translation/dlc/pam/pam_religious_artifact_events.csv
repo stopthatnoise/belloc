@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+pam_religious_artifact_events.0001.t,08883cc4db77ffb0,Святая справа,
+pam_religious_artifact_events.0001.desc,7f44e0e48eb171ff,"«[ROOT.Char.Custom('FormOfAddressForLiege')|U]! — усміхаючыся, уваходзіць у пакой [Select_CString(inspiration_owner.IsFemale, 'мая', 'мой')] [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('inspiration_owner'))] [inspiration_owner.GetFirstName]. — Мне гэта прыснілася!\n\nЦудоўны твор мастацтва, з любоўю вылеплены з найкаштоўнейшых самацветаў, а ўславіцца ім [ROOT.Char.GetFaith.HighGodName|U] і толькі [ROOT.Char.GetFaith.HighGodName|U]. Дайце мне патрэбныя сродкі, і я вярнуся з найпрыгажэйшым артэфактам, які толькі можа сабе ўявіць [ROOT.Char.GetTitleAsNameNoTooltip]!»\n\nСмелае абяцанне. Але ці ж часта [ROOT.Char.GetFaith.HighGodName|U] пасылае камусьці такое відзенне?",
+pam_religious_artifact_events.0001.aa,35cbd6f795b00f92,"Відаць, вам сніцца, як развязаць мой капшук!",
+pam_religious_artifact_events.0001.a,18d685ee846f3bf8,Мая пабожнасць не павінна ведаць межаў!,
+pam_religious_artifact_events.0001.b,f5b46e86cc704864,[ROOT.Char.GetFaith.HighGodName|U] абыдзецца без цацак.,
+pam_religious_artifact_events.0002.desc,2dee244d1d48fd18,"[Select_CString(inspiration_owner.IsFemale, 'Мая', 'Мой')] [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('inspiration_owner'))] [inspiration_owner.GetFirstName] кліча мяне ў замкавую капліцу. Навошта — адразу робіцца ясна, калі [inspiration_owner.GetSheHe] з гонарам паказвае мне нарэшце выкананы доўгачаканы заказ.\n\n[newly_created_artifact.GetDesc]",
+pam_religious_artifact_events.0002.a,1d6d4cc68a4e8049,"Выдатная праца, [inspiration_owner.GetFirstNameNoTooltip]!",
+create_artifact_religious_artifact_tooltip,91ca4a52eecc1e9c,"[inspiration_owner.GetShortUIName] [Select_CString(inspiration_owner.IsFemale, 'стварыла', 'стварыў')] артэфакт [SCOPE.Custom('ArtifactQuality')] работы — «[newly_created_artifact.GetName]»",

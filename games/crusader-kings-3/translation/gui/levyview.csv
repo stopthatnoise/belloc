@@ -1,0 +1,8 @@
+key,src_hash,bel,note
+LV_HEADER,be5bcf9055f928a9,Апалчэнне,
+LV_COUNTS,9a758976a8f94cf2,[LevyView.GetLivingCount|0]/[LevyView.GetMaxCount|0],
+LV_FLAVOR,3e17e4b3a0674acf,"Апалчэнне складаецца з сялянскіх атрадаў, галаварэзаў, мясцовых наймітаў і збяднелых шляхціцаў, узброеных хто чым можа. Апалчэнцаў так шмат, што ў большасці армій менавіта яны складаюць асноўную сілу.",
+LV_RAISED,ce4f2cb45e357214,Сабрана: [LevyView.GetRaisedCount|0],
+LV_UNRAISED,daef5e3b937233dc,Не сабрана,
+LV_MAINTENANCE,b1bb9c2b90ea8114,Утрыманне: [gold_i][LevyView.GetMaintenanceCost|2] за месяц,
+LV_NO_COUNTERS,c8203a6259e4e14f,"Апалчэнне ніколі не мае [Concept('counter', 'перавагі')|E] над іншымі тыпамі войскаў",

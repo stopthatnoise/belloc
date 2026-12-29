@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+SETTING_ANIMATED_PORTRAITS,7d19594bbeb08678,Анімаваныя персанажы,
+SETTING_ANIMATED_PORTRAITS_TOOLTIP,d3158bb675c026ba,"#T $SETTING_ANIMATED_PORTRAITS$\n#!Ці будуць галоўныя персанажы анімаваныя.\n\nКалі адключыць, можа павысіцца прадукцыйнасць.",
+SETTING_PORTRAITS_SSAO,0fe317f0a8ef35f1,SSAO для персанажаў,
+SETTING_PORTRAITS_SSAO_TOOLTIP,50f38d76afb79151,"#T $SETTING_PORTRAITS_SSAO$\n#!Ці ўжываць да партрэтаў зацяненне навакольнага святла ў экраннай прасторы.\n\nКалі адключыць, можа павысіцца прадукцыйнасць.",
+SETTING_PORTRAITS_BLOOM,4db9a1afc82dfa7b,Свячэнне на персанажах,
+SETTING_PORTRAITS_BLOOM_TOOLTIP,d7d46f0432e95506,"#T $SETTING_PORTRAITS_BLOOM$\n#!Ці ўжываць да партрэтаў эфект свячэння.\n\nКалі адключыць, можа павысіцца прадукцыйнасць.",

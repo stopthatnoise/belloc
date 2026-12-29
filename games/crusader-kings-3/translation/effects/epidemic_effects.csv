@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+set_epidemic_outbreak_intensity_global,f1b571ef84e12740,Інтэнсіўнасць успышкі мяняецца на $NEW_VALUE|V$,
+set_epidemic_outbreak_intensity_global_past,57350a6ce7881bf7,Інтэнсіўнасць успышкі змянілася на $NEW_VALUE|V$,
+set_epidemic_outbreak_intensity_third,8763011be98d093f,Інтэнсіўнасць успышкі пошасці «[EPIDEMIC.GetName]» мяняецца на $NEW_VALUE|V$,
+set_epidemic_outbreak_intensity_third_past,8ccede98eab9d9f4,Інтэнсіўнасць успышкі пошасці «[EPIDEMIC.GetName]» змянілася на $NEW_VALUE|V$,
+create_epidemic_outbreak_global,801f91416f97a425,Пачынаецца ўспышка пошасці «[EPIDEMIC_TYPE.GetName]» ($INTENSITY|V$),
+create_epidemic_outbreak_global_past,64918dfd9f376001,Пачалася ўспышка пошасці «[EPIDEMIC_TYPE.GetName]» ($INTENSITY|V$),
+create_epidemic_outbreak_third,4d53701ec1acf4d9,У правінцыі [PROVINCE.GetName] пачынаецца ўспышка пошасці «[EPIDEMIC_TYPE.GetName]» ($INTENSITY|V$),
+create_epidemic_outbreak_third_past,22d272d8bfa403f7,У правінцыі [PROVINCE.GetName] пачалася ўспышка пошасці «[EPIDEMIC_TYPE.GetName]» ($INTENSITY|V$),

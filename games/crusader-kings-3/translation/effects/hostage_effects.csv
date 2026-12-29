@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+I_TAKE_HOSTAGE,f77030fff04d16b1,"[TARGET_CHARACTER.GetShortUIName|U] становіцца вашым [Concept( 'hostage', 'заложнікам' )|E]",
+THEY_TAKE_HOSTAGE,d70e44dc231c02c1,"[TARGET_CHARACTER.GetShortUIName|U] становіцца [Concept( 'hostage', 'заложнікам' )|E] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ' )][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '' )]",
+I_TOOK_HOSTAGE,ed9fc6c3bc100be6,[TARGET_CHARACTER.GetShortUIName|U] цяпер ваш [hostage|El],
+THEY_TOOK_HOSTAGE,9e3f09888346446f,"[TARGET_CHARACTER.GetShortUIName|U] цяпер [hostage|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ' )][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '' )]",
+I_RETURN_FROM_HOSTAGE,5bb898c6c3bb16bd,"Я больш не буду [Concept( 'hostage', 'заложнікам' )|E]",
+THEY_RETURN_FROM_HOSTAGE,7e86b900f65aa61d,"[CHARACTER.GetName] больш не будзе [Concept( 'hostage', 'заложнікам' )|E]",
+I_RETURNED_FROM_HOSTAGE,f594e34982389d02,Я больш не [hostage|El],
+THEY_RETURNED_FROM_HOSTAGE,3f0ccb1bc9e7bfa3,[CHARACTER.GetName] больш не [hostage|El],
+I_ATTACK_TRUCE_HOSTAGE_FATE,eb8bb1a6494e30d0,"#X Вы вырашаеце лёс [Concept( 'hostage', 'заложніка' )|E]: [TARGET_CHARACTER.GetShortUIName|U]#!",
+THEY_ATTACK_TRUCE_HOSTAGE_FATE,104d3db7aa521c47,"#X Вырашае лёс [Concept( 'hostage', 'заложніка' )|E]: [TARGET_CHARACTER.GetShortUIName|U]#!",

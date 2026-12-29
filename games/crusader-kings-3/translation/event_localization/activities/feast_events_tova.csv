@@ -1,0 +1,8 @@
+key,src_hash,bel,note
+feast_events_tova.0001.t,f1dc2868537f687a,Дзіва на вякі,
+feast_events_tova.0001.desc,e91bc12f38a16c49,"Госці рухаюцца, нібы ў сне наяве, зачараваныя сонечным купалам майго палаца і дзівосным фантанам. Густы водар садовых курэнняў вісіць у паветры і песціць сэрцы і душы ўсіх, каго кране. \n\n«[ROOT.Char.Custom('FormOfAddressForLiege')|U], гэтым палацам вы пераўзышлі самі сябе! У кожнай дробязі відаць майстэрства вашых дойлідаў», — кажа [honorary_guest.GetTitledFirstName], і па натоўпе вакол прабягае ўхвальны шэпт. \n\nУсе госці паварочваюцца і з чаканнем глядзяць на мяне: мабыць, трэба сказаць некалькі слоў пра палац.",
+feast_events_tova.0001.a,1fb330106dcc532d,"Годнае месца, каб прымаць нас, магутных ваяроў!",
+feast_events_tova.0001.b,5e7ab692422cc632,"Дазвольце, я пакажу вам тут усё, [honorary_guest.GetTitledFirstNameNoTooltip].",
+feast_events_tova.0001.b.success,31766ada5969f59f,[honorary_guest.GetTitledFirstNameNoTooltip] у вялікім захапленні ад вашай раскошы,
+feast_events_tova.0001.b.failure,a7d7e996b3b3e251,"[honorary_guest.GetTitledFirstNameNoTooltip] у захапленні ад палаца, але вашу пахвальбу прапускае міма вушэй",
+feast_events_tova.0001.c,c4a5d802556d4bd1,"Сапраўды, гэта вялікі помнік майму праўленню.",

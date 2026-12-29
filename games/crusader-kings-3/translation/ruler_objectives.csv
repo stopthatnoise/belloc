@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+RULER_OBJECTIVE_WINDOW_TITLE,d9c1c807018aa0c7,Мэта правіцеля: [Decision.GetTitleForPlayer],
+RULER_OBJECTIVE_WINDOW_PROGRESS,e045d152535eeb65,Мэта выканана на #S [HudRulerObjective.GetEstimatedProgress]%#!,
+RULER_OBJECTIVE_WINDOW_ALREADY_DOING,8dda441c7e442658,Ужо займаецца,
+RULER_OBJECTIVE_WINDOW_CONSIDER_DOING,bb1820dfaed7deae,Думае заняцца,
+RULER_OBJECTIVE_WINDOW_UPDATE_ADVICE,71b7c921e150969d,#D Абнавіць параду (dev)#!,
+RULER_OBJECTIVE_WINDOW_ABANDON,d09252c46a7b55e6,Адмовіцца,
+RULER_OBJECTIVE_ADVICE_ITEM_RELEVANCE,c6f9cd585332ea0c,(Актуальн.: [RulerObjectiveAdvice.GetRelevance]),
+SHOW_RULER_OBJECTIVE,15ac701abe4f5975,Паказаць мэту правіцеля: #S [Decision.GetTitleForPlayer]#!,
+INVALID_SET_RULER_OBJECTIVE_DECISION_COMMAND,875ef5765c9e1646,[Character.GetName] — не гулец.,
+SET_RULER_OBJECTIVE_DECISION,2dc5b7f072db049a,Зрабіць мэтай рашэнне «[Decision.GetName]».,
+CHANGE_RULER_OBJECTIVE_DECISION,34c107227f39fcba,Змяніць мэту на рашэнне «[Decision.GetName]».,
+ABANDON_RULER_OBJECTIVE_DECISION,24d9b7105271b8cc,Адмовіцца ад мэты «[Decision.GetName]».,

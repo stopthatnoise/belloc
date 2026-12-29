@@ -1,0 +1,7180 @@
+{
+ "_about": "Пачкі CK3 (core/belloc/batch.py). Збіраюцца скрыптам research/make_batches.py — правіць лепш яго. Радок бярэ першая пачка ў парадку файла, таму першай стаіць хваля 9 (імёны, дынастыі і назвы зямель). Хвалі: 1 — інтэрфейс і тэрміны, 2 — астатняе базавае, 3 — падзеі, 4 — DLC, 5 — падзеі DLC, 8 — склонавыя формы і прыметнікі асобных рускіх табліц. Паўторы (_repeats) — толькі ў табліцах падзей: кароткія радкі інтэрфейсу (займеннікі her → яе/ёй) з аднолькавым англійскім тэкстам патрабуюць розных перакладаў.",
+ "_repeats": [
+  {
+   "tables": "^event_localization/|^(?!names/|dynasties/)(?:.*/)?[^/]*event[^/]*$",
+   "by": [
+    "en"
+   ]
+  }
+ ],
+ "w9-china": {
+  "wave": 9,
+  "title": "Кітайскія імёны, прозвішчы і галіны родаў",
+  "rows": [
+   {
+    "table": "names/chinese_character_names"
+   },
+   {
+    "table": "dynasties/chinese_dynasty_names"
+   },
+   {
+    "table": "dynasties/chinese_house_name"
+   }
+  ]
+ },
+ "w9-families": {
+  "wave": 9,
+  "title": "Сямейныя і купецкія тытулы, кампаніі",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_merchant_titles"
+   },
+   {
+    "table": "dlc/gdp/gdp_starting_merchant_titles"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_titles"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_korea_titles"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_other_titles"
+   },
+   {
+    "table": "titles",
+    "match": "^c_(?:nf_|merchant_|republic_suffix$)"
+   }
+  ]
+ },
+ "w9-realms": {
+  "wave": 9,
+  "title": "Назвы дынастый і іх дзяржаў",
+  "rows": [
+   {
+    "table": "names/culture_dynasty_title_names"
+   }
+  ]
+ },
+ "w9-cultural-01": {
+  "wave": 9,
+  "title": "Культурныя назвы зямель, частка 1",
+  "rows": [
+   {
+    "table": "titles_cultural_names",
+    "slice": [
+     0,
+     1625
+    ]
+   }
+  ]
+ },
+ "w9-cultural-02": {
+  "wave": 9,
+  "title": "Культурныя назвы зямель, частка 2",
+  "rows": [
+   {
+    "table": "titles_cultural_names",
+    "slice": [
+     1625,
+     null
+    ]
+   }
+  ]
+ },
+ "w9-lands-01": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 1",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     0,
+     12602
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-02": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 2",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     12602,
+     13938
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-03": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 3",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     13938,
+     15291
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-04": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 4",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     15291,
+     16662
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-05": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 5",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     16662,
+     17977
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-06": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 6",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     17977,
+     19277
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-07": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 7",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     19277,
+     20579
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-08": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 8",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     20579,
+     21884
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-09": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 9",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     21884,
+     23190
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-10": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 10",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     23190,
+     24492
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-11": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 11",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     24492,
+     26110
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-12": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 12",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     26110,
+     27793
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-13": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 13",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     27793,
+     29787
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-lands-14": {
+  "wave": 9,
+  "title": "Назвы зямель і прыметнікі, частка 14",
+  "rows": [
+   {
+    "table": "titles",
+    "slice": [
+     29787,
+     null
+    ],
+    "exclude": "^TITLE_|_tooltip$"
+   }
+  ]
+ },
+ "w9-dynasties-01": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 1",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     0,
+     1300
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-02": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 2",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     1300,
+     2600
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-03": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 3",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     2600,
+     3900
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-04": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 4",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     3900,
+     5200
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-05": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 5",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     5200,
+     6500
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-06": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 6",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     6500,
+     7800
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-07": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 7",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     7800,
+     9100
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-08": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 8",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     9100,
+     10400
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-09": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 9",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     10400,
+     11700
+    ]
+   }
+  ]
+ },
+ "w9-dynasties-10": {
+  "wave": 9,
+  "title": "Дынастыі і роды, частка 10",
+  "rows": [
+   {
+    "table": "dynasties/dynasty_names",
+    "slice": [
+     11700,
+     null
+    ]
+   }
+  ]
+ },
+ "w9-names-01": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 1",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     0,
+     1560
+    ]
+   }
+  ]
+ },
+ "w9-names-02": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 2",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     1560,
+     3120
+    ]
+   }
+  ]
+ },
+ "w9-names-03": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 3",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     3120,
+     4680
+    ]
+   }
+  ]
+ },
+ "w9-names-04": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 4",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     4680,
+     6240
+    ]
+   }
+  ]
+ },
+ "w9-names-05": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 5",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     6240,
+     7800
+    ]
+   }
+  ]
+ },
+ "w9-names-06": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 6",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     7800,
+     9360
+    ]
+   }
+  ]
+ },
+ "w9-names-07": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 7",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     9360,
+     10920
+    ]
+   }
+  ]
+ },
+ "w9-names-08": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 8",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     10920,
+     12480
+    ]
+   }
+  ]
+ },
+ "w9-names-09": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 9",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     12480,
+     14040
+    ]
+   }
+  ]
+ },
+ "w9-names-10": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 10",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     14040,
+     15600
+    ]
+   }
+  ]
+ },
+ "w9-names-11": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 11",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     15600,
+     17160
+    ]
+   }
+  ]
+ },
+ "w9-names-12": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 12",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     17160,
+     18720
+    ]
+   }
+  ]
+ },
+ "w9-names-13": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 13",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     18720,
+     20280
+    ]
+   }
+  ]
+ },
+ "w9-names-14": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 14",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     20280,
+     21840
+    ]
+   }
+  ]
+ },
+ "w9-names-15": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 15",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     21840,
+     23400
+    ]
+   }
+  ]
+ },
+ "w9-names-16": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 16",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     23400,
+     24960
+    ]
+   }
+  ]
+ },
+ "w9-names-17": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 17",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     24960,
+     26520
+    ]
+   }
+  ]
+ },
+ "w9-names-18": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 18",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     26520,
+     28080
+    ]
+   }
+  ]
+ },
+ "w9-names-19": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 19",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     28080,
+     29640
+    ]
+   }
+  ]
+ },
+ "w9-names-20": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 20",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     29640,
+     31200
+    ]
+   }
+  ]
+ },
+ "w9-names-21": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 21",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     31200,
+     32760
+    ]
+   }
+  ]
+ },
+ "w9-names-22": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 22",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     32760,
+     34320
+    ]
+   }
+  ]
+ },
+ "w9-names-23": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 23",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     34320,
+     35880
+    ]
+   }
+  ]
+ },
+ "w9-names-24": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 24",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     35880,
+     37440
+    ]
+   }
+  ]
+ },
+ "w9-names-25": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 25",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     37440,
+     39000
+    ]
+   }
+  ]
+ },
+ "w9-names-26": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 26",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     39000,
+     40560
+    ]
+   }
+  ]
+ },
+ "w9-names-27": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 27",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     40560,
+     42120
+    ]
+   }
+  ]
+ },
+ "w9-names-28": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 28",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     42120,
+     43680
+    ]
+   }
+  ]
+ },
+ "w9-names-29": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 29",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     43680,
+     45240
+    ]
+   }
+  ]
+ },
+ "w9-names-30": {
+  "wave": 9,
+  "title": "Імёны персанажаў, частка 30",
+  "rows": [
+   {
+    "table": "names/character_names",
+    "slice": [
+     45240,
+     null
+    ]
+   }
+  ]
+ },
+ "w1-at-clausewitz-01": {
+  "wave": 1,
+  "title": "@clausewitz/cw_date, @clausewitz/cw_mods, @clausewitz/cw_settings_warnings, @clausewitz/cw_tools і яшчэ 1 (~412 сл.)",
+  "rows": [
+   {
+    "table": "@clausewitz/cw_date"
+   },
+   {
+    "table": "@clausewitz/cw_mods"
+   },
+   {
+    "table": "@clausewitz/cw_settings_warnings"
+   },
+   {
+    "table": "@clausewitz/cw_tools"
+   },
+   {
+    "table": "@clausewitz/text_utils/cw_text_utils"
+   }
+  ]
+ },
+ "w1-at-jomini-01": {
+  "wave": 1,
+  "title": "@jomini/account/account_gui, @jomini/achievements/achievements, @jomini/credits/credits, @jomini/jomini/coat_of_arms/coat_of_arms і яшчэ 10 (~1603 сл.)",
+  "rows": [
+   {
+    "table": "@jomini/account/account_gui"
+   },
+   {
+    "table": "@jomini/achievements/achievements"
+   },
+   {
+    "table": "@jomini/credits/credits"
+   },
+   {
+    "table": "@jomini/jomini/coat_of_arms/coat_of_arms"
+   },
+   {
+    "table": "@jomini/jomini/date"
+   },
+   {
+    "table": "@jomini/jomini/formatting"
+   },
+   {
+    "table": "@jomini/jomini/jomini_graphics_settings"
+   },
+   {
+    "table": "@jomini/jomini/multiplayer_gui/multiplayer_gui"
+   },
+   {
+    "table": "@jomini/jomini/notifications"
+   },
+   {
+    "table": "@jomini/jomini/script_system/script_system"
+   },
+   {
+    "table": "@jomini/jomini/script_system/trigger_system"
+   },
+   {
+    "table": "@jomini/music_player"
+   },
+   {
+    "table": "@jomini/settings/settings"
+   },
+   {
+    "table": "@jomini/social/social"
+   }
+  ]
+ },
+ "w1-accolades-01": {
+  "wave": 1,
+  "title": "accolades/accolades (~2423 сл.)",
+  "rows": [
+   {
+    "table": "accolades/accolades"
+   }
+  ]
+ },
+ "w1-activities-01": {
+  "wave": 1,
+  "title": "activities/activity_scripted_effects, activities/gruesome_festival_activity, activities/hunt_activity, activities/pilgrimage_activity і яшчэ 1 (~2583 сл.)",
+  "rows": [
+   {
+    "table": "activities/activity_scripted_effects"
+   },
+   {
+    "table": "activities/gruesome_festival_activity"
+   },
+   {
+    "table": "activities/hunt_activity"
+   },
+   {
+    "table": "activities/pilgrimage_activity"
+   },
+   {
+    "table": "activities/tour_activity"
+   }
+  ]
+ },
+ "w1-blood-brothers-01": {
+  "wave": 1,
+  "title": "blood_brothers/blood_brothers (~1 сл.)",
+  "rows": [
+   {
+    "table": "blood_brothers/blood_brothers"
+   }
+  ]
+ },
+ "w1-bookmark-01": {
+  "wave": 1,
+  "title": "bookmark/bookmark (~116 сл.)",
+  "rows": [
+   {
+    "table": "bookmark/bookmark"
+   }
+  ]
+ },
+ "w1-credits-01": {
+  "wave": 1,
+  "title": "credits/credits (~939 сл.)",
+  "rows": [
+   {
+    "table": "credits/credits"
+   }
+  ]
+ },
+ "w1-culture-01": {
+  "wave": 1,
+  "title": "culture/culture_creation_names, culture/culture_gfx, culture/culture_name_lists, culture/culture_titles і яшчэ 4 (~3621 сл.)",
+  "rows": [
+   {
+    "table": "culture/culture_creation_names"
+   },
+   {
+    "table": "culture/culture_gfx"
+   },
+   {
+    "table": "culture/culture_name_lists"
+   },
+   {
+    "table": "culture/culture_titles"
+   },
+   {
+    "table": "culture/cultures"
+   },
+   {
+    "table": "culture/placeholder_new_culture_titles"
+   },
+   {
+    "table": "culture/traditions/cultural_heritages"
+   },
+   {
+    "table": "culture/traditions/cultural_languages"
+   }
+  ]
+ },
+ "w1-custom-localization-01": {
+  "wave": 1,
+  "title": "custom_localization/ach_custom_loc, custom_localization/ai_value_custom_loc, custom_localization/animal_custom_loc, custom_localization/appropriate_generic_words і яшчэ 38 (~11955 сл.)",
+  "rows": [
+   {
+    "table": "custom_localization/ach_custom_loc"
+   },
+   {
+    "table": "custom_localization/ai_value_custom_loc"
+   },
+   {
+    "table": "custom_localization/animal_custom_loc"
+   },
+   {
+    "table": "custom_localization/appropriate_generic_words"
+   },
+   {
+    "table": "custom_localization/body_part_custom_loc"
+   },
+   {
+    "table": "custom_localization/building_custom_loc"
+   },
+   {
+    "table": "custom_localization/casus_belli_custom_loc"
+   },
+   {
+    "table": "custom_localization/ce1_custom_loc"
+   },
+   {
+    "table": "custom_localization/character_descriptions"
+   },
+   {
+    "table": "custom_localization/character_relations"
+   },
+   {
+    "table": "custom_localization/colors_custom_loc"
+   },
+   {
+    "table": "custom_localization/compliment_custom_loc"
+   },
+   {
+    "table": "custom_localization/conversation_subjects"
+   },
+   {
+    "table": "custom_localization/divinity_custom_loc"
+   },
+   {
+    "table": "custom_localization/dynasty_custom_loc"
+   },
+   {
+    "table": "custom_localization/ep2_custom_loc"
+   },
+   {
+    "table": "custom_localization/friendly_custom_loc"
+   },
+   {
+    "table": "custom_localization/generic_custom_loc_strings"
+   },
+   {
+    "table": "custom_localization/government_custom_loc"
+   },
+   {
+    "table": "custom_localization/greeting_custom_loc"
+   },
+   {
+    "table": "custom_localization/health_custom_loc"
+   },
+   {
+    "table": "custom_localization/insult_custom_loc"
+   },
+   {
+    "table": "custom_localization/lifestyle_custom_loc"
+   },
+   {
+    "table": "custom_localization/lover_custom_loc"
+   },
+   {
+    "table": "custom_localization/magic_custom_loc"
+   },
+   {
+    "table": "custom_localization/mpo_custom_loc"
+   },
+   {
+    "table": "custom_localization/notification_loc"
+   },
+   {
+    "table": "custom_localization/pam_custom_loc"
+   },
+   {
+    "table": "custom_localization/personal_details_loc"
+   },
+   {
+    "table": "custom_localization/personality_quirks"
+   },
+   {
+    "table": "custom_localization/personality_trait_loc"
+   },
+   {
+    "table": "custom_localization/pet_custom_loc"
+   },
+   {
+    "table": "custom_localization/poetry_loc"
+   },
+   {
+    "table": "custom_localization/prison_custom_loc"
+   },
+   {
+    "table": "custom_localization/reaction_custom_loc"
+   },
+   {
+    "table": "custom_localization/regional_custom_loc"
+   },
+   {
+    "table": "custom_localization/religion_custom_loc"
+   },
+   {
+    "table": "custom_localization/secrets_custom_loc"
+   },
+   {
+    "table": "custom_localization/seduction_custom_loc"
+   },
+   {
+    "table": "custom_localization/signature_weapon_custom_loc"
+   },
+   {
+    "table": "custom_localization/single_combat_custom_loc"
+   },
+   {
+    "table": "custom_localization/tgp_custom_loc"
+   }
+  ]
+ },
+ "w1-custom-localization-02": {
+  "wave": 1,
+  "title": "custom_localization/title_custom_loc, custom_localization/titles_and_rank_custom_loc, custom_localization/trait_adjectives_custom_loc, custom_localization/unfriendly_custom_loc і яшчэ 2 (~280 сл.)",
+  "rows": [
+   {
+    "table": "custom_localization/title_custom_loc"
+   },
+   {
+    "table": "custom_localization/titles_and_rank_custom_loc"
+   },
+   {
+    "table": "custom_localization/trait_adjectives_custom_loc"
+   },
+   {
+    "table": "custom_localization/unfriendly_custom_loc"
+   },
+   {
+    "table": "custom_localization/vassals_custom_loc"
+   },
+   {
+    "table": "custom_localization/weird_object_custom_loc"
+   }
+  ]
+ },
+ "w1-decisions-01": {
+  "wave": 1,
+  "title": "decisions/ai_building_decisions (~8 сл.)",
+  "rows": [
+   {
+    "table": "decisions/ai_building_decisions"
+   }
+  ]
+ },
+ "w1-domiciles-01": {
+  "wave": 1,
+  "title": "domiciles/domicile_chinese_estate, domiciles/domicile_types, domiciles/domicile_yurt (~3272 сл.)",
+  "rows": [
+   {
+    "table": "domiciles/domicile_chinese_estate"
+   },
+   {
+    "table": "domiciles/domicile_types"
+   },
+   {
+    "table": "domiciles/domicile_yurt"
+   }
+  ]
+ },
+ "w1-dynasty-legacies-01": {
+  "wave": 1,
+  "title": "dynasty_legacies/legacies (~141 сл.)",
+  "rows": [
+   {
+    "table": "dynasty_legacies/legacies"
+   }
+  ]
+ },
+ "w1-effects-01": {
+  "wave": 1,
+  "title": "effects/domicile_effects, effects/epidemic_effects, effects/holy_site_effects, effects/hostage_effects і яшчэ 4 (~421 сл.)",
+  "rows": [
+   {
+    "table": "effects/domicile_effects"
+   },
+   {
+    "table": "effects/epidemic_effects"
+   },
+   {
+    "table": "effects/holy_site_effects"
+   },
+   {
+    "table": "effects/hostage_effects"
+   },
+   {
+    "table": "effects/house_relation_effects"
+   },
+   {
+    "table": "effects/legend_effects"
+   },
+   {
+    "table": "effects/maa_effects"
+   },
+   {
+    "table": "effects/ruler_objective_effects"
+   }
+  ]
+ },
+ "w1-enum-01": {
+  "wave": 1,
+  "title": "enum/land_tier (~14 сл.)",
+  "rows": [
+   {
+    "table": "enum/land_tier"
+   }
+  ]
+ },
+ "w1-great-projects-01": {
+  "wave": 1,
+  "title": "great_projects/great_project (~391 сл.)",
+  "rows": [
+   {
+    "table": "great_projects/great_project"
+   }
+  ]
+ },
+ "w1-gui-01": {
+  "wave": 1,
+  "title": "gui/activity_list_window, gui/activity_planner, gui/activity_window, gui/ai_automation_options_view і яшчэ 44 (~11980 сл.)",
+  "rows": [
+   {
+    "table": "gui/activity_list_window"
+   },
+   {
+    "table": "gui/activity_planner"
+   },
+   {
+    "table": "gui/activity_window"
+   },
+   {
+    "table": "gui/ai_automation_options_view"
+   },
+   {
+    "table": "gui/armyview"
+   },
+   {
+    "table": "gui/backgrounds"
+   },
+   {
+    "table": "gui/banners_view"
+   },
+   {
+    "table": "gui/bannerwindow"
+   },
+   {
+    "table": "gui/barbershop_window"
+   },
+   {
+    "table": "gui/barter_window"
+   },
+   {
+    "table": "gui/battlesummary"
+   },
+   {
+    "table": "gui/build_queue"
+   },
+   {
+    "table": "gui/cardinals_window"
+   },
+   {
+    "table": "gui/character_finder"
+   },
+   {
+    "table": "gui/character_list"
+   },
+   {
+    "table": "gui/character_window"
+   },
+   {
+    "table": "gui/characterfocuswindow"
+   },
+   {
+    "table": "gui/characterinteractionnotificationwindow"
+   },
+   {
+    "table": "gui/characterinteractionwindow"
+   },
+   {
+    "table": "gui/christian_church_window"
+   },
+   {
+    "table": "gui/coa_designer"
+   },
+   {
+    "table": "gui/combat_window"
+   },
+   {
+    "table": "gui/combatview"
+   },
+   {
+    "table": "gui/common"
+   },
+   {
+    "table": "gui/confederation"
+   },
+   {
+    "table": "gui/contract_window"
+   },
+   {
+    "table": "gui/council_window"
+   },
+   {
+    "table": "gui/court_grandeur_window"
+   },
+   {
+    "table": "gui/court_window"
+   },
+   {
+    "table": "gui/courtwindow"
+   },
+   {
+    "table": "gui/create_claimant_faction_window"
+   },
+   {
+    "table": "gui/culture_divergence_window"
+   },
+   {
+    "table": "gui/culture_hybridization_window"
+   },
+   {
+    "table": "gui/culture_window"
+   },
+   {
+    "table": "gui/data_bindings"
+   },
+   {
+    "table": "gui/decisionsview"
+   },
+   {
+    "table": "gui/diarchy_window"
+   },
+   {
+    "table": "gui/domicile_window"
+   },
+   {
+    "table": "gui/dynasty_view"
+   },
+   {
+    "table": "gui/encyclopedia"
+   },
+   {
+    "table": "gui/epidemics_window"
+   },
+   {
+    "table": "gui/examination_success_chance"
+   },
+   {
+    "table": "gui/factions_view"
+   },
+   {
+    "table": "gui/faith_view"
+   },
+   {
+    "table": "gui/family_attribute_window"
+   },
+   {
+    "table": "gui/findtitleview"
+   },
+   {
+    "table": "gui/frontend"
+   },
+   {
+    "table": "gui/frontend_gamesetup"
+   }
+  ]
+ },
+ "w1-gui-02": {
+  "wave": 1,
+  "title": "gui/frontend_mp_game_setup, gui/government_administration_window, gui/government_republic_window, gui/great_holy_war_view і яшчэ 36 (~11989 сл.)",
+  "rows": [
+   {
+    "table": "gui/frontend_mp_game_setup"
+   },
+   {
+    "table": "gui/government_administration_window"
+   },
+   {
+    "table": "gui/government_republic_window"
+   },
+   {
+    "table": "gui/great_holy_war_view"
+   },
+   {
+    "table": "gui/hired_troops_view"
+   },
+   {
+    "table": "gui/holding_view"
+   },
+   {
+    "table": "gui/holy_site_window"
+   },
+   {
+    "table": "gui/house_relation_history"
+   },
+   {
+    "table": "gui/house_view"
+   },
+   {
+    "table": "gui/ingame_main"
+   },
+   {
+    "table": "gui/interaction_council_task_window"
+   },
+   {
+    "table": "gui/interaction_court_task_window"
+   },
+   {
+    "table": "gui/inventory_window"
+   },
+   {
+    "table": "gui/kill_list"
+   },
+   {
+    "table": "gui/knightsview"
+   },
+   {
+    "table": "gui/legacy_window"
+   },
+   {
+    "table": "gui/legend_chronicle_window"
+   },
+   {
+    "table": "gui/legends_window"
+   },
+   {
+    "table": "gui/levyview"
+   },
+   {
+    "table": "gui/lifestyle_window"
+   },
+   {
+    "table": "gui/lobbyview"
+   },
+   {
+    "table": "gui/map"
+   },
+   {
+    "table": "gui/mapicons"
+   },
+   {
+    "table": "gui/memories_view"
+   },
+   {
+    "table": "gui/menatarmsview"
+   },
+   {
+    "table": "gui/message_settings_window"
+   },
+   {
+    "table": "gui/militaryview"
+   },
+   {
+    "table": "gui/multiplayer_lobby"
+   },
+   {
+    "table": "gui/multiselectionbarwindow"
+   },
+   {
+    "table": "gui/outliner"
+   },
+   {
+    "table": "gui/personal_beliefs_window"
+   },
+   {
+    "table": "gui/potential_agents"
+   },
+   {
+    "table": "gui/potential_councillor"
+   },
+   {
+    "table": "gui/potential_faction_members"
+   },
+   {
+    "table": "gui/prison_window"
+   },
+   {
+    "table": "gui/puppet_window"
+   },
+   {
+    "table": "gui/raid_window"
+   },
+   {
+    "table": "gui/rally_point_window"
+   },
+   {
+    "table": "gui/realm_window"
+   },
+   {
+    "table": "gui/rite_creation_window"
+   }
+  ]
+ },
+ "w1-gui-03": {
+  "wave": 1,
+  "title": "gui/ruler_designer, gui/schemewindow, gui/selectcommanderwindow, gui/siege_window і яшчэ 9 (~7999 сл.)",
+  "rows": [
+   {
+    "table": "gui/ruler_designer"
+   },
+   {
+    "table": "gui/schemewindow"
+   },
+   {
+    "table": "gui/selectcommanderwindow"
+   },
+   {
+    "table": "gui/siege_window"
+   },
+   {
+    "table": "gui/specialinteractions"
+   },
+   {
+    "table": "gui/succession_election_window"
+   },
+   {
+    "table": "gui/temp_loc_for_testing"
+   },
+   {
+    "table": "gui/the_great_steppe_window"
+   },
+   {
+    "table": "gui/title_appointment_window"
+   },
+   {
+    "table": "gui/title_view"
+   },
+   {
+    "table": "gui/travel_planner_window"
+   },
+   {
+    "table": "gui/tutorialwindow"
+   },
+   {
+    "table": "gui/waroverview"
+   }
+  ]
+ },
+ "w1-hostages-01": {
+  "wave": 1,
+  "title": "hostages/hostages (~7 сл.)",
+  "rows": [
+   {
+    "table": "hostages/hostages"
+   }
+  ]
+ },
+ "w1-interactions-01": {
+  "wave": 1,
+  "title": "interactions/categories, interactions/declare_war, interactions/hostage_interaction, interactions/house_head_interaction (~1220 сл.)",
+  "rows": [
+   {
+    "table": "interactions/categories"
+   },
+   {
+    "table": "interactions/declare_war"
+   },
+   {
+    "table": "interactions/hostage_interaction"
+   },
+   {
+    "table": "interactions/house_head_interaction"
+   }
+  ]
+ },
+ "w1-inventory-01": {
+  "wave": 1,
+  "title": "inventory/inventory (~574 сл.)",
+  "rows": [
+   {
+    "table": "inventory/inventory"
+   }
+  ]
+ },
+ "w1-jomini-01": {
+  "wave": 1,
+  "title": "jomini/script_system/trigger_system (~5 сл.)",
+  "rows": [
+   {
+    "table": "jomini/script_system/trigger_system"
+   }
+  ]
+ },
+ "w1-ledger-01": {
+  "wave": 1,
+  "title": "ledger/ledger, ledger/ledger_filtersorts (~631 сл.)",
+  "rows": [
+   {
+    "table": "ledger/ledger"
+   },
+   {
+    "table": "ledger/ledger_filtersorts"
+   }
+  ]
+ },
+ "w1-lifestyles-01": {
+  "wave": 1,
+  "title": "lifestyles/perks (~619 сл.)",
+  "rows": [
+   {
+    "table": "lifestyles/perks"
+   }
+  ]
+ },
+ "w1-load-tips-01": {
+  "wave": 1,
+  "title": "load_tips/load_tips (~0 сл.)",
+  "rows": [
+   {
+    "table": "load_tips/load_tips"
+   }
+  ]
+ },
+ "w1-map-01": {
+  "wave": 1,
+  "title": "map/map_modes (~242 сл.)",
+  "rows": [
+   {
+    "table": "map/map_modes"
+   }
+  ]
+ },
+ "w1-modifiers-01": {
+  "wave": 1,
+  "title": "modifiers/activity_coronation_modifiers, modifiers/activity_feast_modifiers, modifiers/activity_hold_court_modifiers, modifiers/activity_hunt_modifiers і яшчэ 31 (~10532 сл.)",
+  "rows": [
+   {
+    "table": "modifiers/activity_coronation_modifiers"
+   },
+   {
+    "table": "modifiers/activity_feast_modifiers"
+   },
+   {
+    "table": "modifiers/activity_hold_court_modifiers"
+   },
+   {
+    "table": "modifiers/activity_hunt_modifiers"
+   },
+   {
+    "table": "modifiers/activity_pilgrimage_modifiers"
+   },
+   {
+    "table": "modifiers/activity_playdate_modifiers"
+   },
+   {
+    "table": "modifiers/activity_tour_modifiers"
+   },
+   {
+    "table": "modifiers/befriend_scheme_modifiers"
+   },
+   {
+    "table": "modifiers/bookmark_modifiers"
+   },
+   {
+    "table": "modifiers/bp1_modifiers"
+   },
+   {
+    "table": "modifiers/bp2_modifiers"
+   },
+   {
+    "table": "modifiers/claim_throne_modifiers"
+   },
+   {
+    "table": "modifiers/clerical_chastity_modifiers"
+   },
+   {
+    "table": "modifiers/council_modifiers"
+   },
+   {
+    "table": "modifiers/counsel_modifiers"
+   },
+   {
+    "table": "modifiers/county_corruption_modifiers"
+   },
+   {
+    "table": "modifiers/county_modifiers"
+   },
+   {
+    "table": "modifiers/court_modifiers_linnea"
+   },
+   {
+    "table": "modifiers/culture_modifiers"
+   },
+   {
+    "table": "modifiers/diplomacy_lifestyle_modifiers"
+   },
+   {
+    "table": "modifiers/diplomatic_scheme_modifiers"
+   },
+   {
+    "table": "modifiers/dungeon_stress_modifiers"
+   },
+   {
+    "table": "modifiers/dynasty_modifiers"
+   },
+   {
+    "table": "modifiers/fabricate_hook_modifiers"
+   },
+   {
+    "table": "modifiers/gdp_modifiers"
+   },
+   {
+    "table": "modifiers/general_scheme_modifiers"
+   },
+   {
+    "table": "modifiers/governance_lifestyle_modifiers"
+   },
+   {
+    "table": "modifiers/health_modifiers"
+   },
+   {
+    "table": "modifiers/holy_order_modifiers"
+   },
+   {
+    "table": "modifiers/intrigue_lifestyle_modifiers"
+   },
+   {
+    "table": "modifiers/intrigue_scheme_modifiers"
+   },
+   {
+    "table": "modifiers/legacy_modifiers"
+   },
+   {
+    "table": "modifiers/marriage_modifiers"
+   },
+   {
+    "table": "modifiers/martial_lifestyle_modifiers"
+   },
+   {
+    "table": "modifiers/modifier_value_format"
+   }
+  ]
+ },
+ "w1-modifiers-02": {
+  "wave": 1,
+  "title": "modifiers/modifiers, modifiers/natural_disaster_modifiers, modifiers/nickname_modifiers, modifiers/pam_modifiers і яшчэ 19 (~11655 сл.)",
+  "rows": [
+   {
+    "table": "modifiers/modifiers"
+   },
+   {
+    "table": "modifiers/natural_disaster_modifiers"
+   },
+   {
+    "table": "modifiers/nickname_modifiers"
+   },
+   {
+    "table": "modifiers/pam_modifiers"
+   },
+   {
+    "table": "modifiers/parent_modifiers"
+   },
+   {
+    "table": "modifiers/perk_modifiers"
+   },
+   {
+    "table": "modifiers/personal_scheme_modifiers"
+   },
+   {
+    "table": "modifiers/religion_modifiers"
+   },
+   {
+    "table": "modifiers/romance_character_modifiers"
+   },
+   {
+    "table": "modifiers/scholarship_lifestyle_modifiers"
+   },
+   {
+    "table": "modifiers/seduce_character_modifiers"
+   },
+   {
+    "table": "modifiers/seduce_scheme_modifiers"
+   },
+   {
+    "table": "modifiers/sibling_modifiers"
+   },
+   {
+    "table": "modifiers/single_combat_modifiers"
+   },
+   {
+    "table": "modifiers/story_cycle_murders_at_court_modifiers"
+   },
+   {
+    "table": "modifiers/story_cycle_mystical_animal_modifiers"
+   },
+   {
+    "table": "modifiers/story_cycle_pet_animal_modifiers"
+   },
+   {
+    "table": "modifiers/stress_effect_modifiers"
+   },
+   {
+    "table": "modifiers/trade_good_price_modifiers"
+   },
+   {
+    "table": "modifiers/trade_modifiers"
+   },
+   {
+    "table": "modifiers/trait_modifiers"
+   },
+   {
+    "table": "modifiers/travel_modifiers"
+   },
+   {
+    "table": "modifiers/unity_modifiers"
+   }
+  ]
+ },
+ "w1-opinion-modifiers-01": {
+  "wave": 1,
+  "title": "opinion_modifiers/clerical_chastity_opinions (~5 сл.)",
+  "rows": [
+   {
+    "table": "opinion_modifiers/clerical_chastity_opinions"
+   }
+  ]
+ },
+ "w1-opinions-01": {
+  "wave": 1,
+  "title": "opinions/abduct_opinions, opinions/activity_feast_opinions, opinions/activity_hunt_opinions, opinions/activity_pilgrimage_opinions і яшчэ 38 (~2727 сл.)",
+  "rows": [
+   {
+    "table": "opinions/abduct_opinions"
+   },
+   {
+    "table": "opinions/activity_feast_opinions"
+   },
+   {
+    "table": "opinions/activity_hunt_opinions"
+   },
+   {
+    "table": "opinions/activity_pilgrimage_opinions"
+   },
+   {
+    "table": "opinions/activity_playdate_opinions"
+   },
+   {
+    "table": "opinions/activity_system_opinion"
+   },
+   {
+    "table": "opinions/birth_opinions"
+   },
+   {
+    "table": "opinions/childhood_opinions"
+   },
+   {
+    "table": "opinions/claim_throne_opinions"
+   },
+   {
+    "table": "opinions/council"
+   },
+   {
+    "table": "opinions/council_task_opinions"
+   },
+   {
+    "table": "opinions/court_visit_opinions"
+   },
+   {
+    "table": "opinions/dynasty_opinions"
+   },
+   {
+    "table": "opinions/election_opinions"
+   },
+   {
+    "table": "opinions/fabricate_hook_opinions"
+   },
+   {
+    "table": "opinions/friend_opinions"
+   },
+   {
+    "table": "opinions/general_opinions"
+   },
+   {
+    "table": "opinions/governance_lifestyle_opinions"
+   },
+   {
+    "table": "opinions/intrigue_lifestyle_opinions"
+   },
+   {
+    "table": "opinions/intrigue_scheme_opinions"
+   },
+   {
+    "table": "opinions/learning_lifestyle_opinions"
+   },
+   {
+    "table": "opinions/lover_opinions"
+   },
+   {
+    "table": "opinions/marriage_opinions"
+   },
+   {
+    "table": "opinions/martial_lifestyle_opinions"
+   },
+   {
+    "table": "opinions/murder_opinions"
+   },
+   {
+    "table": "opinions/peasant_affair_opinions"
+   },
+   {
+    "table": "opinions/poetry_opinions"
+   },
+   {
+    "table": "opinions/prison_opinions"
+   },
+   {
+    "table": "opinions/punish_reasons"
+   },
+   {
+    "table": "opinions/regional_opinions"
+   },
+   {
+    "table": "opinions/religion_opinions"
+   },
+   {
+    "table": "opinions/rival_opinions"
+   },
+   {
+    "table": "opinions/scheme_befriend_opinions"
+   },
+   {
+    "table": "opinions/scheme_seduce_opinions"
+   },
+   {
+    "table": "opinions/scheme_sway_opinions"
+   },
+   {
+    "table": "opinions/sibling_opinions"
+   },
+   {
+    "table": "opinions/spouse_opinions"
+   },
+   {
+    "table": "opinions/statecraft_lifestyle_opinions"
+   },
+   {
+    "table": "opinions/stress_opinions"
+   },
+   {
+    "table": "opinions/struggle_opinions"
+   },
+   {
+    "table": "opinions/travel_opinions"
+   },
+   {
+    "table": "opinions/war_opinions"
+   }
+  ]
+ },
+ "w1-religion-01": {
+  "wave": 1,
+  "title": "religion/doctrine_category_types, religion/holy_sites, religion/religion_buddhism, religion/religion_christianity і яшчэ 16 (~11750 сл.)",
+  "rows": [
+   {
+    "table": "religion/doctrine_category_types"
+   },
+   {
+    "table": "religion/holy_sites"
+   },
+   {
+    "table": "religion/religion_buddhism"
+   },
+   {
+    "table": "religion/religion_christianity"
+   },
+   {
+    "table": "religion/religion_confucianism"
+   },
+   {
+    "table": "religion/religion_doctrine_triggers"
+   },
+   {
+    "table": "religion/religion_doctrines_petter"
+   },
+   {
+    "table": "religion/religion_donyipoloism"
+   },
+   {
+    "table": "religion/religion_dualism"
+   },
+   {
+    "table": "religion/religion_hinduism"
+   },
+   {
+    "table": "religion/religion_islam"
+   },
+   {
+    "table": "religion/religion_jainism"
+   },
+   {
+    "table": "religion/religion_judaism"
+   },
+   {
+    "table": "religion/religion_mundhumism"
+   },
+   {
+    "table": "religion/religion_qiangic"
+   },
+   {
+    "table": "religion/religion_shinto"
+   },
+   {
+    "table": "religion/religion_taoism"
+   },
+   {
+    "table": "religion/religion_yazidism"
+   },
+   {
+    "table": "religion/religion_zoroastrianism"
+   },
+   {
+    "table": "religion/rites"
+   }
+  ]
+ },
+ "w1-root-01": {
+  "wave": 1,
+  "title": "achievements, activity_group_types, adventurer_name_sections, ai (~2821 сл.)",
+  "rows": [
+   {
+    "table": "achievements"
+   },
+   {
+    "table": "activity_group_types"
+   },
+   {
+    "table": "adventurer_name_sections"
+   },
+   {
+    "table": "ai"
+   }
+  ]
+ },
+ "w1-root-02": {
+  "wave": 1,
+  "title": "buildings (~12024 сл.)",
+  "rows": [
+   {
+    "table": "buildings",
+    "slice": [
+     0,
+     1006
+    ]
+   }
+  ]
+ },
+ "w1-root-03": {
+  "wave": 1,
+  "title": "buildings (~12019 сл.)",
+  "rows": [
+   {
+    "table": "buildings",
+    "slice": [
+     1006,
+     2304
+    ]
+   }
+  ]
+ },
+ "w1-root-04": {
+  "wave": 1,
+  "title": "buildings, character, combat, confederation_types і яшчэ 1 (~11188 сл.)",
+  "rows": [
+   {
+    "table": "buildings",
+    "slice": [
+     2304,
+     null
+    ]
+   },
+   {
+    "table": "character"
+   },
+   {
+    "table": "combat"
+   },
+   {
+    "table": "confederation_types"
+   },
+   {
+    "table": "confederations"
+   }
+  ]
+ },
+ "w1-root-05": {
+  "wave": 1,
+  "title": "core, council, council_tasks (~5638 сл.)",
+  "rows": [
+   {
+    "table": "core"
+   },
+   {
+    "table": "council"
+   },
+   {
+    "table": "council_tasks"
+   }
+  ]
+ },
+ "w1-root-06": {
+  "wave": 1,
+  "title": "court_positions, court_positions_2, debug, decision_group_types (~9670 сл.)",
+  "rows": [
+   {
+    "table": "court_positions"
+   },
+   {
+    "table": "court_positions_2"
+   },
+   {
+    "table": "debug"
+   },
+   {
+    "table": "decision_group_types"
+   }
+  ]
+ },
+ "w1-root-07": {
+  "wave": 1,
+  "title": "decisions (~12001 сл.)",
+  "rows": [
+   {
+    "table": "decisions",
+    "slice": [
+     0,
+     1182
+    ]
+   }
+  ]
+ },
+ "w1-root-08": {
+  "wave": 1,
+  "title": "decisions, designate_heir_window, destiny_values, difficulty і яшчэ 3 (~7290 сл.)",
+  "rows": [
+   {
+    "table": "decisions",
+    "slice": [
+     1182,
+     null
+    ]
+   },
+   {
+    "table": "designate_heir_window"
+   },
+   {
+    "table": "destiny_values"
+   },
+   {
+    "table": "difficulty"
+   },
+   {
+    "table": "duchy_office_buildings"
+   },
+   {
+    "table": "duchy_special_districts"
+   },
+   {
+    "table": "editor"
+   }
+  ]
+ },
+ "w1-root-09": {
+  "wave": 1,
+  "title": "effects (~11972 сл.)",
+  "rows": [
+   {
+    "table": "effects"
+   }
+  ]
+ },
+ "w1-root-10": {
+  "wave": 1,
+  "title": "elective_succession, factions, fleet, focuses (~5010 сл.)",
+  "rows": [
+   {
+    "table": "elective_succession"
+   },
+   {
+    "table": "factions"
+   },
+   {
+    "table": "fleet"
+   },
+   {
+    "table": "focuses"
+   }
+  ]
+ },
+ "w1-root-11": {
+  "wave": 1,
+  "title": "game_concepts (~12029 сл.)",
+  "rows": [
+   {
+    "table": "game_concepts",
+    "slice": [
+     0,
+     995
+    ]
+   }
+  ]
+ },
+ "w1-root-12": {
+  "wave": 1,
+  "title": "game_concepts (~12010 сл.)",
+  "rows": [
+   {
+    "table": "game_concepts",
+    "slice": [
+     995,
+     1994
+    ]
+   }
+  ]
+ },
+ "w1-root-13": {
+  "wave": 1,
+  "title": "game_concepts (~8969 сл.)",
+  "rows": [
+   {
+    "table": "game_concepts",
+    "slice": [
+     1994,
+     null
+    ]
+   }
+  ]
+ },
+ "w1-root-14": {
+  "wave": 1,
+  "title": "game_rules, general_tooltips (~8102 сл.)",
+  "rows": [
+   {
+    "table": "game_rules"
+   },
+   {
+    "table": "general_tooltips"
+   }
+  ]
+ },
+ "w1-root-15": {
+  "wave": 1,
+  "title": "government, guest_descriptions, holding_district_buildings, holdings і яшчэ 3 (~6850 сл.)",
+  "rows": [
+   {
+    "table": "government"
+   },
+   {
+    "table": "guest_descriptions"
+   },
+   {
+    "table": "holding_district_buildings"
+   },
+   {
+    "table": "holdings"
+   },
+   {
+    "table": "holy_orders"
+   },
+   {
+    "table": "hook_types"
+   },
+   {
+    "table": "house_relations"
+   }
+  ]
+ },
+ "w1-root-16": {
+  "wave": 1,
+  "title": "interactions (~12005 сл.)",
+  "rows": [
+   {
+    "table": "interactions",
+    "slice": [
+     0,
+     1835
+    ]
+   }
+  ]
+ },
+ "w1-root-17": {
+  "wave": 1,
+  "title": "interactions, keyboard, knight_culture, knight_permissions і яшчэ 11 (~11539 сл.)",
+  "rows": [
+   {
+    "table": "interactions",
+    "slice": [
+     1835,
+     null
+    ]
+   },
+   {
+    "table": "keyboard"
+   },
+   {
+    "table": "knight_culture"
+   },
+   {
+    "table": "knight_permissions"
+   },
+   {
+    "table": "law_change_window"
+   },
+   {
+    "table": "laws"
+   },
+   {
+    "table": "laws_approval"
+   },
+   {
+    "table": "legitimacy"
+   },
+   {
+    "table": "lifestyle_adventurers"
+   },
+   {
+    "table": "map_items"
+   },
+   {
+    "table": "memories_chad"
+   },
+   {
+    "table": "mercenaries"
+   },
+   {
+    "table": "message_filters"
+   },
+   {
+    "table": "message_group_types"
+   },
+   {
+    "table": "messages"
+   }
+  ]
+ },
+ "w1-root-18": {
+  "wave": 1,
+  "title": "mottos, music, my_realm_window (~3322 сл.)",
+  "rows": [
+   {
+    "table": "mottos"
+   },
+   {
+    "table": "music"
+   },
+   {
+    "table": "my_realm_window"
+   }
+  ]
+ },
+ "w1-root-19": {
+  "wave": 1,
+  "title": "nicknames, organizations, playable_difficulty_infos (~10395 сл.)",
+  "rows": [
+   {
+    "table": "nicknames"
+   },
+   {
+    "table": "organizations"
+   },
+   {
+    "table": "playable_difficulty_infos"
+   }
+  ]
+ },
+ "w1-root-20": {
+  "wave": 1,
+  "title": "regiment, regions, regular_buildings, relations (~4666 сл.)",
+  "rows": [
+   {
+    "table": "regiment"
+   },
+   {
+    "table": "regions"
+   },
+   {
+    "table": "regular_buildings"
+   },
+   {
+    "table": "relations"
+   }
+  ]
+ },
+ "w1-root-21": {
+  "wave": 1,
+  "title": "resource_buildings, rich_presence_flavor_status, road_modifiers, royal_court_window і яшчэ 2 (~9736 сл.)",
+  "rows": [
+   {
+    "table": "resource_buildings"
+   },
+   {
+    "table": "rich_presence_flavor_status"
+   },
+   {
+    "table": "road_modifiers"
+   },
+   {
+    "table": "royal_court_window"
+   },
+   {
+    "table": "ruler_objectives"
+   },
+   {
+    "table": "scheme_countermeasures"
+   }
+  ]
+ },
+ "w1-root-22": {
+  "wave": 1,
+  "title": "schemes, scope_comparison_triggers, secrets, settings і яшчэ 1 (~10444 сл.)",
+  "rows": [
+   {
+    "table": "schemes"
+   },
+   {
+    "table": "scope_comparison_triggers"
+   },
+   {
+    "table": "secrets"
+   },
+   {
+    "table": "settings"
+   },
+   {
+    "table": "situation_group_types"
+   }
+  ]
+ },
+ "w1-root-23": {
+  "wave": 1,
+  "title": "succession_laws, tax_collector, terrains, title_types і яшчэ 2 (~4686 сл.)",
+  "rows": [
+   {
+    "table": "succession_laws"
+   },
+   {
+    "table": "tax_collector"
+   },
+   {
+    "table": "terrains"
+   },
+   {
+    "table": "title_types"
+   },
+   {
+    "table": "tooltip_structs"
+   },
+   {
+    "table": "trade_post_buildings"
+   }
+  ]
+ },
+ "w1-root-24": {
+  "wave": 1,
+  "title": "traits, units (~11129 сл.)",
+  "rows": [
+   {
+    "table": "traits"
+   },
+   {
+    "table": "units"
+   }
+  ]
+ },
+ "w1-root-25": {
+  "wave": 1,
+  "title": "vassal_stances, wars (~4941 сл.)",
+  "rows": [
+   {
+    "table": "vassal_stances"
+   },
+   {
+    "table": "wars"
+   }
+  ]
+ },
+ "w1-situations-01": {
+  "wave": 1,
+  "title": "situations/debug_situation, situations/situation_effects, situations/situation_list_window, situations/situation_participant_groups і яшчэ 3 (~642 сл.)",
+  "rows": [
+   {
+    "table": "situations/debug_situation"
+   },
+   {
+    "table": "situations/situation_effects"
+   },
+   {
+    "table": "situations/situation_list_window"
+   },
+   {
+    "table": "situations/situation_participant_groups"
+   },
+   {
+    "table": "situations/situation_types"
+   },
+   {
+    "table": "situations/situation_window"
+   },
+   {
+    "table": "situations/situations"
+   }
+  ]
+ },
+ "w1-struggles-01": {
+  "wave": 1,
+  "title": "struggles/struggle_catalysts, struggles/struggles, struggles/struggles_parameters (~1885 сл.)",
+  "rows": [
+   {
+    "table": "struggles/struggle_catalysts"
+   },
+   {
+    "table": "struggles/struggles"
+   },
+   {
+    "table": "struggles/struggles_parameters"
+   }
+  ]
+ },
+ "w1-trade-01": {
+  "wave": 1,
+  "title": "trade/trade_effects, trade/trade_triggers, trade/trade_windows, trade/trader_modifiers (~2633 сл.)",
+  "rows": [
+   {
+    "table": "trade/trade_effects"
+   },
+   {
+    "table": "trade/trade_triggers"
+   },
+   {
+    "table": "trade/trade_windows"
+   },
+   {
+    "table": "trade/trader_modifiers"
+   }
+  ]
+ },
+ "w1-travel-01": {
+  "wave": 1,
+  "title": "travel/travel_points_of_interest (~33 сл.)",
+  "rows": [
+   {
+    "table": "travel/travel_points_of_interest"
+   }
+  ]
+ },
+ "w1-triggers-01": {
+  "wave": 1,
+  "title": "triggers/adultery_triggers, triggers/building_requirement_triggers, triggers/building_triggers, triggers/character_interaction_triggers і яшчэ 32 (~10055 сл.)",
+  "rows": [
+   {
+    "table": "triggers/adultery_triggers"
+   },
+   {
+    "table": "triggers/building_requirement_triggers"
+   },
+   {
+    "table": "triggers/building_triggers"
+   },
+   {
+    "table": "triggers/character_interaction_triggers"
+   },
+   {
+    "table": "triggers/character_relation_triggers"
+   },
+   {
+    "table": "triggers/character_script_list_triggers"
+   },
+   {
+    "table": "triggers/character_triggers"
+   },
+   {
+    "table": "triggers/council_triggers"
+   },
+   {
+    "table": "triggers/culture_triggers"
+   },
+   {
+    "table": "triggers/diarchy_triggers"
+   },
+   {
+    "table": "triggers/dlc_triggers"
+   },
+   {
+    "table": "triggers/domicile_triggers"
+   },
+   {
+    "table": "triggers/dynasty_triggers"
+   },
+   {
+    "table": "triggers/epidemic_triggers"
+   },
+   {
+    "table": "triggers/faction_triggers"
+   },
+   {
+    "table": "triggers/gdp_triggers"
+   },
+   {
+    "table": "triggers/government_triggers"
+   },
+   {
+    "table": "triggers/hostage_triggers"
+   },
+   {
+    "table": "triggers/house_relation_triggers"
+   },
+   {
+    "table": "triggers/landed_title_triggers"
+   },
+   {
+    "table": "triggers/legend_triggers"
+   },
+   {
+    "table": "triggers/lifestyle_triggers"
+   },
+   {
+    "table": "triggers/maa_triggers"
+   },
+   {
+    "table": "triggers/province_script_list_triggers"
+   },
+   {
+    "table": "triggers/province_triggers"
+   },
+   {
+    "table": "triggers/religion_triggers"
+   },
+   {
+    "table": "triggers/ruler_objective_triggers"
+   },
+   {
+    "table": "triggers/scheme_script_list_triggers"
+   },
+   {
+    "table": "triggers/script_list_triggers"
+   },
+   {
+    "table": "triggers/secret_script_list_triggers"
+   },
+   {
+    "table": "triggers/secret_triggers"
+   },
+   {
+    "table": "triggers/situation_triggers"
+   },
+   {
+    "table": "triggers/struggle_triggers"
+   },
+   {
+    "table": "triggers/tgp_triggers"
+   },
+   {
+    "table": "triggers/travel_triggers"
+   },
+   {
+    "table": "triggers/war_triggers"
+   }
+  ]
+ },
+ "w2-at-clausewitz-01": {
+  "wave": 2,
+  "title": "@clausewitz/cw_settings, @clausewitz/startup/cw_startup (~1188 сл.)",
+  "rows": [
+   {
+    "table": "@clausewitz/cw_settings"
+   },
+   {
+    "table": "@clausewitz/startup/cw_startup"
+   }
+  ]
+ },
+ "w2-at-jomini-01": {
+  "wave": 2,
+  "title": "@jomini/frontend/frontend, @jomini/jomini/errors, @jomini/jomini/jomini_portraits, @jomini/loadsave і яшчэ 1 (~1528 сл.)",
+  "rows": [
+   {
+    "table": "@jomini/frontend/frontend"
+   },
+   {
+    "table": "@jomini/jomini/errors"
+   },
+   {
+    "table": "@jomini/jomini/jomini_portraits"
+   },
+   {
+    "table": "@jomini/loadsave"
+   },
+   {
+    "table": "@jomini/pdx_account/pdx_account"
+   }
+  ]
+ },
+ "w2-activities-01": {
+  "wave": 2,
+  "title": "activities/carnival_activities, activities/coronation_activity, activities/debate_activity, activities/ecumenical_council_activity і яшчэ 1 (~9692 сл.)",
+  "rows": [
+   {
+    "table": "activities/carnival_activities"
+   },
+   {
+    "table": "activities/coronation_activity"
+   },
+   {
+    "table": "activities/debate_activity"
+   },
+   {
+    "table": "activities/ecumenical_council_activity"
+   },
+   {
+    "table": "activities/imperial_examination_activity"
+   }
+  ]
+ },
+ "w2-activities-02": {
+  "wave": 2,
+  "title": "activities/journey_activity, activities/local_examination_activity, activities/playdate_activity, activities/roaming_activity (~10154 сл.)",
+  "rows": [
+   {
+    "table": "activities/journey_activity"
+   },
+   {
+    "table": "activities/local_examination_activity"
+   },
+   {
+    "table": "activities/playdate_activity"
+   },
+   {
+    "table": "activities/roaming_activity"
+   }
+  ]
+ },
+ "w2-activities-03": {
+  "wave": 2,
+  "title": "activities/survey_activity, activities/tournament_activity_oltner (~5732 сл.)",
+  "rows": [
+   {
+    "table": "activities/survey_activity"
+   },
+   {
+    "table": "activities/tournament_activity_oltner"
+   }
+  ]
+ },
+ "w2-artifacts-01": {
+  "wave": 2,
+  "title": "artifacts/artifacts, artifacts/badge_artifacts, artifacts/court_artifacts, artifacts/domicile_artifacts (~11871 сл.)",
+  "rows": [
+   {
+    "table": "artifacts/artifacts"
+   },
+   {
+    "table": "artifacts/badge_artifacts"
+   },
+   {
+    "table": "artifacts/court_artifacts"
+   },
+   {
+    "table": "artifacts/domicile_artifacts"
+   }
+  ]
+ },
+ "w2-artifacts-02": {
+  "wave": 2,
+  "title": "artifacts/starting_holy_site_relics (~1175 сл.)",
+  "rows": [
+   {
+    "table": "artifacts/starting_holy_site_relics"
+   }
+  ]
+ },
+ "w2-bookmark-01": {
+  "wave": 2,
+  "title": "bookmark/bookmark_adventurers_867, bookmark/bookmark_call_of_the_empire_1178, bookmark/bookmark_carolingians_867, bookmark/bookmark_challenge_characters і яшчэ 14 (~11912 сл.)",
+  "rows": [
+   {
+    "table": "bookmark/bookmark_adventurers_867"
+   },
+   {
+    "table": "bookmark/bookmark_call_of_the_empire_1178"
+   },
+   {
+    "table": "bookmark/bookmark_carolingians_867"
+   },
+   {
+    "table": "bookmark/bookmark_challenge_characters"
+   },
+   {
+    "table": "bookmark/bookmark_china_1066"
+   },
+   {
+    "table": "bookmark/bookmark_china_1178"
+   },
+   {
+    "table": "bookmark/bookmark_china_867"
+   },
+   {
+    "table": "bookmark/bookmark_christianity_867"
+   },
+   {
+    "table": "bookmark/bookmark_genpei_1178"
+   },
+   {
+    "table": "bookmark/bookmark_hastings_1066"
+   },
+   {
+    "table": "bookmark/bookmark_iberia_1066"
+   },
+   {
+    "table": "bookmark/bookmark_iberia_867"
+   },
+   {
+    "table": "bookmark/bookmark_japan_1066"
+   },
+   {
+    "table": "bookmark/bookmark_laamps_1066"
+   },
+   {
+    "table": "bookmark/bookmark_mandalas_867"
+   },
+   {
+    "table": "bookmark/bookmark_merchants_1066"
+   },
+   {
+    "table": "bookmark/bookmark_merchants_1178"
+   },
+   {
+    "table": "bookmark/bookmark_nomads_1066"
+   }
+  ]
+ },
+ "w2-bookmark-02": {
+  "wave": 2,
+  "title": "bookmark/bookmark_nomads_1178, bookmark/bookmark_northmen_867, bookmark/bookmark_persia_867, bookmark/bookmark_rags_to_riches_1066 і яшчэ 2 (~4441 сл.)",
+  "rows": [
+   {
+    "table": "bookmark/bookmark_nomads_1178"
+   },
+   {
+    "table": "bookmark/bookmark_northmen_867"
+   },
+   {
+    "table": "bookmark/bookmark_persia_867"
+   },
+   {
+    "table": "bookmark/bookmark_rags_to_riches_1066"
+   },
+   {
+    "table": "bookmark/bookmark_swords_of_faith_1178"
+   },
+   {
+    "table": "bookmark/start_years"
+   }
+  ]
+ },
+ "w2-contracts-01": {
+  "wave": 2,
+  "title": "contracts/task_contracts (~9376 сл.)",
+  "rows": [
+   {
+    "table": "contracts/task_contracts"
+   }
+  ]
+ },
+ "w2-culture-01": {
+  "wave": 2,
+  "title": "culture/cultural_innovations, culture/cultural_maa_innovations, culture/culture_eras, culture/culture_history і яшчэ 1 (~7445 сл.)",
+  "rows": [
+   {
+    "table": "culture/cultural_innovations"
+   },
+   {
+    "table": "culture/cultural_maa_innovations"
+   },
+   {
+    "table": "culture/culture_eras"
+   },
+   {
+    "table": "culture/culture_history"
+   },
+   {
+    "table": "culture/head_determination"
+   }
+  ]
+ },
+ "w2-culture-02": {
+  "wave": 2,
+  "title": "culture/traditions/cultural_traditions (~12015 сл.)",
+  "rows": [
+   {
+    "table": "culture/traditions/cultural_traditions",
+    "slice": [
+     0,
+     1348
+    ]
+   }
+  ]
+ },
+ "w2-culture-03": {
+  "wave": 2,
+  "title": "culture/traditions/cultural_traditions (~2104 сл.)",
+  "rows": [
+   {
+    "table": "culture/traditions/cultural_traditions",
+    "slice": [
+     1348,
+     null
+    ]
+   }
+  ]
+ },
+ "w2-custom-localization-01": {
+  "wave": 2,
+  "title": "custom_localization/activity_custom_loc, custom_localization/artifact_custom_loc, custom_localization/bad_roomate_custom_loc, custom_localization/court_loc і яшчэ 4 (~3183 сл.)",
+  "rows": [
+   {
+    "table": "custom_localization/activity_custom_loc"
+   },
+   {
+    "table": "custom_localization/artifact_custom_loc"
+   },
+   {
+    "table": "custom_localization/bad_roomate_custom_loc"
+   },
+   {
+    "table": "custom_localization/court_loc"
+   },
+   {
+    "table": "custom_localization/education_custom_loc"
+   },
+   {
+    "table": "custom_localization/ep3_custom_loc"
+   },
+   {
+    "table": "custom_localization/incidental_detail"
+   },
+   {
+    "table": "custom_localization/metaphors_custom_loc"
+   }
+  ]
+ },
+ "w2-decisions-01": {
+  "wave": 2,
+  "title": "decisions/holy_site_decisions (~219 сл.)",
+  "rows": [
+   {
+    "table": "decisions/holy_site_decisions"
+   }
+  ]
+ },
+ "w2-diarchies-01": {
+  "wave": 2,
+  "title": "diarchies/diarchies, diarchies/diarchy_decisions (~5872 сл.)",
+  "rows": [
+   {
+    "table": "diarchies/diarchies"
+   },
+   {
+    "table": "diarchies/diarchy_decisions"
+   }
+  ]
+ },
+ "w2-dlc-01": {
+  "wave": 2,
+  "title": "dlc (~1287 сл.)",
+  "rows": [
+   {
+    "table": "dlc"
+   }
+  ]
+ },
+ "w2-domiciles-01": {
+  "wave": 2,
+  "title": "domiciles/domicile_buildings (~3126 сл.)",
+  "rows": [
+   {
+    "table": "domiciles/domicile_buildings"
+   }
+  ]
+ },
+ "w2-great-projects-01": {
+  "wave": 2,
+  "title": "great_projects/great_project_types, great_projects/great_projects_msg, great_projects/pam_great_project_types (~7142 сл.)",
+  "rows": [
+   {
+    "table": "great_projects/great_project_types"
+   },
+   {
+    "table": "great_projects/great_projects_msg"
+   },
+   {
+    "table": "great_projects/pam_great_project_types"
+   }
+  ]
+ },
+ "w2-interactions-01": {
+  "wave": 2,
+  "title": "interactions/choose_favorite, interactions/demand_church_succession, interactions/diarch_interactions, interactions/dynast_interaction і яшчэ 4 (~6626 сл.)",
+  "rows": [
+   {
+    "table": "interactions/choose_favorite"
+   },
+   {
+    "table": "interactions/demand_church_succession"
+   },
+   {
+    "table": "interactions/diarch_interactions"
+   },
+   {
+    "table": "interactions/dynast_interaction"
+   },
+   {
+    "table": "interactions/perk_interaction"
+   },
+   {
+    "table": "interactions/puppet_actions"
+   },
+   {
+    "table": "interactions/sanctify_artifact"
+   },
+   {
+    "table": "interactions/vassal_interaction"
+   }
+  ]
+ },
+ "w2-no-translation-01": {
+  "wave": 2,
+  "title": "no_translation/debug_long_text, no_translation/health_balancing_no_translation (~90 сл.)",
+  "rows": [
+   {
+    "table": "no_translation/debug_long_text"
+   },
+   {
+    "table": "no_translation/health_balancing_no_translation"
+   }
+  ]
+ },
+ "w2-portraits-01": {
+  "wave": 2,
+  "title": "portraits/portrait_modifiers (~5864 сл.)",
+  "rows": [
+   {
+    "table": "portraits/portrait_modifiers"
+   }
+  ]
+ },
+ "w2-religion-01": {
+  "wave": 2,
+  "title": "religion/religion, religion/religion_core_tenets (~11442 сл.)",
+  "rows": [
+   {
+    "table": "religion/religion"
+   },
+   {
+    "table": "religion/religion_core_tenets"
+   }
+  ]
+ },
+ "w2-religion-02": {
+  "wave": 2,
+  "title": "religion/religion_paganism, religion/saint_obscured_description (~3508 сл.)",
+  "rows": [
+   {
+    "table": "religion/religion_paganism"
+   },
+   {
+    "table": "religion/saint_obscured_description"
+   }
+  ]
+ },
+ "w2-root-01": {
+  "wave": 2,
+  "title": "ai_personality, battles, change_ghw_target_window, clerical_chastity_vow і яшчэ 10 (~10774 сл.)",
+  "rows": [
+   {
+    "table": "ai_personality"
+   },
+   {
+    "table": "battles"
+   },
+   {
+    "table": "change_ghw_target_window"
+   },
+   {
+    "table": "clerical_chastity_vow"
+   },
+   {
+    "table": "conqueror"
+   },
+   {
+    "table": "console"
+   },
+   {
+    "table": "court_amenities"
+   },
+   {
+    "table": "court_type"
+   },
+   {
+    "table": "court_visuals"
+   },
+   {
+    "table": "death_reasons"
+   },
+   {
+    "table": "decisions_wild_goose_chase"
+   },
+   {
+    "table": "districts"
+   },
+   {
+    "table": "empire_faith_gate"
+   },
+   {
+    "table": "great_district_buildings"
+   }
+  ]
+ },
+ "w2-root-02": {
+  "wave": 2,
+  "title": "historical_characters (~10445 сл.)",
+  "rows": [
+   {
+    "table": "historical_characters"
+   }
+  ]
+ },
+ "w2-root-03": {
+  "wave": 2,
+  "title": "important_actions, invasions (~11107 сл.)",
+  "rows": [
+   {
+    "table": "important_actions"
+   },
+   {
+    "table": "invasions"
+   }
+  ]
+ },
+ "w2-root-04": {
+  "wave": 2,
+  "title": "laamp_contract_schemes (~12001 сл.)",
+  "rows": [
+   {
+    "table": "laamp_contract_schemes",
+    "slice": [
+     0,
+     883
+    ]
+   }
+  ]
+ },
+ "w2-root-05": {
+  "wave": 2,
+  "title": "laamp_contract_schemes (~12067 сл.)",
+  "rows": [
+   {
+    "table": "laamp_contract_schemes",
+    "slice": [
+     883,
+     1721
+    ]
+   }
+  ]
+ },
+ "w2-root-06": {
+  "wave": 2,
+  "title": "laamp_contract_schemes, major_decisions, major_decisions_central_asia, major_decisions_east_europe (~11442 сл.)",
+  "rows": [
+   {
+    "table": "laamp_contract_schemes",
+    "slice": [
+     1721,
+     null
+    ]
+   },
+   {
+    "table": "major_decisions"
+   },
+   {
+    "table": "major_decisions_central_asia"
+   },
+   {
+    "table": "major_decisions_east_europe"
+   }
+  ]
+ },
+ "w2-root-07": {
+  "wave": 2,
+  "title": "major_decisions_iberia_north_africa, major_decisions_south_asia (~3503 сл.)",
+  "rows": [
+   {
+    "table": "major_decisions_iberia_north_africa"
+   },
+   {
+    "table": "major_decisions_south_asia"
+   }
+  ]
+ },
+ "w2-root-08": {
+  "wave": 2,
+  "title": "memories (~10370 сл.)",
+  "rows": [
+   {
+    "table": "memories"
+   }
+  ]
+ },
+ "w2-root-09": {
+  "wave": 2,
+  "title": "memories_filippa, memories_jason_ep2, memories_pilgrimages, merit і яшчэ 8 (~9650 сл.)",
+  "rows": [
+   {
+    "table": "memories_filippa"
+   },
+   {
+    "table": "memories_jason_ep2"
+   },
+   {
+    "table": "memories_pilgrimages"
+   },
+   {
+    "table": "merit"
+   },
+   {
+    "table": "mongol_invasion"
+   },
+   {
+    "table": "multiplayer"
+   },
+   {
+    "table": "party_baron"
+   },
+   {
+    "table": "passive_rite_learning"
+   },
+   {
+    "table": "passive_rite_learning_travel"
+   },
+   {
+    "table": "petition_head_of_faith"
+   },
+   {
+    "table": "raid_intents"
+   },
+   {
+    "table": "rally_points"
+   }
+  ]
+ },
+ "w2-root-10": {
+  "wave": 2,
+  "title": "relationship_reasons (~12010 сл.)",
+  "rows": [
+   {
+    "table": "relationship_reasons",
+    "slice": [
+     0,
+     1460
+    ]
+   }
+  ]
+ },
+ "w2-root-11": {
+  "wave": 2,
+  "title": "relationship_reasons, relationship_reasons_filippa, relationship_reasons_jason, relationship_reasons_pilgrimages і яшчэ 3 (~11779 сл.)",
+  "rows": [
+   {
+    "table": "relationship_reasons",
+    "slice": [
+     1460,
+     null
+    ]
+   },
+   {
+    "table": "relationship_reasons_filippa"
+   },
+   {
+    "table": "relationship_reasons_jason"
+   },
+   {
+    "table": "relationship_reasons_pilgrimages"
+   },
+   {
+    "table": "suggestions"
+   },
+   {
+    "table": "temp"
+   },
+   {
+    "table": "titles"
+   }
+  ]
+ },
+ "w2-root-12": {
+  "wave": 2,
+  "title": "tutorial_objectives, voting_sessions, war_declared_overview_window, war_results_window (~1928 сл.)",
+  "rows": [
+   {
+    "table": "tutorial_objectives"
+   },
+   {
+    "table": "voting_sessions"
+   },
+   {
+    "table": "war_declared_overview_window"
+   },
+   {
+    "table": "war_results_window"
+   }
+  ]
+ },
+ "w2-situations-01": {
+  "wave": 2,
+  "title": "situations/situation_dynastic_cycle, situations/situation_guelph_ghibelline, situations/situation_phases, situations/situation_sub_regions (~2819 сл.)",
+  "rows": [
+   {
+    "table": "situations/situation_dynastic_cycle"
+   },
+   {
+    "table": "situations/situation_guelph_ghibelline"
+   },
+   {
+    "table": "situations/situation_phases"
+   },
+   {
+    "table": "situations/situation_sub_regions"
+   }
+  ]
+ },
+ "w2-trade-01": {
+  "wave": 2,
+  "title": "trade/trade_profit_history, trade/trade_system (~3115 сл.)",
+  "rows": [
+   {
+    "table": "trade/trade_profit_history"
+   },
+   {
+    "table": "trade/trade_system"
+   }
+  ]
+ },
+ "w2-travel-01": {
+  "wave": 2,
+  "title": "travel/battle_points_of_interest, travel/oltner_travel (~6116 сл.)",
+  "rows": [
+   {
+    "table": "travel/battle_points_of_interest"
+   },
+   {
+    "table": "travel/oltner_travel"
+   }
+  ]
+ },
+ "w2-travel-02": {
+  "wave": 2,
+  "title": "travel/tourism_destinations (~10771 сл.)",
+  "rows": [
+   {
+    "table": "travel/tourism_destinations"
+   }
+  ]
+ },
+ "w2-tutorial-01": {
+  "wave": 2,
+  "title": "tutorial/china_tutorial, tutorial/ep1_tutorial_reactive, tutorial/ep4_japan_reactive_advice, tutorial/ep4_playtest_intro і яшчэ 2 (~6068 сл.)",
+  "rows": [
+   {
+    "table": "tutorial/china_tutorial"
+   },
+   {
+    "table": "tutorial/ep1_tutorial_reactive"
+   },
+   {
+    "table": "tutorial/ep4_japan_reactive_advice"
+   },
+   {
+    "table": "tutorial/ep4_playtest_intro"
+   },
+   {
+    "table": "tutorial/fp2_tutorial_reactive"
+   },
+   {
+    "table": "tutorial/gdp_reactive_advice"
+   }
+  ]
+ },
+ "w2-tutorial-02": {
+  "wave": 2,
+  "title": "tutorial/tutorial (~7402 сл.)",
+  "rows": [
+   {
+    "table": "tutorial/tutorial"
+   }
+  ]
+ },
+ "w2-tutorial-03": {
+  "wave": 2,
+  "title": "tutorial/tutorial_reactive (~12019 сл.)",
+  "rows": [
+   {
+    "table": "tutorial/tutorial_reactive",
+    "slice": [
+     0,
+     767
+    ]
+   }
+  ]
+ },
+ "w2-tutorial-04": {
+  "wave": 2,
+  "title": "tutorial/tutorial_reactive (~945 сл.)",
+  "rows": [
+   {
+    "table": "tutorial/tutorial_reactive",
+    "slice": [
+     767,
+     null
+    ]
+   }
+  ]
+ },
+ "w3-activities-01": {
+  "wave": 3,
+  "title": "activities/carnival_events, activities/coronation_events_1 (~8992 сл.)",
+  "rows": [
+   {
+    "table": "activities/carnival_events"
+   },
+   {
+    "table": "activities/coronation_events_1"
+   }
+  ]
+ },
+ "w3-artifacts-01": {
+  "wave": 3,
+  "title": "artifacts/court_event_artifacts (~253 сл.)",
+  "rows": [
+   {
+    "table": "artifacts/court_event_artifacts"
+   }
+  ]
+ },
+ "w3-contracts-01": {
+  "wave": 3,
+  "title": "contracts/laamp_base_learning_contract_events (~4743 сл.)",
+  "rows": [
+   {
+    "table": "contracts/laamp_base_learning_contract_events"
+   }
+  ]
+ },
+ "w3-culture-01": {
+  "wave": 3,
+  "title": "culture/language_events (~235 сл.)",
+  "rows": [
+   {
+    "table": "culture/language_events"
+   }
+  ]
+ },
+ "w3-custom-localization-01": {
+  "wave": 3,
+  "title": "custom_localization/yearly_events_custom_loc (~20 сл.)",
+  "rows": [
+   {
+    "table": "custom_localization/yearly_events_custom_loc"
+   }
+  ]
+ },
+ "w3-event-localization-01": {
+  "wave": 3,
+  "title": "event_localization/accolade_events, event_localization/agent_events, event_localization/artifact_events, event_localization/bastard_interaction_events і яшчэ 5 (~10255 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/accolade_events"
+   },
+   {
+    "table": "event_localization/agent_events"
+   },
+   {
+    "table": "event_localization/artifact_events"
+   },
+   {
+    "table": "event_localization/bastard_interaction_events"
+   },
+   {
+    "table": "event_localization/birth_events"
+   },
+   {
+    "table": "event_localization/blackmail_events"
+   },
+   {
+    "table": "event_localization/british_isles_events"
+   },
+   {
+    "table": "event_localization/central_asia_events"
+   },
+   {
+    "table": "event_localization/chad_debug_events"
+   }
+  ]
+ },
+ "w3-event-localization-02": {
+  "wave": 3,
+  "title": "event_localization/diarchy_events, event_localization/dynasty_legacy_events, event_localization/easteregg_events, event_localization/generic_event_text і яшчэ 1 (~9148 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/diarchy_events"
+   },
+   {
+    "table": "event_localization/dynasty_legacy_events"
+   },
+   {
+    "table": "event_localization/easteregg_events"
+   },
+   {
+    "table": "event_localization/generic_event_text"
+   },
+   {
+    "table": "event_localization/global_culture_events"
+   }
+  ]
+ },
+ "w3-event-localization-03": {
+  "wave": 3,
+  "title": "event_localization/harm_events (~6294 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/harm_events"
+   }
+  ]
+ },
+ "w3-event-localization-04": {
+  "wave": 3,
+  "title": "event_localization/health_events (~8261 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/health_events"
+   }
+  ]
+ },
+ "w3-event-localization-05": {
+  "wave": 3,
+  "title": "event_localization/laamp_events (~12011 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/laamp_events",
+    "slice": [
+     0,
+     972
+    ]
+   }
+  ]
+ },
+ "w3-event-localization-06": {
+  "wave": 3,
+  "title": "event_localization/laamp_events, event_localization/laamp_events_oltner, event_localization/marriage_effect_events, event_localization/marriage_interaction_events (~9896 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/laamp_events",
+    "slice": [
+     972,
+     null
+    ]
+   },
+   {
+    "table": "event_localization/laamp_events_oltner"
+   },
+   {
+    "table": "event_localization/marriage_effect_events"
+   },
+   {
+    "table": "event_localization/marriage_interaction_events"
+   }
+  ]
+ },
+ "w3-event-localization-07": {
+  "wave": 3,
+  "title": "event_localization/mpo_greatest_of_khans_events, event_localization/perk_interaction_events, event_localization/pregnancy_events, event_localization/realm_maintenance_events і яшчэ 5 (~10809 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/mpo_greatest_of_khans_events"
+   },
+   {
+    "table": "event_localization/perk_interaction_events"
+   },
+   {
+    "table": "event_localization/pregnancy_events"
+   },
+   {
+    "table": "event_localization/realm_maintenance_events"
+   },
+   {
+    "table": "event_localization/south_asia_events"
+   },
+   {
+    "table": "event_localization/title_events"
+   },
+   {
+    "table": "event_localization/tutorial_events"
+   },
+   {
+    "table": "event_localization/vassal_interaction_events"
+   },
+   {
+    "table": "event_localization/witch_events"
+   }
+  ]
+ },
+ "w3-event-localization-activities-01": {
+  "wave": 3,
+  "title": "event_localization/activities/activities, event_localization/activities/activity_pulse_actions, event_localization/activities/activity_system, event_localization/activities/admiring_birds_events і яшчэ 3 (~9909 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/activities"
+   },
+   {
+    "table": "event_localization/activities/activity_pulse_actions"
+   },
+   {
+    "table": "event_localization/activities/activity_system"
+   },
+   {
+    "table": "event_localization/activities/admiring_birds_events"
+   },
+   {
+    "table": "event_localization/activities/az_tour_events"
+   },
+   {
+    "table": "event_localization/activities/bfj_festival_activities"
+   },
+   {
+    "table": "event_localization/activities/coronation_events"
+   }
+  ]
+ },
+ "w3-event-localization-activities-02": {
+  "wave": 3,
+  "title": "event_localization/activities/feast_default_events, event_localization/activities/feast_default_events_alex, event_localization/activities/feast_default_events_axel, event_localization/activities/feast_default_events_jason і яшчэ 3 (~11023 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/feast_default_events"
+   },
+   {
+    "table": "event_localization/activities/feast_default_events_alex"
+   },
+   {
+    "table": "event_localization/activities/feast_default_events_axel"
+   },
+   {
+    "table": "event_localization/activities/feast_default_events_jason"
+   },
+   {
+    "table": "event_localization/activities/feast_default_events_joe"
+   },
+   {
+    "table": "event_localization/activities/feast_default_events_laurence"
+   },
+   {
+    "table": "event_localization/activities/feast_events"
+   }
+  ]
+ },
+ "w3-event-localization-activities-03": {
+  "wave": 3,
+  "title": "event_localization/activities/feast_events_ewan, event_localization/activities/feast_events_klank, event_localization/activities/feast_events_mkc, event_localization/activities/feast_events_tova і яшчэ 6 (~11826 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/feast_events_ewan"
+   },
+   {
+    "table": "event_localization/activities/feast_events_klank"
+   },
+   {
+    "table": "event_localization/activities/feast_events_mkc"
+   },
+   {
+    "table": "event_localization/activities/feast_events_tova"
+   },
+   {
+    "table": "event_localization/activities/feast_lifestyle_events"
+   },
+   {
+    "table": "event_localization/activities/feast_main_befriend_events"
+   },
+   {
+    "table": "event_localization/activities/feast_main_live_fowl"
+   },
+   {
+    "table": "event_localization/activities/feast_main_stable_breakin"
+   },
+   {
+    "table": "event_localization/activities/feast_main_stew_flood"
+   },
+   {
+    "table": "event_localization/activities/festival_events"
+   }
+  ]
+ },
+ "w3-event-localization-activities-04": {
+  "wave": 3,
+  "title": "event_localization/activities/funeral_events, event_localization/activities/hajj_events, event_localization/activities/hold_court_events, event_localization/activities/hold_court_events_linnea (~4941 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/funeral_events"
+   },
+   {
+    "table": "event_localization/activities/hajj_events"
+   },
+   {
+    "table": "event_localization/activities/hold_court_events"
+   },
+   {
+    "table": "event_localization/activities/hold_court_events_linnea"
+   }
+  ]
+ },
+ "w3-event-localization-activities-05": {
+  "wave": 3,
+  "title": "event_localization/activities/hunt_events (~12000 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/hunt_events",
+    "slice": [
+     0,
+     1135
+    ]
+   }
+  ]
+ },
+ "w3-event-localization-activities-06": {
+  "wave": 3,
+  "title": "event_localization/activities/hunt_events, event_localization/activities/hunt_events_anna, event_localization/activities/jb_hunt_events, event_localization/activities/pay_homage_events і яшчэ 1 (~10957 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/hunt_events",
+    "slice": [
+     1135,
+     null
+    ]
+   },
+   {
+    "table": "event_localization/activities/hunt_events_anna"
+   },
+   {
+    "table": "event_localization/activities/jb_hunt_events"
+   },
+   {
+    "table": "event_localization/activities/pay_homage_events"
+   },
+   {
+    "table": "event_localization/activities/petition_liege_events"
+   }
+  ]
+ },
+ "w3-event-localization-activities-07": {
+  "wave": 3,
+  "title": "event_localization/activities/pilgrimage_events (~12004 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/pilgrimage_events",
+    "slice": [
+     0,
+     911
+    ]
+   }
+  ]
+ },
+ "w3-event-localization-activities-08": {
+  "wave": 3,
+  "title": "event_localization/activities/pilgrimage_events, event_localization/activities/pilgrimage_intent_events, event_localization/activities/playdate_events (~5763 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/pilgrimage_events",
+    "slice": [
+     911,
+     null
+    ]
+   },
+   {
+    "table": "event_localization/activities/pilgrimage_intent_events"
+   },
+   {
+    "table": "event_localization/activities/playdate_events"
+   }
+  ]
+ },
+ "w3-event-localization-activities-09": {
+  "wave": 3,
+  "title": "event_localization/activities/tour_events (~12043 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/tour_events",
+    "slice": [
+     0,
+     793
+    ]
+   }
+  ]
+ },
+ "w3-event-localization-activities-10": {
+  "wave": 3,
+  "title": "event_localization/activities/tour_events, event_localization/activities/tour_events_chad, event_localization/activities/tour_events_dan (~9234 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/activities/tour_events",
+    "slice": [
+     793,
+     null
+    ]
+   },
+   {
+    "table": "event_localization/activities/tour_events_chad"
+   },
+   {
+    "table": "event_localization/activities/tour_events_dan"
+   }
+  ]
+ },
+ "w3-event-localization-childhood-01": {
+  "wave": 3,
+  "title": "event_localization/childhood/child_custom_localisation, event_localization/childhood/childhood_education_events, event_localization/childhood/childhood_events, event_localization/childhood/childhood_events_oltner і яшчэ 1 (~11302 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/childhood/child_custom_localisation"
+   },
+   {
+    "table": "event_localization/childhood/childhood_education_events"
+   },
+   {
+    "table": "event_localization/childhood/childhood_events"
+   },
+   {
+    "table": "event_localization/childhood/childhood_events_oltner"
+   },
+   {
+    "table": "event_localization/childhood/childhood_personality_events"
+   }
+  ]
+ },
+ "w3-event-localization-childhood-02": {
+  "wave": 3,
+  "title": "event_localization/childhood/childhood_personality_events_2, event_localization/childhood/coming_of_age_event (~4216 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/childhood/childhood_personality_events_2"
+   },
+   {
+    "table": "event_localization/childhood/coming_of_age_event"
+   }
+  ]
+ },
+ "w3-event-localization-councillor-task-events-01": {
+  "wave": 3,
+  "title": "event_localization/councillor_task_events/chancellor_task_events, event_localization/councillor_task_events/councillor_spouse_events/councillor_spouse_diplomacy_events, event_localization/councillor_task_events/councillor_spouse_events/councillor_spouse_intrigue_events, event_localization/councillor_task_events/councillor_spouse_events/councillor_spouse_learning_events і яшчэ 6 (~7838 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/councillor_task_events/chancellor_task_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/councillor_spouse_events/councillor_spouse_diplomacy_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/councillor_spouse_events/councillor_spouse_intrigue_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/councillor_spouse_events/councillor_spouse_learning_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/councillor_spouse_events/councillor_spouse_martial_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/councillor_spouse_events/councillor_spouse_stewardship_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/court_chaplain_task_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/marshal_task_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/spymaster_task_events"
+   },
+   {
+    "table": "event_localization/councillor_task_events/steward_task_events"
+   }
+  ]
+ },
+ "w3-event-localization-court-events-01": {
+  "wave": 3,
+  "title": "event_localization/court_events/01_court_events_ep3, event_localization/court_events/01_ep3_court_events_3, event_localization/court_events/court_events_bianca, event_localization/court_events/court_events_ceremonial і яшчэ 4 (~11011 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/court_events/01_court_events_ep3"
+   },
+   {
+    "table": "event_localization/court_events/01_ep3_court_events_3"
+   },
+   {
+    "table": "event_localization/court_events/court_events_bianca"
+   },
+   {
+    "table": "event_localization/court_events/court_events_ceremonial"
+   },
+   {
+    "table": "event_localization/court_events/court_events_claudia"
+   },
+   {
+    "table": "event_localization/court_events/court_events_ewan"
+   },
+   {
+    "table": "event_localization/court_events/court_events_general_1"
+   },
+   {
+    "table": "event_localization/court_events/court_events_george"
+   }
+  ]
+ },
+ "w3-event-localization-court-events-02": {
+  "wave": 3,
+  "title": "event_localization/court_events/court_events_isabella, event_localization/court_events/court_events_james, event_localization/court_events/court_events_joe, event_localization/court_events/court_events_linnea і яшчэ 1 (~11759 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/court_events/court_events_isabella"
+   },
+   {
+    "table": "event_localization/court_events/court_events_james"
+   },
+   {
+    "table": "event_localization/court_events/court_events_joe"
+   },
+   {
+    "table": "event_localization/court_events/court_events_linnea"
+   },
+   {
+    "table": "event_localization/court_events/court_events_maximilian"
+   }
+  ]
+ },
+ "w3-event-localization-court-events-03": {
+  "wave": 3,
+  "title": "event_localization/court_events/court_events_oltner, event_localization/court_events/court_events_shoes, event_localization/court_events/court_position_events_daan, event_localization/court_events/hold_court_events_claudia (~4857 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/court_events/court_events_oltner"
+   },
+   {
+    "table": "event_localization/court_events/court_events_shoes"
+   },
+   {
+    "table": "event_localization/court_events/court_position_events_daan"
+   },
+   {
+    "table": "event_localization/court_events/hold_court_events_claudia"
+   }
+  ]
+ },
+ "w3-event-localization-culture-events-01": {
+  "wave": 3,
+  "title": "event_localization/culture_events/culture_conversion_events, event_localization/culture_events/culture_notification_events (~350 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/culture_events/culture_conversion_events"
+   },
+   {
+    "table": "event_localization/culture_events/culture_notification_events"
+   }
+  ]
+ },
+ "w3-event-localization-death-events-01": {
+  "wave": 3,
+  "title": "event_localization/death_events/death_management_events (~4766 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/death_events/death_management_events"
+   }
+  ]
+ },
+ "w3-event-localization-decisions-01": {
+  "wave": 3,
+  "title": "event_localization/decisions/decision_author_book, event_localization/decisions/decision_hold_court, event_localization/decisions/decision_legend_book, event_localization/decisions/decision_pay_homage і яшчэ 5 (~9362 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/decisions/decision_author_book"
+   },
+   {
+    "table": "event_localization/decisions/decision_hold_court"
+   },
+   {
+    "table": "event_localization/decisions/decision_legend_book"
+   },
+   {
+    "table": "event_localization/decisions/decision_pay_homage"
+   },
+   {
+    "table": "event_localization/decisions/decision_petition_liege"
+   },
+   {
+    "table": "event_localization/decisions/decision_pledge_loyalty_to_liege"
+   },
+   {
+    "table": "event_localization/decisions/major_decisions_middle_east"
+   },
+   {
+    "table": "event_localization/decisions/major_decisions_middle_europe"
+   },
+   {
+    "table": "event_localization/decisions/major_decisions_other"
+   }
+  ]
+ },
+ "w3-event-localization-decisions-02": {
+  "wave": 3,
+  "title": "event_localization/decisions/major_decisions_roman_restoration (~4837 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/decisions/major_decisions_roman_restoration"
+   }
+  ]
+ },
+ "w3-event-localization-education-01": {
+  "wave": 3,
+  "title": "event_localization/education/chinese_disciple_events (~2708 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/education/chinese_disciple_events"
+   }
+  ]
+ },
+ "w3-event-localization-experimental-01": {
+  "wave": 3,
+  "title": "event_localization/experimental/insult_poetry_text, event_localization/experimental/love_letter, event_localization/experimental/poetry_text, event_localization/experimental/sex_scene (~1900 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/experimental/insult_poetry_text"
+   },
+   {
+    "table": "event_localization/experimental/love_letter"
+   },
+   {
+    "table": "event_localization/experimental/poetry_text"
+   },
+   {
+    "table": "event_localization/experimental/sex_scene"
+   }
+  ]
+ },
+ "w3-event-localization-government-events-01": {
+  "wave": 3,
+  "title": "event_localization/government_events/clan_events, event_localization/government_events/tribal_events (~1928 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/government_events/clan_events"
+   },
+   {
+    "table": "event_localization/government_events/tribal_events"
+   }
+  ]
+ },
+ "w3-event-localization-hold-court-events-01": {
+  "wave": 3,
+  "title": "event_localization/hold_court_events/hold_court_events_bianca, event_localization/hold_court_events/hold_court_events_isabella, event_localization/hold_court_events/hold_court_events_james, event_localization/hold_court_events/hold_court_events_joe і яшчэ 1 (~9352 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/hold_court_events/hold_court_events_bianca"
+   },
+   {
+    "table": "event_localization/hold_court_events/hold_court_events_isabella"
+   },
+   {
+    "table": "event_localization/hold_court_events/hold_court_events_james"
+   },
+   {
+    "table": "event_localization/hold_court_events/hold_court_events_joe"
+   },
+   {
+    "table": "event_localization/hold_court_events/hold_court_events_maximilian"
+   }
+  ]
+ },
+ "w3-event-localization-lifestyle-01": {
+  "wave": 3,
+  "title": "event_localization/lifestyle/commission_epic_events, event_localization/lifestyle/governance/stewardship_domain_events (~9423 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/lifestyle/commission_epic_events"
+   },
+   {
+    "table": "event_localization/lifestyle/governance/stewardship_domain_events"
+   }
+  ]
+ },
+ "w3-event-localization-lifestyle-02": {
+  "wave": 3,
+  "title": "event_localization/lifestyle/governance/stewardship_duty_events, event_localization/lifestyle/governance/stewardship_general_events, event_localization/lifestyle/governance/stewardship_wealth_events, event_localization/lifestyle/guile/intrigue_dread_events і яшчэ 1 (~9867 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/lifestyle/governance/stewardship_duty_events"
+   },
+   {
+    "table": "event_localization/lifestyle/governance/stewardship_general_events"
+   },
+   {
+    "table": "event_localization/lifestyle/governance/stewardship_wealth_events"
+   },
+   {
+    "table": "event_localization/lifestyle/guile/intrigue_dread_events"
+   },
+   {
+    "table": "event_localization/lifestyle/guile/intrigue_events_bjorn"
+   }
+  ]
+ },
+ "w3-event-localization-lifestyle-03": {
+  "wave": 3,
+  "title": "event_localization/lifestyle/guile/intrigue_scheming_events, event_localization/lifestyle/guile/intrigue_temptation_events, event_localization/lifestyle/guile/intrigue_temptation_events_2, event_localization/lifestyle/mystic_lifestyle_events і яшчэ 2 (~9789 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/lifestyle/guile/intrigue_scheming_events"
+   },
+   {
+    "table": "event_localization/lifestyle/guile/intrigue_temptation_events"
+   },
+   {
+    "table": "event_localization/lifestyle/guile/intrigue_temptation_events_2"
+   },
+   {
+    "table": "event_localization/lifestyle/mystic_lifestyle_events"
+   },
+   {
+    "table": "event_localization/lifestyle/nickname/nickname_events"
+   },
+   {
+    "table": "event_localization/lifestyle/scholarship/learning_lifestyle_custom_loc"
+   }
+  ]
+ },
+ "w3-event-localization-lifestyle-04": {
+  "wave": 3,
+  "title": "event_localization/lifestyle/scholarship/learning_medicine_events, event_localization/lifestyle/scholarship/learning_scholarship_events, event_localization/lifestyle/scholarship/learning_theology_events, event_localization/lifestyle/sell_titles і яшчэ 1 (~11288 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/lifestyle/scholarship/learning_medicine_events"
+   },
+   {
+    "table": "event_localization/lifestyle/scholarship/learning_scholarship_events"
+   },
+   {
+    "table": "event_localization/lifestyle/scholarship/learning_theology_events"
+   },
+   {
+    "table": "event_localization/lifestyle/sell_titles"
+   },
+   {
+    "table": "event_localization/lifestyle/statecraft/diplomacy_family_events"
+   }
+  ]
+ },
+ "w3-event-localization-lifestyle-05": {
+  "wave": 3,
+  "title": "event_localization/lifestyle/statecraft/diplomacy_foreign_events, event_localization/lifestyle/statecraft/diplomacy_generic_events, event_localization/lifestyle/statecraft/diplomacy_majesty_events, event_localization/lifestyle/subject_extortion_events і яшчэ 4 (~11877 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/lifestyle/statecraft/diplomacy_foreign_events"
+   },
+   {
+    "table": "event_localization/lifestyle/statecraft/diplomacy_generic_events"
+   },
+   {
+    "table": "event_localization/lifestyle/statecraft/diplomacy_majesty_events"
+   },
+   {
+    "table": "event_localization/lifestyle/subject_extortion_events"
+   },
+   {
+    "table": "event_localization/lifestyle/wanderer/destination"
+   },
+   {
+    "table": "event_localization/lifestyle/wanderer/internal_affairs"
+   },
+   {
+    "table": "event_localization/lifestyle/wanderer/journey"
+   },
+   {
+    "table": "event_localization/lifestyle/wanderer/mapmaking"
+   }
+  ]
+ },
+ "w3-event-localization-lifestyle-06": {
+  "wave": 3,
+  "title": "event_localization/lifestyle/wanderer/wanderer_lifestyle, event_localization/lifestyle/warfare/historical_commander_trait_events, event_localization/lifestyle/warfare/learn_commander_trait_events, event_localization/lifestyle/warfare/martial_authority_events і яшчэ 5 (~11833 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/lifestyle/wanderer/wanderer_lifestyle"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/historical_commander_trait_events"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/learn_commander_trait_events"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/martial_authority_events"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/martial_authority_events_2"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/martial_chivalry_events"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/martial_general_events"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/martial_lifestyle_custom_loc"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/martial_strategy_events"
+   }
+  ]
+ },
+ "w3-event-localization-lifestyle-07": {
+  "wave": 3,
+  "title": "event_localization/lifestyle/warfare/martial_strategy_events_2, event_localization/lifestyle/warfare/warhorse_events (~1320 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/lifestyle/warfare/martial_strategy_events_2"
+   },
+   {
+    "table": "event_localization/lifestyle/warfare/warhorse_events"
+   }
+  ]
+ },
+ "w3-event-localization-prison-events-01": {
+  "wave": 3,
+  "title": "event_localization/prison_events/dungeon_ongoing_events, event_localization/prison_events/house_arrest_ongoing_events, event_localization/prison_events/prison_events, event_localization/prison_events/prison_notification_events (~4104 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/prison_events/dungeon_ongoing_events"
+   },
+   {
+    "table": "event_localization/prison_events/house_arrest_ongoing_events"
+   },
+   {
+    "table": "event_localization/prison_events/prison_events"
+   },
+   {
+    "table": "event_localization/prison_events/prison_notification_events"
+   }
+  ]
+ },
+ "w3-event-localization-relation-events-01": {
+  "wave": 3,
+  "title": "event_localization/relation_events/adultery_events, event_localization/relation_events/bishop_events, event_localization/relation_events/bishop_events_2, event_localization/relation_events/friendship_events і яшчэ 3 (~11102 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/relation_events/adultery_events"
+   },
+   {
+    "table": "event_localization/relation_events/bishop_events"
+   },
+   {
+    "table": "event_localization/relation_events/bishop_events_2"
+   },
+   {
+    "table": "event_localization/relation_events/friendship_events"
+   },
+   {
+    "table": "event_localization/relation_events/lover_events"
+   },
+   {
+    "table": "event_localization/relation_events/mentor_student_events"
+   },
+   {
+    "table": "event_localization/relation_events/parent_events"
+   }
+  ]
+ },
+ "w3-event-localization-relation-events-02": {
+  "wave": 3,
+  "title": "event_localization/relation_events/relation_upgrade_events, event_localization/relation_events/rivalry_events, event_localization/relation_events/sibling_events, event_localization/relation_events/spouse_events і яшчэ 1 (~9904 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/relation_events/relation_upgrade_events"
+   },
+   {
+    "table": "event_localization/relation_events/rivalry_events"
+   },
+   {
+    "table": "event_localization/relation_events/sibling_events"
+   },
+   {
+    "table": "event_localization/relation_events/spouse_events"
+   },
+   {
+    "table": "event_localization/relation_events/vassal_events"
+   }
+  ]
+ },
+ "w3-event-localization-relation-events-03": {
+  "wave": 3,
+  "title": "event_localization/relation_events/wet_nurse_events (~3628 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/relation_events/wet_nurse_events"
+   }
+  ]
+ },
+ "w3-event-localization-religion-events-01": {
+  "wave": 3,
+  "title": "event_localization/religion_events/faith_conversion_events, event_localization/religion_events/faith_creation_events, event_localization/religion_events/fervor_events, event_localization/religion_events/head_of_faith_events і яшчэ 5 (~11308 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/religion_events/faith_conversion_events"
+   },
+   {
+    "table": "event_localization/religion_events/faith_creation_events"
+   },
+   {
+    "table": "event_localization/religion_events/fervor_events"
+   },
+   {
+    "table": "event_localization/religion_events/head_of_faith_events"
+   },
+   {
+    "table": "event_localization/religion_events/heresy_events"
+   },
+   {
+    "table": "event_localization/religion_events/holy_order_events"
+   },
+   {
+    "table": "event_localization/religion_events/jewish_events"
+   },
+   {
+    "table": "event_localization/religion_events/other_doctrine_events"
+   },
+   {
+    "table": "event_localization/religion_events/religious_decision_events"
+   }
+  ]
+ },
+ "w3-event-localization-religion-events-02": {
+  "wave": 3,
+  "title": "event_localization/religion_events/religious_interaction_events, event_localization/religion_events/rite_growth_events (~4263 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/religion_events/religious_interaction_events"
+   },
+   {
+    "table": "event_localization/religion_events/rite_growth_events"
+   }
+  ]
+ },
+ "w3-event-localization-schemes-01": {
+  "wave": 3,
+  "title": "event_localization/schemes/abduct/abduct_outcome_events, event_localization/schemes/befriend/befriend_ongoing_dislike_events, event_localization/schemes/befriend/befriend_ongoing_events, event_localization/schemes/befriend/befriend_ongoing_rival_events і яшчэ 3 (~10238 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/schemes/abduct/abduct_outcome_events"
+   },
+   {
+    "table": "event_localization/schemes/befriend/befriend_ongoing_dislike_events"
+   },
+   {
+    "table": "event_localization/schemes/befriend/befriend_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/befriend/befriend_ongoing_rival_events"
+   },
+   {
+    "table": "event_localization/schemes/befriend/befriend_outcome_events"
+   },
+   {
+    "table": "event_localization/schemes/claim_throne/claim_throne_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/claim_throne/claim_throne_outcome_events"
+   }
+  ]
+ },
+ "w3-event-localization-schemes-02": {
+  "wave": 3,
+  "title": "event_localization/schemes/court/court_ongoing_events, event_localization/schemes/court/court_outcome_events, event_localization/schemes/diplomatic_scheme_lifestyle_events, event_localization/schemes/elope_scheme_events і яшчэ 6 (~10908 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/schemes/court/court_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/court/court_outcome_events"
+   },
+   {
+    "table": "event_localization/schemes/diplomatic_scheme_lifestyle_events"
+   },
+   {
+    "table": "event_localization/schemes/elope_scheme_events"
+   },
+   {
+    "table": "event_localization/schemes/fabricate_hook/fabricate_hook_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/fabricate_hook/fabricate_hook_outcome_events"
+   },
+   {
+    "table": "event_localization/schemes/hostile_scheme_discovery_events"
+   },
+   {
+    "table": "event_localization/schemes/influence_house_ambition/influence_house_ambition_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/intrigue_scheme_lifestyle_events"
+   },
+   {
+    "table": "event_localization/schemes/intrigue_scheme_ongoing_events"
+   }
+  ]
+ },
+ "w3-event-localization-schemes-03": {
+  "wave": 3,
+  "title": "event_localization/schemes/learn_language/learn_language_ongoing_events, event_localization/schemes/learn_language/learn_language_ongoing_events_2, event_localization/schemes/learn_language/learn_language_outcome_events, event_localization/schemes/murder/assassination_ongoing_events і яшчэ 1 (~3014 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/schemes/learn_language/learn_language_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/learn_language/learn_language_ongoing_events_2"
+   },
+   {
+    "table": "event_localization/schemes/learn_language/learn_language_outcome_events"
+   },
+   {
+    "table": "event_localization/schemes/murder/assassination_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/murder/murder_ongoing_events"
+   }
+  ]
+ },
+ "w3-event-localization-schemes-04": {
+  "wave": 3,
+  "title": "event_localization/schemes/murder/murder_outcome_events (~10113 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/schemes/murder/murder_outcome_events"
+   }
+  ]
+ },
+ "w3-event-localization-schemes-05": {
+  "wave": 3,
+  "title": "event_localization/schemes/murder/murder_save_events, event_localization/schemes/personal_scheme_ongoing_events, event_localization/schemes/seduce/seduce_ongoing_events (~10781 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/schemes/murder/murder_save_events"
+   },
+   {
+    "table": "event_localization/schemes/personal_scheme_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/seduce/seduce_ongoing_events"
+   }
+  ]
+ },
+ "w3-event-localization-schemes-06": {
+  "wave": 3,
+  "title": "event_localization/schemes/seduce/seduce_outcome_events, event_localization/schemes/steal_back_artifact/steal_back_artifact_ongoing_events, event_localization/schemes/steal_back_artifact/steal_back_artifact_outcome_events, event_localization/schemes/study_confucian_classics і яшчэ 2 (~10664 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/schemes/seduce/seduce_outcome_events"
+   },
+   {
+    "table": "event_localization/schemes/steal_back_artifact/steal_back_artifact_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/steal_back_artifact/steal_back_artifact_outcome_events"
+   },
+   {
+    "table": "event_localization/schemes/study_confucian_classics"
+   },
+   {
+    "table": "event_localization/schemes/study_faith/study_faith_outcome_events"
+   },
+   {
+    "table": "event_localization/schemes/study_scripture"
+   }
+  ]
+ },
+ "w3-event-localization-schemes-07": {
+  "wave": 3,
+  "title": "event_localization/schemes/sway/sway_ongoing_events, event_localization/schemes/sway/sway_outcome_events (~1819 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/schemes/sway/sway_ongoing_events"
+   },
+   {
+    "table": "event_localization/schemes/sway/sway_outcome_events"
+   }
+  ]
+ },
+ "w3-event-localization-secret-events-01": {
+  "wave": 3,
+  "title": "event_localization/secret_events/secret_bastard_events, event_localization/secret_events/secrets_events (~6160 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/secret_events/secret_bastard_events"
+   },
+   {
+    "table": "event_localization/secret_events/secrets_events"
+   }
+  ]
+ },
+ "w3-event-localization-story-cycles-01": {
+  "wave": 3,
+  "title": "event_localization/story_cycles/fp2_story_cycle_bell_of_huesca, event_localization/story_cycles/hunt_mystical_animal_events, event_localization/story_cycles/pet_animal_events, event_localization/story_cycles/story_cycle_harrying_of_the_north і яшчэ 1 (~11585 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/story_cycles/fp2_story_cycle_bell_of_huesca"
+   },
+   {
+    "table": "event_localization/story_cycles/hunt_mystical_animal_events"
+   },
+   {
+    "table": "event_localization/story_cycles/pet_animal_events"
+   },
+   {
+    "table": "event_localization/story_cycles/story_cycle_harrying_of_the_north"
+   },
+   {
+    "table": "event_localization/story_cycles/story_cycle_infidelity_confrontation"
+   }
+  ]
+ },
+ "w3-event-localization-story-cycles-02": {
+  "wave": 3,
+  "title": "event_localization/story_cycles/story_cycle_murders_at_court, event_localization/story_cycles/story_cycle_peasant_affair, event_localization/story_cycles/story_cycle_tax_rivalry_events, event_localization/story_cycles/story_cycles (~4431 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/story_cycles/story_cycle_murders_at_court"
+   },
+   {
+    "table": "event_localization/story_cycles/story_cycle_peasant_affair"
+   },
+   {
+    "table": "event_localization/story_cycles/story_cycle_tax_rivalry_events"
+   },
+   {
+    "table": "event_localization/story_cycles/story_cycles"
+   }
+  ]
+ },
+ "w3-event-localization-stress-events-01": {
+  "wave": 3,
+  "title": "event_localization/stress_events/stress_threshold_events, event_localization/stress_events/stress_threshold_events_1, event_localization/stress_events/stress_threshold_prison_events, event_localization/stress_events/stress_threshold_special_events і яшчэ 2 (~10220 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/stress_events/stress_threshold_events"
+   },
+   {
+    "table": "event_localization/stress_events/stress_threshold_events_1"
+   },
+   {
+    "table": "event_localization/stress_events/stress_threshold_prison_events"
+   },
+   {
+    "table": "event_localization/stress_events/stress_threshold_special_events"
+   },
+   {
+    "table": "event_localization/stress_events/stress_trait_coping_decisions_events"
+   },
+   {
+    "table": "event_localization/stress_events/stress_trait_ongoing_events"
+   }
+  ]
+ },
+ "w3-event-localization-trait-specific-events-01": {
+  "wave": 3,
+  "title": "event_localization/trait_specific_events/trait_specific_events, event_localization/trait_specific_events/trait_specific_interaction_events, event_localization/trait_specific_events/trait_specific_ongoing_events (~4089 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/trait_specific_events/trait_specific_events"
+   },
+   {
+    "table": "event_localization/trait_specific_events/trait_specific_interaction_events"
+   },
+   {
+    "table": "event_localization/trait_specific_events/trait_specific_ongoing_events"
+   }
+  ]
+ },
+ "w3-event-localization-travel-events-01": {
+  "wave": 3,
+  "title": "event_localization/travel_events/gdp_travel_events, event_localization/travel_events/tgp_travel_events, event_localization/travel_events/travel_completion_events, event_localization/travel_events/travel_danger_events і яшчэ 6 (~8564 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/travel_events/gdp_travel_events"
+   },
+   {
+    "table": "event_localization/travel_events/tgp_travel_events"
+   },
+   {
+    "table": "event_localization/travel_events/travel_completion_events"
+   },
+   {
+    "table": "event_localization/travel_events/travel_danger_events"
+   },
+   {
+    "table": "event_localization/travel_events/travel_danger_events_ariana"
+   },
+   {
+    "table": "event_localization/travel_events/travel_danger_events_chad"
+   },
+   {
+    "table": "event_localization/travel_events/travel_danger_events_filippa"
+   },
+   {
+    "table": "event_localization/travel_events/travel_danger_events_joe"
+   },
+   {
+    "table": "event_localization/travel_events/travel_danger_events_klank"
+   },
+   {
+    "table": "event_localization/travel_events/travel_danger_events_oltner"
+   }
+  ]
+ },
+ "w3-event-localization-travel-events-02": {
+  "wave": 3,
+  "title": "event_localization/travel_events/travel_events, event_localization/travel_events/travel_events_bjorn, event_localization/travel_events/travel_events_cities, event_localization/travel_events/travel_events_cultural_traditions і яшчэ 1 (~8317 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/travel_events/travel_events"
+   },
+   {
+    "table": "event_localization/travel_events/travel_events_bjorn"
+   },
+   {
+    "table": "event_localization/travel_events/travel_events_cities"
+   },
+   {
+    "table": "event_localization/travel_events/travel_events_cultural_traditions"
+   },
+   {
+    "table": "event_localization/travel_events/travel_events_dan"
+   }
+  ]
+ },
+ "w3-event-localization-travel-events-03": {
+  "wave": 3,
+  "title": "event_localization/travel_events/travel_events_filippa, event_localization/travel_events/travel_events_fp3, event_localization/travel_events/travel_events_mpo (~10123 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/travel_events/travel_events_filippa"
+   },
+   {
+    "table": "event_localization/travel_events/travel_events_fp3"
+   },
+   {
+    "table": "event_localization/travel_events/travel_events_mpo"
+   }
+  ]
+ },
+ "w3-event-localization-travel-events-04": {
+  "wave": 3,
+  "title": "event_localization/travel_events/travel_events_veronica, event_localization/travel_events/travel_start_events (~6213 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/travel_events/travel_events_veronica"
+   },
+   {
+    "table": "event_localization/travel_events/travel_start_events"
+   }
+  ]
+ },
+ "w3-event-localization-uprising-events-01": {
+  "wave": 3,
+  "title": "event_localization/uprising_events/emelie_events (~357 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/uprising_events/emelie_events"
+   }
+  ]
+ },
+ "w3-event-localization-war-event-01": {
+  "wave": 3,
+  "title": "event_localization/war_event/combat_events, event_localization/war_event/flowery_war_events, event_localization/war_event/great_holy_war_events, event_localization/war_event/raid_events і яшчэ 2 (~4713 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/war_event/combat_events"
+   },
+   {
+    "table": "event_localization/war_event/flowery_war_events"
+   },
+   {
+    "table": "event_localization/war_event/great_holy_war_events"
+   },
+   {
+    "table": "event_localization/war_event/raid_events"
+   },
+   {
+    "table": "event_localization/war_event/siege_events"
+   },
+   {
+    "table": "event_localization/war_event/war_events"
+   }
+  ]
+ },
+ "w3-event-localization-yearly-events-01": {
+  "wave": 3,
+  "title": "event_localization/yearly_events/bp1_dan_yearly, event_localization/yearly_events/bp1_james_yearly_events, event_localization/yearly_events/bp1_yearly_events_chad (~11103 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/yearly_events/bp1_dan_yearly"
+   },
+   {
+    "table": "event_localization/yearly_events/bp1_james_yearly_events"
+   },
+   {
+    "table": "event_localization/yearly_events/bp1_yearly_events_chad"
+   }
+  ]
+ },
+ "w3-event-localization-yearly-events-02": {
+  "wave": 3,
+  "title": "event_localization/yearly_events/bp1_yearly_events_claudia, event_localization/yearly_events/bp1_yearly_events_jason, event_localization/yearly_events/mpo_ariana_yearly, event_localization/yearly_events/varangian_events і яшчэ 2 (~11875 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/yearly_events/bp1_yearly_events_claudia"
+   },
+   {
+    "table": "event_localization/yearly_events/bp1_yearly_events_jason"
+   },
+   {
+    "table": "event_localization/yearly_events/mpo_ariana_yearly"
+   },
+   {
+    "table": "event_localization/yearly_events/varangian_events"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_events"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_events_2"
+   }
+  ]
+ },
+ "w3-event-localization-yearly-events-03": {
+  "wave": 3,
+  "title": "event_localization/yearly_events/yearly_events_3, event_localization/yearly_events/yearly_events_4, event_localization/yearly_events/yearly_events_5, event_localization/yearly_events/yearly_events_6 і яшчэ 2 (~9676 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/yearly_events/yearly_events_3"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_events_4"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_events_5"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_events_6"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_events_7"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_events_persian"
+   }
+  ]
+ },
+ "w3-event-localization-yearly-events-04": {
+  "wave": 3,
+  "title": "event_localization/yearly_events/yearly_events_republic, event_localization/yearly_events/yearly_events_sahara, event_localization/yearly_events/yearly_feud (~4183 сл.)",
+  "rows": [
+   {
+    "table": "event_localization/yearly_events/yearly_events_republic"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_events_sahara"
+   },
+   {
+    "table": "event_localization/yearly_events/yearly_feud"
+   }
+  ]
+ },
+ "w3-gui-01": {
+  "wave": 3,
+  "title": "gui/event_window, gui/event_window_wigets, gui/succession_event_window (~5415 сл.)",
+  "rows": [
+   {
+    "table": "gui/event_window"
+   },
+   {
+    "table": "gui/event_window_wigets"
+   },
+   {
+    "table": "gui/succession_event_window"
+   }
+  ]
+ },
+ "w3-hold-court-events-01": {
+  "wave": 3,
+  "title": "hold_court_events/hold_court_events_george (~25 сл.)",
+  "rows": [
+   {
+    "table": "hold_court_events/hold_court_events_george"
+   }
+  ]
+ },
+ "w3-modifiers-01": {
+  "wave": 3,
+  "title": "modifiers/court_event_modifiers_claudia, modifiers/court_event_modifiers_george, modifiers/court_event_modifiers_isabella, modifiers/event_modifiers і яшчэ 5 (~5246 сл.)",
+  "rows": [
+   {
+    "table": "modifiers/court_event_modifiers_claudia"
+   },
+   {
+    "table": "modifiers/court_event_modifiers_george"
+   },
+   {
+    "table": "modifiers/court_event_modifiers_isabella"
+   },
+   {
+    "table": "modifiers/event_modifiers"
+   },
+   {
+    "table": "modifiers/fp2_event_modifiers"
+   },
+   {
+    "table": "modifiers/fp2_event_modifiers_ola"
+   },
+   {
+    "table": "modifiers/roco_event_modifiers_bianca"
+   },
+   {
+    "table": "modifiers/tgp_event_modifiers"
+   },
+   {
+    "table": "modifiers/yearly_event_modifiers"
+   }
+  ]
+ },
+ "w3-no-translation-01": {
+  "wave": 3,
+  "title": "no_translation/debug_events_no_translation (~105 сл.)",
+  "rows": [
+   {
+    "table": "no_translation/debug_events_no_translation"
+   }
+  ]
+ },
+ "w3-opinions-01": {
+  "wave": 3,
+  "title": "opinions/court_events_opinions_claudia, opinions/court_events_opinions_linnea, opinions/vassal_events_opinions (~33 сл.)",
+  "rows": [
+   {
+    "table": "opinions/court_events_opinions_claudia"
+   },
+   {
+    "table": "opinions/court_events_opinions_linnea"
+   },
+   {
+    "table": "opinions/vassal_events_opinions"
+   }
+  ]
+ },
+ "w3-root-01": {
+  "wave": 3,
+  "title": "board_game_events, courtier_guest_management_events, debug_story_test_event, elder_events і яшчэ 3 (~5986 сл.)",
+  "rows": [
+   {
+    "table": "board_game_events"
+   },
+   {
+    "table": "courtier_guest_management_events"
+   },
+   {
+    "table": "debug_story_test_event"
+   },
+   {
+    "table": "elder_events"
+   },
+   {
+    "table": "jester_events"
+   },
+   {
+    "table": "memories_jason_ep2_first_event"
+   },
+   {
+    "table": "relationship_reasons_jason_first_event"
+   }
+  ]
+ },
+ "w3-root-02": {
+  "wave": 3,
+  "title": "single_combat_events (~12001 сл.)",
+  "rows": [
+   {
+    "table": "single_combat_events",
+    "slice": [
+     0,
+     545
+    ]
+   }
+  ]
+ },
+ "w3-root-03": {
+  "wave": 3,
+  "title": "single_combat_events (~9754 сл.)",
+  "rows": [
+   {
+    "table": "single_combat_events",
+    "slice": [
+     545,
+     null
+    ]
+   }
+  ]
+ },
+ "w4-dlc-ach-01": {
+  "wave": 4,
+  "title": "dlc/ach/dlc_ach_game_concepts (~316 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ach/dlc_ach_game_concepts"
+   }
+  ]
+ },
+ "w4-dlc-bp1-01": {
+  "wave": 4,
+  "title": "dlc/bp1/dlc_bp1_custom_loc, dlc/bp1/dlc_bp1_house_feud_story, dlc/bp1/dlc_bp1_modifiers, dlc/bp1/dlc_bp1_modifiers_chad і яшчэ 2 (~3525 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp1/dlc_bp1_custom_loc"
+   },
+   {
+    "table": "dlc/bp1/dlc_bp1_house_feud_story"
+   },
+   {
+    "table": "dlc/bp1/dlc_bp1_modifiers"
+   },
+   {
+    "table": "dlc/bp1/dlc_bp1_modifiers_chad"
+   },
+   {
+    "table": "dlc/bp1/dlc_bp1_music"
+   },
+   {
+    "table": "dlc/bp1/dlc_bp1_opinions"
+   }
+  ]
+ },
+ "w4-dlc-bp2-01": {
+  "wave": 4,
+  "title": "dlc/bp2/dlc_bp2_activity_adult_education, dlc/bp2/dlc_bp2_adoption, dlc/bp2/dlc_bp2_character_interactions, dlc/bp2/dlc_bp2_custom_loc і яшчэ 6 (~10275 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp2/dlc_bp2_activity_adult_education"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_adoption"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_character_interactions"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_custom_loc"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_destiny_child"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_memories"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_modifiers"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_music"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_opinions"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_0_5"
+   }
+  ]
+ },
+ "w4-dlc-bp2-02": {
+  "wave": 4,
+  "title": "dlc/bp2/dlc_bp2_yearly_2, dlc/bp2/dlc_bp2_yearly_3, dlc/bp2/dlc_bp2_yearly_4, dlc/bp2/dlc_bp2_yearly_5 (~7751 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_2"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_3"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_4"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_5"
+   }
+  ]
+ },
+ "w4-dlc-bp2-03": {
+  "wave": 4,
+  "title": "dlc/bp2/dlc_bp2_yearly_6, dlc/bp2/dlc_bp2_yearly_extra (~6688 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_6"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_extra"
+   }
+  ]
+ },
+ "w4-dlc-bp3-01": {
+  "wave": 4,
+  "title": "dlc/bp3/bp3_decisions, dlc/bp3/bp3_experimental_brew (~353 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp3/bp3_decisions"
+   },
+   {
+    "table": "dlc/bp3/bp3_experimental_brew"
+   }
+  ]
+ },
+ "w4-dlc-ce1-01": {
+  "wave": 4,
+  "title": "dlc/ce1/ce1_buildings, dlc/ce1/ce1_epidemics, dlc/ce1/ce1_feast, dlc/ce1/ce1_innovations і яшчэ 7 (~6425 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ce1/ce1_buildings"
+   },
+   {
+    "table": "dlc/ce1/ce1_epidemics"
+   },
+   {
+    "table": "dlc/ce1/ce1_feast"
+   },
+   {
+    "table": "dlc/ce1/ce1_innovations"
+   },
+   {
+    "table": "dlc/ce1/ce1_interactions"
+   },
+   {
+    "table": "dlc/ce1/ce1_legacies"
+   },
+   {
+    "table": "dlc/ce1/ce1_legendary_decisions"
+   },
+   {
+    "table": "dlc/ce1/ce1_legitimacy"
+   },
+   {
+    "table": "dlc/ce1/ce1_modifiers"
+   },
+   {
+    "table": "dlc/ce1/dlc_ce1_achievements"
+   },
+   {
+    "table": "dlc/ce1/dlc_ce1_music"
+   }
+  ]
+ },
+ "w4-dlc-ce1-02": {
+  "wave": 4,
+  "title": "dlc/ce1/legends (~7810 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ce1/legends"
+   }
+  ]
+ },
+ "w4-dlc-cp3-01": {
+  "wave": 4,
+  "title": "dlc/cp3/ccp3_localization (~1612 сл.)",
+  "rows": [
+   {
+    "table": "dlc/cp3/ccp3_localization"
+   }
+  ]
+ },
+ "w4-dlc-cp6-01": {
+  "wave": 4,
+  "title": "dlc/cp6/ccp6_localization (~651 сл.)",
+  "rows": [
+   {
+    "table": "dlc/cp6/ccp6_localization"
+   }
+  ]
+ },
+ "w4-dlc-cp8-01": {
+  "wave": 4,
+  "title": "dlc/cp8/cp8_localization (~1180 сл.)",
+  "rows": [
+   {
+    "table": "dlc/cp8/cp8_localization"
+   }
+  ]
+ },
+ "w4-dlc-ep1-01": {
+  "wave": 4,
+  "title": "dlc/ep1/dlc_ep1_achievements, dlc/ep1/dlc_ep1_character_triggers, dlc/ep1/dlc_ep1_court_types, dlc/ep1/dlc_ep1_custom_loc і яшчэ 9 (~3427 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep1/dlc_ep1_achievements"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_character_triggers"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_court_types"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_custom_loc"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_decisions"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_game_concepts"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_inspirations"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_interactions"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_legacies"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_modifiers"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_music"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_opinions"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_royal_court_triggers"
+   }
+  ]
+ },
+ "w4-dlc-ep2-01": {
+  "wave": 4,
+  "title": "dlc/ep2/activity_tournament_modifiers, dlc/ep2/dlc_ep2_activity_guest_invite_rules, dlc/ep2/dlc_ep2_activity_guest_join_chance_modifiers, dlc/ep2/dlc_ep2_activity_locale_window і яшчэ 13 (~9131 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/activity_tournament_modifiers"
+   },
+   {
+    "table": "dlc/ep2/dlc_ep2_activity_guest_invite_rules"
+   },
+   {
+    "table": "dlc/ep2/dlc_ep2_activity_guest_join_chance_modifiers"
+   },
+   {
+    "table": "dlc/ep2/dlc_ep2_activity_locale_window"
+   },
+   {
+    "table": "dlc/ep2/dlc_ep2_activity_system"
+   },
+   {
+    "table": "dlc/ep2/dlc_ep2_intents"
+   },
+   {
+    "table": "dlc/ep2/dlc_ep2_music"
+   },
+   {
+    "table": "dlc/ep2/dynasty_legacies/dlc_ep2_dynasty_legacies"
+   },
+   {
+    "table": "dlc/ep2/pulse actions/feast_pulse_actions"
+   },
+   {
+    "table": "dlc/ep2/pulse actions/playdate_actions"
+   },
+   {
+    "table": "dlc/ep2/pulse actions/wedding_pulse_actions"
+   },
+   {
+    "table": "dlc/ep2/pulse actions/witch_ritual_actions"
+   },
+   {
+    "table": "dlc/ep2/tour/dlc_ep2_tour"
+   },
+   {
+    "table": "dlc/ep2/tournament/dlc_ep2_tournament"
+   },
+   {
+    "table": "dlc/ep2/travel/dlc_ep2_travel"
+   },
+   {
+    "table": "dlc/ep2/travel/dlc_ep2_travel_options"
+   },
+   {
+    "table": "dlc/ep2/wedding/dlc_ep2_wedding"
+   }
+  ]
+ },
+ "w4-dlc-ep2-02": {
+  "wave": 4,
+  "title": "dlc/ep2/wedding/dlc_ep2_wedding_ewan, dlc/ep2/wedding/ep2_wedding_modifiers (~4507 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/wedding/dlc_ep2_wedding_ewan"
+   },
+   {
+    "table": "dlc/ep2/wedding/ep2_wedding_modifiers"
+   }
+  ]
+ },
+ "w4-dlc-ep3-01": {
+  "wave": 4,
+  "title": "dlc/ep3/dlc_ep3_camp_party, dlc/ep3/dlc_ep3_chariot_race_actions (~3287 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/dlc_ep3_camp_party"
+   },
+   {
+    "table": "dlc/ep3/dlc_ep3_chariot_race_actions"
+   }
+  ]
+ },
+ "w4-dlc-ep3-02": {
+  "wave": 4,
+  "title": "dlc/ep3/dlc_ep3_decisions (~12038 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/dlc_ep3_decisions",
+    "slice": [
+     0,
+     994
+    ]
+   }
+  ]
+ },
+ "w4-dlc-ep3-03": {
+  "wave": 4,
+  "title": "dlc/ep3/dlc_ep3_decisions, dlc/ep3/dlc_ep3_dynasty_legacies, dlc/ep3/dlc_ep3_game_concepts, dlc/ep3/dlc_ep3_hasan і яшчэ 2 (~8994 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/dlc_ep3_decisions",
+    "slice": [
+     994,
+     null
+    ]
+   },
+   {
+    "table": "dlc/ep3/dlc_ep3_dynasty_legacies"
+   },
+   {
+    "table": "dlc/ep3/dlc_ep3_game_concepts"
+   },
+   {
+    "table": "dlc/ep3/dlc_ep3_hasan"
+   },
+   {
+    "table": "dlc/ep3/dlc_ep3_violet_poet"
+   },
+   {
+    "table": "dlc/ep3/dlc_ep3_wars"
+   }
+  ]
+ },
+ "w4-dlc-ep3-04": {
+  "wave": 4,
+  "title": "dlc/ep3/ep3_activity_chariot_race, dlc/ep3/ep3_admin (~7234 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/ep3_activity_chariot_race"
+   },
+   {
+    "table": "dlc/ep3/ep3_admin"
+   }
+  ]
+ },
+ "w4-dlc-ep3-05": {
+  "wave": 4,
+  "title": "dlc/ep3/ep3_emperor_yearly_2, dlc/ep3/ep3_emperor_yearly_3, dlc/ep3/ep3_emperor_yearly_8 (~7287 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/ep3_emperor_yearly_2"
+   },
+   {
+    "table": "dlc/ep3/ep3_emperor_yearly_3"
+   },
+   {
+    "table": "dlc/ep3/ep3_emperor_yearly_8"
+   }
+  ]
+ },
+ "w4-dlc-ep3-06": {
+  "wave": 4,
+  "title": "dlc/ep3/ep3_governance, dlc/ep3/ep3_governor_yearly_3, dlc/ep3/ep3_governor_yearly_8 (~11117 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/ep3_governance"
+   },
+   {
+    "table": "dlc/ep3/ep3_governor_yearly_3"
+   },
+   {
+    "table": "dlc/ep3/ep3_governor_yearly_8"
+   }
+  ]
+ },
+ "w4-dlc-ep3-07": {
+  "wave": 4,
+  "title": "dlc/ep3/ep3_interactions, dlc/ep3/ep3_laamp_flavor, dlc/ep3/ep3_laamps (~9371 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/ep3_interactions"
+   },
+   {
+    "table": "dlc/ep3/ep3_laamp_flavor"
+   },
+   {
+    "table": "dlc/ep3/ep3_laamps"
+   }
+  ]
+ },
+ "w4-dlc-ep3-08": {
+  "wave": 4,
+  "title": "dlc/ep3/ep3_laamps_8, dlc/ep3/ep3_laamps_provisions, dlc/ep3/ep3_landless_admin, dlc/ep3/ep3_lifestyle_perks і яшчэ 4 (~11307 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/ep3_laamps_8"
+   },
+   {
+    "table": "dlc/ep3/ep3_laamps_provisions"
+   },
+   {
+    "table": "dlc/ep3/ep3_landless_admin"
+   },
+   {
+    "table": "dlc/ep3/ep3_lifestyle_perks"
+   },
+   {
+    "table": "dlc/ep3/ep3_memories"
+   },
+   {
+    "table": "dlc/ep3/ep3_modifiers"
+   },
+   {
+    "table": "dlc/ep3/ep3_petition"
+   },
+   {
+    "table": "dlc/ep3/ep3_powerful_families_8"
+   }
+  ]
+ },
+ "w4-dlc-ep3-09": {
+  "wave": 4,
+  "title": "dlc/ep3/ep3_schemes, dlc/ep3/ep3_story_cycle_admin_eunuch, dlc/ep3/ep3_story_cycle_el_cid, dlc/ep3/ep3_story_cycle_grand_ambitions (~11585 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/ep3_schemes"
+   },
+   {
+    "table": "dlc/ep3/ep3_story_cycle_admin_eunuch"
+   },
+   {
+    "table": "dlc/ep3/ep3_story_cycle_el_cid"
+   },
+   {
+    "table": "dlc/ep3/ep3_story_cycle_grand_ambitions"
+   }
+  ]
+ },
+ "w4-dlc-fp1-01": {
+  "wave": 4,
+  "title": "dlc/fp1/dlc_fp1_achievements, dlc/fp1/dlc_fp1_cultural_innovations, dlc/fp1/dlc_fp1_custom_loc, dlc/fp1/dlc_fp1_decisions і яшчэ 10 (~4252 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp1/dlc_fp1_achievements"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_cultural_innovations"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_custom_loc"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_decisions"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_game_concepts"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_governments"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_important_actions"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_interactions"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_legacies"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_modifiers"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_music"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_opinions"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_regiment"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_wars"
+   }
+  ]
+ },
+ "w4-dlc-fp2-01": {
+  "wave": 4,
+  "title": "dlc/fp2/dlc_fp2_achievements, dlc/fp2/dlc_fp2_artifacts, dlc/fp2/dlc_fp2_character_interactions, dlc/fp2/dlc_fp2_cultural_traditions і яшчэ 9 (~5967 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp2/dlc_fp2_achievements"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_artifacts"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_character_interactions"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_cultural_traditions"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_game_concepts"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_important_actions"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_legacies"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_major_decisions"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_music"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_opinions"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_other_decisions"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_struggle_ending_decisions"
+   },
+   {
+    "table": "dlc/fp2/dlc_fp2_wars"
+   }
+  ]
+ },
+ "w4-dlc-fp3-01": {
+  "wave": 4,
+  "title": "dlc/fp3/dlc_fp3_achievements, dlc/fp3/dlc_fp3_clan_unity, dlc/fp3/dlc_fp3_culture, dlc/fp3/dlc_fp3_decisions і яшчэ 8 (~9698 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp3/dlc_fp3_achievements"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_clan_unity"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_culture"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_decisions"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_game_concepts"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_interactions"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_legacies"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_modifiers"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_opinions"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_secret_faith"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_struggle"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_wars"
+   }
+  ]
+ },
+ "w4-dlc-gdp-01": {
+  "wave": 4,
+  "title": "dlc/gdp/dlc_gdp_bounty_regions, dlc/gdp/dlc_gdp_cultural_traditions, dlc/gdp/dlc_gdp_merchant_wars, dlc/gdp/gdp_burgher і яшчэ 9 (~11978 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/dlc_gdp_bounty_regions"
+   },
+   {
+    "table": "dlc/gdp/dlc_gdp_cultural_traditions"
+   },
+   {
+    "table": "dlc/gdp/dlc_gdp_merchant_wars"
+   },
+   {
+    "table": "dlc/gdp/gdp_burgher"
+   },
+   {
+    "table": "dlc/gdp/gdp_carnival_modifiers"
+   },
+   {
+    "table": "dlc/gdp/gdp_carnival_opinions"
+   },
+   {
+    "table": "dlc/gdp/gdp_custom_loc"
+   },
+   {
+    "table": "dlc/gdp/gdp_domicile"
+   },
+   {
+    "table": "dlc/gdp/gdp_dynasty_legacies"
+   },
+   {
+    "table": "dlc/gdp/gdp_game_concepts"
+   },
+   {
+    "table": "dlc/gdp/gdp_guelph_ghibelline_decisions"
+   },
+   {
+    "table": "dlc/gdp/gdp_guelph_ghibelline_interactions"
+   },
+   {
+    "table": "dlc/gdp/gdp_guelph_ghibelline_modifiers"
+   }
+  ]
+ },
+ "w4-dlc-gdp-02": {
+  "wave": 4,
+  "title": "dlc/gdp/gdp_guelph_ghibelline_opinions, dlc/gdp/gdp_guelph_ghibelline_schemes, dlc/gdp/gdp_incite_unrest_scheme, dlc/gdp/gdp_intents і яшчэ 9 (~11536 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_guelph_ghibelline_opinions"
+   },
+   {
+    "table": "dlc/gdp/gdp_guelph_ghibelline_schemes"
+   },
+   {
+    "table": "dlc/gdp/gdp_incite_unrest_scheme"
+   },
+   {
+    "table": "dlc/gdp/gdp_intents"
+   },
+   {
+    "table": "dlc/gdp/gdp_interactions"
+   },
+   {
+    "table": "dlc/gdp/gdp_memories"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_decisions"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_house_unity"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_luxury_contracts"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_modifiers"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_patron_contracts"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_sponsor_construction"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_titles"
+   }
+  ]
+ },
+ "w4-dlc-gdp-03": {
+  "wave": 4,
+  "title": "dlc/gdp/gdp_merchant_trade_opportunities, dlc/gdp/gdp_merchant_unity_contracts, dlc/gdp/gdp_merchants, dlc/gdp/gdp_modifiers і яшчэ 7 (~11203 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_merchant_trade_opportunities"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_unity_contracts"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchants"
+   },
+   {
+    "table": "dlc/gdp/gdp_modifiers"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_contracts"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_decisions"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_government"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_interactions"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_modifiers"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_opinions"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_popular_opinion"
+   }
+  ]
+ },
+ "w4-dlc-gdp-04": {
+  "wave": 4,
+  "title": "dlc/gdp/gdp_schemes, dlc/gdp/gdp_starting_merchant_titles, dlc/gdp/gdp_trade_good_flavor_artifacts, dlc/gdp/gdp_trade_good_flavor_goods і яшчэ 7 (~7648 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_schemes"
+   },
+   {
+    "table": "dlc/gdp/gdp_starting_merchant_titles"
+   },
+   {
+    "table": "dlc/gdp/gdp_trade_good_flavor_artifacts"
+   },
+   {
+    "table": "dlc/gdp/gdp_trade_good_flavor_goods"
+   },
+   {
+    "table": "dlc/gdp/gdp_trade_good_flavor_modifiers"
+   },
+   {
+    "table": "dlc/gdp/gdp_trade_good_flavor_nicknames"
+   },
+   {
+    "table": "dlc/gdp/gdp_trade_good_flavor_widget"
+   },
+   {
+    "table": "dlc/gdp/gdp_trade_league"
+   },
+   {
+    "table": "dlc/gdp/gdp_trade_league_decisions"
+   },
+   {
+    "table": "dlc/gdp/gdp_trade_schemes"
+   },
+   {
+    "table": "dlc/gdp/gdp_trader_activity"
+   }
+  ]
+ },
+ "w4-dlc-mpo-01": {
+  "wave": 4,
+  "title": "dlc/mpo/dlc_mpo_achievements, dlc/mpo/dlc_mpo_dynasty_legacies, dlc/mpo/dlc_mpo_game_concepts, dlc/mpo/mpo_buildings і яшчэ 2 (~8878 сл.)",
+  "rows": [
+   {
+    "table": "dlc/mpo/dlc_mpo_achievements"
+   },
+   {
+    "table": "dlc/mpo/dlc_mpo_dynasty_legacies"
+   },
+   {
+    "table": "dlc/mpo/dlc_mpo_game_concepts"
+   },
+   {
+    "table": "dlc/mpo/mpo_buildings"
+   },
+   {
+    "table": "dlc/mpo/mpo_character_interactions"
+   },
+   {
+    "table": "dlc/mpo/mpo_decisions"
+   }
+  ]
+ },
+ "w4-dlc-mpo-02": {
+  "wave": 4,
+  "title": "dlc/mpo/mpo_interactions, dlc/mpo/mpo_jamukha_flavor, dlc/mpo/mpo_migration, dlc/mpo/mpo_modifiers і яшчэ 5 (~11304 сл.)",
+  "rows": [
+   {
+    "table": "dlc/mpo/mpo_interactions"
+   },
+   {
+    "table": "dlc/mpo/mpo_jamukha_flavor"
+   },
+   {
+    "table": "dlc/mpo/mpo_migration"
+   },
+   {
+    "table": "dlc/mpo/mpo_modifiers"
+   },
+   {
+    "table": "dlc/mpo/mpo_nerge"
+   },
+   {
+    "table": "dlc/mpo/mpo_paiza_system"
+   },
+   {
+    "table": "dlc/mpo/mpo_schemes"
+   },
+   {
+    "table": "dlc/mpo/mpo_story_cycle_temujin_flavor"
+   },
+   {
+    "table": "dlc/mpo/mpo_triggers"
+   }
+  ]
+ },
+ "w4-dlc-pam-01": {
+  "wave": 4,
+  "title": "dlc/pam/pam_adorcism, dlc/pam/pam_antipope_wars, dlc/pam/pam_artifacts, dlc/pam/pam_buildings (~1473 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/pam_adorcism"
+   },
+   {
+    "table": "dlc/pam/pam_antipope_wars"
+   },
+   {
+    "table": "dlc/pam/pam_artifacts"
+   },
+   {
+    "table": "dlc/pam/pam_buildings"
+   }
+  ]
+ },
+ "w4-dlc-pam-02": {
+  "wave": 4,
+  "title": "dlc/pam/pam_character_interactions (~12002 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/pam_character_interactions",
+    "slice": [
+     0,
+     1634
+    ]
+   }
+  ]
+ },
+ "w4-dlc-pam-03": {
+  "wave": 4,
+  "title": "dlc/pam/pam_character_interactions, dlc/pam/pam_christian_situation, dlc/pam/pam_christian_situation_catalysts, dlc/pam/pam_christian_situation_parameters і яшчэ 3 (~11236 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/pam_character_interactions",
+    "slice": [
+     1634,
+     null
+    ]
+   },
+   {
+    "table": "dlc/pam/pam_christian_situation"
+   },
+   {
+    "table": "dlc/pam/pam_christian_situation_catalysts"
+   },
+   {
+    "table": "dlc/pam/pam_christian_situation_parameters"
+   },
+   {
+    "table": "dlc/pam/pam_decisions"
+   },
+   {
+    "table": "dlc/pam/pam_ecclesiastical_domicile"
+   },
+   {
+    "table": "dlc/pam/pam_ecclesiastical_titles"
+   }
+  ]
+ },
+ "w4-dlc-pam-04": {
+  "wave": 4,
+  "title": "dlc/pam/pam_effects, dlc/pam/pam_flavorization, dlc/pam/pam_game_concepts, dlc/pam/pam_holy_myron і яшчэ 9 (~11903 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/pam_effects"
+   },
+   {
+    "table": "dlc/pam/pam_flavorization"
+   },
+   {
+    "table": "dlc/pam/pam_game_concepts"
+   },
+   {
+    "table": "dlc/pam/pam_holy_myron"
+   },
+   {
+    "table": "dlc/pam/pam_investiture_council"
+   },
+   {
+    "table": "dlc/pam/pam_investiture_wars"
+   },
+   {
+    "table": "dlc/pam/pam_legacies"
+   },
+   {
+    "table": "dlc/pam/pam_papal_election"
+   },
+   {
+    "table": "dlc/pam/pam_ritual_celebrations"
+   },
+   {
+    "table": "dlc/pam/pam_saint"
+   },
+   {
+    "table": "dlc/pam/pam_secular_faith_memories"
+   },
+   {
+    "table": "dlc/pam/pam_secular_faith_modifiers"
+   },
+   {
+    "table": "dlc/pam/pam_secular_faith_opinions"
+   }
+  ]
+ },
+ "w4-dlc-pam-05": {
+  "wave": 4,
+  "title": "dlc/pam/pam_slavic_rite_story_cycle, dlc/pam/pam_spiritual_fulfillment, dlc/pam/pam_spread_tenet, dlc/pam/pam_study_scripture (~2282 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/pam_slavic_rite_story_cycle"
+   },
+   {
+    "table": "dlc/pam/pam_spiritual_fulfillment"
+   },
+   {
+    "table": "dlc/pam/pam_spread_tenet"
+   },
+   {
+    "table": "dlc/pam/pam_study_scripture"
+   }
+  ]
+ },
+ "w4-dlc-pam-06": {
+  "wave": 4,
+  "title": "dlc/pam/pam_tenets (~12028 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/pam_tenets",
+    "slice": [
+     0,
+     1286
+    ]
+   }
+  ]
+ },
+ "w4-dlc-pam-07": {
+  "wave": 4,
+  "title": "dlc/pam/pam_tenets, dlc/pam/pam_theocracies, dlc/pam/pam_triggers (~3480 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/pam_tenets",
+    "slice": [
+     1286,
+     null
+    ]
+   },
+   {
+    "table": "dlc/pam/pam_theocracies"
+   },
+   {
+    "table": "dlc/pam/pam_triggers"
+   }
+  ]
+ },
+ "w4-dlc-tgp-01": {
+  "wave": 4,
+  "title": "dlc/tgp/dlc_tgp_artifact, dlc/tgp/dlc_tgp_china_decisions, dlc/tgp/dlc_tgp_china_game_concepts, dlc/tgp/dlc_tgp_china_gloss і яшчэ 5 (~7660 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/dlc_tgp_artifact"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_china_decisions"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_china_game_concepts"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_china_gloss"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_china_wars"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_cultural_titles"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_dynasty_legacies"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_faction"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_game_concepts"
+   }
+  ]
+ },
+ "w4-dlc-tgp-02": {
+  "wave": 4,
+  "title": "dlc/tgp/dlc_tgp_governance, dlc/tgp/dlc_tgp_government, dlc/tgp/dlc_tgp_great_projects, dlc/tgp/dlc_tgp_japan_decisions і яшчэ 16 (~11893 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/dlc_tgp_governance"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_government"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_great_projects"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_decisions"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_domicile_types"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_game_concepts"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_gloss"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_government"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_imperial_policies"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_opinions"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_religion"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_titles"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_wars"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_korea_decisions"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_korea_religion"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_korea_titles"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_legitimacy"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_natural_disasters"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_opinions"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_other_titles"
+   }
+  ]
+ },
+ "w4-dlc-tgp-03": {
+  "wave": 4,
+  "title": "dlc/tgp/dlc_tgp_schemes, dlc/tgp/dlc_tgp_silk_road, dlc/tgp/dlc_tgp_situation_catalysts, dlc/tgp/dlc_tgp_situation_decisions і яшчэ 11 (~10062 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/dlc_tgp_schemes"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_silk_road"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_situation_catalysts"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_situation_decisions"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_situation_parameters"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_treasury"
+   },
+   {
+    "table": "dlc/tgp/tgp_china_government"
+   },
+   {
+    "table": "dlc/tgp/tgp_china_modifiers"
+   },
+   {
+    "table": "dlc/tgp/tgp_east_asia_decisions"
+   },
+   {
+    "table": "dlc/tgp/tgp_east_asia_game_concepts"
+   },
+   {
+    "table": "dlc/tgp/tgp_east_asia_interactions"
+   },
+   {
+    "table": "dlc/tgp/tgp_east_asia_wars"
+   },
+   {
+    "table": "dlc/tgp/tgp_governance"
+   },
+   {
+    "table": "dlc/tgp/tgp_house_aspirations"
+   },
+   {
+    "table": "dlc/tgp/tgp_intents"
+   }
+  ]
+ },
+ "w4-dlc-tgp-04": {
+  "wave": 4,
+  "title": "dlc/tgp/tgp_interactions, dlc/tgp/tgp_japan_modifiers, dlc/tgp/tgp_mandala_devaraja_aspects, dlc/tgp/tgp_mandala_modifiers і яшчэ 4 (~11702 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/tgp_interactions"
+   },
+   {
+    "table": "dlc/tgp/tgp_japan_modifiers"
+   },
+   {
+    "table": "dlc/tgp/tgp_mandala_devaraja_aspects"
+   },
+   {
+    "table": "dlc/tgp/tgp_mandala_modifiers"
+   },
+   {
+    "table": "dlc/tgp/tgp_mandala_schemes"
+   },
+   {
+    "table": "dlc/tgp/tgp_mandala_task_contracts"
+   },
+   {
+    "table": "dlc/tgp/tgp_natural_disaster_contracts"
+   },
+   {
+    "table": "dlc/tgp/tgp_traits"
+   }
+  ]
+ },
+ "w4-dlc-tgp-05": {
+  "wave": 4,
+  "title": "dlc/tgp/tgp_tribute_mission (~620 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/tgp_tribute_mission"
+   }
+  ]
+ },
+ "w5-dlc-ach-01": {
+  "wave": 5,
+  "title": "dlc/ach/dlc_ach_coronation_events_6, dlc/ach/dlc_ach_coronation_events_klank, dlc/ach/dlc_ach_coronation_prelude_events (~11372 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ach/dlc_ach_coronation_events_6"
+   },
+   {
+    "table": "dlc/ach/dlc_ach_coronation_events_klank"
+   },
+   {
+    "table": "dlc/ach/dlc_ach_coronation_prelude_events"
+   }
+  ]
+ },
+ "w5-dlc-ach-02": {
+  "wave": 5,
+  "title": "dlc/ach/dlc_ach_guest_intent_coronation_events, dlc/ach/dlc_ach_yearly_events (~2512 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ach/dlc_ach_guest_intent_coronation_events"
+   },
+   {
+    "table": "dlc/ach/dlc_ach_yearly_events"
+   }
+  ]
+ },
+ "w5-dlc-bp1-01": {
+  "wave": 5,
+  "title": "dlc/bp1/dlc_bp1_filippa_yearly_events, dlc/bp1/dlc_bp1_oltner_yearly_events, dlc/bp1/dlc_bp1_yearly_events (~10762 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp1/dlc_bp1_filippa_yearly_events"
+   },
+   {
+    "table": "dlc/bp1/dlc_bp1_oltner_yearly_events"
+   },
+   {
+    "table": "dlc/bp1/dlc_bp1_yearly_events"
+   }
+  ]
+ },
+ "w5-dlc-bp1-02": {
+  "wave": 5,
+  "title": "dlc/bp1/dlc_bp1_yearly_events_nick (~2888 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp1/dlc_bp1_yearly_events_nick"
+   }
+  ]
+ },
+ "w5-dlc-bp2-01": {
+  "wave": 5,
+  "title": "dlc/bp2/bp2_yearly_events, dlc/bp2/dlc_bp2_eccentric_events, dlc/bp2/dlc_bp2_hostage_loyalty_events, dlc/bp2/dlc_bp2_hostage_system_events і яшчэ 2 (~11531 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp2/bp2_yearly_events"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_eccentric_events"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_hostage_loyalty_events"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_hostage_system_events"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_1_events"
+   },
+   {
+    "table": "dlc/bp2/dlc_bp2_yearly_events_8000"
+   }
+  ]
+ },
+ "w5-dlc-bp3-01": {
+  "wave": 5,
+  "title": "dlc/bp3/bp3_travel_events (~3771 сл.)",
+  "rows": [
+   {
+    "table": "dlc/bp3/bp3_travel_events"
+   }
+  ]
+ },
+ "w5-dlc-ce1-01": {
+  "wave": 5,
+  "title": "dlc/ce1/ce1_epidemic_events, dlc/ce1/ce1_epidemic_physician_events, dlc/ce1/ce1_legend_ending_events (~7833 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ce1/ce1_epidemic_events"
+   },
+   {
+    "table": "dlc/ce1/ce1_epidemic_physician_events"
+   },
+   {
+    "table": "dlc/ce1/ce1_legend_ending_events"
+   }
+  ]
+ },
+ "w5-dlc-ce1-02": {
+  "wave": 5,
+  "title": "dlc/ce1/ce1_legend_spread_events (~10016 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ce1/ce1_legend_spread_events"
+   }
+  ]
+ },
+ "w5-dlc-ep1-01": {
+  "wave": 5,
+  "title": "dlc/ep1/dlc_ep1_character_interaction_events, dlc/ep1/dlc_ep1_court_events_new, dlc/ep1/dlc_ep1_court_position_events, dlc/ep1/dlc_ep1_decision_events і яшчэ 1 (~4321 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep1/dlc_ep1_character_interaction_events"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_court_events_new"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_court_position_events"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_decision_events"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_flavor_events"
+   }
+  ]
+ },
+ "w5-dlc-ep1-02": {
+  "wave": 5,
+  "title": "dlc/ep1/dlc_ep1_fund_inspiration_events (~12008 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep1/dlc_ep1_fund_inspiration_events",
+    "slice": [
+     0,
+     887
+    ]
+   }
+  ]
+ },
+ "w5-dlc-ep1-03": {
+  "wave": 5,
+  "title": "dlc/ep1/dlc_ep1_fund_inspiration_events, dlc/ep1/dlc_ep1_hold_court_events, dlc/ep1/dlc_ep1_notification_events (~1102 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep1/dlc_ep1_fund_inspiration_events",
+    "slice": [
+     887,
+     null
+    ]
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_hold_court_events"
+   },
+   {
+    "table": "dlc/ep1/dlc_ep1_notification_events"
+   }
+  ]
+ },
+ "w5-dlc-ep2-01": {
+  "wave": 5,
+  "title": "dlc/ep2/dlc_ep2_accolade_events, dlc/ep2/dlc_ep2_locale_events (~8083 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/dlc_ep2_accolade_events"
+   },
+   {
+    "table": "dlc/ep2/dlc_ep2_locale_events"
+   }
+  ]
+ },
+ "w5-dlc-ep2-02": {
+  "wave": 5,
+  "title": "dlc/ep2/dlc_ep2_tournament_events, dlc/ep2/tour/tour_events_claudia (~10013 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/dlc_ep2_tournament_events"
+   },
+   {
+    "table": "dlc/ep2/tour/tour_events_claudia"
+   }
+  ]
+ },
+ "w5-dlc-ep2-03": {
+  "wave": 5,
+  "title": "dlc/ep2/tour/tour_events_veronica, dlc/ep2/tour/tour_general_events (~9128 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/tour/tour_events_veronica"
+   },
+   {
+    "table": "dlc/ep2/tour/tour_general_events"
+   }
+  ]
+ },
+ "w5-dlc-ep2-04": {
+  "wave": 5,
+  "title": "dlc/ep2/tournament/dlc_ep2_contest_events (~11322 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/tournament/dlc_ep2_contest_events"
+   }
+  ]
+ },
+ "w5-dlc-ep2-05": {
+  "wave": 5,
+  "title": "dlc/ep2/tournament/dlc_ep2_tournament_events, dlc/ep2/tournament/james_events, dlc/ep2/tournament/jason_first_race_event, dlc/ep2/tournament/jason_locale_events і яшчэ 1 (~10960 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/tournament/dlc_ep2_tournament_events"
+   },
+   {
+    "table": "dlc/ep2/tournament/james_events"
+   },
+   {
+    "table": "dlc/ep2/tournament/jason_first_race_event"
+   },
+   {
+    "table": "dlc/ep2/tournament/jason_locale_events"
+   },
+   {
+    "table": "dlc/ep2/tournament/jason_race_events"
+   }
+  ]
+ },
+ "w5-dlc-ep2-06": {
+  "wave": 5,
+  "title": "dlc/ep2/wedding/ep2_bloody_wedding_events (~1400 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/wedding/ep2_bloody_wedding_events"
+   }
+  ]
+ },
+ "w5-dlc-ep2-07": {
+  "wave": 5,
+  "title": "dlc/ep2/wedding/ep2_wedding_events (~12008 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/wedding/ep2_wedding_events",
+    "slice": [
+     0,
+     1082
+    ]
+   }
+  ]
+ },
+ "w5-dlc-ep2-08": {
+  "wave": 5,
+  "title": "dlc/ep2/wedding/ep2_wedding_events (~270 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep2/wedding/ep2_wedding_events",
+    "slice": [
+     1082,
+     null
+    ]
+   }
+  ]
+ },
+ "w5-dlc-ep3-01": {
+  "wave": 5,
+  "title": "dlc/ep3/dlc_ep3_roman_restoration_events, dlc/ep3/ep3_activity_chariot_race_events_ongoing_jp, dlc/ep3/ep3_akolouthos_events_3, dlc/ep3/ep3_councillor_events і яшчэ 2 (~7298 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/dlc_ep3_roman_restoration_events"
+   },
+   {
+    "table": "dlc/ep3/ep3_activity_chariot_race_events_ongoing_jp"
+   },
+   {
+    "table": "dlc/ep3/ep3_akolouthos_events_3"
+   },
+   {
+    "table": "dlc/ep3/ep3_councillor_events"
+   },
+   {
+    "table": "dlc/ep3/ep3_eparch_events"
+   },
+   {
+    "table": "dlc/ep3/ep3_frankokratia_events"
+   }
+  ]
+ },
+ "w5-dlc-ep3-02": {
+  "wave": 5,
+  "title": "dlc/ep3/ep3_laamp_decision_events (~12022 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/ep3_laamp_decision_events",
+    "slice": [
+     0,
+     825
+    ]
+   }
+  ]
+ },
+ "w5-dlc-ep3-03": {
+  "wave": 5,
+  "title": "dlc/ep3/ep3_laamp_decision_events, dlc/ep3/ep3_travel_events_3, dlc/ep3/ep3_travel_events_8, dlc/ep3/ep3_wedding_events і яшчэ 1 (~3717 сл.)",
+  "rows": [
+   {
+    "table": "dlc/ep3/ep3_laamp_decision_events",
+    "slice": [
+     825,
+     null
+    ]
+   },
+   {
+    "table": "dlc/ep3/ep3_travel_events_3"
+   },
+   {
+    "table": "dlc/ep3/ep3_travel_events_8"
+   },
+   {
+    "table": "dlc/ep3/ep3_wedding_events"
+   },
+   {
+    "table": "dlc/ep3/ep3_yearly_events_1"
+   }
+  ]
+ },
+ "w5-dlc-fp1-01": {
+  "wave": 5,
+  "title": "dlc/fp1/dlc_fp1_jomsviking_events, dlc/fp1/dlc_fp1_major_decisions_events, dlc/fp1/dlc_fp1_other_decisions_events, dlc/fp1/dlc_fp1_shieldmaiden_events і яшчэ 2 (~7191 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp1/dlc_fp1_jomsviking_events"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_major_decisions_events"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_other_decisions_events"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_shieldmaiden_events"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_trade_events"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_trial_by_combat_events"
+   }
+  ]
+ },
+ "w5-dlc-fp1-02": {
+  "wave": 5,
+  "title": "dlc/fp1/dlc_fp1_yearly_events, dlc/fp1/dlc_fp1_yearly_events_oltner (~8853 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp1/dlc_fp1_yearly_events"
+   },
+   {
+    "table": "dlc/fp1/dlc_fp1_yearly_events_oltner"
+   }
+  ]
+ },
+ "w5-dlc-fp2-01": {
+  "wave": 5,
+  "title": "dlc/fp2/dlc_fp2_events_amalgamated (~11597 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp2/dlc_fp2_events_amalgamated"
+   }
+  ]
+ },
+ "w5-dlc-fp2-02": {
+  "wave": 5,
+  "title": "dlc/fp2/dlc_fp2_lyonese_monk_events (~2878 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp2/dlc_fp2_lyonese_monk_events"
+   }
+  ]
+ },
+ "w5-dlc-fp3-01": {
+  "wave": 5,
+  "title": "dlc/fp3/dlc_fp3_clan_events, dlc/fp3/dlc_fp3_clan_events_2000, dlc/fp3/dlc_fp3_decision_events, dlc/fp3/dlc_fp3_tax_collector_flavor_events (~10694 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp3/dlc_fp3_clan_events"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_clan_events_2000"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_decision_events"
+   },
+   {
+    "table": "dlc/fp3/dlc_fp3_tax_collector_flavor_events"
+   }
+  ]
+ },
+ "w5-dlc-fp3-02": {
+  "wave": 5,
+  "title": "dlc/fp3/dlc_fp3_yearly_events (~10787 сл.)",
+  "rows": [
+   {
+    "table": "dlc/fp3/dlc_fp3_yearly_events"
+   }
+  ]
+ },
+ "w5-dlc-gdp-01": {
+  "wave": 5,
+  "title": "dlc/gdp/gdp_guelph_ghibelline_events, dlc/gdp/gdp_guelph_ghibelline_scheme_events, dlc/gdp/gdp_influence_house_ambition_event, dlc/gdp/gdp_merchant_activity_events і яшчэ 2 (~9661 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_guelph_ghibelline_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_guelph_ghibelline_scheme_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_influence_house_ambition_event"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_activity_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_family_events"
+   }
+  ]
+ },
+ "w5-dlc-gdp-02": {
+  "wave": 5,
+  "title": "dlc/gdp/gdp_merchant_luxury_contract_events, dlc/gdp/gdp_merchant_patron_contract_events, dlc/gdp/gdp_merchant_scheme_advantage_events, dlc/gdp/gdp_merchant_trade_opportunity_events (~10753 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_merchant_luxury_contract_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_patron_contract_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_scheme_advantage_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_merchant_trade_opportunity_events"
+   }
+  ]
+ },
+ "w5-dlc-gdp-03": {
+  "wave": 5,
+  "title": "dlc/gdp/gdp_merchant_unity_contract_events, dlc/gdp/gdp_overthrow_government_event, dlc/gdp/gdp_republic_events, dlc/gdp/gdp_republic_patrician_decision_events і яшчэ 2 (~7920 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_merchant_unity_contract_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_overthrow_government_event"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_patrician_decision_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_popular_opinion_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_republic_unrest_events"
+   }
+  ]
+ },
+ "w5-dlc-gdp-04": {
+  "wave": 5,
+  "title": "dlc/gdp/gdp_trade_good_flavor_events, dlc/gdp/gdp_visit_holding_decision_event (~11069 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_trade_good_flavor_events"
+   },
+   {
+    "table": "dlc/gdp/gdp_visit_holding_decision_event"
+   }
+  ]
+ },
+ "w5-dlc-gdp-05": {
+  "wave": 5,
+  "title": "dlc/gdp/gdp_visit_holding_decision_event_2 (~3045 сл.)",
+  "rows": [
+   {
+    "table": "dlc/gdp/gdp_visit_holding_decision_event_2"
+   }
+  ]
+ },
+ "w5-dlc-mpo-01": {
+  "wave": 5,
+  "title": "dlc/mpo/mpo_astrologer_events, dlc/mpo/mpo_events_anna, dlc/mpo/mpo_events_tova, dlc/mpo/mpo_events_windy і яшчэ 4 (~8557 сл.)",
+  "rows": [
+   {
+    "table": "dlc/mpo/mpo_astrologer_events"
+   },
+   {
+    "table": "dlc/mpo/mpo_events_anna"
+   },
+   {
+    "table": "dlc/mpo/mpo_events_tova"
+   },
+   {
+    "table": "dlc/mpo/mpo_events_windy"
+   },
+   {
+    "table": "dlc/mpo/mpo_feast_events"
+   },
+   {
+    "table": "dlc/mpo/mpo_flavor_events_settled"
+   },
+   {
+    "table": "dlc/mpo/mpo_migration_events"
+   },
+   {
+    "table": "dlc/mpo/mpo_migration_travel_events"
+   }
+  ]
+ },
+ "w5-dlc-mpo-02": {
+  "wave": 5,
+  "title": "dlc/mpo/mpo_nomad_events, dlc/mpo/mpo_nomad_events_1, dlc/mpo/mpo_nomad_events_oltner, dlc/mpo/mpo_nomads_season_events і яшчэ 1 (~8336 сл.)",
+  "rows": [
+   {
+    "table": "dlc/mpo/mpo_nomad_events"
+   },
+   {
+    "table": "dlc/mpo/mpo_nomad_events_1"
+   },
+   {
+    "table": "dlc/mpo/mpo_nomad_events_oltner"
+   },
+   {
+    "table": "dlc/mpo/mpo_nomads_season_events"
+   },
+   {
+    "table": "dlc/mpo/mpo_the_great_steppe_events"
+   }
+  ]
+ },
+ "w5-dlc-pam-01": {
+  "wave": 5,
+  "title": "dlc/pam/heresy/pam_heresy_events, dlc/pam/pam_christian_situation_events, dlc/pam/pam_clergy_events, dlc/pam/pam_ecumenical_council_events (~11973 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/heresy/pam_heresy_events"
+   },
+   {
+    "table": "dlc/pam/pam_christian_situation_events"
+   },
+   {
+    "table": "dlc/pam/pam_clergy_events"
+   },
+   {
+    "table": "dlc/pam/pam_ecumenical_council_events"
+   }
+  ]
+ },
+ "w5-dlc-pam-02": {
+  "wave": 5,
+  "title": "dlc/pam/pam_ecumenical_council_events_josh, dlc/pam/pam_generic_events, dlc/pam/pam_monastic_funeral_events, dlc/pam/pam_religious_artifact_events і яшчэ 2 (~9436 сл.)",
+  "rows": [
+   {
+    "table": "dlc/pam/pam_ecumenical_council_events_josh"
+   },
+   {
+    "table": "dlc/pam/pam_generic_events"
+   },
+   {
+    "table": "dlc/pam/pam_monastic_funeral_events"
+   },
+   {
+    "table": "dlc/pam/pam_religious_artifact_events"
+   },
+   {
+    "table": "dlc/pam/pam_secular_faith_events"
+   },
+   {
+    "table": "dlc/pam/pam_theocratic_ruler_events"
+   }
+  ]
+ },
+ "w5-dlc-tgp-01": {
+  "wave": 5,
+  "title": "dlc/tgp/az_debate_events, dlc/tgp/az_examination_events, dlc/tgp/dlc_tgp_ceremonial_liege_events, dlc/tgp/dlc_tgp_china_decision_events і яшчэ 4 (~8882 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/az_debate_events"
+   },
+   {
+    "table": "dlc/tgp/az_examination_events"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_ceremonial_liege_events"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_china_decision_events"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_decision_events"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_japan_general_events"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_korea_decision_events"
+   },
+   {
+    "table": "dlc/tgp/dlc_tgp_situation_decision_events"
+   }
+  ]
+ },
+ "w5-dlc-tgp-02": {
+  "wave": 5,
+  "title": "dlc/tgp/tgp_childhood_personality_events, dlc/tgp/tgp_china_career_events, dlc/tgp/tgp_china_yearly_events, dlc/tgp/tgp_debate_events і яшчэ 5 (~11641 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/tgp_childhood_personality_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_china_career_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_china_yearly_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_debate_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_dynastic_cycle_flavor_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_east_asia_decision_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_east_asia_interaction_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_genpei_character_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_governor_contract_events_tova"
+   }
+  ]
+ },
+ "w5-dlc-tgp-03": {
+  "wave": 5,
+  "title": "dlc/tgp/tgp_imperial_examination_emperor_events, dlc/tgp/tgp_imperial_examination_events, dlc/tgp/tgp_imperial_examination_events_jay, dlc/tgp/tgp_japan_career_events (~7705 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/tgp_imperial_examination_emperor_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_imperial_examination_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_imperial_examination_events_jay"
+   },
+   {
+    "table": "dlc/tgp/tgp_japan_career_events"
+   }
+  ]
+ },
+ "w5-dlc-tgp-04": {
+  "wave": 5,
+  "title": "dlc/tgp/tgp_japan_yearly_events, dlc/tgp/tgp_mandala_capital_events, dlc/tgp/tgp_mandala_devaraja_events, dlc/tgp/tgp_mandala_events (~10558 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/tgp_japan_yearly_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_mandala_capital_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_mandala_devaraja_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_mandala_events"
+   }
+  ]
+ },
+ "w5-dlc-tgp-05": {
+  "wave": 5,
+  "title": "dlc/tgp/tgp_mandala_scheme_events, dlc/tgp/tgp_ministry_events, dlc/tgp/tgp_movement_events, dlc/tgp/tgp_natural_disaster_events і яшчэ 4 (~9129 сл.)",
+  "rows": [
+   {
+    "table": "dlc/tgp/tgp_mandala_scheme_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_ministry_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_movement_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_natural_disaster_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_natural_disaster_flavor_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_tai_migration_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_travel_danger_events"
+   },
+   {
+    "table": "dlc/tgp/tgp_tribute_mission_events"
+   }
+  ]
+ },
+ "w8-forms-01": {
+  "wave": 8,
+  "title": "Мясціны, прадметы, кветкі і імёны святых",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     123,
+     594
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     1061,
+     1181
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     3934,
+     3943
+    ]
+   }
+  ]
+ },
+ "w8-forms-02": {
+  "wave": 8,
+  "title": "Жывёлы, колеры і ўзгадненне канчаткаў",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     594,
+     1061
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     3847,
+     3934
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     3943,
+     3949
+    ]
+   }
+  ]
+ },
+ "w8-forms-03": {
+  "wave": 8,
+  "title": "Міфічныя істоты, сваяцтва і лагер",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     2635,
+     3105
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     3949,
+     4217
+    ]
+   }
+  ]
+ },
+ "w8-goods": {
+  "wave": 8,
+  "title": "Тавары, катэгорыі і адзінкі вымярэння",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     3169,
+     3749
+    ]
+   }
+  ]
+ },
+ "w8-epidemics": {
+  "wave": 8,
+  "title": "Эпідэміі, тытулы, мясцовасць",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     35,
+     52
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     1181,
+     1187
+    ]
+   }
+  ]
+ },
+ "w8-court": {
+  "wave": 8,
+  "title": "Пасады пры двары",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     98,
+     118
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     2626,
+     2633
+    ]
+   }
+  ]
+ },
+ "w8-systems": {
+  "wave": 8,
+  "title": "Паняцці, узрост, лад жыцця, васалы і задумы",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     0,
+     35
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     52,
+     98
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     118,
+     123
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     2633,
+     2635
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     3105,
+     3169
+    ]
+   },
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     3834,
+     3847
+    ]
+   }
+  ]
+ },
+ "w8-markets": {
+  "wave": 8,
+  "title": "Падстаноўкі тавараў для рынку і будаўніцтва",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     3749,
+     3834
+    ]
+   }
+  ]
+ },
+ "w8-east-01": {
+  "wave": 8,
+  "title": "Усходнія землі і тытулы",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     1187,
+     1900
+    ]
+   }
+  ]
+ },
+ "w8-east-02": {
+  "wave": 8,
+  "title": "Усходнія землі і роды",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc",
+    "slice": [
+     1900,
+     2626
+    ]
+   }
+  ]
+ },
+ "w8-lands-01": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 1",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     0,
+     820
+    ]
+   }
+  ]
+ },
+ "w8-lands-02": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 2",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     820,
+     1640
+    ]
+   }
+  ]
+ },
+ "w8-lands-03": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 3",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     1640,
+     2460
+    ]
+   }
+  ]
+ },
+ "w8-lands-04": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 4",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     2460,
+     3280
+    ]
+   }
+  ]
+ },
+ "w8-lands-05": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 5",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     3280,
+     4100
+    ]
+   }
+  ]
+ },
+ "w8-lands-06": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 6",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     4100,
+     4920
+    ]
+   }
+  ]
+ },
+ "w8-lands-07": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 7",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     4920,
+     5740
+    ]
+   }
+  ]
+ },
+ "w8-lands-08": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 8",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     5740,
+     6560
+    ]
+   }
+  ]
+ },
+ "w8-lands-09": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 9",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     6560,
+     7380
+    ]
+   }
+  ]
+ },
+ "w8-lands-10": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 10",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     7380,
+     8200
+    ]
+   }
+  ]
+ },
+ "w8-lands-11": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 11",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     8200,
+     9020
+    ]
+   }
+  ]
+ },
+ "w8-lands-12": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 12",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     9020,
+     9840
+    ]
+   }
+  ]
+ },
+ "w8-lands-13": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 13",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     9840,
+     10660
+    ]
+   }
+  ]
+ },
+ "w8-lands-14": {
+  "wave": 8,
+  "title": "Прыметнікі ад назваў зямель, частка 14",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     10660,
+     11492
+    ]
+   }
+  ]
+ },
+ "w8-houses": {
+  "wave": 8,
+  "title": "Тытулы купецкіх родаў і асобныя землі",
+  "rows": [
+   {
+    "table": "custom_localization/ru_custom_loc_title_adjectives",
+    "slice": [
+     11492,
+     13238
+    ]
+   }
+  ]
+ }
+}

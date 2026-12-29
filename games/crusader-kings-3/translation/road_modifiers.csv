@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+road_modifiers_default,a334c672a9e0d362,[road|E],
+silk_road_road_modifiers,a3f51658feb7c319,"[Concept('road', 'Дарога')|E] Шаўковага шляху",
+silk_road_branch_road_modifiers,7cb39fe0df8cd36b,"[Concept('road', 'Дарога')|E] адгалінавання Шаўковага шляху",
+ROAD_MODIFIERS_TIER,845b6b83caab8eb3,[road_tier|E] $TIER$,
+TRADE_ROUTE_ROAD_MODIFIERS,b21c80740a8ef819,[road_tier|E],
+PROVINCE_ROAD_MODIFIERS,b21c80740a8ef819,[road_tier|E],

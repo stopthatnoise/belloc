@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+promised_vassal_holy_war_opinion,83579b0db32339e8,Абяцанне ваяваць з ворагамі веры,
+promised_vassal_claim_war_opinion,9aa3fa93fe63ee7f,Абяцанне ваяваць за прэтэнзію васала,
+favored_vassal_opinion,04801d3da8d13fd9,Падтрымлівае васала,
+favored_vassals_rival_opinion,04801d3da8d13fd9,Падтрымлівае васала,
+favored_me,eed7de8a56ab6d2f,Падтрымлівае мяне,
+tributary_volunteered_opinion,9522f9c79180c500,Добраахвотная даніна,
+tributary_demanded_opinion,0d3650823fa1bd36,Патрабаванне даніны,
+tributary_ceased_payments_opinion,85822cb677c1db8b,Спыненне выплаты даніны,
+tributary_released_opinion,4230a85d0b699957,Вызваленне ад дагавору аб даніне,

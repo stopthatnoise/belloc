@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+fled_riot_at_races_memory_desc,6951df75127ce4ae,"Я [Select_CString(owner.IsFemale, 'ўцякла ў', 'ўцёк у')] бяспечнае месца, калі на іпадроме майго турніру ўспыхнулі беспарадкі і шмат гасцей пацярпела",
+fled_riot_at_races_memory_desc_second_perspective,e1f9e7d1ee0a3f16,"Вы ўцяклі ў бяспечнае месца, калі на іпадроме вашага турніру ўспыхнулі беспарадкі і шмат гасцей пацярпела",
+fled_riot_at_races_memory_desc_third_perspective,d4dbf9b15713c409,"[owner.GetName] [Select_CString(owner.IsFemale, 'уцякла ў', 'уцёк у')] бяспечнае месца, калі на іпадроме [Select_CString(owner.IsFemale, 'яе', 'яго')] турніру ўспыхнулі беспарадкі і шмат гасцей пацярпела",
+failed_riot_at_races_memory_desc,a2cd5a85217972d7,"Я не [Select_CString(owner.IsFemale, 'змагла', 'змог')] спыніць разлютаваны натоўп, які сарваў мае скачкі і параніў шмат гасцей",
+failed_riot_at_races_memory_desc_second_perspective,792f7250c239b588,"Вы не змаглі спыніць разлютаваны натоўп, які сарваў вашы скачкі і параніў шмат гасцей",
+failed_riot_at_races_memory_desc_third_perspective,af483d45eca10757,"[owner.GetName] не [Select_CString(owner.IsFemale, 'змагла', 'змог')] спыніць разлютаваны натоўп, які сарваў [Select_CString(owner.IsFemale, 'яе', 'яго')] скачкі і параніў шмат гасцей",
+calmed_the_crowd_memory_desc,6cf6581744ba4495,"Адно толькі важкімі і красамоўнымі словамі я [Select_CString(owner.IsFemale, 'супакоіла', 'супакоіў')] велізарны разбушаваны натоўп",
+calmed_the_crowd_memory_desc_second_perspective,d3c4e0b4cc8a0e56,Адно толькі важкімі і красамоўнымі словамі вы супакоілі велізарны разбушаваны натоўп,
+calmed_the_crowd_memory_desc_third_perspective,b6b608156e277b3f,"Палымянай прамовай і шчодрымі дарамі [owner.GetName] [Select_CString(owner.IsFemale, 'супакоіла', 'супакоіў')] велізарны разбушаваны натоўп",
+fled_riot_at_races_memory,5208f1ed17b24909,уцёкі ад беспарадкаў на скачках,
+failed_riot_at_races_memory,05501fe8b061e0a9,няўдалая спроба спыніць бунт на скачках,
+calmed_the_crowd_memory,4113c30357bd4122,"прамова, што ўтаймавала натоўп",

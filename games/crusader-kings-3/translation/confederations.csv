@@ -1,0 +1,14 @@
+key,src_hash,bel,note
+is_confederation_member_global,c86c1f4308a426b8,"Уваходзіць у [Concept('confederation', 'канфедэрацыю')|E]",
+not_is_confederation_member_global,e6498ee6e55ad085,"Не ўваходзіць у [Concept('confederation', 'канфедэрацыю')|E]",
+is_confederation_member_first,24ddb3b6c3f22607,"Вы ўваходзіце ў [Concept('confederation', 'канфедэрацыю')|E]",
+not_is_confederation_member_first,4985d3b2817b0f48,"Вы #bold не#! ўваходзіце ў [Concept('confederation', 'канфедэрацыю')|E]",
+is_confederation_member_third,b60bcbe6f08aa8aa,"[CHARACTER.GetShortUIName|U] — член [Concept('confederation', 'канфедэрацыі')|E]","[CharAreIs] прыбраны: па-беларуску злучка «—», як у core head_of_rite_equal"
+not_is_confederation_member_third,5d9e7db826ec00f0,"[CHARACTER.GetShortUIName|U] — #bold не#! член [Concept('confederation', 'канфедэрацыі')|E]","[CharAreIs] прыбраны, як у core"
+is_member_of_confederation_global,7082942d79c82129,Уваходзіць у канфедэрацыю «[CONFEDERATION.GetName]»,
+not_is_member_of_confederation_global,cb00a26d80f907f0,Не ўваходзіць у канфедэрацыю «[CONFEDERATION.GetName]»,
+is_member_of_confederation_first,0bbf19f60ca77b4d,Вы ўваходзіце ў канфедэрацыю «[CONFEDERATION.GetName]»,
+not_is_member_of_confederation_first,8e09cb5977f1dd73,Вы #bold не#! ўваходзіце ў канфедэрацыю «[CONFEDERATION.GetName]»,
+is_member_of_confederation_third,57f4385ef18fa7d9,[CHARACTER.GetShortUIName|U] — член канфедэрацыі «[CONFEDERATION.GetName]»,"[CharAreIs] прыбраны, як у core"
+not_is_member_of_confederation_third,d04b8006a8049015,[CHARACTER.GetShortUIName|U] — #bold не#! член канфедэрацыі «[CONFEDERATION.GetName]»,"[CharAreIs] прыбраны, як у core"
+confederation_member_count_global,6208c7607242cff2,"Колькасць удзельнікаў [Concept('confederation', 'канфедэрацыі')|E] $COMPARATOR$ $NUM|V0$",

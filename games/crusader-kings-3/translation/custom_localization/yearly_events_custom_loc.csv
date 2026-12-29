@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+yearly.0001.pos_descriptor,e73c0e7e7ecd8079,"[ROOT.Char.Custom2('DescriptorPositive', SCOPE.sC('second') )][Select_CString(second.IsFemale, 'ая', 'ы')] ",
+yearly.0001.no_descriptor,,,
+yearly.0001.diplomacy,ed9430c94400b2f7,манеры і этыкет,
+yearly.0001.martial,eda001891db3410f,тактыка і стратэгія,
+yearly.0001.stewardship,c4dbb2732ba8bf08,справаводства і фінансы,
+yearly.0001.intrigue,634f2e60760b495b,тонкасць і назіральнасць,
+yearly.0001.learning,25260300a653f0b1,філасофія і тэалогія,
+yearly.0001.diplomacy_short,b39e075b463446bf,этыкет,
+yearly.0001.martial_short,71d7575667922ac5,ваенная справа,
+yearly.0001.stewardship_short,eab762a03fd979a0,фінансы,
+yearly.0001.intrigue_short,111f44a7032e2ea4,інтрыгі,
+yearly.0001.learning_short,a567db63a3f2b5d8,тэалогія,

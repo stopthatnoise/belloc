@@ -1,0 +1,12 @@
+key,src_hash,bel,note
+disinherited_opinion,fb7d9281749f6f16,Пазбаўленне спадчыны,
+disinherited_house_member_opinion,cf06232fd1901449,"Пазбаўленне спадчыны члена [Concept( 'house', 'роду' )|E]",
+restored_inheritance_opinion,8d08a8b2e5f6f0ee,Вернутая спадчына,
+restored_house_member_inheritance_opinion,15c62019c07c13bf,"Вяртанне спадчыны члену [Concept( 'house', 'роду' )|E]",
+denounced_opinion,71a0ea725abc93af,Асуджэнне,
+denounced_house_member_opinion,f895efd111ec5836,"Асуджэнне члена [Concept( 'dynasty', 'дынастыі' )|E]",
+denounced_trait_crime,2a7a963b3a848fdc,"Асуджэнне ад [Concept( 'dynast', 'главы дынастыі' )|E]",
+forgave_denounced_opinion,ce6802315bf90eb3,Былое асуджэнне,
+forgave_house_member_opinion,99a91e603b41187c,Дараванне члену роду,
+accused_of_decadence_opinion,a940237bc8ca4c41,"[Select_CString( CHARACTER.IsFemale, 'Абвінавачвала', 'Абвінавачваў' )] мяне ў заняпадзе",
+extolled_virtue_opinion,9afcfb32c0ed7b22,"[Select_CString( CHARACTER.IsFemale, 'Услаўляла', 'Услаўляў' )] мае цноты",

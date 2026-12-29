@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+CHANGE_GHW_TARGET_TIMEOUT,fa539299746bba4d,@warning_icon! #X Мэту нельга змяніць: да пачатку вайны засталося менш за $VALUE$ дзён#!,
+CHANGE_GHW_TARGET_WRONG_HOSTILITY,ba384d376b8b3235,"@warning_icon! #X Мы не лічым варожай веру [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персанажа ')][TARGET_CHARACTER.GetNamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'ага персанажа', '')]#!",
+CHANGE_GHW_TARGET_SAME_CHARACTER,a6ee0f5e2bb970a6,@warning_icon! #X Выбраны персанаж — ужо мэта гэтай вялікай святой вайны#!,
+CHANGE_GHW_TARGET_HEADER,2a9ea0f72ce44d48,Змяніць мэту вайны,
+CHANGE_GHW_TARGET,8bf58bf58c7d4fd0,@warning_icon! #X Выберыце новую мэту#!,
+CHANGE_GHW_TARGET_CONFIRM,2a9ea0f72ce44d48,Змяніць мэту вайны,
+CHANGE_GHW_TARGET_COST_TOOLTIP,5f228aa3abd93997,"#T Кошт змены мэты\n#!Кошт расце кожны раз, калі мэта мяняецца\n[ChangeGHWTargetWindow.GetCostTooltip]",
+CHANGE_GHW_TARGET_DEFENDERS,5699df5a4b501628,Абаронцы,
+CHANGE_GHW_TARGET_COST,57b8dfdb08aacc51,Кошт: [ChangeGHWTargetWindow.GetCost],

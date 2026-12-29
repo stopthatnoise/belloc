@@ -1,0 +1,29 @@
+key,src_hash,bel,note
+DIVERGE_CULTURE_EXECUTE_LABEL,583f573d60849314,Аддзяліць культуру,
+DIVERGE_CULTURE_EXECUTE_TOOLTIP,735996187c1ae0a0,"#T Аддзяліць культуру#!\nАддзяліцца ад культуры «[Culture.GetName]» і стварыць новую [Concept('divergent_culture', 'адгалінаваную культуру')|E].\n\n[DivergenceWindow.GetDivergeBlockers]",
+DIVERGE_CULTURE_WINDOW_TITLE,ce525afcd4b260a5,Аддзяленне ад культуры «[Culture.GetNameNoTooltip]»,
+DIVERGENCE_TOTAL_COST,7df17717a92e0ec9,Кошт: [DivergenceWindow.GetDivergeCostString],
+DIVERGENCE_COST_TOOLTIP,1e5bd96fb5efb2d7,#T Кошт аддзялення: [DivergenceWindow.GetDivergeCostString]#!\n[DivergenceWindow.GetDivergeCostBreakdown],
+DIVERGE_CULTURE_NAME,e61eb134bd83618f,"[Select_CString( StringIsEmpty( DivergenceWindow.GetNewCultureName ), 'Выберыце назву', '' )] [DivergenceWindow.GetNewCultureName]",
+CULTURE_DIVERGENCE_COOLDOWN,0cec82258e54177b,"#weak Кожны правіцель можа аддзяліць культуру толькі раз. Ад гэтай [Concept('divergent_culture', 'адгалінаванай культуры')|E] нельга будзе аддзяліць іншую яшчэ [EmptyScope.ScriptValue('culture_divergence_cooldown')|0] г.#!",
+CULTURE_CREATION_DIVERGENCE_ACCEPTANCE_TEXT,aa8a0cc1df3f9d92,Прыняцце #L [GetPlayer.GetCulture.GetCollectiveNoun|l]ай#! культуры будзе 100%,
+CULTURE_AESTHETICS_DIVERGE_TOOLTIP,58305001e5b7ccf4,#T Эстэтыка: [CultureAesthetics.GetName]#!\n[CultureAesthetics.GetDesc],
+CULTURE_AESTHETICS_DESC,05ed5dd1b513e073,Традыцыйныя імёны: $NAME_LIST$\nАрхітэктура: $BUILDING|V$\nМода: $CLOTHES|V$\nГербы: $COAT_OF_ARMS|V$\nУзбраенне: $UNIT|V$\nСтыль імёнаў: $NAMING|V$,
+CULTURE_CREATION_REPLACE_TRADITION_HEADER,fad401c6e211f9b4,Даступныя традыцыі,
+TRADITION_BASE_COST_HEADER,b09d4ff953a2ce62,Базавы кошт: $COST$,
+TRADITION_COST_HEADER,f27a9de1e6b39c54,[CULTURE_TRADITION.GetName]: $COST$,
+DIVERGENCE_NO_COST_EXISTING_TRADITION,cab2603d2dc39c98,"Бясплатна, бо ў вас ужо ёсць гэтая традыцыя",
+DIVERGENCE_NO_PILLAR_CHANGED,c2aaf4db070264b0,"@warning_icon! #X Не зменена ніводная [Concept('culture_pillar', 'апора культуры')|E]#!",
+TRADITION_BLOCKS_DIVERGENCE,6d939af5d54ba936,[CULTURE_TRADITION.GetName]:,
+PILLAR_BLOCKS_DIVERGENCE,cd51bcd740197095,[CULTURE_PILLAR.GetName]:,
+DIVERGE_NAME_FORMAT_0,cff964f8dbe78394,[TITLE.GetAdjectiveNoTooltip],
+DIVERGE_COLLECTIVE_NOUN_FORMAT_0,feb3717fa1534c52,[TITLE.GetPrefixNoTooltip]-[CULTURE.GetCollectiveNounNoTooltip|l],"?: склейка назваў залежыць ад таго, як будуць перакладзены назвы культур і тытулаў (руская склейвае з «о»)"
+DIVERGE_PREFIX_FORMAT_0,c8f65ff5038b4c48,[TITLE.GetPrefixNoTooltip],
+DIVERGE_NAME_FORMAT_1,a3460d4fffc38daf,Нова[TITLE.GetAdjectiveNoTooltip|l],"?: склейка назваў залежыць ад таго, як будуць перакладзены назвы культур і тытулаў (руская склейвае з «о»)"
+DIVERGE_COLLECTIVE_NOUN_FORMAT_1,982a666e9916b7ed,Нова[CULTURE.GetCollectiveNounNoTooltip|l],"?: склейка назваў залежыць ад таго, як будуць перакладзены назвы культур і тытулаў (руская склейвае з «о»)"
+DIVERGE_PREFIX_FORMAT_1,2bb8e16d8867d870,Нова[TITLE.GetPrefixNoTooltip|l],"?: склейка назваў залежыць ад таго, як будуць перакладзены назвы культур і тытулаў (руская склейвае з «о»)"
+DIVERGE_NAME_FORMAT_2,3d44056f3a4d8efa,Нова[CULTURE.GetNameNoTooltip|l],"?: склейка назваў залежыць ад таго, як будуць перакладзены назвы культур і тытулаў (руская склейвае з «о»)"
+DIVERGE_COLLECTIVE_NOUN_FORMAT_2,982a666e9916b7ed,Нова[CULTURE.GetCollectiveNounNoTooltip|l],"?: склейка назваў залежыць ад таго, як будуць перакладзены назвы культур і тытулаў (руская склейвае з «о»)"
+DIVERGE_PREFIX_FORMAT_2,d685aab10e34146d,Нова[CULTURE.GetPrefixNoTooltip|l],"?: склейка назваў залежыць ад таго, як будуць перакладзены назвы культур і тытулаў (руская склейвае з «о»)"
+CREATE_CULTURE_SELECT_COLOR,2df7ac1eea1fd2a0,"Выберыце колер для сваёй новай [Concept('culture', 'культуры')|E]",
+TRADITION_CATEGORY_DIVERGE_NAME,13cd4a7f414a1996,[TraditionGrouping.GetGroupingName] ([GetDataModelSize( TraditionGrouping.GetPossibleTraditions )]),

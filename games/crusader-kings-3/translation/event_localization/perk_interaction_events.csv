@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+perk_interaction.0002.t,a87bd2f00f083d5a,Прэтэнзія на мае землі!,
+perk_interaction.0002.same_faith,99158543d527166e,"Нейкім неверагодным чынам духоўныя асобы — [actor.GetFaith.AltPriestTermPlural|l] — ухвалілі цалкам беспадстаўную прэтэнзію, якую мае [actor.GetTitledFirstName], на тытул [target.GetName]!",
+perk_interaction.0002.other_faith,3dfacca2fac079af,"Духоўнікі-шарлатаны #L [actor.GetFaith.GetName|l]ай#! веры публічна падтрымалі цалкам беспадстаўную прэтэнзію, якую мае [actor.GetTitledFirstName], на тытул [target.GetName]!",
+perk_interaction.0002.a,78d002a1875c1d80,"Прыйдзе час, і я [actor.GetHerHim] пакажу...",
+perk_interaction.0102.actor_toast.t,2888e564be932fa9,Ваш двубой з персанажам [recipient.GetFirstNameNoTooltip] скасаваны,
+perk_interaction.0102.recipient_toast.t,9a28f29ae79f43f3,Ваш двубой з персанажам [actor.GetFirstNameNoTooltip] скасаваны,
+perk_interaction.0102.bout_invalidated.tt,ee8babfb9e5c8fa5,"Абставіны змяніліся, і вы мусілі адмовіцца ад двубою",
+perk_interaction.0101.victor_toast.t,d5fa3b5f1566d7f3,Вы перамаглі: [sc_loser.GetFirstNameNoTooltip] цярпіць паразу,
+perk_interaction.0101.loser_toast.t,cfdd977f41ba0e74,Вы прайгралі: [sc_victor.GetFirstNameNoTooltip] святкуе перамогу,

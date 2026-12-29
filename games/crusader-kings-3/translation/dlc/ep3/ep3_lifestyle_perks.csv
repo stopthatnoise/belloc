@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+admin_ducal_conquest_perk_effect_first,f061ae81f4d94427,"[candidate_score_i][candidate_score|E] на [Concept('governorships', 'губернатарствы')|E]: #P +30#!",
+admin_dignitas_perk_effect_first,22f45fc3568090fe,"[candidate_score_i][candidate_score|E] на [Concept('empire', 'імперскія')|E] [Concept('titles', 'тытулы')|E]: #P +30#!",
+admin_familial_familiar_perk_effect_first,fc1ad37e97cf0be3,[powerful_family_rating|E]: #P +10#!,
+admin_friendly_counsel_perk_effect_first,8b8fbf025d33d10d,"Вы можаце прасіць у [Concept('friends', 'сяброў')|E] войскі ([GetPlayer.Custom('GetProvincialArmiesConcept')])",
+admin_large_levies_perk_name,e3746c40318aa3b8,Кіраванне землямі,
+admin_council_cost_perk_effect_first,d133afb1659b18c0,Кошт узаемадзеяння #high «$request_council_interaction$»#!: [influence_i]#P -[EmptyScope.ScriptValue('admin_council_cost_perk_value')|0%]#!,
+court_of_shadows_perk_bonus,910fbc039a84b2fa,$court_of_shadows_perk_name$: #P +[EmptyScope.ScriptValue('court_of_shadows_perk_admin_percentage')|0]%#!,
+admin_court_of_shadows_perk_effect_first,66f49ece6d052333,"Найвышэйшы [success_chance|El] ў [Concept('political_schemes', 'палітычных задумах')|E]: [success_chance_max_i]#P +[EmptyScope.ScriptValue('court_of_shadows_perk_admin_percentage')|0]%#!",
+admin_mortal_adoration_perk_effect_first,f873df04574be5d8,"Вы можаце прасіць у [Concept('lovers', 'палюбоўнікаў')|E] войскі ([GetPlayer.Custom('GetProvincialArmiesConcept')])",
+cheaper_change_state_faith_cost_effect_first,7b51dd30c4b463cb,Кошт дзеяння «$change_state_faith$»: #P -[EmptyScope.ScriptValue('admin_state_faith_cost_perk_value')|0%]%#!,

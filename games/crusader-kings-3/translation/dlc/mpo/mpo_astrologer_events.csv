@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+court_astrologer_events.0002.t,16fb315c68df8ea9,Паглядзіце на суседзяў,
+court_astrologer_events.0002.desc.intro,6f8b58f9af2c13e9,За гарамі дагарае сонца. Да мяне набліжаецца [astrologer.GetShortUIName]. Па дарозе [astrologer.GetSheHe] азірае наваколле і [astrologer.Custom('quirk_pos_present')].\n\n,
+court_astrologer_events.0002.desc.bad,929ff07ca69e9522,"«[astrologer.GetFaith.HighGodName] не мае да нас літасці, [ROOT.GetCharacter.Custom('GetMongolHonorific')][Select_CString(ROOT.Char.IsFemale, 'ая', 'ы')] [ROOT.Char.GetTitleAsNameNoTooltip|l]. Трава гіне, высахла, як даўні труп».",
+court_astrologer_events.0002.desc.meh,b4ecbbdd4a0722ab,"«Нават з блаславення [astrologer.GetFaith.HighGodNamePossessive] нашаму статку ўсё яшчэ цяжка», — кажа [astrologer.GetSheHe] і паказвае на коней, што неспакойна ходзяць туды-сюды.",
+court_astrologer_events.0002.desc.outro,3d2ef7ad8d62d933,"\n\n«Суседняя зямля [target_realm.GetName] куды больш урадлівая. Трэба, каб [target_realm_owner.GetTitledFirstName] [Select_CString(target_realm_owner.IsFemale, 'саступіла', 'саступіў')] месца нашаму народу. Пераканайце [target_realm_owner.GetHerHis]».",
+court_astrologer_events.0002.a,66aefd70301096ff,«Веру вам на слова».,
+court_astrologer_events.0002.a.tt,a787508d9adbfaf8,"Калі за наступныя #V 5#! гадоў вы #EMP мірна#! [Concept('migrate', 'перакачуеце')|E] на землі [target_realm.GetName], то па прыбыцці атрымаеце мадыфікатар «[GetModifier('astrologer_desired_area_modifier').GetNameWithTooltip]»",
+court_astrologer_events.0002.b,7b92aa0aef37ca8e,«Пабожныя словы кажаце».,
+court_astrologer_events.0002.c,9a75e76db2c10edb,«Уцякаюць толькі слабыя».,

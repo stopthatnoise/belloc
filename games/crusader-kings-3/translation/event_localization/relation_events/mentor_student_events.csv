@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+mentor_student.0001.t,6f4eb1588fd8ed35,"Што было, тое мінула",
+mentor_student.0001.desc,f5c3cf0d8b09b41b,"«Так далей нельга, [ROOT.Char.GetFirstNameNoTooltip]!» — выгуквае [Select_CString(mentor_to_lose.IsFemale, 'мая', 'мой')] [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('mentor_to_lose') )] [mentor_to_lose.GetTitledFirstName] і [mentor_to_lose.Custom('quirk_neg_pp')].\n\n«Паміж намі ўсё скончана: мы занадта розныя, каб нешта атрымалася. Далей ты [Select_CString(ROOT.Char.IsFemale, 'сама', 'сам')] па сабе».",
+mentor_student.0001.a,eeb30bc5aecdf0ad,Вельмі добра.,
+mentor_student.0002.desc,a464317ce18ad05f,"«Мне больш няма чаму цябе навучыць».\n\n[Select_CString(mentor_to_lose.IsFemale, 'Мая', 'Мой')] [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('mentor_to_lose') )] [mentor_to_lose.GetTitledFirstName] [mentor_to_lose.Custom('quirk_pos_adverb')] мне ўсміхаецца і ківае. «Ты шмат чаму [Select_CString(ROOT.Char.IsFemale, 'навучылася', 'навучыўся')], але, каб рухацца далей, табе трэба ісці сваім шляхам».",
+mentor_student.0002.a,a9904c5c158f385c,"[mentor_to_lose.GetSheHe|U] сапраўды шмат чаму мяне [Select_CString(mentor_to_lose.IsFemale, 'навучыла', 'навучыў')]!",
+mentor_student.0002.b,fb7fb2eeda5db363,"Здаецца, цяпер нашы адносіны стануць яшчэ мацнейшымі.",
+mentor_student.0003.t,a17adcfd4c941c32,Сумненні,
+mentor_student.0003.desc,9c18a1109b2bbbc3,"[Select_CString(mentor_to_lose.IsFemale, 'Мая', 'Мой')] [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('mentor_to_lose') )] [mentor_to_lose.GetTitledFirstName] [mentor_to_lose.Custom('quirk_neg_adverb')] мне ўсміхаецца, расказваючы мне пра свае апошнія #EMP перамогі#!.\n\nМне, можа, яшчэ ёсць чаму вучыцца, але выносіць [mentor_to_lose.GetHerHis] як чалавека становіцца ўсё цяжэй.",
+mentor_student.0003.a,ae9b05ae601b3d4e,Гэтым адносінам канец.,
+mentor_student.0003.b,20a45adffd35a485,Калі такая цана ведаў...,

@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+great_project_contribution_msg_t,49da7a0280018fe8,Узнагарода за ўнёсак у вялікі праект,
+great_project_completed_msg_t,6b0e0ac1993c3244,Вялікі праект завершаны,
+great_project_completed_msg_desc,177b04bd0a20cf3e,[great_project|E] «[great_project.GetName]» завершаны,
+great_project_contributed_msg_t,fdad66697c0bd6c8,Зроблены ўнёсак у вялікі праект,
+great_project_contributed_msg_desc,ffebfe1e543c42f7,"[ROOT.Char.GetName] [Select_CString(ROOT.Char.IsFemale, 'зрабіла', 'зрабіў')] значны ўнёсак у [Concept('great_project', 'вялікі праект')|E] «[great_project.GetName]»",
+msg_great_plaza_replaced_cathedral_title,d5a5e6f773893acb,$game_concept_grand_cathedral$: замена,
+msg_great_plaza_replaced_cathedral_desc,f0104df09e03c27a,"[founder.GetName] [Select_CString(founder.IsLocalPlayer, 'замянілі', Select_CString(founder.IsFemale, 'замяніла', 'замяніў'))] [grand_cathedral|El] у правінцыі [province.GetName] на «[GetDistrictType('republic_great_plaza_district').GetName]». Тут больш нельга будаваць [Concept('domicile_buildings', 'будынкі сядзібы')|E] [Concept('cathedral_complex', 'саборнага комплексу')|E], якім патрэбны [grand_cathedral|El]",
+msg_grand_cathedral_replaced_great_plaza_title,ea27d77d27393067,$republic_great_plaza_district$: замена,
+msg_grand_cathedral_replaced_great_plaza_desc,41f48c22b861f1c3,"[founder.GetName] [Select_CString(founder.IsLocalPlayer, 'замянілі', Select_CString(founder.IsFemale, 'замяніла', 'замяніў'))] «[GetDistrictType('republic_great_plaza_district').GetName]» у правінцыі [province.GetName] на [grand_cathedral|El], і ўсе [Concept('buildings', 'будынкі')|E] раёна страчаны",

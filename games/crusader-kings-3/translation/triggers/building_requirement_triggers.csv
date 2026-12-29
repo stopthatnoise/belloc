@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+BUILDING_REQUIREMENT_TRIBAL_HOLDING_IN_COUNTY,d17fc9ff0479edfb,"[PROVINCE.GetCounty.GetTitle.GetName]: ёсць [Concept('tribal', 'племянное')|E] ўладанне",
+BUILDING_REQUIREMENT_NOMAD_HOLDING_IN_COUNTY,7838254c5b5a5176,[PROVINCE.GetCounty.GetTitle.GetName]: ёсць уладанне з ладам кіравання «[GetGovernment( 'nomad_government' ).GetName]»,
+BUILDING_REQUIREMENT_HERDER_HOLDING_IN_COUNTY,e3ff461458dcc402,"[PROVINCE.GetCounty.GetTitle.GetName]: ёсць [Concept('herder', 'пастушынае')|E] ўладанне",
+BUILDING_REQUIREMENT_CASTLE_CITY_CHURCH_FAILED,47536caeb3823d1f,"[PROVINCE.GetName] мусіць быць адным з уладанняў: [castle|El], [city|El], [temple|El] або [temple_citadel|El]",
+BUILDING_REQUIREMENT_CASTLE_CITY_CHURCH_TRIBE_FAILED,9752f31493d46684,"[PROVINCE.GetName] мусіць быць адным з уладанняў: [castle|El], [city|El], [temple|El], [tribal_holding|El] або [temple_citadel|El]",
+NOT_BUILDING_REQUIREMENT_CASTLE_CITY_CHURCH_TRIBE_FAILED,2ec547f3c647b9b9,"[PROVINCE.GetName] — не [castle|El], не [city|El], не [temple|El], не [tribal_holding|El] і не [temple_citadel|El]",
+NOT_BUILDING_REQUIREMENT_CASTLE_CITY_CHURCH_FAILED,fae20d52898a3ace,"[PROVINCE.GetName] — не [castle|El], не [city|El], не [temple|El] і не [temple_citadel|El]",
+NOT_BUILDING_REQUIREMENT_HALL_OF_HEROES_FAILED,e553c3df451bfb57,"Залу герояў могуць выкарыстоўваць толькі балцкія, славянскія і фінскія язычнікі",

@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+interrogate_interaction,46b20ec6fe262189,Дапытаць,
+interrogate_interaction_desc,127ec0c83b7e34a2,"Распытаць персанажа [recipient.GetShortUIName|U], што [recipient.GetSheHe] ведае пра загадкавы ліст",
+interrogate_interaction_tt,a5f18953908aea75,Вы можаце нешта даведацца пра загадкавы ліст,
+interrogate_interaction_recipient_tt,bb4d9524c144f9ff,Давядзецца даць тлумачэнні,
+action_can_interrogate,526c923f42d2e9aa,@icon_scheme_challenge_status! Даступна дзеянне «$interrogate_interaction$»,
+action_can_interrogate_label,f922413abd5cc115,@icon_scheme_challenge_status! Вы можаце ўжыць дзеянне «$interrogate_interaction$» да персанажа [recipient.GetShortUIName],
+action_can_interrogate_desc,8fa96f53ff05ec44,Распытаць пра загадкавы ліст.,
+action_can_interrogate_click,8d081572585e2019,"#I Націсніце, каб паглядзець#!",
+action_can_interrogate_combined_group_name,426abd29b0230b6c,$action_can_interrogate$,
+action_can_interrogate_combined_group_label,7853c5be14cce39a,$action_can_interrogate_label$,
+action_can_interrogate_combined_label,7853c5be14cce39a,$action_can_interrogate_label$,
+action_can_interrogate_combined_group_description,b9acac55f8f46f54,$action_can_interrogate_desc$,

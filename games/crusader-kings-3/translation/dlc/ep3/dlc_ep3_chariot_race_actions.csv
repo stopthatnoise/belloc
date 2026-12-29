@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+apa_cheering_on_competitors_title,79d3f3c8eda08dda,"[first.GetShortUIName|U] і [second.GetShortUIName|U] зблізіліся, заўзята падтрымліваючы адных і тых жа вазніц",
+apa_thunderous_applause_title,8e3d4910452948ff,"[first.GetShortUIName|U], [Select_CString(first.IsLocalPlayer, 'натхнёныя', Select_CString(first.IsFemale, 'натхнёная', 'натхнёны'))] грымотнымі воплескамі натоўпу, [Select_CString(first.IsLocalPlayer, 'абганяеце', 'абганяе')] [Select_CString(second.IsLocalPlayer, '', 'персанажа ')][second.GetShortUINamePossessive][Select_CString(second.IsLocalPlayer, 'ага персанажа', '')]",
+apa_celebrating_unexpected_overtake_title,3d19767d58df5327,"[first.GetShortUIName|U] [Select_CString(first.IsLocalPlayer, 'абганяеце', 'абганяе')] [Select_CString(second.IsLocalPlayer, '', 'персанажа ')][second.GetShortUINamePossessive][Select_CString(second.IsLocalPlayer, 'ага персанажа', '')]",
+apa_exchanging_race_commentary_title,3b0149515af9fea1,"[first.GetShortUIName|U] і [second.GetShortUIName|U], натхнёныя запалам гонак, займаюцца каханнем",
+apa_forging_alliances_title,dc0ae22c6e3826d4,"[apa_target.GetShortUIName|U] [Select_CString(apa_target.IsLocalPlayer, 'пашыраеце', 'пашырае')] свой палітычны ўплыў",
+apa_donates_to_the_poor_title,b41ffbd1d33db9bd,"[first.GetShortUIName|U] [Select_CString(first.IsLocalPlayer, 'ахвяруеце', 'ахвяруе')] на карысць [Glossary( 'хой паллой', 'HOI_POLLOI_GLOSS' )]",

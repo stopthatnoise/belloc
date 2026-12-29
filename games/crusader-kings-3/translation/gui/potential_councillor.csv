@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+POTENTIAL_COUNCILLOR_TITLE,5e7477a06c10ff9d,Прызначыць на пасаду: [CouncilPositionType.GetNameForPlayer],
+CHARACTER_SORT_ALL_SKILLS,aedc51599e0ff7c6,Сума ўсіх навыкаў,
+POTENTIAL_COUNCILLOR_REASSIGN,4591c339cfa65f0a,Перапрызначыць,
+POTENTIAL_COUNCILLOR_ASSIGN,8ece895c9b32c643,Прызначыць,
+POTENTIAL_COUNCILLOR_SWAP,6ec282d40a8a71fe,Замяніць,
+FIRE_COUNCILLOR_CONFIRMATION_DESCRIPTION,7f316c2773f429f4,"[CHARACTER.GetShortUINameNoTooltip] [Select_CString(CHARACTER.IsFemale, 'будзе звольнена', 'будзе звольнены')] з маёй рады.",
+FIRE_COUNCILLOR_CONFIRMATION_DESCRIPTION_WITH_EFFECT,977a843686f69746,"[CHARACTER.GetShortUINameNoTooltip] [Select_CString(CHARACTER.IsFemale, 'будзе звольнена', 'будзе звольнены')] з маёй рады, што дасць такі эфект:",
+POTENTIAL_COUNCILLOR_ASSIGN_TT_TITLE,945c0c0eb734df53,#T Прызначыць на пасаду «$NAME$»#!,
+POTENTIAL_COUNCILLOR_REASSIGN_TT_TITLE,2c147231c15483de,#T Перапрызначыць на пасаду «$NAME$»#!,
+POTENTIAL_COUNCILLOR_SWAP_TT_TITLE,ce6311bada57be18,#T Памяняць пасады ў радзе#!,
+POTENTIAL_COUNCILLOR_SWAP_TT_DESC,4ac2dbf299f3450b,Памяняць месцамі: [CHARACTER.GetShortUINameNoTooltip] ($CHARACTER_POSITION$) і [TARGET_CHARACTER.GetShortUINameNoTooltip] ($TARGET_POSITION$),
+NO_POTENTIAL_COUNCILLORS,b5ac67c93fd364a0,"Няма [Concept('vassals', 'васалаў')|E] або [Concept('courtiers', 'прыдворных')|E], прыдатных для гэтай пасады",

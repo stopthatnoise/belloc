@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+fund_inspiration_interaction,3261cbe2b7357447,Падтрымаць натхненне,
+fund_inspiration_interaction_desc,a2228cf29a944f72,"Падтрымаць [Concept('inspiration', 'натхненне')|E], якое мае [recipient.GetShortUINameNoTooltip], і пачаць [Concept('project', 'праект')|E], які можа прынесці вам [Concept('artifact', 'артэфакт')|E].\n\nЯкасць магчымага артэфакта і кошт падтрымкі залежаць ад [recipient.GetHerHis] навыкаў.",
+fund_inspiration_interaction_reqruit_family_tooltip,99f4b5f8d6ebfb7b,[recipient.GetShortUIName|U] і [recipient.GetHerHis] сям’я,
+indebt_guest_interaction,c07bee9a1bc0741f,Загнаць госця ў доўг,
+indebt_guest_interaction_desc,6d156851dabef3b6,"Загадаць [Concept('court_amenities', 'слугам')|E] засведчыць цэлы спіс выдаткаў за той час, што тут гасцюе [recipient.GetShortUIName], а #EMP потым#! прапанаваць госцю выйсце...",
+indebt_guest_interaction.tt.direct_indebted_guest,1923209b1dea7405,"У вас з’явіцца магчымасць вырашыць, куды адправіцца [recipient.GetTitledFirstName]",
+indebt_guest_interaction.tt.failure,678541e032e3c713,[recipient.GetTitledFirstName] не паддасца ціску і ўцячэ,
+INDEBT_GUEST_INTRIGUE_ACTOR,2c1a071d9b0f09aa,"[intrigue|E] [Select_CString(actor.IsLocalPlayer, '', 'персанажа ')][actor.GetShortUINamePossessive][Select_CString(actor.IsLocalPlayer, 'ага персанажа', '')]: $VALUE|=+0$",
+INDEBT_GUEST_INTRIGUE_RECIPIENT,311d75ae9a033d29,[intrigue|E] персанажа [recipient.GetShortUIName]: $VALUE|=+0$,
+INDEBT_GUEST_CURRENT_CGV_ABOVE_EXPECTED,fcfe19b94b1d959b,"Лішак [Concept('court_grandeur', 'пышнасці двара')|E] ў персанажа [recipient.GetShortUIName]: $VALUE|=+0$",

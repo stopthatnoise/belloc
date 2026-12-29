@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+feast_default_jason.100.t,c3b2425d23e59d2e,Баляванне ў час вайны,
+feast_default_jason.100.desc,b2bd01e2577a5ae0,"«Ці хвалюемся мы, — пытаецца [Select_CString(soldier.IsFemale, 'мая', 'мой')] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('soldier'))] [soldier.GetFirstName], — за #L [ROOT.Char.GetPrimaryTitle.GetAdjective|l]ую#! справу ў вайне «[war.GetName]»?.. Я бачу за гэтым сталом змрочныя твары — такія змрочныя, нібы #L [foe.GetPrimaryTitle.GetAdjective|l]ія#! войскі ўжо пад дзвярыма, і вядзе іх [foe.GetTitledFirstName]!»\n\n«Не турбуйцеся так пра свае войскі ва ўладанні [army_location.GetName] ([army_location.GetTerrain.GetNameNoTooltip|l]), [Select_CString(ROOT.Char.IsFemale, 'высакародная', 'высакародны')] [ROOT.Char.GetTitleAsName|l], — усміхаецца [other_ruler.GetFirstName], [other_ruler.GetTitleAsNameNoTooltip|l] дзяржавы [other_ruler.GetPrimaryTitle.GetNameNoTier]. — Удача абавязкова ім усміхнецца».",
+feast_default_jason.100.a,f528529bfa140c9c,«Якая ж удача лепшая... за вашу дапамогу?»,
+feast_default_jason.100.b,56acd99f0e4cef1f,«Запомніце мае словы: перамога будзе за мной!»,
+feast_default_jason.100.c,dabb5dd636041a30,"Будзем піць, пакуль свет не растане...",
+feast_default_jason.100.c_hungee,8d52d6bef71653c6,Гэтыя трывожныя раты варта заткнуць ежай.,
+boasted_of_victories_modifier,d0bac1d668b8ec61,Пахвальба перамогай,
+victories_reduce_stress_add_prestige_desc,6d345ebf25de4215,"Перамогі ў [Concept('battles', 'бітвах')|E] зніжаюць @stress_icon![stress|El] і даюць @prestige_icon![prestige|El], а паразы павялічваюць @stress_icon![stress|El] і каштуюць @prestige_icon![Concept('prestige', 'прэстыжу')|E]",
+victories_reduce_stress_add_prestige_tt,c7a1d2bb9aac1f44,"Пакуль гэты [modifier|El] дзейнічае, за перамогі ў [Concept('battles', 'бітвах')|E] вы атрымліваеце @prestige_icon![prestige|El] і губляеце @stress_icon![stress|El], а паразы каштуюць @prestige_icon![Concept('prestige', 'прэстыжу')|E] і павялічваюць @stress_icon![stress|El]",
+feast_default_jason.100.b_exalt_the_crown,987683d8d910f34b,"#low [modifier|E] дзейнічае даўжэй дзякуючы вашаму [Concept('intent', 'намеру')|E] «[THIS.Char.GetInvolvedActivityIntent.GetName]»#!",

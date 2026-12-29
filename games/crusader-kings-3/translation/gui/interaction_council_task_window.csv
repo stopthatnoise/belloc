@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+select_council_task_header,fe093497f6fd81bf,Запатрабаваць месца ў радзе,
+COUNCIL_TASK_INTERACTION_NO_SELECTED_TASK,4c3e850609fd7259,@warning_icon! #X Заданне не выбрана#!,
+COUNCIL_TASK_INTERACTION_AUTO_FILLED,c9a5bda98429a9ab,@warning_icon! #X [ACTIVE_COUNCIL_TASK.GetPositionName] прызначаецца аўтаматычна#!,
+COUNCIL_TASK_INTERACTION_WINDOW_SELECT_TASK,ed9c2b1b2ac19b0b,Выбраць месца ў радзе,
+COUNCIL_TASK_INTERACTION_WINDOW_SELECTED_TASK,a00eecdabc5ad9a2,Выбранае месца: [CouncilTaskInteractionWindow.GetSelectedTask.GetPositionName],
+COUNCIL_TASK_INTERACTION_WINDOW_PLAYER_SKILLS_LABEL,eb5bb6c1c90db158,[GetPlayer.GetShortUINamePossessive|U] [skills|E],
+COUNCIL_TASK_INTERACTION_CURRENT,194cefbd34468b37,Зараз: [Character.GetUIName],
+COUNCIL_TASK_INTERACTION_CURRENT_YOU,d2987299abefd4b7,Ваша цяперашняе месца,
+COUNCIL_TASK_INTERACTION_VACANT,f587ffd8ba8cd0b7,Зараз: вакантна,

@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+has_house_relation_with_third,a4d798cb15884864,Род [DYNASTY_HOUSE.GetName] мае адносіны з родам [DYNASTY_HOUSE_2.GetName],
+has_house_relation_with_global,9f84230de39ce112,$has_house_relation_with_third$,
+not_has_house_relation_with_third,add3eb1c56df3e5e,Род [DYNASTY_HOUSE.GetName] не мае адносін з родам [DYNASTY_HOUSE_2.GetName],
+not_has_house_relation_with_global,595dd2709087ff78,$not_has_house_relation_with_third$,
+has_house_relation_parameter_third,2f97c7d4e7d72871,[HOUSE_RELATION.GetName]: ёсць «$PARAMETER$»,
+has_house_relation_parameter_global,6348fc4629387af0,$has_house_relation_parameter_third$,
+not_has_house_relation_parameter_third,9474de3aec872f72,[HOUSE_RELATION.GetName]: няма «$PARAMETER$»,
+not_has_house_relation_parameter_global,97f5d60ac8debbc0,$not_has_house_relation_parameter_third$,
+has_house_relation_level_third,091753cdbd2adf31,[house_relation|E] «[HOUSE_RELATION.GetName]» — [HOUSE_RELATION_LEVEL.GetName],
+has_house_relation_level_global,6b824f7fa0b93b49,$has_house_relation_level_third$,
+not_has_house_relation_level_third,fabeedbd74893154,Адносіны родаў «[HOUSE_RELATION.GetName]» не на ўзроўні «[HOUSE_RELATION_LEVEL.GetName]»,
+not_has_house_relation_level_global,72db017941920af0,$not_has_house_relation_level_third$,

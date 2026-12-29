@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+building_type_nomadic_camp_01,5d0bebcdab5dfb8a,Качавое паселішча,
+building_type_nomadic_camp_01_desc,e2cff6384321fabf,"Сярод аднастайнага стэпу віднеецца купка юрт. Усё тут можна сабраць і перавезці на новае, больш урадлівае месца.",
+nomadic_camp_01,6c664dd135823ca3,$building_type_nomadic_camp_01$,
+nomadic_camp_01_desc,d2f11b61a78e99e9,$building_type_nomadic_camp_01_desc$,
+building_type_herder_camp_01,ec092f7cde2a57fd,Загоны пастухоў,
+building_type_herder_camp_01_desc,f569a9588328019e,Дзве невялікія юрты спалохана туляцца адна да адной за сяк-так змайстраванай сцяной з зямлі і гною. Яна хавае статак ад лютага ветру і дае паліва для вогнішча.,
+herder_camp_01,87806ef673a9ee06,$building_type_herder_camp_01$,
+herder_camp_01_desc,a126c2637d2b0385,$building_type_herder_camp_01_desc$,

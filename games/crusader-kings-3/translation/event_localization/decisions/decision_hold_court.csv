@@ -1,0 +1,8 @@
+key,src_hash,bel,note
+hold_court_decision,34d37eebd7230275,Прыём пры двары,
+hold_court_decision_desc,575686db5771dffd,"Каб быць паспяховым правіцелем, я мушу сапраўды выносіць рашэнні па розных спрэчках і справах, што ўзнікаюць у межах майго ўплыву.\n\nАфіцыйна запрасіўшы ўсіх падданых прыходзіць да мяне са сваімі просьбамі, я буду ў курсе спраў, змагу хіляць шалі ўлады ў свой бок і пакажу ўсяму свету, хто тут гаспадар.",
+hold_court_decision_tooltip,05bfee21911dd8b1,"Праявіце сваю ўладу, [Concept('holding_court', 'наладзіўшы прыём пры двары')|E]",
+hold_court_decision_effects,3c6699afc1e44538,"Вы запрашаеце гасцей і падданых звяртацца да вас па дапамогу:\n$EFFECT_LIST_BULLET$ Вы можаце даведацца пра асаблівыя магчымасці\n$EFFECT_LIST_BULLET$ Вы, магчыма, зможаце паўплываць на сітуацыю ў чужых дзяржавах\n$EFFECT_LIST_BULLET$ Вы можаце павялічыць пышнасць двара\n$EFFECT_LIST_BULLET$ Вы можаце атрымаць або страціць стаўленне, прэстыж, золата і іншае",
+hold_court_decision_confirm,4b8adc00459324aa,Выслухаць прасіцеляў,
+hold_court_gain_grandeur_tooltip,b02c58202c05e0f9,"Ваша [Concept('court_grandeur', 'пышнасць двара')|E] павялічыцца",
+hold_court_gain_legitimacy_tooltip,5adeb97374d0dde4,Ваша [legitimacy|El] павялічыцца,

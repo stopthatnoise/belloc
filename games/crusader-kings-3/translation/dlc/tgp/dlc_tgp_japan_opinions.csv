@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+established_house_fief_regent_crime,6e60d0a52851e2ee,Заснаванне лена,
+established_house_fief_old_clan_head_opinion,d1c876ae507b4ec6,Раскол клана,
+established_house_fief_old_dynast_opinion,d1c876ae507b4ec6,Раскол клана,
+bowed_before_liege_opinion,67d3ccbcfe7923fc,Пачцівы паклон,
+honored_me_opinion,159b04aa656c632a,Павага да мяне,
+refused_bow_before_liege_opinion,0d0c1082decd8198,Адмова схіліцца,
+refused_pay_homage_opinion,63d00e0f9c8d3c0a,Адмова схіліць калена,
+restored_ritsuryo_opinion,5b7612b8edc094a0,Аднаўленне ладу рыцуро,
+refused_pledge_loyalty_to_liege_opinion,0d0c1082decd8198,Адмова схіліцца,
+pledged_loyalty_to_me_opinion,568659b5445c93a4,$msg_pledged_loyalty_to_liege$,

@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+clerical_chastity_vow_modifier,083878800ea4569c,Святарскі зарок цнатлівасці,
+clerical_chastity_vow_modifier_desc,df708fbf268266a9,"Гэтага персанажа прымусіў даць зарок цнатлівасці святар — гэта быў не свабодны выбар. Пакуль зарок дзейнічае, персанаж не можа пачаць спакушэнне ці заляцанні.",
+clerical_chastity_renounced_vow_clergy_disapproval_modifier,531990f88e50a46c,Парушанае святое абяцанне,
+clerical_chastity_renounced_vow_clergy_disapproval_modifier_desc,9417d20dc5d919ee,"Гэты персанаж адмовіўся ад публічнага зароку цнатлівасці, і [clergy|E] ставіцца да яго з падазрэннем.",

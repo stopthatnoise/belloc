@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+travel_danger_events.2000.t,719bfa623f80c448,$travel_danger_prefix$ вочы джунгляў,
+travel_danger_events.2000.desc,d0c34d7d9c74728a,"Нешта сочыць за мной з той хвіліны, як мы ступілі ў джунглі правінцыі [ROOT.Char.GetCurrentLocation.GetNameNoTooltip]. Я [Select_CString(ROOT.Char.IsFemale, 'бачыла', 'бачыў')] бляск вачэй, [Select_CString(ROOT.Char.IsFemale, 'чула', 'чуў')] шоргат лісця.\n\nЯно ідзе за мной, цікуе, #EMP палюе на мяне#!.\n\nЛюдзі, якіх я [Select_CString(ROOT.Char.IsFemale, 'паслала', 'паслаў')] на пошукі, не вярнуліся. Што за істота тоіцца ў смарагдавых глыбінях джунгляў?",
+travel_danger_events.2000.a,cf38c356f5272688,"Сячыце, паліце, але #EMP знайдзіце яе#!.",
+travel_danger_events.2000.b,173f5710e6ae1e03,Ненавіджу гэта. Вывядзіце мяне адсюль.,
+travel_danger_events.2000.c,cddca224bac4c2e9,"Адзінае, чаго варта баяцца ў гэтых джунглях, — гэта я!",
+travel_danger_events.2001.t,632bea196be5c0d7,$travel_danger_prefix$ паводка,
+travel_danger_events.2001.desc,2887f57857e615c6,"Пакуль мы едзем праз правінцыю [ROOT.Char.GetCurrentLocation.GetNameNoTooltip], дождж не сціхае ні на хвіліну. Я нервова пазіраю на раку: яе каламутныя воды ўсё пухнуць, нібы гнойны пухір. \n\n[Select_CString(flood_victim.IsFemale, 'Мая', 'Мой')] [ROOT.Char.Custom2('RelationToMe', flood_victim)] [flood_victim.GetFirstNameNoTooltip] зноў скардзіцца: «Мы ўжо каторы дзень цягнемся праз гэтую праклятую, размоклую, затопленую смярдзючую яму. Калі ж...»\n\n[flood_victim.GetSheHe|U] не паспявае дагаварыць, як бераг нарэшце не вытрымлівае. Паток густой цёмнай вады імчыць на нашы прыпасы — і туды, дзе стаіць [flood_victim.GetFirstNameNoTooltip]!",
+travel_danger_events.2001.a,df5eea67bcecb2ab,Ратуйце прыпасы!,
+travel_danger_events.2001.b,e90114d39db5a299,[flood_victim.GetFirstNameNoTooltip]! Ратуйце чалавека!!,
+burned_my_jungle_opinion,50e4c7389de30505,Мае джунглі спаленыя,
+travel_lost_supplies,dd0fa0de84fadec1,Страчаныя прыпасы,
+travel_lost_supplies_desc,392b55c3e3792f33,Гэты персанаж адчувае наступствы страты прыпасаў у дарозе.,

@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+feast_default_joe.1010.t,fe8eb6e2546e1ad4,Павуцінне,
+feast_default_joe.1010.desc,923f9c7a9d3b276d,"Калі ў адным месцы столькі магутных людзей, некалькі слоў мімаходзь могуць мець далёкія наступствы...\n\nЯ заўважаю, што [Select_CString(agent.IsFemale, 'мая', 'мой')] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('agent'))], [agent.GetTitledFirstName], асабліва прыхільна ставіцца да маіх спраў.",
+feast_default_joe.1010.a,2545cca633bb1587,"Незлічоныя зерні могуць прынесці плён, калі іх як след дагледзець...",
+feast_default_joe.1010.a.trigger,e62565776f782e13,"Вы маеце рысу «[GetTrait('schemer').GetName( GetNullCharacter )]» або навык [Concept('intrigue', 'інтрыг')|E] не меншы за [SCOPE.ScriptValue('decent_skill_rating')|0V]",
+feast_default_joe.1010.b,659dc17e58c29fb3,Схіліць на наш бок персанажа [agent.GetTitledFirstNameNoTooltip] будзе лёгка.,
+feast_default_joe.1010.c,1a5c1018bf37db14,"Дзе збіраюцца людзі, там поўна магчымасцей.",
+feast_default_joe.1010.d,353d2f48f4ecabef,"Мае планы складваюцца, трэба толькі цярпенне.",
+agent_more_likely_join_scheme_tt,5312b3df88ea2aab,"На працягу 6 месяцаў гатоўнасць персанажа [agent.GetShortUINamePossessive|E] далучыцца да вашай [Concept('scheme', 'задумы')|E] «[scheme.GetName|V]», мэта якой — [scheme.GetTargetCharacter.GetShortUIName]: #P +25#!",
+all_guests_agent_more_likely_join_scheme_tt,64bf5131b7bc8302,"На працягу 6 месяцаў гатоўнасць усіх прыдатных удзельнікаў мерапрыемства «[activity.GetName]» далучыцца да вашай [Concept('scheme', 'задумы')|E] «[scheme.GetName|V]», мэта якой — [scheme.GetTargetCharacter.GetShortUIName]: #P +25#!",
+agent_more_likely_join_scheme_reason,a554861a70cd90fd,Падзеі: $VALUE|=+0$,

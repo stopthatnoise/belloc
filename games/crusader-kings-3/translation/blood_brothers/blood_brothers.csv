@@ -1,0 +1,4 @@
+key,src_hash,bel,note
+GAIN_FROM_BLOOD_BROTHER,7ffe949ebff0c16f,[CHARACTER.GetName],
+GAIN_FROM_ALL_BLOOD_BROTHERS,6d0b10df3439972c,"Ад [Concept('blood_brothers', 'пабрацімаў')|E]",
+blood_brother_and_tier,6f072460dcb167b3,[blood_brother|E] ([CHARACTER.GetPrimaryTitle.GetTierAsNameNoTooltip|l]),

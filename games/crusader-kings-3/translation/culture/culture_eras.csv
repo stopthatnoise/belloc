@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+culture_group_military,b96da71c6bdcdbdf,Ваенныя,
+culture_group_civic,a6e753912653d04b,Грамадзянскія,
+culture_group_regional,e5fb5e28226f0801,Культурныя і рэгіянальныя,
+culture_group_any,d6a7cd2a7371b1a1,любая,
+culture_era_tribal,5d2b8233a462f8a0,Племянная эпоха,
+culture_era_tribal_desc,be392b65ed675431,"Племянная эпоха [Concept('culture', 'культуры')|E] папярэднічае з’яўленню ўпарадкаваных законаў і ўсталяванага ладу кіравання. Правіцелі з [Concept('tribal_government', 'племянным ладам')|E] і [Concept('nomadic_government', 'качавым ладам')|E] могуць карыстацца толькі [Concept('innovations', 'інавацыямі')|E] племянной эпохі.",
+culture_era_early_medieval,552d19390fc438a3,Ранняе Сярэднявечча,
+culture_era_early_medieval_desc,c1a1c4c6860fe207,"У эпоху Ранняга Сярэднявечча з’яўляюцца прафесійныя кіраўнікі і шэраг важных [Concept('innovations', 'інавацый')|E], дзякуючы якім [culture|El] выходзіць з Цёмных вякоў.",
+culture_era_high_medieval,d992a4df58efda79,Высокае Сярэднявечча,
+culture_era_high_medieval_desc,28527352a7127d2f,"Высокае Сярэднявечча — час вялікага тэхнічнага і адміністрацыйнага прагрэсу: мястэчкі вырастаюць у гарады, узнімаецца мяшчанства, хоць уладу па-ранейшаму непадзельна трымае арыстакратыя.",
+culture_era_late_medieval,a8bb4597dc627b34,Позняе Сярэднявечча,
+culture_era_late_medieval_desc,14d9782afa569fb4,"Позняе Сярэднявечча — зеніт феадальнага свету. Бюракраты, рамеснікі, купцы і ліхвяры пачынаюць пасягаць на ўладу старых прывілеяваных саслоўяў — усіх, апрача саміх манархаў.",

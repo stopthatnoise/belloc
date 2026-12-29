@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+FLEET_PREDICTION_HEADER,8299a7b87419e89f,#T Пасадка на караблі: $DATE|V$#!,
+FLEET_PREDICTION_BREAKDOWN_ENTRY,3440f865d2934d5e,[ARMY.GetName],
+FLEET_PREDICTION_BASE_COST,88d759ea02cef4b8,Зыходна,
+EMBARK_COST,72c5c2b45d3ed65f,"#T Кошт таго, каб [Concept('embark', 'сесці на караблі')|E]#!",
+EMBARK_COST_EXPENSIVE,6ef59226c914fcb5,@warning_icon! #X Плата за пасадку на караблі перавышае ваша цяперашняе золата#!,
