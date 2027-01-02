@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Назвы месцаў і навучальныя субтытры TWAG. Зборка з уласнага C# на Windows.
+"""Агульныя інструменты Mono.Cecil для TWAG і Death Howl. Зборка з уласнага C# на Windows.
 
 python -m belloc.twag_tools рыхтуе залежнасць для распрацоўшчыка.
 Усталёўшчык і лаўнчар утрымліваюць свой інструмент. Ад перакладу прыходзіць
 толькі тэкст і шрыфты. Файлы з пакета гульні як праграмы не запускаюцца.
 """
 
+from contextlib import contextmanager
 import hashlib
 import io
 import os
@@ -61,16 +62,17 @@ def _run(args, cwd):
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except subprocess.SubprocessError as exc:
-        raise ValueError("не ўдалося апрацаваць назвы месцаў") from exc
+        raise ValueError("не ўдалося апрацаваць бібліятэку Unity") from exc
     if proc.returncode:
         raise ValueError(f"памылка {Path(args[0]).name}, код {proc.returncode}")
 
 
-def _compile(folder, dll):
+def _compile(folder, dll, death_howl=False):
     if sys.platform != "win32":
-        raise ValueError("зборка TWAG патрабуе Windows")
+        raise ValueError("зборка інструмента Unity патрабуе Windows")
     compiler = Path(os.environ["SystemRoot"], "Microsoft.NET/Framework/v4.0.30319/csc.exe")
-    helper = folder / "Labels.exe"
+    helper = folder / ("DeathHowl.exe" if death_howl else "Labels.exe")
+    source = BASE.parent / "death_howl/DeathHowl.cs" if death_howl else BASE / "BuildLabels.cs"
     _run(
         [
             compiler,
@@ -82,44 +84,55 @@ def _compile(folder, dll):
             "/r:System.Core.dll",
             f"/r:{dll}",
             f"/out:{helper}",
-            BASE / "BuildLabels.cs",
+            source,
         ],
         folder,
     )
     return helper
 
 
-def bundle_args():
+def bundle_args(*, twag=True, death_howl=False):
     dll = _lib(download=True)
-    helper = _compile(dll.parent, dll)
-    manifest = helper.with_suffix(".sha256")
-    manifest.write_bytes(sha256(helper).encode("ascii"))
+    paths = [dll, BASE / "CECIL-LICENSE.txt"]
+    for enabled, howl in ((twag, False), (death_howl, True)):
+        if enabled:
+            helper = _compile(dll.parent, dll, howl)
+            manifest = helper.with_suffix(".sha256")
+            manifest.write_bytes(sha256(helper).encode("ascii"))
+            paths.extend((helper, manifest))
     return [
         arg
-        for path in (helper, dll, manifest, BASE / "CECIL-LICENSE.txt")
+        for path in paths
         for arg in ("--add-data", f"{path}{os.pathsep}tools/twag")
     ]
 
 
-def labels(source, output):
-    """Строга адна пара ўваходнага і выходнага файлаў. Аргументаў з сеткі няма."""
+@contextmanager
+def tool(*, death_howl=False):
+    """Толькі ўласныя праграмы з камплекта belloc або сабраныя з зыходнікаў."""
     if sys.platform != "win32":
-        raise ValueError("усталёўка TWAG пакуль працуе толькі на Windows")
-    if sha256(source) != ORIGINAL:
-        raise ValueError("патрэбная арыгінальная бібліятэка Steam 1202166")
-    with tempfile.TemporaryDirectory(prefix="belloc-twag-labels-") as tmp:
+        raise ValueError("гэты інструмент Unity патрабуе Windows")
+    with tempfile.TemporaryDirectory(prefix="belloc-cecil-") as tmp:
         folder = Path(tmp)
         if getattr(sys, "frozen", False):
             tools = Path(sys._MEIPASS, "tools", "twag")
-            helper = tools / "Labels.exe"
+            helper = tools / ("DeathHowl.exe" if death_howl else "Labels.exe")
             if sha256(tools / LIB) != LIB_HASH or sha256(helper) != helper.with_suffix(".sha256").read_text(
                 encoding="ascii"
             ):
-                raise ValueError("пашкоджаны інструмент TWAG. Пераўсталюйце belloc")
+                raise ValueError("пашкоджаны інструмент Unity. Пераўсталюйце belloc")
         else:
             dll = folder / LIB
             dll.write_bytes(_lib().read_bytes())
-            helper = _compile(folder, dll)
+            helper = _compile(folder, dll, death_howl)
+        yield folder, helper
+
+
+def labels(source, output):
+    """Строга адна пара ўваходнага і выходнага файлаў. Аргументаў з сеткі няма."""
+    if sha256(source) != ORIGINAL:
+        raise ValueError("патрэбная арыгінальная бібліятэка Steam 1202166")
+    with tool() as (folder, helper):
         _run([helper, Path(source).resolve(), Path(output).resolve()], folder)
     if sha256(output) != RESULT:
         raise ValueError("праверка назваў і субтытраў не прайшла")

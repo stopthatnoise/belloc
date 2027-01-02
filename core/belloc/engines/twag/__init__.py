@@ -7,14 +7,10 @@
 
 import json
 import os
-import re
-import struct
-import tempfile
 from pathlib import Path
 
 from ... import tables, twag_tools
-from ...install.paths import inside
-from ...install.target import TMP, Target, sha256
+from ..unity.fixed import ERRORS, VERIFY, FixedBuild
 from ..northlight import writes
 from . import assets, fonts, strings
 
@@ -41,8 +37,6 @@ ORIGINAL = {
     assets.RES: "05ce7711eff8e38281a9deba7ddd8894fa4edd0c944bfe0c4bf8a62aa1b1da6f",
     DLL: twag_tools.ORIGINAL,
 }
-ERRORS = (OSError, ValueError, KeyError, IndexError, TypeError, struct.error, OverflowError)
-VERIFY = "Закрыйце гульню і праверце цэласнасць файлаў у Steam."
 # Гэтыя два файлы дазваляюць пазнаць асобны пераклад 1.0 без метак belloc.
 STANDALONE = {
     assets.UI: "677f1c10ed8b54f47b4f019ac968456c3c7609e03b63aff08145e771e76092d6",
@@ -62,67 +56,17 @@ def check_path(p):
     return os.path.join(DATA, assets.UI)
 
 
+def _build():
+    return FixedBuild("TWAG", 1202166, DATA, ORIGINAL, STANDALONE, SWITCH,
+                      "Options → Language → Беларуская", _stage)
+
+
 def _targets(root):
-    files = []
-    for name in ORIGINAL:
-        path = Path(inside(root, DATA, *name.split("/")))
-        if not path.parent.resolve().is_relative_to(Path(root).resolve()):
-            raise ValueError("шлях па-за гульнёй")
-        t = Target(str(path))
-        paths = [t.path, t.orig, t.mark, t.tmp, t.orig + TMP, t.orig + ".tmp", t.mark + TMP]
-        if not files:
-            paths.extend((writes.journal_path([t]), writes.journal_path([t]) + TMP))
-        for item in paths:
-            if os.path.islink(item) or (
-                os.path.exists(item) and (not os.path.isfile(item) or os.stat(item).st_nlink > 1)
-            ):
-                raise ValueError("замест файла знойдзена спасылка або папка")
-        files.append(t)
-    return files
-
-
-def _recover(files):
-    journal = writes.journal_path(files)
-    if os.path.exists(journal):
-        plan = json.loads(Path(journal).read_bytes())
-        expected = {Path(k).name: v for k, v in ORIGINAL.items()}
-        if (
-            not isinstance(plan, dict)
-            or plan.keys() != expected.keys()
-            or not all(isinstance(plan[n], dict) and plan[n].get("orig") == h for n, h in expected.items())
-        ):
-            raise ValueError("пашкоджаны журнал аперацыі")
-        for t, h in zip(files, ORIGINAL.values(), strict=True):
-            if os.path.exists(t.orig) and sha256(t.orig) != h:
-                raise ValueError("пашкоджана рэзервовая копія")
-        writes.recover(files, journal, pairs=0)
-    return journal
-
-
-def _check_original(name, source):
-    actual = sha256(source) if source.is_file() else None
-    if name in STANDALONE and actual == STANDALONE[name]:
-        raise SystemExit(SWITCH)
-    if actual != ORIGINAL[name]:
-        raise ValueError(f"{name} — патрэбны арыгінал са Steam, зборка 1202166")
+    return _build().targets(root)
 
 
 def _sources(files):
-    sources = {}
-    for (name, h), t in zip(ORIGINAL.items(), files, strict=True):
-        if os.path.exists(t.orig):
-            if not os.path.exists(t.mark) or sha256(t.orig) != h:
-                raise ValueError(f"{name} — чужая або пашкоджаная копія .orig")
-        elif os.path.exists(t.mark):
-            raise ValueError(f"{name} — страчана копія .orig")
-        if os.path.exists(t.mark) and not re.fullmatch(
-            rb"[0-9a-f]{64}(?:\r?\n[0-9a-f]{64})?\r?\n?", Path(t.mark).read_bytes()
-        ):
-            raise ValueError(f"{name} — пашкоджана метка .bel")
-        source = Path(t.source())
-        _check_original(name, source)
-        sources[name] = source
-    return sources
+    return _build().sources(files)
 
 
 def _objects(sources):
@@ -195,59 +139,12 @@ def _stage(sources, p, tmp):
 
 
 def apply(game_dir, p, out=None, log=print):
-    try:
-        files = _targets(game_dir)
-        if out:
-            dest = _targets(out)
-            if writes.unfinished(files) or any(
-                Path(a.path).resolve() == Path(b.path).resolve() for a, b in zip(files, dest, strict=True)
-            ):
-                raise ValueError("праверце журнал або выберыце іншую выходную папку")
-        else:
-            dest = files
-            journal = _recover(files)
-        before = writes.file_state(files + dest)
-        sources = _sources(files)
-        with tempfile.TemporaryDirectory(prefix="belloc-twag-") as tmp:
-            staged, count = _stage(sources, p, Path(tmp))
-            if writes.file_state(_targets(game_dir) + _targets(out or game_dir)) != before:
-                raise ValueError("падчас зборкі файлы змяніліся. Паўтарыце ўсталёўку")
-            if out:
-                with writes.transaction(dest):
-                    for src, target in zip(staged, dest, strict=True):
-                        Path(target.path).parent.mkdir(parents=True, exist_ok=True)
-                        writes._put(src, target.path)
-            else:
-                writes.publish(staged, files, journal)
-        log(f"TWAG: запісана {count} радкоў. Выберыце Options → Language → Беларуская.")
-        return {"strings": count, "stale": 0}
-    except ERRORS as exc:
-        raise SystemExit(f"TWAG: {exc}. {VERIFY}") from exc
+    return _build().apply(game_dir, p, out, log)
 
 
 def installed(game_dir, p):
-    try:
-        files = _targets(game_dir)
-        return not writes.unfinished(files) and all(
-            t.ours() and os.path.exists(t.orig) and sha256(t.orig) == h
-            for t, h in zip(files, ORIGINAL.values(), strict=True)
-        )
-    except ERRORS:
-        return False
+    return _build().installed(game_dir, p)
 
 
 def restore(game_dir, p, log=print):
-    try:
-        files = _targets(game_dir)
-        journal = _recover(files)
-        if not any(os.path.exists(t.mark) for t in files):
-            # Без метак belloc нельга паабяцаць, што гульня ўжо з арыгіналамі.
-            for name, t in zip(ORIGINAL, files, strict=True):
-                _check_original(name, Path(t.path))
-            log("TWAG: пераклад belloc не ўсталяваны.")
-            return
-        _sources(files)
-        writes.remove(files, journal, pairs=0)
-        log("TWAG: арыгіналы адноўленыя.")
-    except ERRORS as exc:
-        raise SystemExit(f"TWAG: {exc}. {VERIFY}") from exc
+    return _build().restore(game_dir, p, log)

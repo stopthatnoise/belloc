@@ -310,6 +310,9 @@ def build(loc: Loc) -> str:
     if loc.engine == "unity-twag":
         from . import twag_tools
         tools = twag_tools.bundle_args()
+    elif loc.engine == "unity-death-howl":
+        from . import twag_tools
+        tools = twag_tools.bundle_args(twag=False, death_howl=True)
     work = os.path.join(loc.build, "package")
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)

@@ -1,0 +1,26 @@
+{
+ "name": "Death Howl",
+ "engine": "unity-death-howl",
+ "steam_appid": 2825880,
+ "source_lang": "en",
+ "hint_lang": "ru",
+ "credits": "Нейрапераклад, цалкам чалавекам не вычытаны. Аўтар перакладу — Дзед Агей (https://t.me/Dzed_Ahey).",
+ "death_howl": {},
+ "lint_args": [
+  "--tag-re",
+  "<[^<>\\n]+>|\\[[A-Za-z0-9_]+\\]|[¢¤¦®©]"
+ ],
+ "release": {
+  "title": "Death Howl — беларускі пераклад",
+  "version": "0.9.0",
+  "exe": "Death Howl.exe",
+  "file": "death-howl-bel",
+  "replaces": "English",
+  "language_name": "Беларуская",
+  "menu": "Налады → Мова",
+  "readme": "release/readme.txt",
+  "contents": "Інтэрфейс, дыялогі, заданні, карты і апісанні эфектаў. Тытры застаюцца ў арыгінале. Толькі Windows, Steam 22568280.",
+  "how": "Усталёўшчык змяняе пяць файлаў Unity і Assembly-CSharp.dll, захоўвае арыгіналы побач у файлах .orig. Спачатку выдаліце асобны пераклад 1.0.",
+  "changes": "Першы выпуск у belloc на аснове перакладу 1.0. Дадзены шрыфт Vohlas BE і кароткія назвы ў баі."
+ }
+}

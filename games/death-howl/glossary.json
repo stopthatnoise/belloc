@@ -1,0 +1,117 @@
+{
+ "names": {
+  "Cave": {
+   "bel": "Пячора"
+  },
+  "The Breathing Chasm": {
+   "bel": "Прорва, што дыхае"
+  },
+  "Forest of Howling Shadows": {
+   "bel": "Лес, дзе выюць сцені"
+  },
+  "Cadaver Dunes": {
+   "bel": "Выдмы кадаўраў"
+  },
+  "Ice Cave": {
+   "bel": "Ледзяная пячора"
+  },
+  "The Glacial Maw": {
+   "bel": "Ледавіковая пашча"
+  },
+  "The Wailing Marshes": {
+   "bel": "Балоты плачу"
+  },
+  "Meadows of Delusion": {
+   "bel": "Лугі мрояў"
+  },
+  "Moors of Withered Memories": {
+   "bel": "Пусткі звялых успамінаў"
+  },
+  "The Howling Mountain": {
+   "bel": "Гара сковыту"
+  },
+  "Valley of Desolation": {
+   "bel": "Даліна спусташэння"
+  },
+  "Shores of Darkness": {
+   "bel": "Берагі цемры"
+  },
+  "The Hidden Vale": {
+   "bel": "Патаемная даліна"
+  },
+  "Hollow tree": {
+   "bel": "Дуплістае дрэва"
+  },
+  "Dead Roots": {
+   "bel": "Мёртвыя карані"
+  },
+  "Creek of Spectral Falls": {
+   "bel": "Ручай прывідных вадаспадаў"
+  },
+  "Bisti": {
+   "bel": "Бісці"
+  },
+  "Blind Beak": {
+   "bel": "Сляпая Дзюба"
+  },
+  "Crystwing": {
+   "bel": "Крыштальнакрыл"
+  },
+  "Nanntok": {
+   "bel": "Нанток"
+  },
+  "Olvi": {
+   "bel": "Олві"
+  },
+  "Ro": {
+   "bel": "Ро"
+  },
+  "Sorg": {
+   "bel": "Сорг"
+  },
+  "Wolly lynx": {
+   "bel": "Кудлатая Рысь"
+  }
+ },
+ "terms": {
+  "ailment": {
+   "bel": "адмоўны эфект"
+  },
+  "basic card": {
+   "bel": "базавая карта"
+  },
+  "curse": {
+   "bel": "праклён"
+  },
+  "discard": {
+   "bel": "скінуць"
+  },
+  "fylge": {
+   "bel": "фюльге"
+  },
+  "range": {
+   "bel": "далёкасць дзеяння"
+  },
+  "frozen": {
+   "bel": "замарожаны"
+  },
+  "echo": {
+   "bel": "рэха"
+  },
+  "move": {
+   "bel": "рух"
+  },
+  "poison": {
+   "bel": "атрута"
+  },
+  "poisoned": {
+   "bel": "атручаны"
+  },
+  "upgrade": {
+   "bel": "паляпшэнне"
+  },
+  "fragile": {
+   "bel": "уразлівы"
+  }
+ }
+}
