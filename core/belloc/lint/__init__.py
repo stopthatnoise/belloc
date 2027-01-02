@@ -491,17 +491,23 @@ def check_rusuffix(seg, allow):
             yield f"«{m.group()}» — {excerpt(seg.dst)}"
 
 
+USHORT_QUOTES_RE = re.compile(r'[«»„“”"‹›]')
+
+
 def check_ushort(seg):
     text = clean_markup(seg.dst_body)
+    # Двукоссе не перарывае чаргавання (§ 15). Замяняем яго прабелам
+    # толькі для праверкі, каб у прыкладзе засталіся і двукоссе, і межы слоў.
+    context = USHORT_QUOTES_RE.sub(" ", text)
     # «у» пасля слова на галосную (праз прабелы, без знакаў прыпынку) → мусіць быць «ў»
-    for m in re.finditer(r"[" + CYR_VOWELS_ALL + r"]\s+(у[а-яёіў'’-]*)\b", text):
+    for m in re.finditer(r"[" + CYR_VOWELS_ALL + r"]\s+(у[а-яёіў'’-]*)\b", context):
         yield f"галосная + «{m.group(1)}» (можа, «ў»?) — {excerpt(text[max(0,m.start()-25):m.end()+15])}"
     # «ў» у пачатку слова не пасля галоснай → мусіць быць «у»
-    for m in re.finditer(r"(?<![А-Яа-яЁёІіЎў'’-])[ўЎ][а-яёіў'’-]*", text):
+    for m in re.finditer(r"(?<![А-Яа-яЁёІіЎў'’-])[ўЎ][а-яёіў'’-]*", context):
         k = m.start() - 1
-        while k >= 0 and text[k].isspace():
+        while k >= 0 and context[k].isspace():
             k -= 1
-        if k < 0 or text[k] not in CYR_VOWELS_ALL:
+        if k < 0 or context[k] not in CYR_VOWELS_ALL:
             yield f"«{m.group()}» не пасля галоснай (можа, «у»?) — {excerpt(text[max(0,m.start()-25):m.end()+15])}"
 
 
