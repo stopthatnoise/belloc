@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+feast_default_axel.1001.t,ebe48d261f40ab4c,Глупства маладосці,
+feast_default_axel.1001.desc,e29087592533383c,"«Я... #EMP ІК#!.. табе кажу, [ROOT.Char.GetTitleAsNameNoTooltip|l] хавае найлепшае пітво якраз тут», — чую я галасы ў сваім вінным склепе. Гэта [Select_CString(youngster_1.IsFemale, 'мая', 'мой')] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('youngster_1'))] [youngster_1.GetTitledFirstName], а побач — [youngster_2.GetTitledFirstName]. Яны рабуюць мае запасы.\n\nВідаць, гэтыя двое знайшлі адно ў адным роднасную душу — і зневажаюць маю гасціннасць.",
+feast_default_axel.1001.a,faecda420b12afdc,"На іх бяду, я ўжо [Select_CString(ROOT.Char.IsFemale, 'спустошыла', 'спустошыў')] гэтыя запасы.",
+feast_default_axel.1001.b,6c094d1ca277090a,"Чакайце, давайце пакажу...",
+feast_default_axel.1001.c,98ebfb8f1b9a83be,"Прэч адсюль, бо загадаю вас адхвастаць!",
+drunk_high_spirits,6a1d74cae6bfb6bf,Пад чаркай,
+drunk_high_spirits_desc,964db6bdf74954e6,"Гэты персанаж злоўжывае выпіўкай і спусташае ўсе запасы хмельнога, якія толькі знойдзе.",
+bad_influence_modifier,20a2ebf0d69854ae,Дрэнны ўплыў,
+bad_influence_modifier_desc,ba71fcb7a8cf4fb7,"Гэты персанаж вядомы як подлы нягоднік, які часта збівае іншых з панталыку.",

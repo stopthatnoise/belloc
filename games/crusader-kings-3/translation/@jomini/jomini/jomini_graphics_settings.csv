@@ -1,0 +1,8 @@
+key,src_hash,bel,note
+SETTING_REFRACTION,1707f1c019543342,Пераламленне,
+SETTING_REFRACTION_QUALITY,9cddb3267f6693ee,Якасць пераламлення,
+SETTING_MAPOBJECT_QUALITY,4cd3a13a3143a810,Аб’екты на карце,
+SETTING_MAP_SSAO,f179ac8f4ce7e55a,SSAO на карце,
+SETTING_DOF,1ac61dd43218616a,Глыбіня рэзкасці,
+SETTING_LENS_FLARE,6f9651718ca01498,Блікі ад лінзы,
+SETTING_SECONDARY_LENS_FLARE,5e4da83dc13f76f2,Другасныя блікі ад лінзы,

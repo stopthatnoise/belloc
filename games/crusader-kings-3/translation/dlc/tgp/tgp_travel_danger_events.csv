@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+tgp_travel_danger_events.0001.t,98fede08e3775bed,Жыццё сярод руін,
+tgp_travel_danger_events.0001.intro,144b233452bd52a9,На маім шляху [ROOT.Char.GetCurrentLocation.GetName]. Мясцовая бяда — [disaster_situation.GetType.GetNameNoTooltip|l]. Яе сляды бачу паўсюль.,
+tgp_travel_danger_events.0001.flood,2fd38d7bd53b270b,"Бераг усеяны абломкамі, дамы плывуць па рацэ, як лісце па ручаі. Шалёная плынь праглынула цэлую вёску.",
+tgp_travel_danger_events.0001.earthquake,f096b7ed900d8a2c,"Некалі тут была ўрадлівая зямля, у вёсцы віравала жыццё. Цяпер навокал цішыня, бязладдзе і руіны. Усё праглынула зямля.",
+tgp_travel_danger_events.0001.desc,ef92e72333e39355,"\n\nНа ўскрайку разбуранага горада заўважаю сярод завалаў самотнае дзіця. [peasant_character_child.GetSheHe|U] не бачыць мяне, бо з усіх сіл спрабуе адбудаваць нешта падобнае да колішняй сялянскай хаты.",
+tgp_travel_danger_events.0001.a,a158da0cf2ad421c,Мае людзі разбяруць завалы.,
+tgp_travel_danger_events.0001.b,bef9a9f59f186e02,Вазьму [peasant_character_child.GetHerHis] пад сваё крыло.,
+tgp_travel_danger_events.0001.c,2d7cc5868282459e,У мяне няма на гэта часу!,
+impressed_by_kindness,cf133d5f0c6fbf24,Дабрыня ўразіла,

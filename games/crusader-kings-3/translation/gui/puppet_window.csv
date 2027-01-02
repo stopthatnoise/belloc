@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+puppet_interaction_filter_tt,6c266aedd16d6085,[PuppetInteractionsFilter.GetPuppetTypeTooltip],
+puppet_interaction_filter_title,175caa97485d18df,#T Узаемадзеянні: [PuppetType.GetName]#!\n\n[puppet|E]: [PuppetInteractionsFilter.GetPuppet.GetShortUIName],
+puppet_interact_as_title,9b68dec568b96d9c,"Дзейнічае ад [Select_CString(Character.IsLocalPlayer, 'вашага імя', Concatenate('імя персанажа ', Character.GetShortUINameNoTooltip))]",
+puppet_action_banner_tt,741162215b5f78fa,"Для гэтага дзеяння патрэбна [Concept('puppet', 'марыянетка')|E]",

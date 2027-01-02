@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+HAS_DLC_TRIGGER,6cb152a779e8b91f,У вас ёсць дадатак «$DLC|V$»,
+HAS_NOT_DLC_TRIGGER,b1cad6941e0fbab2,У вас #bold няма#! дадатку «$DLC|V$»,
+HAS_DLC_FEATURE_TRIGGER,3a1e0c5302a917ac,Патрэбная функцыя дадатку ўключана,
+HAS_NOT_DLC_FEATURE_TRIGGER,d818193fe5345c60,Патрэбная функцыя дадатку #bold не#! ўключана,

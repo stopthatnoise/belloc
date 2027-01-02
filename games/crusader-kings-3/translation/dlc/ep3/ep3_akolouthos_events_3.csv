@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+ep3_akolouthos_events.1000,bf7e6a9b76ffe2e9,Акалуф гартуе варагаў,
+ep3_akolouthos_events.1000_varangian_notification_tooltip,649cb88ee4afec2c,"[akolouthos.GetName] ушаноўвае [Select_CString(trait_getter.IsFemale, 'грозную ваярку', 'грознага ваяра')] з Варажскай варты, уручаючы [trait_getter.GetHerHim] завушніцу з рубінам і даспехі з выявай дракона.",
+ep3_akolouthos_events.1000_loyal_notification_tooltip,d30ccefab0a7d06b,[akolouthos.GetName] зноў прымае ў варагаў прысягу на вернасць да самай смерці.,
+akolouthos_effect_tooltip,73d6e18e45acb011,"Дзякуючы [Concept('court_position', 'прыдворнай пасадзе')|E] «[GetCourtPositionType('akolouthos_court_position').GetName()]»",
+ep3_akolouthos_events.1001,53352355f58f464f,Акалуф наймае варага,
+ep3_akolouthos_events.1001_notification_tooltip,46aa48f0090588ea,"[akolouthos.GetName] прадстаўляе вам годнае папаўненне варты з далёкага краю. Які ж доўгі шлях давялося прайсці дзеля службы ў вас, [ROOT.Char.GetTitleAsNameNoTooltip|l]!",

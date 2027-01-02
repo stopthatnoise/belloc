@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+situation_group_type_major,2bc58fcc412bdf84,Глабальныя,
+situation_group_type_struggles,02eed5c86e6c2a97,Барацьба,
+situation_group_type_minor,5717c39b819da72b,Мясцовыя,
+situation_group_type_natural_disasters,3136b36927cdf432,$game_concept_natural_disaster$,
+situation_group_type_debug,1a03bd2fd107c453,Адладка,

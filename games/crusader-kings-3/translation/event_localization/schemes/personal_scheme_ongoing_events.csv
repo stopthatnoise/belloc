@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+personal_scheme_ongoing.1000.t,28fe1147cc63711c,[scheme_to_apply_gift_to.GetSchemeType.GetTypeNameNoTooltip]: экзатычны падарунак,
+personal_scheme_ongoing.1000.desc,53da7369da284c4f,"Цяпер, калі ў мяне ёсць задума «[scheme_to_apply_gift_to.GetSchemeType.GetTypeNameNoTooltip]», мэта якой — [scheme_to_apply_gift_to.GetTarget.GetTitledFirstName], варта падумаць, ці не падарыць [scheme_to_apply_gift_to.GetTarget.GetHerHim] экзатычныя тавары, набытыя ў паломніцтве. Шлях мой вёў тады ў правінцыю",
+personal_scheme_ongoing.1000.desc_gift,403cca8847b1aa31,[ROOT.Var('6540_exotic_wares_gift').GetProvince.GetName].,
+personal_scheme_ongoing.1000.desc_super_gift,002e9c6d3eba2c33,[ROOT.Var('6540_exotic_wares_super_gift').GetProvince.GetName].,
+personal_scheme_ongoing.1000.a,0bb784d8ddabd82d,"Так, час пусціць экзатычны падарунак у справу.",
+personal_scheme_ongoing.1000.b,53a1106d12d038c1,Лепш пакуль прытрымаю яго.,

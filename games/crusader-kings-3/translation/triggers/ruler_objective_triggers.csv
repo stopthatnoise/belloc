@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+has_ruler_objective_global,bd00664f33b18efd,Мае мэту правіцеля,
+not_has_ruler_objective_global,545327ac4aeecd32,Не мае мэты правіцеля,
+has_ruler_objective_first,1e5f76cc9cd0404b,$has_ruler_objective_global$,
+not_has_ruler_objective_first,007162b218105179,$not_has_ruler_objective_global$,

@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+line_break,a80e516bfb196e1c,\n,
+double_line_break,eacde090d9dffa51,\n\n,
+do_not_execute_plot_tooltip,4c3e3ac43497d364,Змоўшчыкі пачакаюць. Пакуль што.,
+outcome_in_a_few_moments,6403add0f03b5e99,Праз некалькі імгненняў,
+outcome_in_a_few_days,b5dcc060241d2ba9,Праз некалькі дзён,
+outcome_in_a_few_weeks,86664430558186de,Праз некалькі тыдняў,
+outcome_in_a_few_months,93605447299aaa7d,Праз некалькі месяцаў,
+outcome_in_a_few_years,93670e4df282ae50,Праз некалькі гадоў,

@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+JOMINI_MSGRDK_SIGNIN_FAILED_TITLE,c8401837ba0c4c9a,Узнікла праблема,
+JOMINI_MSGRDK_SIGNIN_FAILED_TEXT,b4688683dc6449d2,Не ўдалося ўвайсці праз ваш уліковы запіс Microsoft. Некаторыя функцыі гульні могуць быць недаступныя.,
+JOMINI_MSGRDK_NO_PERMISSION_TITLE,332f67b00407703a,Дазволы ўліковага запісу,
+JOMINI_MSGRDK_NO_UGC_TEXT,4e096e9b8ae894e8,"У вас няма доступу да змесціва, створанага карыстальнікамі. Моды будуць адключаныя.",

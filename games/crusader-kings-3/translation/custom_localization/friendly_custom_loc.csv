@@ -1,0 +1,3 @@
+key,src_hash,bel,note
+bows_deeply_to_firstname_or_me,59a8b7c731652e73,"[Select_CString(ROOT.GetCharacter.IsLocalPlayer, 'нізка кланяецца мне', Concatenate('нізка кланяецца персанажу ', ROOT.GetCharacter.GetFirstName))]","FirstNameOrMe у нас дае «вы» — таму развілка, як у рускіх радках з Concatenate"
+clasps_firstnamepossessive_or_my_hands,ecab4f23659f6abb,"[Select_CString(ROOT.GetCharacter.IsLocalPlayer, 'сціскае мае рукі', Concatenate('сціскае рукі персанажа ', ROOT.GetCharacter.GetFirstName))]",

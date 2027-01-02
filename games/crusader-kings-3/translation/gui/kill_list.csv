@@ -1,0 +1,8 @@
+key,src_hash,bel,note
+KILL_LIST,7ef497ea3d921cd5,"Ахвяры [Select_CString(KillListWindow.GetCharacter.IsLocalPlayer, '', 'персанажа ')][KillListWindow.GetCharacter.GetUINamePossessive][Select_CString(KillListWindow.GetCharacter.IsLocalPlayer, 'ага персанажа', '')]",
+OPEN_KILL_LIST_TOOLTIP,5eb5c5d0bbb76045,"#T Забойствы\n#!Усе персанажы, якіх [Select_CString(Character.IsLocalPlayer, 'вы', Character.GetShortUINameNoTooltip)] [Select_CString(Character.IsLocalPlayer, 'забілі', Select_CString(Character.IsFemale, 'забіла', 'забіў'))], — [Character.LocalPlayerString( 'калі хочаце ўспомніць…', 'пра якіх вы ведаеце…' )]","lint: [Character.GetShortUINameNoTooltip] і LocalPlayerString('have','has') — праз Select_CString (род); тэкст у LocalPlayerString перакладзены"
+ARTIFACT_KILL_LIST,602078d2846f2005,Ахвяры: [ArtifactKillListWindow.GetArtifact.GetName|U],
+OPEN_ARTIFACT_KILL_LIST_TOOLTIP,0000c80ced37dcc2,"#T Забойствы\n#!Усе персанажы, забітыя артэфактам «[Artifact.GetName]»",
+ARTIFACT_FORGOTTEN_SOLDIER_KILLS,e8ced69526276853,#S Забытыя воіны#!: [Artifact.GetForgottenSoldiersCount|V],
+DEATH_DATE,8415afebc2ba3b69,Дата смерці,
+DEATH_REASON,4469db3c403f0cfe,Прычына смерці,

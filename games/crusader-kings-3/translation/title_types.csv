@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+title_type_name_with_tooltip,7b203e4ccbce1cec,"#TOOLTIP:TITLE_TYPE,$KEY$ $NAME|L$#!",
+TITLE_TYPE_TOOLTIP_DESCRIPTION,7abb2cbc1b68f2f6,"«Тып тытула» — унутранае паняцце [Concept('title', 'тытула')|E], якое гульцы не павінны бачыць.",
+title_type_default_static,c22b0978327bab14,#D Стандартны статычны#!,
+title_type_default_dynamic,eefae8a5ac0b170e,#D Стандартны дынамічны#!,
+title_type_mercenary_company,5c8783f7df58cb97,[mercenary_company|E],
+title_type_holy_order,9a43b47ce4482d7b,[holy_order|E],
+title_type_landless_adventurer,50b0cf7266d9de19,[adventurer|E],
+title_type_nomad,e48b468a6d7e11f0,[nomad|E],
+title_type_noble_family,4c84898fd768aee0,[noble_family|E],
+title_type_merchant_family,14227857aa86e878,[merchant_family|E],

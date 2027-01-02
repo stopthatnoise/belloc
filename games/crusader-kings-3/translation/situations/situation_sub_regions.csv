@@ -1,0 +1,8 @@
+key,src_hash,bel,note
+the_great_steppe_sub_region_steppe_west,c0ec868442438dda,Заходні стэп,
+the_great_steppe_sub_region_steppe_west_desc,0207f27e46733ddb,"$SITUATION_SUB_REGION_TOOLTIP_DESC$\n\n#weak Заходні стэп — месца, дзе стэпы сустракаюцца з вялікімі рэкамі: Донам, Дняпром, Днестрам і Волгай. На працягу ўсёй гісторыі адсюль пачыналася шмат нашэсцяў качэўнікаў на аселыя землі Еўропы.#!",
+the_great_steppe_sub_region_steppe_central,9a2b86fde2d57df6,Цэнтральны стэп,
+the_great_steppe_sub_region_steppe_central_desc,649160ffe975dfe0,"$SITUATION_SUB_REGION_TOOLTIP_DESC$\n\n#weak Цэнтральны стэп ляжыць паміж Уралам на захадзе, Алтаем на ўсходзе і Харасанам на поўдні. Спрадвеку качэўнікі праходзілі праз яго і на захад, і на ўсход, каб дабрацца да вялікіх імперый па абодва бакі стэпу.#!",
+the_great_steppe_sub_region_steppe_east,92117cd8eb98f479,Усходні стэп,
+the_great_steppe_sub_region_steppe_east_desc,9dabb9d4cda47adf,"$SITUATION_SUB_REGION_TOOLTIP_DESC$\n\n#weak На ўсход ад Алтая і на поўнач ад пустыні Гобі ляжаць усходнія стэпы. Тут гадуюцца моцныя воіны, якія рана ці позна выпраўляюцца на захад або шукаюць багаццяў сваіх паўднёва-ўсходніх суседзяў.#!",
+SITUATION_SUB_REGION_TOOLTIP_DESC,5a4c7a75d85f8a7d,"Гэтая [Concept('situation_sub_region', 'вобласць')|E] належыць да сітуацыі «[SituationSubRegion.GetSituation.GetName]»\n\nБягучая фаза: [SituationSubRegion.GetCurrentPhase.GetName|V]",

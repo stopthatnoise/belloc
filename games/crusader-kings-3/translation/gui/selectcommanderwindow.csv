@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+DETACH_COMMANDER,d32bbe2bc36fafd7,Зняць военачальніка,
+CANT_COMMAND_TITLE,a82d8a0b278bfacd,#T [CHARACTER.GetUIName] не можа камандаваць арміяй#!,
+CANT_COMMAND_REASON_DEAD,569ce836609dbd58, - Памёр,
+CANT_COMMAND_REASON_IN_POOL,682332c4bab352cb, - Вандруе без двара,
+CANT_COMMAND_REASON_FEMALE,c1afc6110201e14d, - Жанчына,
+CANT_COMMAND_REASON_COMMANDING,143d0f59adc9cab7, - Камандуе іншай арміяй,
+CANT_COMMAND_REASON_CHILD,aa2ccd00cc27163f, - Не дарослы,
+CANT_COMMAND_REASON_IN_ACTIVITY,56cce0427568e399, - Заняты мерапрыемствам,
+CANT_COMMAND_REASON_NOT_POTENTIAL,3bec10a5ca022062, - Не падпарадкоўваецца ўладальніку арміі,
+CANT_COMMAND_REASON_AT_WAR,5bfd27aeb9df6fb8, - Ваюе з: [TARGET_CHARACTER.GetUIName],
+CANT_COMMAND_REASON_BEING_RAISED,c1fef9ebc9572514, - Выхоўваецца як [CHARACTER.Custom( 'KnightCulture' )],
+CANT_COMMAND_REASON_WOULD_DESTROY_ARMY,55235c4b6e172118," - Калі зняць персанажа [CHARACTER.GetUIName] з [CHARACTER.GetKnightArmy.GetName|^V], армія будзе распушчана",

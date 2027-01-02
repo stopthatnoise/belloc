@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+learn_language_ongoing.1200.t,90812faeee2f7786,$learn_language$: праблема на чатырох лапах,
+learn_language_ongoing.1200.desc,6733ed96dc971aa9,"[scheme.GetTargetCharacter.GetCulture.GetLanguage.GetNameNoTooltip|U] мова мне даецца з цяжкасцю, у галаве ўсяго не ўтрымаеш, таму я вяду шмат запісаў. Але цяпер, калі яны мне патрэбныя, іх нідзе няма! Хуткія пошукі нічога не даюць.\n\nЯ паварочваюся, і знізу на мяне глядзіць [ROOT.Char.Custom('DogStoryName')]: [ROOT.Char.Custom('DogStoryHerHis')] хвост так і ходзіць, а радасці столькі, нібы гэта [ROOT.Char.Custom('GetAnimalType')] на волі. Толькі праз хвіліну да мяне даходзіць, што [ROOT.Char.Custom('DogStorySheHe')] моцна сціскае ў зубах усе мае запісы...",
+learn_language_ongoing.1200.a,4d94d4d3bfcfb175,Ну як на цябе злавацца!,
+learn_language_ongoing.1200.b,ce716677ef821ddb,"Хочаш гуляць? Ну, хадзем.",
+learn_language_ongoing.1200.c,a3c780861bab00de,Гэта не цацка! #EMP Дрэнны#! сабака!,

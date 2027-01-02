@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+court_new.0001.t,646b816628b256c2,Дамоклаў меч,
+court_new.0001.desc.intro,02bb25134930fa0b,"Раптам чую трэск. Частка рыштаванняў абломваецца і ляціць на зямлю. Яшчэ імгненне — і прыціснула б слугу, ды [bodyguard_candidate.GetFirstName] вокамгненна кідаецца на выручку.",
+court_new.0001.desc.murdered,9be543d17d5e4588,"Адразу ўспамінаецца жудаснае забойства. Так заўчасна [Select_CString(murdered_person.IsFemale, 'пайшла', 'пайшоў')] з жыцця [murdered_person.GetName]!",
+court_new.0001.desc.murderer,13f452f968a61ac0,"Адразу ўспамінаецца, якія крывавыя задумы [Select_CString(murder_dude.IsFemale, 'снавала гэтая агідная нягодніца', 'снаваў гэты агідны нягоднік')] [murder_dude.GetName].",
+court_new.0001.desc.paranoid,134b48338dc3925e,"Апошнім часам мне ўсё мрояцца краем вока нейкія цені. Д’ябальскія здані, што без сумневу прагнуць маёй смерці. Пасля сённяшняга здарэння я яшчэ вастрэй адчуваю, што бяда ўжо блізка.",
+court_new.0001.desc.outro,0051f246c214479e,"\n\nНяўжо зноў чыясьці падступная змова? Калі ты [ROOT.Char.GetTitleAsNameNoTooltip|l], на кожным кроку цябе пільнуюць самыя страшныя небяспекі. Быццам над галавой увесь час вісіць абы-як прымацаваны меч, які вось-вось сарвецца.\n\nКалі б жа хто прыглядаў за мной, ахоўваў маё тленнае цела! Вось хоць бы [bodyguard_candidate.GetFirstName]. Такую стараннасць і моц яшчэ пашукаць! Можа, даручыць [bodyguard_candidate.GetHerHim] гэтую справу?",
+court_new.0001.a,414d0fbc24f4d57b,"[bodyguard_candidate.GetFirstNameNoTooltip] будзе [Select_CString(bodyguard_candidate.IsFemale, 'выдатнай целаахоўніцай', 'выдатным целаахоўнікам')].",
+court_new.0001.a.murderer,b241928f7064a9e5,Не толькі на маіх руках тут кроў…,
+court_new.0001.b,d09225a4672ded8b,"Пэўна, абыдуся і без [bodyguard_candidate.GetHerHis].",

@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+offender_trade_league_opinion,0ac86453d9af493f,"Абраза [Concept('trade_league', 'гандлёвай лігі')|E]",
+league_commune_founder_opinion,56e18612e05acb8f,Заснаванне маёй камуны,
+league_expelled_from_market_opinion,2d9f0faa7b66207c,"Выгнанне маёй [Concept('trade_league', 'гандлёвай лігі')|E] з рынку",
+gave_up_land_opinion,f226cbd1bc82b025,Саступка зямлі,
+political_enemy_opinion,9b43a9517859f92a,Палітычны вораг,
+political_ally_opinion,ecfbb554d8c6fc0f,Палітычны саюзнік,
+sumptuary_law_opinion,1598efd9b9634a41,Увядзенне закона супраць раскошы,
+wasted_treasury_opinion,e0fd3a626b567ad5,Марнатраўства сродкаў скарбніцы,
+approved_law_opinion,7cb71035e2900e89,Ухваленне майго законапраекта,
+rejected_law_opinion,95713c7223ce3fad,Адхіленне майго законапраекта,

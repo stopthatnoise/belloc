@@ -1,0 +1,17 @@
+key,src_hash,bel,note
+intrigue_events_bjorn.5100.t,adbe379eff321efc,Урокі сэрца,
+intrigue_events_bjorn.5100.desc,b0a1f62fe66f902c,"[Select_CString(the_lover.IsFemale, 'Мая каханая', 'Мой каханы')] [the_lover.GetFirstName] — такі цудоўны чалавек, і я магу шмат чаму ў [the_lover.GetHerHis] навучыцца. [the_lover.GetHerHis|U] розум — як скарб, які так і просіцца, каб яго разрабавалі; ды і мне ёсць чаму [the_lover.GetHerHis] навучыць.\n\nНе кажучы ўжо пра тое, што гэта цудоўны спосаб правесці час разам!",імя ў вінавальным — перабудавана; другое імя → GetHerHis (наўмысныя placeholders)
+intrigue_events_bjorn.5100.a,65f898cc2704689b,Маё каханне можа многаму мяне навучыць.,
+intrigue_events_bjorn.5100.b,f45fdbc316923f73,"З [the_lover.GetHerHis] выйдзе [Select_CString(the_lover.IsFemale, 'цудоўная вучаніца', 'цудоўны вучань')].",
+intrigue_events_bjorn.5100.c,a5bfcd48ed2c27a9,"Мне досыць і таго, што мы праводзім час разам.",
+intrigue_events_bjorn.5101.t,64744eb09ed95f7d,Агульныя захапленні,
+intrigue_events_bjorn.5101.desc,7c1be01b513d8a38,"[the_lover.GetFirstName] мяне так зачароўвае! Я хачу радавацца таму, што радуе [the_lover.GetHerHis].\n\nО, бавіць разам шчаслівыя дні:\n\nРукі працуюць у лад, думкі скіраваныя да агульнай справы.\n\nНашы сэрцы б’юцца як адно.",
+intrigue_events_bjorn.5101.a,125ae7fadec78246,"Пакажы мне, што распальвае тваю жарсць, [Select_CString(the_lover.IsFemale, 'мая мілая', 'мой мілы')].",
+intrigue_events_bjorn.5101.b,14b89807b3b164d4,"Хадзі, падзяліся са мной гэтай радасцю.",
+intrigue_events_bjorn.5101.c,45c7b3a9ac568bd5,"Можа, даведаемся разам нешта новае?",
+intrigue_events_bjorn.5102.t,5ab53390865b550a,Пакахаць цень,
+intrigue_events_bjorn.5102.desc,ff3ba9471fb33338,"Мы ўсё больш збліжаемся і цяпер стаім на парозе. Можа, пара па-сапраўднаму падзяліцца адно з адным усім, каб ведаць адно пра аднаго ўсё. Падзяліцца тым, чым звычайна... не дзеляцца.\n\nПасля гэтага шляху назад не будзе, але ці прыме [the_lover.GetFirstName] усё, што ёсць ува мне?",
+intrigue_events_bjorn.5102.a,a824007c37289c65,Мне ёсць што табе паказаць.,
+intrigue_events_bjorn.5102.b,1909afe3e8acc3e9,"Раскажы мне тое, чым ты ні з кім не [Select_CString(the_lover.IsFemale, 'дзялілася', 'дзяліўся')].",
+intrigue_events_bjorn.5102.c,f5578226fccd87a7,Давай даследуем нашы самыя цёмныя фантазіі.,
+intrigue_events_bjorn.5102.d,98ff7369da51037b,Не! Некаторыя рэчы ніколі не павінны выйсці на свет.,

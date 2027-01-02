@@ -1,0 +1,2 @@
+key,src_hash,bel,note
+letter_opening,2699506877a39bd9,"[Select_CString(ROOT.Char.IsFemale, 'Мая', 'Мой')] [activity.GetHost.Custom2('RelationDescriptor', ROOT.Char)|l][Select_CString(ROOT.Char.IsFemale, 'ая', 'ы')] [activity.GetHost.Custom2('RelationToMe', ROOT.Char)], [ROOT.Char.GetTitledFirstName].\n\n",

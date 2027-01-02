@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+trade_league.1001.t,11db0fc6f9d8f602,"[recipient.Custom2('AppropriateGreetingPositive', ROOT.Char)]",
+trade_league.1001.desc,c25e8935eaf5827f,Мы прымаем ваша запрашэнне ў лігу «[ROOT.Char.GetConfederation.GetName]».\n\nНяхай удача заўжды спрыяе нам!,
+trade_league.1001.a,cccd2e909950ad59,Выдатна.,
+msg_trade_league_leadership_changed,59f65ad26c3eac87,Новы лідар лігі — [actor.GetShortUINameNoTooltip],
+msg_trade_league_leadership_changed_desc,d0d400ffe2b0f142,"[actor.GetUIName|U] [Select_CString(actor.IsLocalPlayer, 'сталі', Select_CString(actor.IsFemale, 'стала', 'стаў'))] [Concept('trade_league_leader', 'лідарам гандлёвай лігі')|E] «[league_to_lead.GetName]», якой дагэтуль [Select_CString(recipient.IsLocalPlayer, 'кіравалі', Select_CString(recipient.IsFemale, 'кіравала', 'кіраваў'))] [recipient.GetUIName]",
+msg_trade_league_leader_succeeded,77e9b4c9cff3a428,Новы лідар лігі — [new_league_leader.GetShortUINameNoTooltip],
+msg_trade_league_leader_succeeded_desc,1bdf415862c479e3,"Пасля таго як [former_league_leader.GetUIName] [Select_CString(former_league_leader.IsLocalPlayer, 'пакінулі', Select_CString(former_league_leader.IsFemale, 'пакінула', 'пакінуў'))] лігу, [new_league_leader.GetUIName] [Select_CString(new_league_leader.IsLocalPlayer, 'сталі', Select_CString(new_league_leader.IsFemale, 'стала', 'стаў'))] [Concept('trade_league_leader', 'лідарам гандлёвай лігі')|E] «[confederation.GetName]»",
+msg_trade_league_leader_succeeded_no_predecessor_desc,cfd48db38c07bfa7,[new_league_leader.GetUIName|U] цяпер [trade_league_leader|El] «[confederation.GetName]»,

@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+CREATE_CLAIMANT_FACTION_NO_CLAIMANT_IN_REALM,ebfa9774e602829d,"@warning_icon! #X Не ў дзяржаве [Select_CString(CHARACTER.IsLocalPlayer, '', 'персанажа ')][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'ага персанажа', '')]#!",
+CREATE_CLAIMANT_FACTION_NO_CLAIMANT_UNLANDED,122fb8e9e56bbd62,@warning_icon! #X Не беззямельны#!,
+CREATE_CLAIMANT_FACTION_INVITE,00c3367f980e2a4d,#T Запрасіць як прэтэндэнта#!,
+CREATE_CLAIMANT_FACTION_SELECT_CLAIMANT,3e490897bd32e9f9,@warning_icon! #X Прэтэндэнт не выбраны#!,
+CREATE_CLAIMANT_FACTION_SELECT_TITLE,df4407bd256cba98,@warning_icon! #X Тытул не выбраны#!,

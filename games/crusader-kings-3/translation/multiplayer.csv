@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+RANDOM_COUNT,3e416cf71de1e859,Лічыльнік выпадковых лікаў,
+RANDOM_SEED,8a91c3ae834fb990,Зерне выпадковасці,
+GAMESTATE_CHECKSUM,0344409f921c1b76,Кантрольная сума стану гульні,
+LIVING_CHARACTERS,d75c50e3dc03e54b,Жывыя персанажы,
+MULTIPLAYER_GUI_PUBLIC_MICROSOFT_ONLY,13f07011b816c273,Толькі Microsoft,
+MULTIPLAYER_GUI_PUBLIC_MICROSOFT_ONLY_TT,49f23dfac81e0502,"#T $MULTIPLAYER_GUI_PUBLIC_MICROSOFT_ONLY$\n#!$JOM_BULLET_WITH_TAB$Гульня ёсць у спісе і бачная толькі гульцам з Microsoft Store\n$JOM_BULLET_WITH_TAB$Гульцы, якія ведаюць пароль, могуць далучыцца да гульні; калі пароля няма — далучыцца можа хто заўгодна\n$JOM_BULLET_WITH_TAB$Гульцы таксама могуць далучыцца па запрашэнні або калі гаспадар гульні падзеліцца ID сервера\n$JOM_BULLET_WITH_TAB$Далучацца могуць толькі гульцы з уліковымі запісамі Microsoft",
+MULTIPLAYER_GUI_CLICK_TO_SELECT,70c7ce8b56fccf0f,"Націсніце на карту, каб выбраць [Concept('character', 'персанажа')|E] для гульні або стварыць на яго месца ўласнага правіцеля!",
+MULTIPLAYER_GUI_SERVER_BROWSER_PASTE_ID,7435c65d669c3525,#T Устаўце ID сервера з буфера абмену#!,

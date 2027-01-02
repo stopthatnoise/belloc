@@ -1,0 +1,8 @@
+key,src_hash,bel,note
+mpo_bb_events.0001.t,12e35798d611f6da,Сяброўская сутычка,
+mpo_bb_events.0001.desc,eda3ba8f189c5aa4,"Бачу, як з-за далягляду да мяне набліжаецца [Select_CString(my_blood_brother.IsFemale, 'самотная вершніца', 'самотны вершнік')]. Дык гэта ж [Select_CString(my_blood_brother.IsFemale, 'мая названая сястра і дарагая', 'мой пабрацім і дарагі')] [ROOT.Char.Custom2('RelationToMe', SCOPE.sC('my_blood_brother'))] [my_blood_brother.GetTitledFirstName]!\n\n[my_blood_brother.GetSheHe|U] саскоквае з каня і становіцца насупраць мяне. Выраз твару ў [my_blood_brother.GetHerHis] сур’ёзны.\n\n[my_blood_brother.GetSheHe|U] нізка прыгінаецца і выцягвае рукі. Няма сумненняў, гэта выклік на барацьбу.\n\n«Ну што, [ROOT.Char.GetFirstNameNoTooltip], памераемся сілай?»",
+mpo_bb_events.0001.a,a0195b923cc0eaf2,"#italics Я пакажу табе, якая сіла ў дзяржавы [ROOT.Char.GetPrimaryTitle.GetNameNoTooltip]#!!",
+mpo_bb_events.0001.b,78379016ae37c0e9,Лепш раскрыць рукі для абдымкаў.,
+mpo_bb_events.0001.c,088f55f2a7ec4fba,Зрабіць [my_blood_brother.GetHerHim] падножку!,
+mpo_bb_events.0001.a.tt_success,d67e191e27c54a41,Вы перамаглі,
+mpo_bb_events.0001.a.tt_failure,ede0163831fce962,Вы прайгралі,

@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+SETTING_VALUE_WARNING,b4dee460982fe966,$VALUE|0X$,
+SETTING_VALUE_PERCENTAGE_WARNING,e231fc394f86030b,$VALUE|%0X$,
+RECOMMENDED_GUI_SCALE_TOO_HIGH,195bcf253a7d80a4,#X Пры маштабе больш за $VALUE|%0$ элементы інтэрфейсу выйдуць за межы экрана#!,
+RECOMMENDED_GUI_SCALE,3d060727850c1020,Пры маштабе больш за $VALUE|%0$ элементы інтэрфейсу выйдуць за межы экрана,

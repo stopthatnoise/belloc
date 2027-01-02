@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+kochinim_history_loc,9d3f7ccb01e5ab59,"Узнікла ў [DATE.GetYear] годзе са злучэння культуры «[CULTURE.GetName]» і невядомай культуры са [Concept('heritage', 'спадчынай')|E] «$israelite_group$»",
+vlach_history_loc,37d577cf88bc175d,"Узнікла ў [DATE.GetYear] годзе са злучэння культуры «[CULTURE.GetName]» і невядомай культуры са [Concept('heritage', 'спадчынай')|E] «$south_slavic_group$»",
+bulgarian_history_loc,37d577cf88bc175d,"Узнікла ў [DATE.GetYear] годзе са злучэння культуры «[CULTURE.GetName]» і невядомай культуры са [Concept('heritage', 'спадчынай')|E] «$south_slavic_group$»",
+scythian_heritage_loc,cd582d9d7100cf27,Аддзялілася ад скіфскай культуры ў [DATE.GetYear] годзе,
+bactrian_heritage_loc,de4f21faab6d241c,Узнікла ў [DATE.GetYear] годзе са злучэння бактрыйскай культуры і культуры «[CULTURE.GetName]»,
+parsi_history_loc,dc9a2a06706e9426,"Створана зараастрыйцамі з культуры «[CULTURE.GetName]», якія ўцяклі ў Гуджарат у [DATE.GetYear] годзе",

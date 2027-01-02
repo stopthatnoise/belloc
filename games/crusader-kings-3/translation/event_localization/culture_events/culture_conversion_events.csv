@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+culture_conversion.0001.t,13136619a8e14e32,[new_culture.GetCollectiveNounNoTooltip]ае жыццё,
+culture_conversion.0001.desc,c4a831b1792c5ed3,"#L [new_culture.GetCollectiveNoun]ае#! ўбранне, #L [new_culture.GetCollectiveNoun|l]ія#! звычкі і сталіца, дзе цяпер усюды [new_culture.GetName|l]... Не дзіва, што [converting_character.Custom2('MyCharacterIntroduction', ROOT.Char)], забыўшыся пра #L [old_culture.GetCollectiveNoun|l]ія#! карані, лічыць [converting_character.GetHerselfHimself] часткай #L [new_culture.GetCollectiveNoun|l]ага#! народа!",
+culture_conversion.0001.a,8f90e914d5c25717,Усё мяняецца — і людзі таксама.,
+culture_conversion.0001.b,d3a61d4b01d5cc04,Кідаць нашы старыя традыцыі — кепская думка.,
+culture_conversion.0001.c,b0178ce2462389df,Трэба ісці ў нагу з часам!,

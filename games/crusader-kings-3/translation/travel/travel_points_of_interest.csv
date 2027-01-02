@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+poi_special_buildings.visit,adeda98d0dbab408,Наведванне пабудовы [province.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.CalcTriggeredName(province.Self)],
+poi_standalone_holy_site.visit,e3ef8a9a938d1f64,Наведванне #L [province.MakeScope.Var('poi_standalone_holy_site_faith').Faith.GetName|l]ага#! святога месца: [province.MakeScope.Var('poi_standalone_holy_site').HolySite.GetName],
+poi_capitals.visit,d3d9bdf3edb2d681,Наведванне сталіцы дзяржавы [province.GetTitle.GetHolder.GetPrimaryTitle.GetBaseName],
+poi_mausoleum_at_halicarnassus.visit,9185d527c8a83fa6,Наведванне Галікарнаскага маўзалея,
+poi_lighthouse_of_alexandria.visit,3335f87e89d5ef76,Наведванне Александрыйскага маяка,
+poi_grand_city.visit,a5403edc0349754e,Наведванне вялікага горада [province.GetName],
+poi_natural_feature.visit,016438420f857897,Наведванне мясціны [province.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.CalcTriggeredNameNoTooltip(province.Self)],
+poi_legend_capitals.visit,5e08d91f95a95ee3,"Наведванне месца, дзе зарадзілася легенда «[province.GetTitle.GetHolder.GetPromotedLegend.GetName]»",
+poi_gp_buildings.visit,fcbfc65b2311201f,Наведванне пабудовы [GetBuildingType('mandala_capital_01').GetName] ва ўладанні [province.GetName],

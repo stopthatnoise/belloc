@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+ai_remove_capital_villages_decision,adc61d4e5b7269b6,#D ШІ: прыбраць сталічныя вёскі#!,
+ai_remove_capital_villages_decision_desc,,,
+ai_remove_capital_villages_decision_tooltip,,,
+ai_remove_capital_villages_decision_confirm,68a5f20062e8dcde,$CONFIRM$,
+ai_remove_capital_household_decision,f69dda798166ca29,#D ШІ: прыбраць сталічны двор#!,
+ai_remove_capital_household_decision_desc,,,
+ai_remove_capital_household_decision_tooltip,,,
+ai_remove_capital_household_decision_confirm,68a5f20062e8dcde,$CONFIRM$,

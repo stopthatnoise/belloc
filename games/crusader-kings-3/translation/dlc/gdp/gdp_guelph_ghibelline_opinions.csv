@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+seized_guelph_leadership_opinion,895e2bbe084922da,Захоп лідарства сярод гвельфаў,
+seized_ghibelline_leadership_opinion,ad615fdfca628672,Захоп лідарства сярод гібелінаў,
+joined_guelphs_opinion,677c8bd4ad7d050a,Далучэнне да гвельфаў,
+joined_ghibellines_opinion,86b339afe9ee3dbb,Далучэнне да гібелінаў,
+favored_by_pope_opinion,c2fe0549d4364a24,$favored_by_pope_modifier$,
+scorned_pope_opinion,01a5bf23b3b2f996,$scorned_pope_modifier$,
+gg_switch_sides_denied_opinion,1f2af8b25b5f7182,Адмова перайсці на іншы бок,
+gg_recruit_partisan_denied_opinion,bf9c6f887448c97e,Адмова стаць прыхільнікам,
+gg_align_undecided_denied_opinion,6b9688e462c91e21,Адмова выбраць бок,
+gg_replace_ruler_denied_opinion,da88ad068d539609,Узмоцненая ахова,
+gg_banished_guelphs_opinion,6b84fbb55ef56b3a,Выгнанне сям’і гвельфаў,
+gg_banished_ghibellines_opinion,1674dec800e1b792,Выгнанне сям’і гібелінаў,

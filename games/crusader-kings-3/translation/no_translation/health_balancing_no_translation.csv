@@ -1,0 +1,3 @@
+key,src_hash,bel,note
+debug_bubonic_plague_outbreak.tt,4b68d4fd06f8bc6a,Бубонная чума: усяго заражаных: [THIS.Var('total_victims_num').GetValue|0]\nБубонная чума: памерлых: [THIS.Var('dead_victims_num').GetValue|0]\nБубонная чума: выжылых:[THIS.Var('surviving_victims_num').GetValue|0],
+debug_smallpox_outbreak.tt,066926ef236bd33c,Воспа: усяго заражаных: [THIS.Var('total_victims_num').GetValue|0]\nВоспа: памерлых: [THIS.Var('dead_victims_num').GetValue|0]\nВоспа: выжылых:[THIS.Var('surviving_victims_num').GetValue|0],

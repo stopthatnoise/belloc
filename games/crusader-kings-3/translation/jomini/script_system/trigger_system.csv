@@ -1,0 +1,11 @@
+key,src_hash,bel,note
+TRIGGER_LINE_ACTIVE_PASSED,b63d488700f44538,@trigger_pass! $TEXT$,
+TRIGGER_LINE_ACTIVE_FAILED,d080608e03d8f33c,@trigger_fail! $TEXT$,
+TRIGGER_LINE_ACTIVE_UNDEFINED,97c369f5a797088a,  •  $TEXT$,
+TRIGGER_LINE_INACTIVE_PASSED,97ab4aac23aa24ef,@trigger_pass_inactive! #trigger_inactive $TEXT$#!,
+TRIGGER_LINE_INACTIVE_FAILED,1ba9a465a690a9cb,@trigger_fail_inactive! #trigger_inactive $TEXT$#!,
+TRIGGER_LINE_INACTIVE_UNDEFINED,5abec76dbe8150c8,#trigger_inactive   •  $TEXT$#!,
+TRIGGER_LINE_BLOCKER,c8a37766cb32af83,@warning_icon! #X $TEXT$#!,
+TRIGGER_LINE_BLOCKER_SUB_ITEM,3865c573f928df9d,#X   •  $TEXT$#!,
+TRIGGER_LINE_UNEVALUATED,97c369f5a797088a,  •  $TEXT$,
+TRIGGER_BLOCKER_GROUP,67ddc19d39a6bb36,Патрабуецца $BLOCKER|l$,

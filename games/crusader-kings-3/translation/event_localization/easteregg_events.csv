@@ -1,0 +1,4 @@
+key,src_hash,bel,note
+easteregg_event.0003.t,46d132fa68bd9d7b,Нарэшце дома,
+easteregg_event.0003.desc,d11aa07d6fedefc6,"Пасля гадоў блуканняў і зняволення, пра якое лепш не ўспамінаць, перада мной нарэшце зноў [GetTitleByKey('b_breda').GetNameNoTier].\n\nПачуўшы, як цёпла пра мяне адгукаецца [ROOT.Char.GetLiege.GetTitledFirstName], мясцовыя жыхары выказалі сваю волю. Яны абралі мяне сваім мэрам. Нарэшце я дома!",
+easteregg_event.0003.a,4778ef7fd39aed4a,Час святкаваць!,

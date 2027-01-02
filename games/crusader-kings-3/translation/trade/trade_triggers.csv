@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+has_trade_route_modifier_global,7bd6c35214bf76fd,Мае мадыфікатар: $MODIFIER$,
+not_has_trade_route_modifier_global,65a48f079d228f40,Не мае мадыфікатара: $MODIFIER$,
+has_trade_route_modifier_third,b69149a8c9f5157f,Гандлёвы шлях «[TRADE_ROUTE.GetName]» мае мадыфікатар: $MODIFIER$,
+not_has_trade_route_modifier_third,dd269c07c4722532,Гандлёвы шлях «[TRADE_ROUTE.GetName]» не мае мадыфікатара: $MODIFIER$,
+has_trade_market_modifier_global,7bd6c35214bf76fd,Мае мадыфікатар: $MODIFIER$,
+not_has_trade_market_modifier_global,65a48f079d228f40,Не мае мадыфікатара: $MODIFIER$,
+has_trade_market_modifier_third,ffb3b8765962f4fb,Гандлёвы рынак «[TRADE_MARKET.GetName]» мае мадыфікатар: $MODIFIER$,
+not_has_trade_market_modifier_third,55447c15299b9837,Гандлёвы рынак «[TRADE_MARKET.GetName]» не мае мадыфікатара: $MODIFIER$,

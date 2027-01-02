@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+CW_STARTUP_PERMISSION_TITLE,9922fe9bdb4b5e3d,Патрэбны дазвол,
+CW_STARTUP_PERMISSION_BODY_OSX,27210f23873cd736,"Гульні $GAME_NAME$ патрэбны доступ да папкі «Дакументы», каб захоўваць налады і гульні.\n\nДайце доступ у System Settings > Privacy & Security > Files & Folders (або Full Disk Access) і перазапусціце гульню.",назвы пунктаў macOS — па-англійску: беларускай лакалізацыі macOS няма
+CW_STARTUP_PERMISSION_BODY_GENERIC,505169c197567bcf,"Гульня $GAME_NAME$ не можа запісваць у вашу папку карыстальніка, а гэта патрэбна, каб захоўваць налады і гульні.\n\nЗвычайна доступ блакуе антывірус або іншая праграма абароны ці ў папкі абмежаваныя правы. Дазвольце гульні $GAME_NAME$ доступ (або праверце правы папкі) і перазапусціце гульню.",
+CW_STARTUP_PERMISSION_OPEN_SETTINGS,6c8c4923b65143fe,Адкрыць налады прыватнасці,
+CW_STARTUP_PERMISSION_QUIT,b3eb37acb66ba4bb,Выйсці,

@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+FRONTEND_MP_GAME_SETUP_SELECT_BOOKMARK,c17234a924785bad,"@warning_icon! #X Не выбрана ні стартавая дата, ні захаванне#!",
+FRONTEND_MP_GAME_SETUP_HOST_HEADER,b7b9c520c17244e7,Стварыць сеткавую гульню,
+FRONTEND_MP_GAME_SETUP_HOST_NEW_GAME,28f9044138a54b95,Новая гульня,
+FRONTEND_MP_GAME_SETUP_HOST_SAVED_GAME,7ffbeb7f1164aa6f,Загрузіць захаванне,
+FRONTEND_MP_GAME_SETUP_GAME_SETTINGS,4d0a268dd236896a,Налады гульні,
+FRONTEND_MP_GAME_SETUP_VERSION,9530675f047b3b7a,Версія: [GetGameVersionInfoShort],
+FRONTEND_MP_SERVER_NAME_TOOLTIP,a6d84beb9d08c0a2,Не больш за 64 сімвалы,
+FRONTEND_MP_SERVER_PASSWORD_TOOLTIP,a6d84beb9d08c0a2,Не больш за 64 сімвалы,

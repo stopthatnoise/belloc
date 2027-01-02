@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+innovation_varangian_adventurers,3597566b5f213364,Варажскія авантурнікі,
+innovation_varangian_adventurers_desc,b8b92a03b2facbb9,"Чым мы абавязаны зямлі, на якой жывём? Нічым! Сэрца дзяржавы — яе народ, і хіба мы не вартыя найлепшай глебы, найбагацейшых скарбаў, найпрыгажэйшых палацаў? Каб усё гэта мець, трэба проста ўсё гэта #EMP ўзяць#!!",
+unlock_varangian_adventurer_cb,d6a9fb213baec0c2,"Адкрывае [casus_belli|El] «[varangian_adventure|E]» у [Concept('tribal', 'племянной')|E] [Concept('era', 'эпосе')|E]",
+innovation_all_things,566be4cbcc682e1c,Альтынгі,
+innovation_all_things_desc,4f0f7420744ac250,"У нашага народа моцная традыцыя: усе вольныя і паўнапраўныя дарослыя людзі збіраюцца на сход, дзе кожны можа выказаць уладару свае крыўды. Вядома, для таго, каго паважае просты люд, умець павесці за сабой натоўп — гэта таксама ўлада...",
+unlocks_authority_cooldown_breaking,6dab8b40cdbcce0d,"[characters|E] могуць змяніць [Concept('government_authority', 'уладу правіцеля')|E], не чакаючы канца перапынку, калі заплацяць шмат [Concept('prestige', 'прэстыжу')|E]",

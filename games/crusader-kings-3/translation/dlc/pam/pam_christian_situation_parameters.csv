@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+the_christian_church,da5bfda6dc0ca49d,$game_concept_the_christian_church$,
+the_christian_church_desc,2541a8b841733bb7,$game_concept_the_christian_church_desc$,
+the_christian_church_government_effects,4464afb61f2e5351,Эфекты ладу кіравання,
+the_christian_church_government_effects_concept,9bab9af6d963b2e4,[situation_participant_group|E],
+situation_parameter_the_christian_church_recently_converted_rulers_will_change_rite_easier,a48461d1dde9a8bf,"[rulers|E], якія нядаўна прынялі [Concept('christian', 'хрысціянства')|E], ахвотней згаджаюцца змяніць [rite|El].",
+situation_parameter_the_christian_church_no_aid_to_other_rite,5b8e2d14cbc367b3,"[Concept('christian', 'Хрысціянскія')|E] [rulers|El] не прыйдуць на дапамогу [Concept('rulers', 'правіцелям')|E] іншага [Concept('rite', 'абраду')|E] ў абарончай [Concept('holy_war', 'святой вайне')|E].",
+situation_parameter_the_christian_church_emperor_can_call_ecumenical_council,06a8db7ab31205e1,"Свецкія [Concept('christian', 'хрысціянскія')|E] [rulers|El] [Concept('title_tier', 'ўзроўню')|E] [Concept('emperor', 'імператара')|E] ці вышэй могуць склікаць [Concept('ecumenical_councils', 'сусветныя саборы')|E].",
+situation_parameter_the_christian_church_king_can_appoint_bishops,0fb6f99d848f5634,"Свецкія [Concept('christian', 'хрысціянскія')|E] [rulers|El] ўзроўню [Concept('king', 'караля')|E] ці вышэй могуць прызначаць уладальнікаў [Concept('clerical_titles', 'духоўных тытулаў')|E]",
+saeculum_obscurum_clergy_would_marry_desc_secondary_actor,dbe2096ff25d4b66,"[secondary_actor.GetShortUIName] ([secondary_actor.GetFaith.PriestNeuter|l]) [Select_CString(secondary_actor.IsLocalPlayer, 'баіцеся', 'баіцца')] Бога: $VALUE|=+0$",
+saeculum_obscurum_clergy_would_marry_desc_actor,c3a33399bdcf7b67,"[actor.GetShortUIName] ([actor.GetFaith.GetAdherentNameNoTooltip|l]) [Select_CString(actor.IsLocalPlayer, 'баіцеся', 'баіцца')] Бога: $VALUE|=+0$",
+saeculum_obscurum_clergy_would_marry_desc_secondary_recipient,c0b99c863fb30292,"[secondary_recipient.GetShortUIName] ([secondary_recipient.GetFaith.PriestNeuter|l]) [Select_CString(secondary_recipient.IsLocalPlayer, 'баіцеся', 'баіцца')] Бога: $VALUE|=+0$",
+saeculum_obscurum_clergy_would_marry_desc_recipient,a6fb5174b096ed4c,"[recipient.GetShortUIName] ([recipient.GetFaith.GetAdherentNameNoTooltip|l]) [Select_CString(recipient.IsLocalPlayer, 'баіцеся', 'баіцца')] Бога: $VALUE|=+0$",

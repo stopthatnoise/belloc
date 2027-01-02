@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+romance_great_painting_gift_modifier,d4f583c43effe795,Цудоўная карціна,
+romance_great_painting_gift_modifier_desc,1fbe3aadbde2c1b3,"Майстэрская карціна, якая напэўна прыцягне ўвагу кожнага ў пакоі.",
+romance_talented_troubadour_modifier,de9f4174cb0ad0dc,На службе таленавіты трубадур,
+romance_talented_troubadour_modifier_desc,ab03d55f8ec11e36,У гэтага персанажа на службе вельмі таленавіты трубадур.,
+romance_less_talented_troubadour_modifier,67d0c1857bf7b9e8,На службе трубадур,
+romance_less_talented_troubadour_modifier_desc,a54901d193640b54,У гэтага персанажа на службе трубадур.,
+had_sex_with_effect.first_person.tt,7859190264316635,Вы ляжаце з персанажам [had_sex_with_effect_partner.GetShortUIName],
+had_sex_with_effect.third_person.tt,0dd7473d7e1b4b40,[had_sex_root_character.GetShortUIName|U] ляжыць з персанажам [had_sex_with_effect_partner.GetShortUIName],
+had_sex_with_effect.other_person.tt,47b13928e5247f59,Ляжыць з персанажам [had_sex_with_effect_partner.GetShortUIName],

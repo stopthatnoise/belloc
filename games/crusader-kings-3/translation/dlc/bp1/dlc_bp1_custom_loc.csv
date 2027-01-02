@@ -1,0 +1,31 @@
+key,src_hash,bel,note
+partner_opinion_high,b94f611f3fe4d868,"[ROOT.Char.Custom2('PartnerOpinionHighDescription', SCOPE.sC('second') )]",
+partner_opinion_low,90c7dd9acc22e192,"[ROOT.Char.Custom2('PartnerOpinionLowDescription', SCOPE.sC('second') )]",
+partner_opinion_desc_darling,fb609bdcdece3f06,кахан,аснова прыметніка: канчатак дапісвае шаблон
+partner_opinion_desc_precious,157fc55121ab2c59,каштоўн,аснова прыметніка
+partner_opinion_desc_sweet,b9043c16af362f30,пяшчотн,аснова прыметніка
+partner_opinion_desc_lovely,f85b43067a280d4c,цудоўн,аснова прыметніка
+partner_opinion_desc_esteemed,549902bed8fccc96,шаноўн,аснова прыметніка
+partner_opinion_desc_imposing,14a597b3268c192f,велічн,аснова прыметніка
+partner_opinion_desc_respectable,b0e63ca0573f423e,паважан,аснова прыметніка
+random_jewelry_torc,d7cb0a8d8f9e90d8,торк,
+random_jewelry_pendant,73d894c23ace03cf,кулон,
+random_jewelry_ring,16b974583155fdcb,пярсцёнак,
+random_jewelry_medallion,db46c4c7462641b7,медальён,
+random_jewelry_bracelet,da7fc2ffdb753178,бранзалет,
+random_jewelry_bangle,6143a33c4d94a09e,запястка,
+random_jewelry_brooch,3ee24720638ce18f,брошка,
+random_positive_look_magnificent,beb942513440d063,цудоўнай работы,родны склон: стаіць пасля назоўніка любога роду
+random_positive_look_stupendous,5170297fe6698bb5,ашаламляльнага выгляду,
+random_positive_look_marvelous,e7bc37c63185e4ec,дзівоснай прыгажосці,
+random_positive_look_exquisite,5ea795e47d5e75d0,вытанчанай работы,
+random_positive_look_delightful,ee5dce7139fc7558,захапляльнай прыгажосці,
+random_positive_look_terrific,9a21ba92fdb96108,незраўнанай работы,
+random_positive_look_splendid,e08aef19080b45da,раскошнага выгляду,
+random_positive_look_stunning,d4017430f17fd10f,надзвычайнай прыгажосці,
+random_positive_look_enchanting,9a4670f03f8a8f6c,чароўнай прыгажосці,
+random_positive_look_wonderful,ee04228c5c6d8b08,дзівоснай работы,
+murder_memory_ending_revenge,adcf2670743ea90b,але цяпер помста спраўджаная.,
+murder_memory_ending_justice,2da07ef6164ea821,але справядлівасць нікога не абміне.,
+murder_memory_ending_sleep,54d49ca212cde80c,але цяпер мне спіцца крыху спакайней.,
+murder_memory_ending_sow,eaf46df851e78452,"але што пасееш, тое і пажнеш.",

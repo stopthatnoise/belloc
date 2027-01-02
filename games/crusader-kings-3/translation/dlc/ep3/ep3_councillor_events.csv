@@ -1,0 +1,4 @@
+key,src_hash,bel,note
+ep3_councillor_event.0001.t,33144d6922132ef3,Уплывовы сужэнец,
+ep3_councillor_event.0002.t,f774640d4ee7c51c,Патрэбныя сувязі,
+ep3_councillor_event.0002.desc,d6df644600f2706f,"[councillor.GetFirstName] [Select_CString(councillor.IsFemale, 'скарысталася', 'скарыстаўся')] сваімі сувязямі, і ваша [candidate_score_i][Concept('candidate_score', 'ацэнка кандыдата')|E] на тытул [target_title.GetNameNoTier] вырасла на [improved_candidate_score|0+]",

@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+GAIN_FROM_HOSTAGE,7ffe949ebff0c16f,[CHARACTER.GetName],
+GAIN_FROM_ALL_HOSTAGES,56f10ce2342de9ca,"Ад [Concept('hostages', 'заложнікаў')|E]",
+hostage_level_0,e4c7b3e8c585cc8c,Нязначны заложнік,
+hostage_level_1,05f3b0e68bf11e97,Звычайны заложнік,
+hostage_level_2,ae84e32b57a02c7b,Каштоўны заложнік,

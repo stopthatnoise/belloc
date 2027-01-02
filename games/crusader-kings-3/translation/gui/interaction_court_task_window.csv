@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+REQUEST_COURT_TASK_INTERACTION_HEADER,06a02e7459e11017,Папрасіць прыдворную пасаду,
+GRANT_COURT_TASK_INTERACTION_HEADER,06b406c7fdf6ff18,[GetPlayer.Custom('GetGrantCourtPositionName')],
+COURT_TASK_INTERACTION_NO_SELECTED_TASK,1330295f9b153725,@warning_icon! #X Пасада не выбрана#!,
+COURT_TASK_INTERACTION_WINDOW_SELECT_TASK,af19fcca010164e6,Выбраць прыдворную пасаду,
+COURT_TASK_INTERACTION_WINDOW_SELECTED_TASK,c54644879ca30af5,Выбраная пасада: [CourtTaskInteractionWindow.GetSelectedPosition.CalcTriggeredNameNoTooltip( CourtTaskInteractionWindow.GetCourtOwner.Self )],

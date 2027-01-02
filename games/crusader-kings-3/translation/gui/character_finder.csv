@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+CHARACTER_FINDER_COUNT,8e88a388828af32e,"[Select_CString( LessThan_int32( CharacterSelectionList.NumberOfShownCharacters, CharacterSelectionList.GetTotalNumber ), '#high', '#low' )] [CharacterSelectionList.NumberOfShownCharacters] #!з [CharacterSelectionList.GetTotalNumber] персанажаў",
+CHARACTER_FINDER_TITLE,5a10ef9ca33c70c1,Пошук персанажаў,
+SORT_MILITARY_STRENGTH,85e7f780315cef6a,Ваенная моц,
+CHARACTER_FINDER_FILTER_SET,1f5122d1d81614a4,#T Некаторыя фільтры адрозніваюцца ад стандартных#!,

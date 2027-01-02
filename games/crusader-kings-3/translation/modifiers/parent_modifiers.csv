@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+parent_aids_martial_modifier,b6e8a1a275cb61bc,Дапамога бацькоў: ваенная справа,
+parent_aids_diplomacy_modifier,9b1277e24d2ac16a,Дапамога бацькоў: дыпламатыя,
+parent_aids_stewardship_modifier,1a09f12ee97cb1e6,Дапамога бацькоў: гаспадаранне,
+parent_aids_intrigue_modifier,ad1f8e390ca43f9d,Дапамога бацькоў: інтрыгі,
+parent_aids_learning_modifier,90fbb65942742228,Дапамога бацькоў: вучонасць,
+mothered_many_children_modifier,c590c7f2533293a1,Шматдзетная маці,
+parent_managing_county_modifier,9517f5002b223c78,Бацькі даглядаюць графства,
+parent_managing_county_modifier_desc,c3b76104347316de,Адзін з бацькоў гэтага персанажа пільна сочыць за гэтым графствам.,
+parent_dealing_with_courtiers_modifier,3397c5e3bae3c2de,Бацькі даглядаюць прыдворных,
+parent_dealing_with_courtiers_modifier_desc,830bbb4a056cfdcd,Адзін з бацькоў гэтага персанажа пільна сочыць за яго прыдворнымі.,
+parent_events_wrangling_courtiers_modifier,41fa274d71550cda,Прыдворныя ў цуглях,
+parent_events_wrangling_courtiers_modifier_desc,be58ad05e15c9e04,"Гэты персанаж пільна сочыць за сваім дваром, каб трымаць прыдворных у цуглях.",

@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+voting_session_concluded_title,679d55cf2c185622,Галасаванне завершана,
+voting_session_concluded_desc,d8912f930c07ca40,"Сход прыняў [Concept('law', 'закон')|E] «[LAW.GetName]» як новы закон групы «[LAW.GetLawGroup.GetName]»",
+voting_session_passed_msg_title,f1383f3cc379f846,Прапанова прынята,
+voting_session_rejected_msg_title,9a7b3ec7ad573611,Прапанова адхілена,
+voting_session_rejected_msg_desc,9b581a2a8b41b3ab,"Сход адхіліў «[new_law.GetName]».\nУ групе «[current_law.GetLawGroup.GetName]» па-ранейшаму дзейнічае [Concept('law', 'закон')|E] «[current_law.GetName]».",
+VOTING_SESSION_ALREADY_ONGOING_FOR_REALM,bae56be822de1c93,#X @warning_icon! У дзяржаве персанажа [CHARACTER.GetName] ужо ідзе галасаванне#!,

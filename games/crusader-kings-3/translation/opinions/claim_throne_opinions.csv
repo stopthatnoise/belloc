@@ -1,0 +1,9 @@
+key,src_hash,bel,note
+claim_my_throne_success_discovered_opinion,90574b1d21ede201,Ілжэпрэтэндэнт,
+claim_my_throne_success_undiscovered_opinion,91ec9a3ef06fa513,Нечаканы прэтэндэнт,
+claim_my_throne_failure_opinion,aee2094d6e2cbc0d,Спроба сфабрыкаваць прэтэнзію,
+claim_throne_aiding_liege_opinion,767abd05d46aef19,Дапамагае мне,
+claim_throne_bought_support_opinion,54de21e6dc13a212,Купленая падтрымка,
+claim_throne_self_declared_opinion,c73ba3088459ec03,Самаабвешчаны правіцель,
+claim_throne_tricked_peasants_opinion,e707961e87e0356e,Падманутыя сяляне,
+claim_throne_forged_letter_opinion,55266abcfc8d864f,Падманутая знаць,

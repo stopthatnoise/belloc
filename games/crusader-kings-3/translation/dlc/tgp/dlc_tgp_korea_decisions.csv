@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+tgp_korea_unify_goryeo_decision,7ddbe609b1c515c3,Аб’яднаць Хусамгук,
+tgp_korea_unify_goryeo_decision_desc,925a52555242b2d4,"Каб выстаяць у бурах гісторыі, народы трох каралеўстваў — Сіла, Пэкчэ і Кагуро — мусяць урэшце з’яднацца і скіраваць дзіды на знешніх ворагаў.",
+tgp_korea_unify_goryeo_decision_tooltip,b5a36ad87ec813a0,Аб’яднаць тры познія каралеўствы,
+tgp_korea_unify_goryeo_decision_confirm,1218425d6c7ab372,$tgp_korea_unify_goryeo_decision$,
+tgp_korea_unify_goryeo_decision_no_other_korean_kingdoms_tt,f06cdd698ad522d5,"Тытулы [GetTitleByKey('k_silla').GetNameNoTier], [GetTitleByKey('k_goguryeo').GetNameNoTier] і [GetTitleByKey('k_baekje').GetNameNoTier] належаць вам або яшчэ не створаны",

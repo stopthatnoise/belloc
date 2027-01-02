@@ -1,0 +1,3 @@
+key,src_hash,bel,note
+UNDER_CONCUBINE_LIMIT_PRESTIGE_PENALTY,db8618b5c05c9786,"Менш за ліміт [Concept('concubine', 'наложніц')|E]",
+LATIN_EMPIRE_REASON,13bcf8c0f1da3ac1,"Вы — [GetTrait('despoiler_of_byzantium').GetName( GetNullCharacter )], і ваша дзяржава — [GetTitleByKey('e_latin_empire').GetName]: $VALUE|=+0$",

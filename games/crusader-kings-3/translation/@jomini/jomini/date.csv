@@ -1,0 +1,4 @@
+key,src_hash,bel,note
+DATE_AD_YEAR,b5eae0baa73f975b,$YEAR$ н. э.,
+DATE_BC_YEAR,7beb7366ecb9cbc2,$YEAR$ да н. э.,
+DATE_FORMATTING_LONG,9b00b31423204ffa,"$DAY$ $MONTH$, $YEAR$",

@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+current_domain_fertility_first,e937f855d72521c4,"[Concept('county_fertility', 'Урадлівасць графстваў')|E] у вашым [Concept('domain', 'дамене')|E] $COMPARATOR$ $NUM|V0$",
+current_domain_fertility_third,eed0ca5eaa2b0979,"[Concept('county_fertility', 'Урадлівасць графстваў')|E] у [Concept('domain', 'дамене')|E] персанажа [CHARACTER.GetName] $COMPARATOR$ $NUM|V0$",
+current_domain_fertility_global,b52a58586f5fb4f3,"[Concept('county_fertility', 'Урадлівасць графстваў')|E] у [Concept('domain', 'дамене')|E] $COMPARATOR$ $NUM|V0$",
+max_domain_fertility_first,e402970e56caf77d,"Максімальная [Concept('county_fertility', 'ўрадлівасць графстваў')|E] у вашым [Concept('domain', 'дамене')|E] $COMPARATOR$ $NUM|V0$",
+max_domain_fertility_third,b253c5d2ef2fe8c0,"Максімальная [Concept('county_fertility', 'ўрадлівасць графстваў')|E] у [Concept('domain', 'дамене')|E] персанажа [CHARACTER.GetName] $COMPARATOR$ $NUM|V0$",
+max_domain_fertility_global,d2548c09759ac612,"Максімальная [Concept('county_fertility', 'ўрадлівасць графстваў')|E] у [Concept('domain', 'дамене')|E] $COMPARATOR$ $NUM|V0$",
+poor_prowess_law_cost_tooltip,6cd3f57054c6244c,Нізкая [prowess|El],
+prowess_law_cost_tooltip,0ca289a71167b4f6,Навык «[prowess|E]»,
+tenet_warmonger_law_cost_tooltip,d9ef25ef2e2fbe6b,[GetTenetType('tenet_warmonger').GetBaseName],
+era_law_cost_scale,296865288bb035fd,[ROOT.Char.GetCulture.GetCultureEra.GetNameNoTooltip],
+tier_law_cost_scale,311dbd5392385141,[ROOT.Char.GetPrimaryTitle.GetTierAsName],
+dominance_law_cost_scale,b7217a18fbfc7cd3,[nomadic_authority|E],

@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+imaginary_friend_gained_memory,c33ff69db3bbd070,з’явіўся ўяўны сябар,
+imaginary_friend_gained_memory_desc,b53535f94f135428,у мяне з’явіўся ўяўны сябар — [ROOT.Var('imaginary_friend_name').Char.GetFirstNameNoTooltip],
+imaginary_friend_gained_memory_desc_second_perspective,96a0c8228157144c,у вас з’явіўся ўяўны сябар — [ROOT.Var('imaginary_friend_name').Char.GetFirstNameNoTooltip],
+imaginary_friend_gained_memory_desc_third_perspective,be880259f9c2a1ba,у персанажа [owner.GetName] з’явіўся ўяўны сябар — [ROOT.Var('imaginary_friend_name').Char.GetFirstNameNoTooltip],

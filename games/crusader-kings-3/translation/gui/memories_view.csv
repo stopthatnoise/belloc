@@ -1,0 +1,10 @@
+key,src_hash,bel,note
+MEMORIES_WINDOW_HEADING,39e6e57d52c6c029,"[Select_CString( MemoriesWindow.GetCharacter.IsValid, Select_CString( MemoriesWindow.GetCharacter.IsLocalPlayer, 'Вашы ўспаміны', Concatenate('Успаміны персанажа ', MemoriesWindow.GetCharacter.GetShortUINameNoTooltip) ), 'Няма ўспамінаў')]",
+MEMORIES_WINDOW_ENTRY,da62dbeceb0dfe8f,[CharacterMemory.GetDescription|U].,
+MEMORIES_WINDOW_COPY_ENTRY,9ba5c9e442cce08a,[CharacterMemory.GetCreationDate.GetString]\n[CharacterMemory.GetDescription|U].\n\n,
+MEMORIES_WINDOW_COPY_TO_CLIPBOARD,edec3d7f0ad27f4a,$COA_DESIGNER_COPY_TO_CLIPBOARD_BUTTON$,
+CHARACTER_HAS_NO_MEMORIES,6d924feef9b94af4,"[Select_CString( Character.IsAlive, 'Нічога адметнага яшчэ не здарылася…', 'Гэтыя ўспаміны згубіліся ў часе…')]",
+MEMORY_INFO,fd41a52e19900567,"[Select_CString( MemoriesWindow.GetCharacter.IsValid, Select_CString( MemoriesWindow.GetCharacter.IsLocalPlayer, 'Вашы важныя ўспаміны', Concatenate('Важныя ўспаміны персанажа ', MemoriesWindow.GetCharacter.GetShortUINameNoTooltip) ), 'Страчаныя ўспаміны')]. Успаміны мімалётныя і зменлівыя, але дарагія і незаменныя. З часам усе ўспаміны знікаюць у нябыце.",
+OPEN_MEMORIES_TOOLTIP,739fc0d9cd8c7e31,#I Паглядзець успаміны гэтага персанажа#!,
+MEMORIES_WINDOW_PIN_IT,1c4f943aa88794c9,"Замацаваць акно, каб яно не пераключалася на іншых персанажаў",
+MEMORY_SORT_ORDER_TOOLTIP,a648e0694d14b234,#T Змяніць парадак успамінаў#!,

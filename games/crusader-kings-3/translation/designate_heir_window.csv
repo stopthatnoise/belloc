@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+DESIGNATE_HEIR_CHOOSE,047dfad65e72b60f,"#I Выберыце, хто з вашых дзяцей стане [Concept('designated_heir', 'прызначаным спадчыннікам')|E] #!",
+DESIGNATE_HEIR_ENACT,adb56c520ab4e0de,Прызначыць спадчынніка,
+DESIGNATE_HEIR_WINDOW_DESIGNATED_HEIR,4713425531ee5f36,@warning_icon! Цяперашні прызначаны спадчыннік,
+DESIGNATE_HEIR_SELECT_TARGET,8499d2d0466ed649,@warning_icon! #X Спадчыннік не выбраны#!,

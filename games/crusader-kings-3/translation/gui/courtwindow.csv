@@ -1,0 +1,7 @@
+key,src_hash,bel,note
+COURT,25a1b0581cb43420,Двор персанажа [CourtWindow.GetCharacter.GetUINameNoTooltip],
+COURTIER_SORT_GUEST,4c5db48e4bdce4e3,$game_concept_guest$,
+COURTIER_SORT_HOSTAGE,224be6a7d85af2da,$game_concept_hostage$,
+COURT_SCENE_CHARACTER_NAME_NO_RELATION,7ffe949ebff0c16f,[CHARACTER.GetName],
+COURT_SCENE_CHARACTER_NAME,61ae0a9a42c92eda,[CHARACTER.GetName] #weak ($RELATION$)#!,
+COURT_SCENE_EDITOR_DEV_CAM_DESC,11943564bd13ada1,Камера распрацоўшчыка,

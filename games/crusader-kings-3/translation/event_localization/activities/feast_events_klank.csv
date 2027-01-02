@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+feast_events_klank.1001.t,6595b4dd39c8ac01,Спосабы катавання,
+feast_events_klank.1001.desc,a1d44f6ceb67e185,"«З якога месца лепш за ўсё пачынаць рэзаць?» — пытаецца [Select_CString(fellow_torturer.IsFemale, 'мая', 'мой')] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('fellow_torturer'))] [fellow_torturer.GetName] з кінжалам у руцэ, і голас поўны захаплення. Вось гэта — сапраўды роднасная душа. Баляванне можа быць сустрэчай розумаў, нагодай удасканаліць майстэрства, а не толькі нудным абжорствам. \n\n«З майго досведу, самыя гучныя крыкі — калі першае, чаго пазбаўляеш, — [ROOT.Char.Custom('GetRandomBodyPart')]. Я ў гэтым [Select_CString(fellow_torturer.IsFemale, 'перакананая', 'перакананы')]... Гэта найсмачнейшы спосаб пачаць».\n\n[terrified_onlooker.GetName] моўчкі пазірае з кутка.",
+feast_events_klank.1001.a,8cfea49872c16b50,Спачатку хай у іх перад вачыма пагойдаецца [ROOT.Char.Custom('DeviantObjectArticle')].,
+feast_events_klank.1001.b,c4447ef7a43880d7,Ваша праўда!,
+feast_events_klank.1001.c,6e985dd671c73d19,"Такая кніга, як #EMP [SCOPE.Custom('RandomEntertainmentTextName')]#!, натхняе.",

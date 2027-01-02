@@ -1,0 +1,8 @@
+key,src_hash,bel,note
+feast_mkc.0001.t,17ffa25ea223eea5,Сам-насам з успамінам,
+feast_mkc.0001.desc,62167ec51cc61826,"У зале гамонка і весялосць, але ў кутку я заўважаю [Select_CString(guest_lost_loved_pet.IsFemale, 'адну з маіх гасцей', 'аднаго з маіх гасцей')]: там адзінока сядзіць [guest_lost_loved_pet.GetShortUIName], а побач мой пухнаты гадаванец, [ROOT.Char.Custom('CatStoryName')]. [ROOT.Char.Custom('CatStorySheHe')|U] мірна ляжыць клубком на каленях і мурлыкае, а [guest_lost_loved_pet.GetFirstNameNoTooltip] пяшчотна гладзіць [ROOT.Char.Custom('CatStoryHerHis')] [ROOT.Char.Custom('CatFurColor')] мех.\n\n«[ROOT.Char.Custom('CatStorySheHe')|U] так нагадвае мне маю старую кошку», — шэпча [guest_lost_loved_pet.GetSheHe]. На [guest_lost_loved_pet.GetHerHis] вачах слёзы.",
+feast_mkc.0001.a,a6cf8accbc43df78,Разам пагараваць па [guest_lost_loved_pet.GetHerHis] кошцы,
+feast_mkc.0001.b,f5f6489eaa92d93a,"Трэба яшчэ больш цаніць час, які [ROOT.Char.Custom('CatStoryName')] праводзіць са мной",
+feast_helped_overcome_loss_opinion,200be374fc5eee5a,Разам аплаквалі майго гадаванца,
+feast_sympathy_over_loss_opinion,53b029f545769b03,Дапамаглі перажыць страту гадаванца,
+bonus_to_petting_pet_tt,04c5b20503701c1b,"Калі вы гладзіце сваю кошку, то губляеце больш [Concept('stress', 'стрэсу')|E]",

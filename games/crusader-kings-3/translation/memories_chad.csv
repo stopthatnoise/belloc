@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+became_ill_while_traveling_memory,e7de5dce949aa750,Хвароба ў падарожжы,
+became_ill_while_traveling_memory_desc,a39f43ccf9ef3d20,У падарожжы мяне напаткала хвароба,
+became_ill_while_traveling_memory_desc_second_perspective,31ce0e909034f571,У падарожжы вас напаткала хвароба,
+became_ill_while_traveling_memory_desc_third_perspective,305a7557843e5740,"[owner.GetName] [Select_CString(owner.IsFemale, 'захварэла', 'захварэў')] у падарожжы",

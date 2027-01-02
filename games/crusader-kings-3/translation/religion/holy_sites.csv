@@ -1,0 +1,13 @@
+key,src_hash,bel,note
+holy_site_parameter_jerusalem_conversion_bonus,3db7427c1c4bea95,Хуткасць навяртання ў графстве $holy_site_jerusalem_name$,
+holy_site_parameter_kerala_conversion_bonus,b0437eaef562c9ad,Хуткасць навяртання ў графстве $holy_site_kerala_name$,
+holy_site_parameter_iona_conversion_bonus,0dd5b57b34a28208,Хуткасць навяртання ў графстве $holy_site_iona_name$,
+holy_site_parameter_visoki_conversion_resistance_bonus,70f3492078344476,Супраціў навяртанню ў графстве $holy_site_visoki_name$,
+holy_site_parameter_cordoba_conversion_bonus,5b2870e88a52940d,Хуткасць навяртання ў графстве $holy_site_cordoba_name$,
+holy_site_parameter_wadi_el_milk_conversion_resistance_bonus,6696b7ab7050ab78,Супраціў навяртанню ў графстве $holy_site_wadi_el_milk_name$,
+enshrine_holy_site_artifact_first,6830986beb321568,"[Concept('enshrine', 'Змясціць')|E] артэфакт «[ARTIFACT.GetName]» у святым месцы [HOLY_SITE.GetName]",
+enshrine_holy_site_artifact_third,dddf20d2f2ca7163,$set_holy_site_owner_first$,
+enshrine_holy_site_artifact_global,dddf20d2f2ca7163,$set_holy_site_owner_first$,
+enshrine_holy_site_artifact_first_past,d16206a91a6c061c,"Артэфакт «[ARTIFACT.GetName]» [Concept('enshrined', 'змешчаны ў рацы')|E] ў святым месцы [HOLY_SITE.GetName]",
+enshrine_holy_site_artifact_third_past,61f1c341f5882f23,$enshrine_holy_site_artifact_first_past$,
+enshrine_holy_site_artifact_global_past,61f1c341f5882f23,$enshrine_holy_site_artifact_first_past$,

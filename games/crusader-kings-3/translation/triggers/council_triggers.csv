@@ -1,0 +1,5 @@
+key,src_hash,bel,note
+valid_for_council_task_third,7b0ff9ce2b5d1abd,[CHARACTER.GetName]: можна прызначыць на пасаду «[COUNCIL_TASK.GetPositionName]» пры двары персанажа [COUNCIL_TASK.GetCourtOwner.GetName],
+not_valid_for_council_task_third,2964b4d4574fa5e3,[CHARACTER.GetName]: нельга прызначыць на пасаду «[COUNCIL_TASK.GetPositionName]» пры двары персанажа [COUNCIL_TASK.GetCourtOwner.GetName],
+valid_for_council_position_third,42cf39fcf94d9ba9,[CHARACTER.GetName]: можна прызначыць на пасаду «[CouncilPositionType.GetName]»,
+not_valid_for_council_position_third,3e6ec065ecd7476d,[CHARACTER.GetName]: нельга прызначыць на пасаду «[CouncilPositionType.GetName]»,

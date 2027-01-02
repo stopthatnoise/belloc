@@ -1,0 +1,18 @@
+{
+ "name": "Crusader Kings III",
+ "engine": "paradox",
+ "_about": "Clausewitz/Jomini: лакалізацыя — .yml у localization/<мова>/ (UTF-8 з BOM). Беларуская займае рускую: нашы файлы ў game/localization/replace/russian/bel/, файлы гульні не мяняюцца. Ацэнка — RESEARCH.md.",
+ "steam_appid": 1158310,
+ "source_lang": "en",
+ "fallback_lang": "ru",
+ "hint_lang": "ru",
+ "credits": "Нейрапераклад: мадэлі Claude (Anthropic) і GPT-6 (OpenAI). Кіраўнік праекта: Віталь Аляхновіч.",
+ "lint_args": ["--paradox"],
+ "paradox": {
+  "roots": ["game", "jomini", "clausewitz"],
+  "langs": {"en": "english", "ru": "russian"},
+  "extract_langs": ["en", "ru"],
+  "target": "russian",
+  "replace_dir": "game/localization/replace/russian/bel"
+ }
+}

@@ -1,0 +1,4 @@
+key,src_hash,bel,note
+innovation_sanitation,5ddaf76941d35be0,Санітарыя,
+innovation_sanitation_desc,4db9a6afadcf56bd,"Чысціня — перадусім: нашаму народу надзвычай важна ўкладаць сродкі ў гарадскія збудаванні, якія дазволяць кожнаму падтрымліваць належную гігіену.",
+unlocks_innovation_sanitation,2df3f812bb28a235,"Адкрывае [Concept('innovation', 'інавацыю')|E] «Санітарыя» ([Concept('era', 'эпоха')|E]: $culture_era_early_medieval$).",

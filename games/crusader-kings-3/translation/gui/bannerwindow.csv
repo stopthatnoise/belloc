@@ -1,0 +1,12 @@
+key,src_hash,bel,note
+EDIT_BANNERS_LABEL,464c4ffd019e1e96,Змяніць,
+EDIT_BANNERS_TOOLTIP,659af417a0f07a7e,#T Змяніць пункты збору#!,
+RAISE_BANNER,9467fbb157167261,Сабраць армію,
+BANNER_RAISES_TIME,f4d3aac9ad095c23,$TIME_TO_RAISE$ $VALUE|0$ дн.,
+BANNER_NUMBER_OF_MEN,ce934d87a2da773a,[soldiers|E]: $VALUE|0$,
+BANNER_ALREADY_RAISED,0fe330e866682e1a,#N Усе воіны з гэтага пункта збору ўжо сабраны#!,
+BANNER_NOT_BEING_RAISED,938134f547cf1d38,#N З гэтага пункта збору зараз не збіраецца ніводная армія#!,
+BANNER_RAISE_PROMPT,7a49c8f77d4c4ba1,"#T Сабраць армію і ўсіх воінаў, прыпісаных да гэтага пункта збору#!",
+BANNER_CANCEL_RAISING,521b373753af6fdf,Скасаваць збор,
+BANNER_CANCEL_RAISING_PROMPT,29a54e8c33ac7850,#T Скасаваць збор з гэтага пункта і распусціць армію#!,
+BANNER_LIST_DOMAIN_LIMIT_PENALTY_TOOLTIP,d1869af015f046e4,@warning_icon! #X Перавышана [domain_limit|El]. Апалчэнне з [domain] памяншаецца на $PENALTY|%0$#!,

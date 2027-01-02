@@ -1,0 +1,6 @@
+key,src_hash,bel,note
+influence_house_ambition_outcome.1003.t,cfb285d175809234,"[owner.Custom2('AppropriateGreetingPositive', ROOT.Char)]",
+influence_house_ambition_outcome.1003.desc,e0219946c66e48ed,"Я [Select_CString(owner.IsFemale, 'выклала', 'выклаў')] вам амбіцыі майго роду і наша бачанне будучыні рэспублікі.\n\nТаму прашу вас пагадзіцца з маёй прапановай. Няхай нашы роды ўзгодняць свае амбіцыі на карысць рэспублікі.",
+influence_house_ambition_outcome.1003.a,df3484922f09e3e3,Так. Мы зменім сваю амбіцыю.,
+influence_house_ambition_outcome.1003.b,f269985f6c36c681,Не. Мы будзем трымацца свайго кірунку.,
+house_relation_reason_aligned_house_ambitions_desc,21120015692d411e,Нашы роды ўзгаднілі свае амбіцыі,
