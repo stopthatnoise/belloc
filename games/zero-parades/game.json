@@ -20,6 +20,7 @@
     ],
     "preview_locale": "ru",
     "monolithic_table": "ruLocalizationTable",
+    "extra_keys": ["frederick/alternativeNames_1"],
     "table_bundle": "g5ibkj7vdwf2g67g_assets_all*.bundle",
     "tables": {
       "dialogue": "/dialog_lines",
@@ -37,8 +38,8 @@
   "last_resort": "ru",
   "release": {
     "title": "Беларускі пераклад Zero Parades",
-    "version": "0.9.0",
-    "changes": "Першы выпуск. Дыялогі, прадметы, журнал, інтэрфейс і беларускія літары ў шрыфтах.",
+    "version": "0.9.1",
+    "changes": "Паляпшэнні дыялогаў, праўка памылак нейраперакладу.",
     "exe": "ZeroParades.exe",
     "file": "ZeroParades_BE",
     "replaces": "Русский",
