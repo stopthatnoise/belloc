@@ -20,6 +20,7 @@
 | `liquid` | Frostpunk | архівы `.idx`/`.dat` (11 bit, Liquid Engine): асобная мова на месцы схаванай (табліца ў `localizations`, спіс моў і правілы шрыфтоў у `project.configbin`); новыя сціснутыя файлы дапісваюцца ў канец `.dat` (без `.orig`, restore абразае), у `.idx` мяняюцца іх запісы; шрыфты `.binfont` — на сваім месцы і таго ж памеру (`.dat.parts`); ключ у CSV — хэш (у ключах гульні ёсць тэкст) |
 | `northlight` | Control Resonant, Alan Wake II, FBC: Firebreak, Control, Alan Wake | моўныя пакеты COTR v2/v3 і старыя пары `.bin`/`.rmdp`; тэкст па адбітках арыгінала, SVG-застаўкі ў Control Resonant, Alan Wake II і Firebreak, два растравыя шрыфты ў першым Alan Wake |
 | `paradox` | (Crusader Kings III — праверана, перакладу няма) | `localization/replace/…` — толькі нашы `.yml` |
+| `book` | кнігі: З Полацка ў Бостан | EPUB (DOCX, ODT, FB2, HTML, Markdown, TXT — праз Pandoc) → новы EPUB з той жа вёрсткай ([new-book.md](new-book.md)) |
 
 Файлы гульні, якія мы перапісваем, захоўваюцца побач як `<файл>.orig`, а `<файл>.bel` —
 SHA-256 таго, што мы запісалі (`core/belloc/install/target.py`). Калі Steam абнавіў
@@ -28,7 +29,7 @@ SHA-256 таго, што мы запісалі (`core/belloc/install/target.py`)
 файл збіраецца побач і падмяняе стары адной аперацыяй (`write_to` або `base()` + `commit()`),
 таму абарваную ўсталёўку можна проста паўтарыць. Архівы на сотні МБ, у якія мы толькі дапісваем, — без `.orig`:
 `AppendTarget` памятае ў `.bel` памер арыгінала і абразае файл. Рухавікі-моды (`telltale`, `glacier`, `unreal-locres`, `paradox`,
-`csv-folder`, `unreal-iostore`) файлы гульні не мяняюць — толькі дадаюць свае.
+`csv-folder`, `unreal-iostore`) і `book` файлы гульні не мяняюць — толькі дадаюць свае.
 
 Northlight захоўвае склад незавершанай аперацыі і адбіткі файлаў у `.bel-journal`.
 Пры аднаўленні адаптар задае дазволеныя шляхі, а журнал выбірае з іх цэлыя пары.

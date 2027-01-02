@@ -224,7 +224,7 @@ def main(argv=None):
     if args.cmd == "list":
         for name in config.known_games():
             loc = config.load(name)
-            private = "" if loc.dir.startswith(config.GAMES + os.sep) else "  [прыватная]"
+            private = "" if os.path.dirname(loc.dir) in (config.GAMES, config.BOOKS) else "  [прыватная]"
             print(f"  {name:20} {loc.name} ({loc.engine}){private}")
         return 0
     if args.cmd == "dicts":

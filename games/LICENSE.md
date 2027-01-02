@@ -1,6 +1,6 @@
 # Ліцэнзія перакладаў
 
-Беларускія пераклады ў гэтай папцы — `translation/*.csv`, гласарыі, `STYLE.md` і
+Беларускія пераклады ў гэтай папцы і ў `books/` — `translation/*.csv`, гласарыі, `STYLE.md` і
 іншыя тэксты гульняў — распаўсюджваюцца па ліцэнзіі
 [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.be).
 

@@ -1,15 +1,16 @@
 # belloc — правілы для агентаў і ўдзельнікаў
 
-Інструменты і беларускія пераклады гульняў. Ядро — `core/belloc/`, гульні —
-`games/<гульня>/`, усё лакальнае — `local/` (у `.gitignore`).
+Інструменты і беларускія пераклады гульняў і кніг. Ядро — `core/belloc/`, гульні —
+`games/<гульня>/`, кнігі — `books/<кніга>/` (тыя ж файлы і правілы), усё лакальнае — `local/` (у `.gitignore`).
 
 Гэты файл — для ўсіх агентаў (Claude Code чытае яго праз `CLAUDE.md`). Перад
-працай з гульнёй прачытаць і яе `games/<гульня>/README.md` і `STYLE.md`.
+працай з гульнёй ці кнігай прачытаць і `README.md` і `STYLE.md` яе папкі.
 
 ## Дакументацыя
 
 - [docs/new-game.md](docs/new-game.md) — увесь шлях лакалізацыі па кроках: ад ацэнкі
   гульні да рэліза;
+- [docs/new-book.md](docs/new-book.md) — што ў кнігі інакш, чым у гульні;
 - [docs/agent-brief.md](docs/agent-brief.md) — шаблон задання агенту, які перакладае
   пачку радкоў, і правілы такой працы;
 - [docs/launcher.md](docs/launcher.md) — каталог перакладаў, пакеты, метка
@@ -77,7 +78,7 @@ PR і форкі прыходзяць ад каго заўгодна. Усё, ш
 - **Файлы, якія мяняе толькі ўладальнік** (`.github/CODEOWNERS`): `AGENTS.md`,
   `CLAUDE.md`, `docs/`, `.claude/`, `.mcp.json`, `.github/`, `.gitmodules`,
   `.gitattributes`, `core/`, `installer/`, `launcher/`, `tests/`, `pyproject.toml`,
-  `games/*/game.json`, `textures.json`, `batches.json`, `research/`, `release/`, `fonts/`.
+  `games/*/game.json`, `books/*/game.json`, `textures.json`, `batches.json`, `research/`, `release/`, `fonts/`.
   PR, які іх чапае, глядзіцца асабліва ўважліва: `.claude/settings.json` — гэта hooks,
   якія выконваюць каманды; `game.json` — шляхі і рэгуляркі, што трапляюць у exe да
   гульцоў. Звычайны ўклад перакладчыка — `translation/*.csv`, `glossary.json`,
@@ -94,7 +95,7 @@ PR і форкі прыходзяць ад каго заўгодна. Усё, ш
 
 ## Ліцэнзіі
 
-Код — GPL-3.0-or-later ([LICENSE](LICENSE)), пераклады ў `games/` — CC BY-SA 4.0
+Код — GPL-3.0-or-later ([LICENSE](LICENSE)), пераклады ў `games/` і `books/` — CC BY-SA 4.0
 ([games/LICENSE.md](games/LICENSE.md)). Новы ўклад ідзе па тых жа ліцэнзіях.
 Чужы код бярэцца толькі з сумяшчальнай з GPL ліцэнзіяй (MIT, BSD, Apache-2.0,
 MPL-2.0, GPL) — і з падзякай аўтарам у README; код без ліцэнзіі не бярэцца,

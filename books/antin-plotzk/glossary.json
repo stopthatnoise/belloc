@@ -1,0 +1,309 @@
+{
+ "_about": "Гласарый «З Полацка ў Бостан» (Мэры Энцін, 1899). Ключ — напісанне ў арыгінале (англійская). Месцы — тагачасныя, у беларускай форме, сучасная назва — у зносцы перакладчыка (STYLE.md).",
+ "characters": {
+  "Mary Antin": {
+   "bel": "Мэры Энцін",
+   "gender": "ж",
+   "alt": [
+    "Энцін"
+   ],
+   "note": "аўтарка; па be.wikipedia",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Мэры_Энцін"
+   ],
+   "status": "verified"
+  },
+  "Israel Zangwill": {
+   "bel": "Ізраэль Зангвіл",
+   "gender": "м",
+   "alt": [
+    "Зангвіл"
+   ],
+   "note": "аўтар прадмовы; be-артыкула няма, форма паводле § 12 п. 7 (падвоеныя ў запазычаных імёнах не пішуцца)",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q113681",
+    "pravapis:§12.7"
+   ],
+   "status": "verified"
+  },
+  "Hattie L. Hecht": {
+   "bel": "Хэці Л. Хехт",
+   "gender": "ж",
+   "note": "прысвячэнне"
+  },
+  "Schidorsky": {
+   "bel": "Шыдорскі",
+   "gender": "м",
+   "note": "«Herr Schidorsky» — «гер Шыдорскі»"
+  },
+  "Gittleman": {
+   "bel": "Гітлман",
+   "alt": [
+    "Гітлманы"
+   ],
+   "note": "сям'я, спадарожнікі ў Германіі; «the Gittlemans» — Гітлманы"
+  },
+  "Uncle Borris": {
+   "bel": "дзядзька Борыс",
+   "gender": "м"
+  },
+  "Morris Rosenfeld": {
+   "bel": "Морыс Розенфельд",
+   "gender": "м",
+   "note": "паэт на ідышы; be-артыкула няма",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q126519"
+   ],
+   "status": "verified"
+  },
+  "Pope": {
+   "bel": "Поўп",
+   "gender": "м",
+   "note": "Аляксандр Поўп",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Аляксандр_Поўп"
+   ],
+   "status": "verified"
+  },
+  "Fannie": {
+   "bel": "Фані",
+   "gender": "ж",
+   "note": "сястра апавядальніцы; нескланяльнае; «Fannie and I» — «мы з Фані»"
+  },
+  "Arbuthnot": {
+   "bel": "Арбэтнат",
+   "gender": "м",
+   "note": "«Пасланне доктару Арбэтнату» Поўпа, зноска ў ch04; be-артыкула няма"
+  },
+  "Esther": {
+   "bel": "Эстэр",
+   "gender": "ж",
+   "note": "маці апавядальніцы (Эстэр Энцін); першая згадка імя — ch06; не біблейскае «Эсфір» — бытавое імя (ідыш Эстэр)",
+   "sources": [
+    "pravapis:§12.7"
+   ]
+  }
+ },
+ "places": {
+  "Plotzk": {
+   "bel": "Полацк",
+   "alt": [
+    "полацкі"
+   ],
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Полацк"
+   ],
+   "note": "«Plotzk» — памылка друку ў назве кнігі; у тэксце заўсёды Полацк"
+  },
+  "Vilna": {
+   "bel": "Вільня",
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Вільня"
+   ]
+  },
+  "Devinsk": {
+   "bel": "Дзвінск",
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Даўгаўпілс"
+   ],
+   "note": "тагачасная назва; цяпер Даўгаўпілс (Латвія), зноска ў ch06"
+  },
+  "Verzbolovo": {
+   "bel": "Вярбілава",
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Вярбілава_(горад)",
+    "https://en.wikipedia.org/wiki/Kybartai"
+   ],
+   "note": "расійская памежная станцыя каля Кібартаў, названая ад мястэчка Вярбілава (цяпер Вірбаліс, Літва); зноска ў ch06"
+  },
+  "Keebart": {
+   "bel": "Кібарты",
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Кібарты"
+   ],
+   "note": "тады вёска побач са станцыяй Вярбілава; цяпер горад Кібартай (Літва), зноска ў ch06"
+  },
+  "Eidtkunen": {
+   "bel": "Эйдкунен",
+   "status": "verified",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q655358"
+   ],
+   "note": "нямецкая памежная станцыя (Eydtkuhnen); цяпер Чарнышэўскае, Калінінградская вобл. (Расія), зноска ў ch06"
+  },
+  "Berlin": {
+   "bel": "Берлін",
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Берлін"
+   ]
+  },
+  "Hamburg": {
+   "bel": "Гамбург",
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Гамбург"
+   ]
+  },
+  "Boston": {
+   "bel": "Бостан",
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Бостан"
+   ]
+  },
+  "Dvina River": {
+   "bel": "Дзвіна",
+   "status": "verified",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Дзвіна"
+   ]
+  },
+  "Nemetzkaya ulitza": {
+   "bel": "Нямецкая вуліца",
+   "alt": [
+    "Nemetzka yah Ulitza"
+   ],
+   "status": "verified",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q4471700"
+   ],
+   "note": "у Вільні"
+  },
+  "Hospitalnayah Ulitza": {
+   "bel": "Шпітальная вуліца",
+   "note": "у Вільні, дзе жыў дзядзька; па сэнсе (польск. Szpitalna); магчыма, цяпер Ligoninės g. (Q115057987) — не пацверджана"
+  }
+ },
+ "terms": {
+  "Polynesia": {
+   "bel": "Палінезія",
+   "note": "параход; у двукоссях: «Палінезія»"
+  },
+  "Number Five": {
+   "bel": "Нумар пяты",
+   "note": "барак у гамбургскім каранціне, як назва"
+  },
+  "Passover": {
+   "bel": "Пэсах",
+   "alt": [
+    "пэсахавы"
+   ],
+   "note": "зноска з тлумачэннем — ch06 (першая згадка); сэдэр, Агада — толькі ў зносцы ch06"
+  },
+  "matzo": {
+   "bel": "маца",
+   "alt": [
+    "мацы"
+   ]
+  },
+  "isvostchik": {
+   "bel": "рамізнік",
+   "alt": [
+    "рамізнікі"
+   ],
+   "note": "віленскі рамізнік (isvostchiky)"
+  },
+  "verst": {
+   "bel": "вярста",
+   "alt": [
+    "вярсты",
+    "вёрст"
+   ]
+  },
+  "marc": {
+   "bel": "марка",
+   "alt": [
+    "маркі",
+    "марак"
+   ],
+   "note": "аўтарка піша «marcs»"
+  },
+  "Robinson Crusoe": {
+   "bel": "Рабінзон Круза",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Рабінзон_Круза"
+   ],
+   "status": "verified"
+  },
+  "Arabian Nights": {
+   "bel": "«Тысяча і адна ноч»",
+   "sources": [
+    "https://be.wikipedia.org/wiki/Тысяча_і_адна_ноч"
+   ],
+   "status": "verified"
+  },
+  "horsecar": {
+   "bel": "конка",
+   "alt": [
+    "конкі"
+   ]
+  },
+  "droskies": {
+   "bel": "дрожкі"
+  },
+  "copeiky": {
+   "bel": "капейкі"
+  },
+  "mujik": {
+   "bel": "мужык"
+  },
+  "first signal": {
+   "bel": "першы званок",
+   "note": "адпраўленне цягніка на расійскіх вакзалах абвяшчалі званкамі"
+  },
+  "Son of Mercy": {
+   "bel": "сын міласэрных",
+   "note": "у двукоссях, з малой; пра яўрэя (ідыш/іўрыт «рахмоним бней рахмоним»)"
+  },
+  "Postmeister": {
+   "bel": "паштмайстар",
+   "note": "з малой, без зноскі",
+   "alt": [
+    "паштмайстра",
+    "паштмайстру",
+    "паштмайстрам",
+    "паштмайстры"
+   ]
+  },
+  "Jew": {
+   "bel": "яўрэй",
+   "alt": [
+    "яўрэйка",
+    "яўрэі",
+    "яўрэйскі"
+   ],
+   "note": "не «габрэй»"
+  },
+  "overseer": {
+   "bel": "наглядчык"
+  },
+  "Jewish Kitchen": {
+   "bel": "Яўрэйская кухня",
+   "note": "шыльда ў гамбургскім каранціне"
+  },
+  "Master Overseer": {
+   "bel": "пан Наглядчык",
+   "note": "іронія аўтаркі, з вялікай"
+  },
+  "steward": {
+   "bel": "сцюард"
+  },
+  "fog horn": {
+   "bel": "туманны горн"
+  },
+  "berth": {
+   "bel": "койка",
+   "alt": [
+    "койкі",
+    "койках"
+   ],
+   "note": "на караблі; не «ложак»"
+  }
+ }
+}

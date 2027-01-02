@@ -32,3 +32,5 @@
 /games/*/research/              @stopthatnoise
 /games/*/release/               @stopthatnoise
 /games/*/fonts/                 @stopthatnoise
+/books/*/game.json              @stopthatnoise
+/books/*/batches.json           @stopthatnoise

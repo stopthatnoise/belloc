@@ -1,4 +1,4 @@
-"""Змесціва games/: праверкі без файлаў і тэкстаў гульняў.
+"""Змесціва games/ і books/: праверкі без файлаў і тэкстаў гульняў.
 
 game.json чытаецца, payload збіраецца (з ім — праверкі шляхоў і рэгулярак), CSV —
 толькі наш слой (key, src_hash, bel, note; без ctx: з гульні), гласарый без памылак,
@@ -22,8 +22,10 @@ sys.path.insert(0, os.path.join(ROOT, "core"))
 
 from belloc import config, engines, glossary, payload, tables  # noqa: E402
 
-GAMES = sorted(os.path.basename(os.path.dirname(p))
-               for p in glob.glob(os.path.join(ROOT, "games", "*", "game.json")))
+DIRS = {os.path.basename(os.path.dirname(p)): os.path.dirname(p)
+        for p in sorted(glob.glob(os.path.join(ROOT, "games", "*", "game.json"))
+                        + glob.glob(os.path.join(ROOT, "books", "*", "game.json")))}
+GAMES = list(DIRS)
 HASH = re.compile(r"[0-9a-f]{16}")
 LOCAL_PATH = re.compile(r"\b[A-Za-z]:[\\/]+(?:Users|SteamLibrary|GamePass|Program Files|bel-localization|belloc)"
                         r"|/home/[a-z]|/Users/[A-Za-z]")
@@ -59,7 +61,7 @@ class GamesTest(unittest.TestCase):
     def test_config_and_payload(self):
         for gid in self.games_for("csv"):
             with self.subTest(gid):
-                loc = config.load(os.path.join(ROOT, "games", gid))
+                loc = config.load(DIRS[gid])
                 self.assertEqual(loc.id, gid)
                 engine = engines.get(loc.engine)
                 p = payload.build_payload(loc, engine)
@@ -74,7 +76,7 @@ class GamesTest(unittest.TestCase):
     def test_translation_csv(self):
         for gid in self.games_for("csv"):
             with self.subTest(gid):
-                base = os.path.join(ROOT, "games", gid, "translation")
+                base = os.path.join(DIRS[gid], "translation")
                 paths = glob.glob(os.path.join(base, "**", "*.csv"), recursive=True)
                 self.assertTrue(paths)
                 for p in paths:
@@ -93,7 +95,7 @@ class GamesTest(unittest.TestCase):
     def test_glossary(self):
         for gid in self.games_for("glossary"):
             with self.subTest(gid):
-                loc = config.load(os.path.join(ROOT, "games", gid))
+                loc = config.load(DIRS[gid])
                 data = glossary.load_layers(loc.glossaries)
                 self.assertEqual(glossary.validate(data), [])
                 overrides = {k for info in data["menu"].values() for k in info.get("by_key", {})}
@@ -104,7 +106,7 @@ class GamesTest(unittest.TestCase):
     def test_no_local_paths(self):
         for gid in self.games_for("paths"):
             with self.subTest(gid):
-                for p in glob.glob(os.path.join(ROOT, "games", gid, "**", "*"), recursive=True):
+                for p in glob.glob(os.path.join(DIRS[gid], "**", "*"), recursive=True):
                     if os.path.isdir(p) or p.endswith((".ttf", ".otf", ".png", ".ico", ".csv")):
                         continue
                     with open(p, encoding="utf-8", errors="ignore") as f:

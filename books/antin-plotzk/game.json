@@ -1,0 +1,14 @@
+{
+  "name": "З Полацка ў Бостан",
+  "engine": "book",
+  "source_lang": "en",
+  "hint_lang": null,
+  "credits": "Нейрапераклад: мадэль Claude (Anthropic).",
+  "book": {
+    "file": "pg20638.epub",
+    "title": "З Полацка ў Бостан",
+    "author": "Мэры Энцін",
+    "drop": ["pg-boilerplate", "pagenum"],
+    "cover": "cover.png"
+  }
+}
